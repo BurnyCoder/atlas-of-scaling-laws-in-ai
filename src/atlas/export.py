@@ -23,6 +23,7 @@ from atlas.forms import write_generated
 from atlas.load import ROOT, Atlas
 from atlas.policy import resolve_templates
 from atlas.schema import (
+    CATEGORY_DESCRIPTIONS,
     CATEGORY_TITLES,
     AtlasOut,
     CategoryOut,
@@ -116,7 +117,10 @@ def build_export(atlas: Atlas, verdicts: dict[str, dict]) -> AtlasOut:
         n_quotes=sum(len(s.quotes) for s in sources),
         n_points=sum(len(law.points) for s in sources for law in s.laws),
     )
-    categories = [CategoryOut(id=cid, title=title, slot=i + 1) for i, (cid, title) in enumerate(CATEGORY_TITLES.items())]
+    categories = [
+        CategoryOut(id=cid, title=title, description=CATEGORY_DESCRIPTIONS[cid], slot=i + 1)
+        for i, (cid, title) in enumerate(CATEGORY_TITLES.items())
+    ]
     forms = [FormOut(id=f.id, name=f.name, description=f.description, inputs=f.inputs, params=f.params, output=f.output, latex=f.latex, exponents=f.exponents) for f in atlas.forms.values()]
     return AtlasOut(meta=meta, categories=categories, forms=forms, sources=sources)
 
@@ -129,10 +133,24 @@ def write_export(atlas: Atlas, verdicts: dict[str, dict], data_dir: Path = WEB_D
     atlas_path = data_dir / "atlas.json"
     atlas_path.write_text(export.model_dump_json(), encoding="utf-8", newline="\n")
     schema_path = generated_dir / "atlas.schema.json"
-    schema = AtlasOut.model_json_schema()
+    schema = draft07_tuples(AtlasOut.model_json_schema(mode="serialization"))
     schema_text = json.dumps(schema, indent=1, sort_keys=True) + "\n"
     schema_path.write_text(schema_text, encoding="utf-8", newline="\n")
     return [atlas_path, schema_path, *write_generated(atlas.forms, generated_dir)]
+
+
+def draft07_tuples(node: object) -> object:
+    """Rewrite JSON Schema 2020-12 tuples (`prefixItems`, emitted by pydantic) as draft-07 tuples
+    (`items` as a list), which json-schema-to-typescript turns into typed TS tuples like [number, number]."""
+    if isinstance(node, dict):
+        out = {k: draft07_tuples(v) for k, v in node.items()}
+        if "prefixItems" in out:
+            out["items"] = out.pop("prefixItems")
+            out["additionalItems"] = False
+        return out
+    if isinstance(node, list):
+        return [draft07_tuples(v) for v in node]
+    return node
 
 
 def slug(text: str) -> str:

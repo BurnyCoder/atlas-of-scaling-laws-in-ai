@@ -25,7 +25,7 @@ laws:
       file: digitize/openai2024o1/compute.yaml
       extractor: digitized
       options: {panel: train, figure_ref: "Figure (left panel, during training)"}
-    x: {label: "Train-time compute (decades above the first point; axis unnumbered in the source)", unit: orders of magnitude, scale: linear}
+    x: {label: "Train-time compute: orders of magnitude above the first point", unit: "", scale: linear}
     y: {label: AIME pass@1 accuracy, unit: "%", scale: linear}
     setup:
       metric: pass@1 accuracy on AIME
@@ -40,7 +40,7 @@ laws:
       file: digitize/openai2024o1/compute.yaml
       extractor: digitized
       options: {panel: test, figure_ref: "Figure (right panel, at test time)"}
-    x: {label: "Test-time compute (decades above the first point; axis unnumbered in the source)", unit: orders of magnitude, scale: linear}
+    x: {label: "Test-time compute: orders of magnitude above the first point", unit: "", scale: linear}
     y: {label: AIME pass@1 accuracy, unit: "%", scale: linear}
     setup:
       metric: pass@1 accuracy on AIME

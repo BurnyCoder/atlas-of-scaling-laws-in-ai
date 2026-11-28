@@ -27,6 +27,17 @@ CATEGORY_TITLES: dict[str, str] = {
     "limits": "Limits, critiques & safety",
 }
 
+CATEGORY_DESCRIPTIONS: dict[str, str] = {
+    "pretraining": "How loss falls as models, datasets and training compute grow, and how to split a fixed training budget between model size and data.",
+    "efficiency": "How architecture and training choices change the returns to scale: mixtures of experts, numerical precision, distillation, repeated data, transfer and fine-tuning.",
+    "test-time": "How accuracy grows when a trained model spends more compute at answer time: longer reasoning, more samples, voting, search and verification.",
+    "rl": "How capability grows with reinforcement-learning compute after pretraining, where curves tend to saturate, and how the gains compare with other ways of spending compute.",
+    "agents": "How performance changes with the number of cooperating agents, their organisation, the tokens they spend and the length of tasks they can complete.",
+    "modalities": "Scaling laws beyond text: images, contrastive image-text models, speech, mixed modalities, diffusion, robotics, recommendation, proteins, weather and translation.",
+    "macro": "Field-wide trends over calendar time: training compute, algorithmic efficiency, hardware, prices, capability density and the length of tasks agents complete.",
+    "limits": "Where scaling laws break, mislead or carry risks: emergence and its critics, broken power laws, unreliable downstream predictions, unlabelled charts, reward over-optimization.",
+}
+
 SourceType = Literal["paper", "blog", "model-card", "tech-report", "dataset", "dashboard"]
 Tier = Literal["featured", "catalog"]
 ClaimStrength = Literal["law", "trend", "observation"]
@@ -54,7 +65,9 @@ OPEN_QUOTE_LICENSES = {"CC-BY-4.0", "CC-BY-SA-4.0", "CC-BY-NC-4.0", "CC-BY-NC-SA
 class _Strict(BaseModel):
     """Base model that rejects unknown keys, so a typo in a YAML field name is an error."""
 
-    model_config = ConfigDict(extra="forbid")
+    # Defaults are always serialized, so the exported JSON Schema marks them required and the
+    # generated TypeScript types need no optional-field handling.
+    model_config = ConfigDict(extra="forbid", json_schema_serialization_defaults_required=True)
 
 
 class Locator(_Strict):
@@ -101,6 +114,9 @@ class Axis(_Strict):
     unit: str = ""
     scale: Literal["log", "linear"] = "log"
     fit_range: tuple[float, float] | None = Field(None, description="Range of the data the law was fitted on.")
+    plot_range: tuple[float, float] | None = Field(
+        None, description="Display range only (not a claim of the source); used when no fit range is reported."
+    )
     default: float | None = Field(None, description="Default slider value for inputs not on the x axis.")
 
 
@@ -254,6 +270,7 @@ class CategoryOut(_Strict):
 
     id: Category
     title: str
+    description: str
     slot: int = Field(description="Categorical palette slot, 1-8.")
 
 

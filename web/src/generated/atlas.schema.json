@@ -20,9 +20,8 @@
     "fit_range": {
      "anyOf": [
       {
-       "maxItems": 2,
-       "minItems": 2,
-       "prefixItems": [
+       "additionalItems": false,
+       "items": [
         {
          "type": "number"
         },
@@ -30,6 +29,8 @@
          "type": "number"
         }
        ],
+       "maxItems": 2,
+       "minItems": 2,
        "type": "array"
       },
       {
@@ -43,6 +44,30 @@
     "label": {
      "title": "Label",
      "type": "string"
+    },
+    "plot_range": {
+     "anyOf": [
+      {
+       "additionalItems": false,
+       "items": [
+        {
+         "type": "number"
+        },
+        {
+         "type": "number"
+        }
+       ],
+       "maxItems": 2,
+       "minItems": 2,
+       "type": "array"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "description": "Display range only (not a claim of the source); used when no fit range is reported.",
+     "title": "Plot Range"
     },
     "scale": {
      "default": "log",
@@ -73,7 +98,13 @@
     }
    },
    "required": [
-    "label"
+    "label",
+    "symbol",
+    "unit",
+    "scale",
+    "fit_range",
+    "plot_range",
+    "default"
    ],
    "title": "Axis",
    "type": "object"
@@ -82,6 +113,10 @@
    "additionalProperties": false,
    "description": "A chapter of the atlas.",
    "properties": {
+    "description": {
+     "title": "Description",
+     "type": "string"
+    },
     "id": {
      "enum": [
       "pretraining",
@@ -109,6 +144,7 @@
    "required": [
     "id",
     "title",
+    "description",
     "slot"
    ],
    "title": "CategoryOut",
@@ -174,7 +210,8 @@
    },
    "required": [
     "file",
-    "extractor"
+    "extractor",
+    "options"
    ],
    "title": "DatasetRef",
    "type": "object"
@@ -273,7 +310,8 @@
     "inputs",
     "params",
     "output",
-    "latex"
+    "latex",
+    "exponents"
    ],
    "title": "FormOut",
    "type": "object"
@@ -371,9 +409,17 @@
     "id",
     "name",
     "summary",
+    "form",
+    "params",
+    "stats",
     "x",
     "y",
-    "setup"
+    "other_inputs",
+    "setup",
+    "fit_method",
+    "points",
+    "dataset",
+    "notes"
    ],
    "title": "Law",
    "type": "object"
@@ -431,7 +477,10 @@
     }
    },
    "required": [
-    "kind"
+    "kind",
+    "ref",
+    "page",
+    "anchor"
    ],
    "title": "Locator",
    "type": "object"
@@ -514,9 +563,8 @@
     "ci": {
      "anyOf": [
       {
-       "maxItems": 2,
-       "minItems": 2,
-       "prefixItems": [
+       "additionalItems": false,
+       "items": [
         {
          "type": "number"
         },
@@ -524,6 +572,8 @@
          "type": "number"
         }
        ],
+       "maxItems": 2,
+       "minItems": 2,
        "type": "array"
       },
       {
@@ -571,7 +621,11 @@
    },
    "required": [
     "value",
-    "locator"
+    "locator",
+    "se",
+    "ci",
+    "note",
+    "manual"
    ],
    "title": "Param",
    "type": "object"
@@ -636,9 +690,8 @@
     "x_err": {
      "anyOf": [
       {
-       "maxItems": 2,
-       "minItems": 2,
-       "prefixItems": [
+       "additionalItems": false,
+       "items": [
         {
          "type": "number"
         },
@@ -646,6 +699,8 @@
          "type": "number"
         }
        ],
+       "maxItems": 2,
+       "minItems": 2,
        "type": "array"
       },
       {
@@ -663,9 +718,8 @@
     "y_err": {
      "anyOf": [
       {
-       "maxItems": 2,
-       "minItems": 2,
-       "prefixItems": [
+       "additionalItems": false,
+       "items": [
         {
          "type": "number"
         },
@@ -673,6 +727,8 @@
          "type": "number"
         }
        ],
+       "maxItems": 2,
+       "minItems": 2,
        "type": "array"
       },
       {
@@ -687,8 +743,14 @@
    "required": [
     "x",
     "y",
+    "x_err",
+    "y_err",
+    "label",
+    "series",
     "provenance",
-    "locator"
+    "locator",
+    "digitize",
+    "manual"
    ],
    "title": "Point",
    "type": "object"
@@ -718,7 +780,8 @@
    },
    "required": [
     "text",
-    "locator"
+    "locator",
+    "manual"
    ],
    "title": "Quote",
    "type": "object"
@@ -785,7 +848,15 @@
     }
    },
    "required": [
-    "metric"
+    "metric",
+    "metric_unit",
+    "eval_set",
+    "tokenizer",
+    "param_def",
+    "compute_unit",
+    "flop_convention",
+    "loss_kind",
+    "notes"
    ],
    "title": "Setup",
    "type": "object"
@@ -1016,15 +1087,26 @@
     "date",
     "type",
     "url",
+    "arxiv_id",
+    "arxiv_version",
+    "doi",
+    "archive_url",
     "accessed",
     "license",
+    "license_note",
     "tier",
     "categories",
     "claim_strength",
+    "vendor_reported",
+    "supersedes",
+    "disputes",
     "quotes",
+    "laws",
+    "caveats",
     "explain",
     "bibtex",
-    "post_cutoff"
+    "post_cutoff",
+    "verification"
    ],
    "title": "SourceOut",
    "type": "object"
@@ -1057,7 +1139,9 @@
     }
    },
    "required": [
-    "status"
+    "status",
+    "method",
+    "verified_at"
    ],
    "title": "VerdictOut",
    "type": "object"

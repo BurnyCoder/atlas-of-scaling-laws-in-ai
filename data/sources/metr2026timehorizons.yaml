@@ -33,7 +33,7 @@ laws:
         value: 187.778
         locator: {kind: dataset, ref: "benchmark_results_1_1.yaml: doubling_time_in_days.all_time_stitched"}
     x: {label: Model release date, unit: year, scale: linear}
-    y: {label: 50% time horizon, unit: minutes of human expert time, scale: log}
+    y: {label: 50% time horizon, unit: minutes, scale: log}
     setup:
       metric: task duration at which the fitted logistic success curve crosses one half
       metric_unit: minutes (human expert completion time)

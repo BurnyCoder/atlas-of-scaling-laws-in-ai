@@ -1,15 +1,20 @@
 {
-  "name": "web",
+  "name": "atlas-of-scaling-laws-web",
   "private": true,
   "version": "0.0.0",
   "type": "module",
   "scripts": {
+    "gen:types": "json2ts -i src/generated/atlas.schema.json -o src/generated/types.ts --additionalProperties false --bannerComment \"/* AUTO-GENERATED from src/generated/atlas.schema.json (pydantic AtlasOut) by json-schema-to-typescript. Do not edit. */\"",
     "dev": "vite",
-    "build": "tsc && vite build",
-    "preview": "vite preview"
+    "typecheck": "tsc --noEmit",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "test": "vitest run"
   },
   "devDependencies": {
     "@types/katex": "^0.16.8",
+    "@types/node": "^26.6.11",
+    "@types/plotly.js": "^3.0.15",
     "json-schema-to-typescript": "^16.0.0",
     "typescript": "~7.0.2",
     "vite": "^8.4.0",
