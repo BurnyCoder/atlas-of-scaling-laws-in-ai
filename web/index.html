@@ -2,12 +2,29 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>web</title>
+    <meta name="description" content="An interactive, fully sourced atlas of scaling laws in AI: pretraining, test-time compute, RL compute, agents and swarms, other modalities, macro trends and critiques. Every chart is redrawn from published numbers and every quote is machine-verified against its source." />
+    <title>Atlas of Scaling Laws in AI</title>
   </head>
   <body>
-    <div id="app"></div>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+      <a class="brand" href="#/">Atlas of Scaling Laws in AI</a>
+      <nav aria-label="Main">
+        <a href="#/">Atlas</a>
+        <a href="#/chapters">Chapters</a>
+        <a href="#/tools">Tools</a>
+        <a href="#/disagreements">Disagreements</a>
+        <a href="#/sources">Sources</a>
+        <a href="#/methodology">Methodology</a>
+        <a href="#/glossary">Glossary</a>
+      </nav>
+      <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Toggle dark mode">◐</button>
+    </header>
+    <main id="main" tabindex="-1"><p class="loading">Loading the atlas…</p></main>
+    <footer class="site-footer" id="footer"></footer>
+    <noscript><p>This atlas needs JavaScript to draw its charts. The underlying data is in <a href="https://github.com/BurnyCoder/atlas-of-scaling-laws-in-ai">the GitHub repository</a>.</p></noscript>
     <script type="module" src="/src/main.ts"></script>
   </body>
 </html>
