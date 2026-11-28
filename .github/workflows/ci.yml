@@ -1,0 +1,35 @@
+# Continuous integration: validate data, check committed verdicts offline, run all tests, build the site.
+# Verification itself needs the network and is run locally (`uv run atlas verify`); CI only checks that
+# every quote/constant has a passing verdict for its current content (tests/test_data.py).
+name: CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v10          # https://github.com/astral-sh/setup-uv
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+      - name: Python tests (schema, policy, verdict freshness, consistency checks)
+        run: uv run pytest -m "not site and not network"
+      - name: Build atlas data and generated code (fails if any item lacks a passing verdict)
+        run: uv run atlas build --strict
+      - name: Generated files are committed and up to date
+        run: |
+          npm --prefix web ci
+          npm --prefix web run gen:types
+          git diff --exit-code -- web/src/generated
+      - name: Frontend unit tests (generated forms vs Python golden values)
+        run: npm --prefix web test
+      - name: Type-check and build the site
+        run: npm --prefix web run build
+      - name: Smoke test every route in Chrome
+        run: uv run pytest -m site
