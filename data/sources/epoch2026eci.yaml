@@ -1,0 +1,54 @@
+# Epoch Capabilities Index page (https://epoch.ai/benchmarks/eci redirects to https://epoch.ai/eci).
+# Date: the page's model-score and benchmark CSVs are marked "Updated Nov. 28, 2026" (the index
+# launched in October 2025 per its BibTeX). Candidate id was epoch-eci.
+id: epoch2026eci
+title: Epoch Capabilities Index
+authors: [Epoch AI]
+org: Epoch AI
+date: 2026-11-28
+type: dashboard
+url: https://epoch.ai/eci
+accessed: 2026-11-28
+license: all-rights-reserved
+license_note: The page licenses Epoch AI's data (the downloadable CSVs) under CC BY 4.0; the prose is quoted under the stricter short-quote policy.
+tier: catalog
+categories: [macro]
+claim_strength: observation
+quotes:
+  - text: "combines scores from many different AI benchmarks into a single \"general capability\" scale"
+    locator: {kind: text, ref: "Overview"}
+laws:
+  - id: eci-scale
+    name: Calibration of the Epoch Capabilities Index
+    summary: How the index scale is anchored and how its points related to METR's time horizon when the index was launched.
+    stats:
+      points_per_time_horizon_doubling:
+        value: 5
+        locator: {kind: text, ref: "How should I interpret ECI values?"}
+        note: At the time of the index's launch, this ECI gain roughly corresponded to one doubling of METR's time horizon.
+      anchor_claude_3_5_sonnet:
+        value: 130
+        locator: {kind: text, ref: "How should I interpret ECI values?"}
+        note: Raw scores are rescaled so that Claude 3.5 Sonnet has this value.
+      anchor_gpt5:
+        value: 150
+        locator: {kind: text, ref: "How should I interpret ECI values?"}
+        note: Raw scores are rescaled so that GPT-5 has this value.
+      min_benchmarks_per_model:
+        value: 4
+        locator: {kind: text, ref: "Why isn't my model included?"}
+    x: {label: Model release date, unit: year, scale: linear}
+    y: {label: Epoch Capabilities Index, unit: index points, scale: linear}
+    setup:
+      metric: Epoch Capabilities Index, a latent capability score fitted jointly with benchmark difficulty and slope parameters
+      metric_unit: index points (linear scale with arbitrary origin and unit; no maximum)
+      eval_set: the public benchmarks listed on the page, aggregated by Epoch AI
+      notes: Harder benchmarks are more informative about capability; difficulty is inferred statistically, and calibration anchors may be revisited as models and benchmarks are added.
+caveats:
+  - text: Absolute index values and slopes are arbitrary; Epoch AI states that only comparisons between models and relative changes in slope are meaningful, and that other quantities need not be linear in index units.
+    cites: [self]
+  - text: The rate at which the index frontier advances is reported on Epoch AI's trends dashboard, and its link to METR's time horizon was measured at launch only.
+    cites: [epoch2026trends, metr2026timehorizons]
+explain:
+  layman: Epoch AI combines many benchmarks into one capability score, so that models can be compared across years even after individual tests become too easy. Like an Elo rating, the score has no maximum and no meaning on its own.
+  expert: The index places models and benchmarks on a shared latent scale, rescaled so that Claude 3.5 Sonnet scores {{eci-scale.anchor_claude_3_5_sonnet}} and GPT-5 scores {{eci-scale.anchor_gpt5}}. At launch, {{eci-scale.points_per_time_horizon_doubling}} points roughly corresponded to one doubling of METR's 50% time horizon.

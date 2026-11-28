@@ -1,0 +1,58 @@
+# Stanford HAI AI Index Report 2026: link-only catalog entry (no redrawn charts).
+# License: the report PDF (https://hai.stanford.edu/assets/files/ai_index_report_2026.pdf) states it is
+# licensed under Attribution-NoDerivatives 4.0 International; the landing page links no license.
+# Date: the landing page prints none and the PDF says "April 2026"; 2026-04-14 is the v1 submission
+# date of the report's arXiv version (arXiv:2606.15708, DOI cited in the PDF); authors as listed there.
+id: aiindex2026
+title: The 2026 AI Index Report
+authors: [Sha Sajadieh, Loredana Fattorini, Raymond Perrault, Yolanda Gil, Vanessa Parli, Lapo Santarlasci, Juan Pava, Nestor Maslej, Russ Altman, Erik Brynjolfsson, Carla Brodley, Jack Clark, Virginia Dignum, Vipin Kumar, James Landay, Terah Lyons, James Manyika, Juan Carlos Niebles, Yoav Shoham, Elham Tabassi, Russell Wald, Toby Walsh, Dan Weld]
+org: Stanford HAI
+date: 2026-04-14
+type: tech-report
+url: https://hai.stanford.edu/ai-index/2026-ai-index-report
+doi: 10.48550/arXiv.2606.15708
+accessed: 2026-11-28
+license: CC-BY-ND-4.0
+license_note: Stated in the report PDF; the arXiv listing of the same report shows CC BY-NC-ND 4.0. Either way only one short quote is used and no chart is reproduced.
+tier: catalog
+categories: [macro]
+claim_strength: observation
+quotes:
+  - text: "AI capability is not plateauing. It is accelerating and reaching more people than ever."
+    locator: {kind: text, ref: "Top Takeaways, 1"}
+laws:
+  - id: headline-takeaways
+    name: Headline capability figures from the report's top takeaways
+    summary: Figures from the first top takeaway on the landing page about who builds frontier models and how fast benchmark and agent scores rose.
+    stats:
+      industry_share_notable_frontier_models_percent:
+        value: 90
+        locator: {kind: text, ref: "Top Takeaways, 1"}
+        note: Written as over this share of notable frontier models in 2025 produced by industry.
+      swebench_verified_start_percent:
+        value: 60
+        locator: {kind: text, ref: "Top Takeaways, 1"}
+        note: Starting SWE-bench Verified score; the page says performance rose from it to near 100% in a single year.
+      osworld_start_percent:
+        value: 12
+        locator: {kind: text, ref: "Top Takeaways, 4"}
+        note: Agent task success on OSWorld before the reported leap.
+      osworld_end_percent:
+        value: 66
+        locator: {kind: text, ref: "Top Takeaways, 4"}
+        note: Written as approximately this value.
+    x: {label: Year, unit: year, scale: linear}
+    y: {label: Benchmark score or share, unit: "%", scale: linear}
+    setup:
+      metric: shares and benchmark scores as stated in the report's top takeaways
+      metric_unit: percent
+      eval_set: SWE-bench Verified, OSWorld; Epoch AI data on notable models
+      notes: Link-only entry; the report's charts are not redrawn because its license does not permit derivatives.
+caveats:
+  - text: These are headline summaries from the landing page; the definitions, model sets and dates behind each figure are in the full report.
+    cites: [self]
+  - text: The report's counts of notable models draw on Epoch AI's database, which is plotted separately in the atlas.
+    cites: [epoch2026models]
+explain:
+  layman: Stanford's yearly AI Index report summarises the state of AI. Its 2026 edition says capability is still accelerating, with a key coding benchmark nearly saturated within a single year and large gains for computer-use agents.
+  expert: The landing page reports that industry produced over {{headline-takeaways.industry_share_notable_frontier_models_percent}}% of notable frontier models in 2025, that SWE-bench Verified scores rose from {{headline-takeaways.swebench_verified_start_percent}}% to near saturation in a year, and that OSWorld agent success rose from {{headline-takeaways.osworld_start_percent}}% to about {{headline-takeaways.osworld_end_percent}}%.

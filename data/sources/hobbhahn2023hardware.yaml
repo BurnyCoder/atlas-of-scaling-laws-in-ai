@@ -1,0 +1,83 @@
+# Epoch AI report on trends in ML hardware (47 ML accelerators, 2010-2023). The page states that Epoch
+# AI's work is free to use under the Creative Commons Attribution license (CC BY 4.0 in its JSON-LD).
+# Doubling times are from Table 1 ("All estimates are computed only for ML hardware"; brackets are
+# 5th-95th percentiles from 1000 bootstrap samples). The companion dataset is committed as
+# data/external/epoch/ml_hardware.csv but has no extractor yet, so no points are plotted.
+id: hobbhahn2023hardware
+title: Trends in machine learning hardware
+authors: [Marius Hobbhahn, Lennart Heim, Gökçe Aydos]
+org: Epoch AI
+date: 2023-11-09
+type: blog
+url: https://epoch.ai/publications/trends-in-machine-learning-hardware
+accessed: 2026-11-28
+license: CC-BY-4.0
+tier: featured
+categories: [macro, efficiency]
+claim_strength: trend
+quotes:
+  - text: "FLOP/s performance in 47 ML hardware accelerators doubled every 2.3 years. Switching from FP32 to tensor-FP16 led to a further 10x performance increase."
+    locator: {kind: text, ref: "Summary"}
+  - text: "Memory capacity is doubling every ~4 years and memory bandwidth every ~4.1 years."
+    locator: {kind: text, ref: "Executive summary"}
+  - text: "Numbers in brackets refer to the [5; 95]-th percentile estimate from bootstrapping with 1000 samples."
+    locator: {kind: caption, ref: "Table 1"}
+laws:
+  - id: hardware-doubling
+    name: Doubling times of ML accelerator performance, price-performance, efficiency and memory
+    summary: How fast the peak performance, performance per dollar, performance per watt, memory capacity and memory bandwidth of machine-learning accelerators have doubled.
+    stats:
+      flops_fp32_doubling_years:
+        value: 2.3
+        ci: [2.1, 2.6]
+        locator: {kind: table, ref: "Table 1"}
+        note: Peak FP32 FLOP/s; 5th-95th percentile interval.
+      price_performance_doubling_years:
+        value: 2.1
+        ci: [1.6, 2.91]
+        locator: {kind: table, ref: "Table 1"}
+        note: FP32 FLOP per dollar; 5th-95th percentile interval.
+      energy_efficiency_doubling_years:
+        value: 3.0
+        ci: [2.7, 3.3]
+        locator: {kind: table, ref: "Table 1"}
+        note: FP32 FLOP/s per watt (from TDP); 5th-95th percentile interval.
+      memory_capacity_doubling_years:
+        value: 4
+        ci: [3, 6]
+        locator: {kind: table, ref: "Table 1"}
+        note: DRAM capacity; 5th-95th percentile interval.
+      memory_bandwidth_doubling_years:
+        value: 4
+        ci: [3, 5]
+        locator: {kind: table, ref: "Table 1"}
+        note: DRAM bandwidth; the executive summary writes about 4.1 years for the same trend.
+      general_gpu_price_performance_doubling_years:
+        value: 2.5
+        locator: {kind: text, ref: "Executive summary"}
+        note: General (non-ML) GPUs, for comparison.
+      tensor_fp16_speedup_x:
+        value: 10
+        locator: {kind: text, ref: "Summary"}
+        note: Further performance increase from switching FP32 to tensor-FP16.
+      accelerators:
+        value: 47
+        locator: {kind: text, ref: "Summary"}
+    x: {label: Release date, unit: year, scale: linear}
+    y: {label: "Hardware metric (FLOP/s, FLOP per dollar, FLOP/s per watt, bytes, bytes per second)", unit: various, scale: log}
+    setup:
+      metric: peak dense-matrix performance and memory specifications of ML accelerators at release
+      metric_unit: doubling time in years
+      eval_set: 47 ML accelerators (GPUs and other AI chips) used in ML experiments from 2010 to 2023, plus general GPUs from 2006 to 2021 for comparison
+      notes: Performance figures are for dense matrix multiplication at the stated number format.
+    fit_method: "Log-linear trends over release date with bootstrap intervals (1000 samples)"
+caveats:
+  - text: Trends are fitted on peak specifications, not achieved training throughput, and the report notes that FP32 price-performance may be biased against ML hardware.
+    cites: [self]
+  - text: The memory-bandwidth doubling time differs slightly between the executive summary and Table 1.
+    cites: [self]
+  - text: Later Epoch AI dashboard figures measure price-performance differently (spending-weighted, in constant dollars, since 2023) and report a faster rate.
+    cites: [epoch2026trends]
+explain:
+  layman: The chips used to train AI get faster, cheaper per operation and more energy efficient at a steady pace, doubling every few years, while their memory improves more slowly. Switching to lower-precision number formats gave a one-off jump much larger than years of ordinary progress.
+  expert: Across ML accelerators, peak FP32 throughput doubles every {{hardware-doubling.flops_fp32_doubling_years}} years, FLOP per dollar every {{hardware-doubling.price_performance_doubling_years}} years and FLOP/s per watt every {{hardware-doubling.energy_efficiency_doubling_years}} years, while memory capacity and bandwidth double only every {{hardware-doubling.memory_capacity_doubling_years}} years (the memory wall). Moving from FP32 to tensor-FP16 adds roughly {{hardware-doubling.tensor_fp16_speedup_x}}x.

@@ -1,0 +1,78 @@
+# Epoch AI's "three eras" paper: doubling times of training compute of milestone ML systems.
+# Verified against arXiv HTML v2 (https://arxiv.org/html/2202.05924v2); license CC BY 4.0.
+# Intervals are written [quantile 0.025; median; quantile 0.975] in the paper (95% bootstrap CI).
+id: sevilla2022eras
+title: Compute Trends Across Three Eras of Machine Learning
+authors: [Jaime Sevilla, Lennart Heim, Anson Ho, Tamay Besiroglu, Marius Hobbhahn, Pablo Villalobos]
+org: Epoch AI
+date: 2022-02-11
+type: paper
+url: https://arxiv.org/abs/2202.05924
+arxiv_id: "2202.05924"
+arxiv_version: 2
+accessed: 2026-11-28
+license: CC-BY-4.0
+tier: featured
+categories: [macro, pretraining]
+claim_strength: trend
+quotes:
+  - text: "before 2010 training compute grew in line with Moore's law, doubling roughly every 20 months"
+    locator: {kind: abstract}
+  - text: "Since the advent of Deep Learning in the early 2010s, the scaling of training compute has accelerated, doubling approximately every 6 months."
+    locator: {kind: abstract}
+  - text: "In late 2015, a new trend emerged as firms developed large-scale ML models with 10 to 100-fold larger requirements in training compute."
+    locator: {kind: abstract}
+laws:
+  - id: compute-eras
+    name: Doubling time of training compute in three eras
+    summary: Doubling times of the training compute of milestone machine-learning systems before deep learning, in the deep-learning era, and for the separate trend of large-scale models.
+    stats:
+      pre_dl_doubling_months:
+        value: 21.3
+        ci: [17.0, 29.3]
+        locator: {kind: table, ref: "Table 2"}
+        note: Pre Deep Learning Trend, 1952 to 2010, all models (n = 19); bootstrap median 21.2.
+      dl_doubling_months:
+        value: 5.7
+        ci: [4.3, 9.0]
+        locator: {kind: table, ref: "Table 2"}
+        note: Deep Learning Trend, 2010 to 2022, regular-scale models (n = 72); bootstrap median 5.6.
+      large_scale_doubling_months:
+        value: 9.9
+        ci: [7.7, 17.1]
+        locator: {kind: table, ref: "Table 2"}
+        note: Large-Scale Trend, September 2015 to 2022, large-scale models (n = 16); bootstrap median 10.1. The paper notes the apparent slowdown may be noise given few models.
+      pre_dl_ooms_per_year:
+        value: 0.2
+        locator: {kind: table, ref: "Table 2"}
+      dl_ooms_per_year:
+        value: 0.6
+        locator: {kind: table, ref: "Table 2"}
+      large_scale_ooms_per_year:
+        value: 0.4
+        locator: {kind: table, ref: "Table 2"}
+      milestone_models:
+        value: 121
+        locator: {kind: caption, ref: "Figure 1"}
+        note: Milestone ML models between 1952 and 2022 in the dataset.
+      amodei_hernandez_doubling_months:
+        value: 3.4
+        locator: {kind: table, ref: "Table 1"}
+        note: Prior estimate by Amodei and Hernandez (2018) for 2012 to 2018, which the paper contrasts with its own.
+    x: {label: Publication date, unit: year, scale: linear}
+    y: {label: Training compute, unit: FLOP, scale: log}
+    setup:
+      metric: training compute of the final training run of milestone ML systems
+      metric_unit: FLOP; doubling time in months
+      eval_set: Epoch dataset of milestone ML systems (the origin of Epoch AI's models database)
+      compute_unit: FLOP
+      notes: Each compute estimate is randomly rescaled by a log-uniform factor between one half and two in the bootstrap to reflect estimation uncertainty; low-compute outliers are excluded by a Z-score rule.
+    fit_method: "Log-linear regression of training compute on publication date per era; 95% intervals from a bootstrap with B = 1000 samples"
+caveats:
+  - text: The era boundaries are partly a modelling choice; the paper discusses alternative interpretations, and the large-scale trend rests on few models.
+    cites: [self]
+  - text: Epoch's later analysis on a database with many more models summarises the deep-learning-era trend as a yearly growth multiplier rather than a doubling time.
+    cites: [sevilla2024compute, epoch2026models]
+explain:
+  layman: Before about 2010, the compute used to train landmark AI systems doubled at roughly the pace of Moore's law. With deep learning it began doubling several times faster, and from late 2015 a separate group of very large models appeared far above the main trend.
+  expert: Log-linear fits give doubling times of {{compute-eras.pre_dl_doubling_months}} months for 1952 to 2010, {{compute-eras.dl_doubling_months}} months for regular-scale models from 2010 to 2022, and {{compute-eras.large_scale_doubling_months}} months for the large-scale trend from late 2015, which starts orders of magnitude above the regular trend. The paper's estimates are much slower than the {{compute-eras.amodei_hernandez_doubling_months}}-month doubling reported by Amodei and Hernandez.

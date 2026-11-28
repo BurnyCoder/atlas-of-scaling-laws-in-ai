@@ -1,0 +1,58 @@
+# Our World in Data explainer on scaling AI inputs (data from Epoch AI). The page states that OWID
+# articles are licensed under CC BY. The doubling times are written in words on the page, so they are
+# kept as quotes; only values written with digits are recorded as stats.
+id: owid2025scaling
+title: "Scaling up: how increasing inputs has made artificial intelligence more capable"
+authors: [Veronika Samborska]
+org: Our World in Data
+date: 2025-01-20
+type: blog
+url: https://ourworldindata.org/scaling-up-ai
+accessed: 2026-11-28
+license: CC-BY-4.0
+tier: catalog
+categories: [macro]
+claim_strength: trend
+quotes:
+  - text: "Since 2010, the training data has doubled approximately every nine to ten months."
+    locator: {kind: text}
+  - text: "Since 2010, the number of AI model parameters has approximately doubled every year."
+    locator: {kind: text}
+  - text: "From 1950 to 2010, compute doubled roughly every two years. However, since 2010, this growth has accelerated dramatically, now doubling approximately every six months"
+    locator: {kind: text}
+laws:
+  - id: owid-inputs
+    name: Figures cited in the explainer on data, parameters and compute
+    summary: Values with digits that the explainer cites for training data, model size, training compute and GPU price-performance.
+    stats:
+      gpt4_training_tokens:
+        value: 1.3e13
+        locator: {kind: text}
+        note: Written as almost 13 trillion tokens.
+      largest_parameter_count:
+        value: 1.6e12
+        locator: {kind: text}
+        note: Highest parameter estimate recorded by Epoch AI (QMoE) at the time of writing.
+      largest_training_compute_petaflop:
+        value: 5.0e10
+        locator: {kind: text}
+        note: Most compute-intensive model at the time of writing, in petaFLOP (written as 50 billion petaFLOP).
+      gpu_price_performance_doubling_years:
+        value: 2.5
+        locator: {kind: text}
+        note: GPU computing speed per dollar, written as doubling roughly every this many years.
+    x: {label: Publication date, unit: year, scale: linear}
+    y: {label: "Training input (data points, parameters or FLOP)", unit: various, scale: log}
+    setup:
+      metric: training data size, parameter count and training compute of notable AI models
+      metric_unit: data points, parameters, petaFLOP
+      eval_set: Epoch AI notable AI models data, as charted by Our World in Data (latest data point October 2024 at writing)
+      notes: An explainer that charts Epoch AI data; the doubling times are stated in words and are not accompanied by intervals.
+caveats:
+  - text: The doubling times are rounded summaries of Epoch AI data without uncertainty intervals; the underlying data and Epoch's own fits are recorded separately.
+    cites: [self, sevilla2022eras, epoch2026models]
+  - text: OWID notes that the page is maintained and revised over time, so the figures may change between versions.
+    cites: [self]
+explain:
+  layman: Modern AI became more capable mostly by scaling up three inputs together, training data, model size and computing power, each of which has grown exponentially since 2010, with compute growing fastest.
+  expert: Using Epoch AI data, the explainer reports that since 2010 training data has doubled faster than once a year, parameter counts about once a year, and training compute much faster still, while GPU computing speed per dollar doubles only every {{owid-inputs.gpu_price_performance_doubling_years}} years. GPT-4 is cited as trained on about {{owid-inputs.gpt4_training_tokens}} tokens.

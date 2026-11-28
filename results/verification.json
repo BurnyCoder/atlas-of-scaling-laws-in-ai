@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-11-28T09:01:17Z",
+ "generated_at": "2026-11-28T09:24:55Z",
  "metadata_problems": [],
  "items": {
   "000d01ba7a6df5fcd4d55027769f077603c16bfe3606e2210ec2aa46051b3193": {
@@ -22,6 +22,18 @@
    "verified_at": "2026-11-28T09:01:14Z",
    "status": "found"
   },
+  "00b5334b0b7b232d4e1b70972e42dda3b47db0438e2ed353af453d6a01be6c5b": {
+   "source_id": "epoch2026models",
+   "path": "quotes.0",
+   "kind": "quote",
+   "method": "httpx",
+   "fetched_url": "https://epoch.ai/data/ai-models",
+   "content_sha256": "ab16c36c8eb52450de2bc3bb4bbc5ff81e630e26eb157b1b85076888b98d6750",
+   "verified_at": "2026-11-28T09:24:55Z",
+   "status": "verbatim",
+   "score": 100.0,
+   "offset": 1610
+  },
   "014ddca1b7c67b6c76dabebd8e6fbd6f7cd2d7e652be5f44bb31b9a3e0965f27": {
    "source_id": "khatri2025scalerl",
    "path": "laws.10.stats.A_window_5k_50k",
@@ -31,6 +43,18 @@
    "content_sha256": "743251ffcc5d8f51b7366f014dcc1870ece2e7eeb703a5b6bc17129cec777107",
    "verified_at": "2026-11-28T08:26:14Z",
    "status": "found"
+  },
+  "017fc7f625cbcda26d38ee05f4e1579559485bf40d794a5dd9d844bd07a23e5b": {
+   "source_id": "sevilla2022eras",
+   "path": "quotes.2",
+   "kind": "quote",
+   "method": "arxiv-html",
+   "fetched_url": "https://arxiv.org/html/2202.05924v2",
+   "content_sha256": "f8402d3012f55cc3fa14153ebbece4f33437cde1f213505ce02020d1b36f6d08",
+   "verified_at": "2026-11-28T09:24:52Z",
+   "status": "verbatim",
+   "score": 100.0,
+   "offset": 1726
   },
   "028dde4b205fa5545bf57333e4109eb5e0ba9f365ebec4c1783efc4f51ca6f27": {
    "source_id": "khatri2025scalerl",
@@ -52,6 +76,16 @@
    "verified_at": "2026-11-28T08:21:19Z",
    "status": "found"
   },
+  "02f9f3b2884597f3901e04cbc5b5ce97200b721f341763ca324bd46d3c38e4e6": {
+   "source_id": "sevilla2022eras",
+   "path": "laws.0.stats.pre_dl_doubling_months",
+   "kind": "param",
+   "method": "arxiv-html",
+   "fetched_url": "https://arxiv.org/html/2202.05924v2",
+   "content_sha256": "f8402d3012f55cc3fa14153ebbece4f33437cde1f213505ce02020d1b36f6d08",
+   "verified_at": "2026-11-28T09:24:52Z",
+   "status": "found"
+  },
   "035eb257ac09d79fce530d706e5c7c9f5aa677e20daa16169723f23f16d99892": {
    "source_id": "besiroglu2024",
    "path": "laws.0.params.B",
@@ -60,6 +94,46 @@
    "fetched_url": "https://arxiv.org/html/2404.10102v2",
    "content_sha256": "1ee763faf48118f14f5cd570f6f0c17c06014b672a123e80b0984ec3d69ce347",
    "verified_at": "2026-11-28T09:01:14Z",
+   "status": "found"
+  },
+  "03b16262ed4517cc44e2ae05381ecb8f9d6dd3dc2af51d1b1ea3e4850aaef4f8": {
+   "source_id": "kwa2025metr",
+   "path": "laws.0.stats.doubling_months_headline",
+   "kind": "param",
+   "method": "arxiv-html",
+   "fetched_url": "https://arxiv.org/html/2503.14499v4",
+   "content_sha256": "cd06be8b810b57a604aa1c174c4047b543a346158ab9ad255bc967849b13a949",
+   "verified_at": "2026-11-28T09:24:50Z",
+   "status": "found"
+  },
+  "03b77d59555dfc65549c910eef2bb41fffb3961baf8b1e2e46b7d832b02d3ede": {
+   "source_id": "epoch2026eci",
+   "path": "laws.0.stats.points_per_time_horizon_doubling",
+   "kind": "param",
+   "method": "httpx",
+   "fetched_url": "https://epoch.ai/eci",
+   "content_sha256": "84e70ac698881dafa6d485406e640a6de42a984f099d5bb21eb2de0fb801b4fb",
+   "verified_at": "2026-11-28T09:24:53Z",
+   "status": "found"
+  },
+  "03dbd84b67975177a8f5eea38d0b3066c1dc7444dba70de7d53368c3c6fc6ff8": {
+   "source_id": "epoch2025gpt5",
+   "path": "laws.0.stats.pretraining_reduction_x",
+   "kind": "param",
+   "method": "httpx",
+   "fetched_url": "https://epoch.ai/gradient-updates/why-gpt5-used-less-training-compute-than-gpt45-but-gpt6-probably-wont",
+   "content_sha256": "71be19d9c8577188a77eda852468d3e26ac3dfb75a6e2cf5e4057b056a8b31d4",
+   "verified_at": "2026-11-28T09:24:55Z",
+   "status": "found"
+  },
+  "053ace4fe5c574fe434cb2b945509ab51dd8ecc6d821537ce0d603ee8b4666b6": {
+   "source_id": "metr2026th11",
+   "path": "laws.0.stats.doubling_days_from_2023",
+   "kind": "param",
+   "method": "httpx",
+   "fetched_url": "https://metr.org/blog/2026-01-29-time-horizon-1-1/",
+   "content_sha256": "0e8a5d6780f3e9e4ce33c94c4ba293449730a9e82be4cc13693acc3c7ecff918",
+   "verified_at": "2026-11-28T09:24:51Z",
    "status": "found"
   },
   "05b4328c24702ed07bcc304ebabdb0ba415121666c50dd7f774828487abaf477": {
@@ -96,6 +170,58 @@
    "verified_at": "2026-11-28T08:23:39Z",
    "status": "found"
   },
+  "0c16fed18761a3b36eccc6c03f78cda7abf3dca7019a662e23e33e81b3a7cc87": {
+   "source_id": "sevilla2022eras",
+   "path": "laws.0.stats.pre_dl_ooms_per_year",
+   "kind": "param",
+   "method": "arxiv-html",
+   "fetched_url": "https://arxiv.org/html/2202.05924v2",
+   "content_sha256": "f8402d3012f55cc3fa14153ebbece4f33437cde1f213505ce02020d1b36f6d08",
+   "verified_at": "2026-11-28T09:24:52Z",
+   "status": "found"
+  },
+  "0d0a4fabb7aec8d207ea7a60bca16950e97901ff454013e8c723d4d257a4b8fa": {
+   "source_id": "xiao2024densing",
+   "path": "laws.0.stats.r2_body",
+   "kind": "param",
+   "method": "arxiv-html",
+   "fetched_url": "https://arxiv.org/html/2412.04315v2",
+   "content_sha256": "67a86108ecd159219bdca5da25920c33125ca5daa47ec16d5f884afe2f1ce929",
+   "verified_at": "2026-11-28T09:24:55Z",
+   "status": "found"
+  },
+  "0dae7296929cec516a7dc70b1bf0d25e75eb52a9f31f619c8720c52eccb64989": {
+   "source_id": "metr2026q4",
+   "path": "laws.0.stats.doubling_days_combined",
+   "kind": "param",
+   "method": "httpx",
+   "fetched_url": "https://metr.org/blog/2026-11-20-q4-2026-capability-update/",
+   "content_sha256": "b7f1b98bb26d01a67bcc8b5629db2005a51f8b21864e7e7b00d5207ca7206055",
+   "verified_at": "2026-11-28T09:24:51Z",
+   "status": "found"
+  },
+  "0e20cf7aa1de2ae377052b4f3de3e88c919f7052c3527aee358488eac54aba75": {
+   "source_id": "epoch2025gpt5",
+   "path": "quotes.1",
+   "kind": "quote",
+   "method": "httpx",
+   "fetched_url": "https://epoch.ai/gradient-updates/why-gpt5-used-less-training-compute-than-gpt45-but-gpt6-probably-wont",
+   "content_sha256": "71be19d9c8577188a77eda852468d3e26ac3dfb75a6e2cf5e4057b056a8b31d4",
+   "verified_at": "2026-11-28T09:24:55Z",
+   "status": "verbatim",
+   "score": 100.0,
+   "offset": 4584
+  },
+  "0f6961529c3c3a3538be27957dfeb0c8167901f0b4210b6424220df38ae6f173": {
+   "source_id": "sevilla2022eras",
+   "path": "laws.0.stats.dl_doubling_months",
+   "kind": "param",
+   "method": "arxiv-html",
+   "fetched_url": "https://arxiv.org/html/2202.05924v2",
+   "content_sha256": "f8402d3012f55cc3fa14153ebbece4f33437cde1f213505ce02020d1b36f6d08",
+   "verified_at": "2026-11-28T09:24:52Z",
+   "status": "found"
+  },
   "0fb483883be3c882842dc6549d897c2b8c4f8ae50617d6c866459bdef2e52b1b": {
    "source_id": "hoffmann2022",
    "path": "laws.4.points.0",
@@ -104,6 +230,16 @@
    "fetched_url": "https://arxiv.org/html/2203.15556v1",
    "content_sha256": "0edc55425f4a2d61d42cb53db3eedcf7cedefaa885215dfa93081f13ac1ceb14",
    "verified_at": "2026-11-28T08:21:19Z",
+   "status": "found"
+  },
+  "12cd013be0e669af69e973e87803766a2c839708db2c5cc9d4f1c98ad487f888": {
+   "source_id": "epoch2026trends",
+   "path": "laws.0.stats.training_compute_x_per_year",
+   "kind": "param",
+   "method": "httpx",
+   "fetched_url": "https://epoch.ai/trends",
+   "content_sha256": "22046f66372b4d2506e05c2671ad4aaf5fd6351563b057ad198c8b90f4cf06ff",
+   "verified_at": "2026-11-28T09:24:51Z",
    "status": "found"
   },
   "13fe163d720b7fad5e824547917054b2907a6576c28df73620750daaacc8315f": {
@@ -148,6 +284,16 @@
    "verified_at": "2026-11-28T08:31:15Z",
    "status": "found"
   },
+  "18423571de24a23872a7265ae2bd70532dcc7070befc1aa1c7ae01eea6aabe1a": {
+   "source_id": "cottier2025prices",
+   "path": "laws.0.stats.slowest_decline_x_per_year",
+   "kind": "param",
+   "method": "httpx",
+   "fetched_url": "https://epoch.ai/data-insights/llm-inference-price-trends",
+   "content_sha256": "0aadb7e92f9bbd9aaebdb517318a9b8cb4135eed866d28f71cfe71b72924365c",
+   "verified_at": "2026-11-28T09:24:53Z",
+   "status": "found"
+  },
   "18458cceb143b7aabc6993865fa31d03ce443f3460e3908beb04c41d9e8b12d3": {
    "source_id": "khatri2025scalerl",
    "path": "laws.0.params.A",
@@ -168,6 +314,26 @@
    "verified_at": "2026-11-28T08:21:19Z",
    "status": "found"
   },
+  "1a0df3ecaeaaf80bc44276b6a281497f6a0f843f8fff77601b7e6329a2fa148d": {
+   "source_id": "cottier2025prices",
+   "path": "laws.0.stats.min_points_per_regression",
+   "kind": "param",
+   "method": "httpx",
+   "fetched_url": "https://epoch.ai/data-insights/llm-inference-price-trends",
+   "content_sha256": "0aadb7e92f9bbd9aaebdb517318a9b8cb4135eed866d28f71cfe71b72924365c",
+   "verified_at": "2026-11-28T09:24:53Z",
+   "status": "found"
+  },
+  "1b277db68eccbde66fc7fa3af0d7070eabf5ecbe0975aa93f476bde70f91f92b": {
+   "source_id": "sevilla2022eras",
+   "path": "laws.0.stats.dl_ooms_per_year",
+   "kind": "param",
+   "method": "arxiv-html",
+   "fetched_url": "https://arxiv.org/html/2202.05924v2",
+   "content_sha256": "f8402d3012f55cc3fa14153ebbece4f33437cde1f213505ce02020d1b36f6d08",
+   "verified_at": "2026-11-28T09:24:52Z",
+   "status": "found"
+  },
   "1b711b9756269d79d14f85a74dc8837e2f835477d9bfe7fb325604ef7ab8c155": {
    "source_id": "khatri2025scalerl",
    "path": "laws.10.stats.B_window_0_100k",
@@ -176,6 +342,16 @@
    "fetched_url": "https://arxiv.org/html/2510.13786v1",
    "content_sha256": "743251ffcc5d8f51b7366f014dcc1870ece2e7eeb703a5b6bc17129cec777107",
    "verified_at": "2026-11-28T08:26:14Z",
+   "status": "found"
+  },
+  "1c6db8cd679844663ab31776dcfb04c8e7db18b413877372b7580a4599a7d496": {
+   "source_id": "metr2026th11",
+   "path": "laws.1.stats.models",
+   "kind": "param",
+   "method": "httpx",
+   "fetched_url": "https://metr.org/blog/2026-01-29-time-horizon-1-1/",
+   "content_sha256": "0e8a5d6780f3e9e4ce33c94c4ba293449730a9e82be4cc13693acc3c7ecff918",
+   "verified_at": "2026-11-28T09:24:51Z",
    "status": "found"
   },
   "1d22ae48f8672f8f560b50998f30799d31eeb1d489273ebed1765b8c520cf03b": {
@@ -210,6 +386,36 @@
    "verified_at": "2026-11-28T08:26:14Z",
    "status": "found"
   },
+  "221587eeef451c066d8bab6704c5cca68e0c148a16c20d3bbfd8b99458102239": {
+   "source_id": "emberson2026price",
+   "path": "laws.0.stats.decline_percent_per_quarter",
+   "kind": "param",
+   "method": "httpx",
+   "fetched_url": "https://epoch.ai/publications/the-plunging-price-of-thought",
+   "content_sha256": "706601d17dd5b9ace71487efe584e96834d999679a11876936e9199248d7260e",
+   "verified_at": "2026-11-28T09:24:54Z",
+   "status": "found"
+  },
+  "231fc4d739dc6f25459d5439aef4ea8ee0359191a18db6490774d4d7919b0eb4": {
+   "source_id": "metr2026th11",
+   "path": "laws.0.stats.tasks_8h_plus",
+   "kind": "param",
+   "method": "httpx",
+   "fetched_url": "https://metr.org/blog/2026-01-29-time-horizon-1-1/",
+   "content_sha256": "0e8a5d6780f3e9e4ce33c94c4ba293449730a9e82be4cc13693acc3c7ecff918",
+   "verified_at": "2026-11-28T09:24:51Z",
+   "status": "found"
+  },
+  "24279cd3a5d4ed6aad3e6d43e2491828b198f78c9a4cc849271d052c110720c7": {
+   "source_id": "sevilla2024scaling2030",
+   "path": "laws.0.stats.latency_high_flop",
+   "kind": "param",
+   "method": "httpx",
+   "fetched_url": "https://epoch.ai/publications/can-ai-scaling-continue-through-2030",
+   "content_sha256": "a879c5f9b2684bad9ec954a426c494ca9c4af55fce627794a84df83c97fe6dd2",
+   "verified_at": "2026-11-28T09:24:52Z",
+   "status": "found"
+  },
   "243f6ba9edd3171c0cbd6836b1582b752e38f5e8a4caf63d3c9e4c4e7f9ecc44": {
    "source_id": "openai2024o1",
    "path": "laws.2.stats.pass1_percent",
@@ -218,6 +424,48 @@
    "fetched_url": "https://openai.com/index/learning-to-reason-with-llms/",
    "content_sha256": "39f62128247cf817941ab0855717337da23515302f1a55a6aef4357d8de26e59",
    "verified_at": "2026-11-28T08:31:14Z",
+   "status": "found"
+  },
+  "244789715ee7cde183a04630678d03bdd6305ae536a0eb1c17e0b70ff6e620de": {
+   "source_id": "epoch2026trends",
+   "path": "quotes.0",
+   "kind": "quote",
+   "method": "httpx",
+   "fetched_url": "https://epoch.ai/trends",
+   "content_sha256": "22046f66372b4d2506e05c2671ad4aaf5fd6351563b057ad198c8b90f4cf06ff",
+   "verified_at": "2026-11-28T09:24:51Z",
+   "status": "verbatim",
+   "score": 100.0,
+   "offset": 2446
+  },
+  "254446e309ed5e744963a64858a553feaa5a1286315d563fed704e0be917350e": {
+   "source_id": "hobbhahn2023hardware",
+   "path": "laws.0.stats.memory_bandwidth_doubling_years",
+   "kind": "param",
+   "method": "httpx",
+   "fetched_url": "https://epoch.ai/publications/trends-in-machine-learning-hardware",
+   "content_sha256": "98876c3deefd2e46ac6e2eb15e72f632857f5f6b34fa1b51262012735efae5bf",
+   "verified_at": "2026-11-28T09:24:54Z",
+   "status": "found"
+  },
+  "2680df55c1e58391c88336f8cad1f0591f9210e84d9f369658a1758341578cac": {
+   "source_id": "xiao2024densing",
+   "path": "laws.0.stats.rate_per_day_body",
+   "kind": "param",
+   "method": "arxiv-html",
+   "fetched_url": "https://arxiv.org/html/2412.04315v2",
+   "content_sha256": "67a86108ecd159219bdca5da25920c33125ca5daa47ec16d5f884afe2f1ce929",
+   "verified_at": "2026-11-28T09:24:55Z",
+   "status": "found"
+  },
+  "28d2ce233489ac500c99cd24b3f7e58e99f2e64539beda8c362c075f820ec197": {
+   "source_id": "hobbhahn2023hardware",
+   "path": "laws.0.stats.general_gpu_price_performance_doubling_years",
+   "kind": "param",
+   "method": "httpx",
+   "fetched_url": "https://epoch.ai/publications/trends-in-machine-learning-hardware",
+   "content_sha256": "98876c3deefd2e46ac6e2eb15e72f632857f5f6b34fa1b51262012735efae5bf",
+   "verified_at": "2026-11-28T09:24:54Z",
    "status": "found"
   },
   "29316c3dde0896bd71ba12266c0ff5fe153a7a72828dbee8f5944194fa248b63": {
@@ -229,6 +477,30 @@
    "content_sha256": "743251ffcc5d8f51b7366f014dcc1870ece2e7eeb703a5b6bc17129cec777107",
    "verified_at": "2026-11-28T08:26:14Z",
    "status": "found"
+  },
+  "2b1f5f94f2488d27c5e0a05147763a0fbd97be4aeead20af2c5dcab240022d04": {
+   "source_id": "xiao2024densing",
+   "path": "quotes.0",
+   "kind": "quote",
+   "method": "arxiv-html",
+   "fetched_url": "https://arxiv.org/html/2412.04315v2",
+   "content_sha256": "67a86108ecd159219bdca5da25920c33125ca5daa47ec16d5f884afe2f1ce929",
+   "verified_at": "2026-11-28T09:24:55Z",
+   "status": "verbatim",
+   "score": 100.0,
+   "offset": 2630
+  },
+  "2becdaec9b969fc659f48bd39d9b49b4d28bb2fd6604daf361fefe417f72bee2": {
+   "source_id": "sevilla2022eras",
+   "path": "quotes.1",
+   "kind": "quote",
+   "method": "arxiv-html",
+   "fetched_url": "https://arxiv.org/html/2202.05924v2",
+   "content_sha256": "f8402d3012f55cc3fa14153ebbece4f33437cde1f213505ce02020d1b36f6d08",
+   "verified_at": "2026-11-28T09:24:52Z",
+   "status": "verbatim",
+   "score": 100.0,
+   "offset": 1584
   },
   "2f17aa70c5b55cb6c80e57a4b673fc51468c0c9f4da1b631bf74b05e47010468": {
    "source_id": "hoffmann2022",
@@ -248,6 +520,46 @@
    "fetched_url": "https://openai.com/index/learning-to-reason-with-llms/",
    "content_sha256": "39f62128247cf817941ab0855717337da23515302f1a55a6aef4357d8de26e59",
    "verified_at": "2026-11-28T08:31:14Z",
+   "status": "found"
+  },
+  "30309d81e0c0bef8ef39701fe79d0ee6ac986db0f5f84cc6532e35c8c3abeffc": {
+   "source_id": "cottier2025prices",
+   "path": "laws.0.stats.median_decline_x_per_year",
+   "kind": "param",
+   "method": "httpx",
+   "fetched_url": "https://epoch.ai/data-insights/llm-inference-price-trends",
+   "content_sha256": "0aadb7e92f9bbd9aaebdb517318a9b8cb4135eed866d28f71cfe71b72924365c",
+   "verified_at": "2026-11-28T09:24:53Z",
+   "status": "found"
+  },
+  "322de7cf67f1f72a4b71a4c7cd1c1d4ddb89a899b3c4855447c79fc05ac26e3f": {
+   "source_id": "kwa2025metr",
+   "path": "laws.0.stats.doubling_days_p80",
+   "kind": "param",
+   "method": "arxiv-html",
+   "fetched_url": "https://arxiv.org/html/2503.14499v4",
+   "content_sha256": "cd06be8b810b57a604aa1c174c4047b543a346158ab9ad255bc967849b13a949",
+   "verified_at": "2026-11-28T09:24:50Z",
+   "status": "found"
+  },
+  "3297d6da3c7c968278f2611c65a999314139849065d5ccdda9a9ae77ad538505": {
+   "source_id": "sevilla2024scaling2030",
+   "path": "laws.0.stats.power_distributed_high_flop",
+   "kind": "param",
+   "method": "httpx",
+   "fetched_url": "https://epoch.ai/publications/can-ai-scaling-continue-through-2030",
+   "content_sha256": "a879c5f9b2684bad9ec954a426c494ca9c4af55fce627794a84df83c97fe6dd2",
+   "verified_at": "2026-11-28T09:24:52Z",
+   "status": "found"
+  },
+  "33f1a9de729c34a3fe46cd2b0df96e0ae234af7f4b45d826d4fd897ea16dfe18": {
+   "source_id": "sevilla2024scaling2030",
+   "path": "laws.0.stats.chips_median_flop",
+   "kind": "param",
+   "method": "httpx",
+   "fetched_url": "https://epoch.ai/publications/can-ai-scaling-continue-through-2030",
+   "content_sha256": "a879c5f9b2684bad9ec954a426c494ca9c4af55fce627794a84df83c97fe6dd2",
+   "verified_at": "2026-11-28T09:24:52Z",
    "status": "found"
   },
   "3442db3416b4c585ea3427ead936891124e7ef783153f1bcacde3d5a00a1966a": {
@@ -272,6 +584,46 @@
    "verified_at": "2026-11-28T08:26:14Z",
    "status": "found"
   },
+  "355c1d9eb64018c9ca379e45e748cfaf421be00328bfa3a36d429e0d0ddf6084": {
+   "source_id": "sevilla2024scaling2030",
+   "path": "laws.0.stats.data_low_flop",
+   "kind": "param",
+   "method": "httpx",
+   "fetched_url": "https://epoch.ai/publications/can-ai-scaling-continue-through-2030",
+   "content_sha256": "a879c5f9b2684bad9ec954a426c494ca9c4af55fce627794a84df83c97fe6dd2",
+   "verified_at": "2026-11-28T09:24:52Z",
+   "status": "found"
+  },
+  "35ad7fb01f4ed1228c929025eeed5187f3788d988a25524b3b344f27657a5fdc": {
+   "source_id": "metr2026th11",
+   "path": "laws.1.stats.doubling_days_all",
+   "kind": "param",
+   "method": "httpx",
+   "fetched_url": "https://metr.org/blog/2026-01-29-time-horizon-1-1/",
+   "content_sha256": "0e8a5d6780f3e9e4ce33c94c4ba293449730a9e82be4cc13693acc3c7ecff918",
+   "verified_at": "2026-11-28T09:24:51Z",
+   "status": "found"
+  },
+  "35d4e7a265a5c18a71e4ca961dcaa3b782f7cbc1182930faf859a63685454fb4": {
+   "source_id": "aiindex2026",
+   "path": "laws.0.stats.osworld_end_percent",
+   "kind": "param",
+   "method": "httpx",
+   "fetched_url": "https://hai.stanford.edu/ai-index/2026-ai-index-report",
+   "content_sha256": "02af755ccb447406de937c5d88c87f29f6c4f5d40b63a4f122258527ec2db3df",
+   "verified_at": "2026-11-28T09:24:55Z",
+   "status": "found"
+  },
+  "36fe5352c44ffeed16c62bd445841a473074808aa310d2ada7f6a4a6d1d7b761": {
+   "source_id": "sevilla2024scaling2030",
+   "path": "laws.0.stats.data_high_flop",
+   "kind": "param",
+   "method": "httpx",
+   "fetched_url": "https://epoch.ai/publications/can-ai-scaling-continue-through-2030",
+   "content_sha256": "a879c5f9b2684bad9ec954a426c494ca9c4af55fce627794a84df83c97fe6dd2",
+   "verified_at": "2026-11-28T09:24:52Z",
+   "status": "found"
+  },
   "384ed1ec2a399a7280d38c141e2fc7b99fdd64204db05089e596ab41aabec18e": {
    "source_id": "hoffmann2022",
    "path": "laws.4.points.4",
@@ -280,6 +632,86 @@
    "fetched_url": "https://arxiv.org/html/2203.15556v1",
    "content_sha256": "0edc55425f4a2d61d42cb53db3eedcf7cedefaa885215dfa93081f13ac1ceb14",
    "verified_at": "2026-11-28T08:21:19Z",
+   "status": "found"
+  },
+  "389d23db7d60380aa77be3f26f5a31174cad1a87959415b43dcbc3e2d9c22ed5": {
+   "source_id": "metr2026q4",
+   "path": "laws.0.stats.doubling_months_th2_verifiable",
+   "kind": "param",
+   "method": "httpx",
+   "fetched_url": "https://metr.org/blog/2026-11-20-q4-2026-capability-update/",
+   "content_sha256": "b7f1b98bb26d01a67bcc8b5629db2005a51f8b21864e7e7b00d5207ca7206055",
+   "verified_at": "2026-11-28T09:24:51Z",
+   "status": "found"
+  },
+  "392a57f4405c26b04ea0e95e5dc4d9b98985e97722e0d1d4d074c72a4ca2ec62": {
+   "source_id": "xiao2024densing",
+   "path": "laws.0.stats.doubling_days_body",
+   "kind": "param",
+   "method": "arxiv-html",
+   "fetched_url": "https://arxiv.org/html/2412.04315v2",
+   "content_sha256": "67a86108ecd159219bdca5da25920c33125ca5daa47ec16d5f884afe2f1ce929",
+   "verified_at": "2026-11-28T09:24:55Z",
+   "status": "found"
+  },
+  "39e6937d41079479a27d629b38b9fcdb29b8b4bf55bb6c5790932e188cbff162": {
+   "source_id": "aiindex2026",
+   "path": "laws.0.stats.swebench_verified_start_percent",
+   "kind": "param",
+   "method": "httpx",
+   "fetched_url": "https://hai.stanford.edu/ai-index/2026-ai-index-report",
+   "content_sha256": "02af755ccb447406de937c5d88c87f29f6c4f5d40b63a4f122258527ec2db3df",
+   "verified_at": "2026-11-28T09:24:55Z",
+   "status": "found"
+  },
+  "3a52ece136cd3ce057ef0292e5edbbd85a3587c9cb5bd9d6bbc6868cb4e3d73b": {
+   "source_id": "xiao2024densing",
+   "path": "laws.0.stats.doubling_months_highlights",
+   "kind": "param",
+   "method": "arxiv-html",
+   "fetched_url": "https://arxiv.org/html/2412.04315v2",
+   "content_sha256": "67a86108ecd159219bdca5da25920c33125ca5daa47ec16d5f884afe2f1ce929",
+   "verified_at": "2026-11-28T09:24:55Z",
+   "status": "found"
+  },
+  "3ae61ba9662e92b942ea616283efe304aa913e9ce54bef9fe69a781a45acc557": {
+   "source_id": "metr2026th11",
+   "path": "laws.0.stats.doubling_days_stitched",
+   "kind": "param",
+   "method": "httpx",
+   "fetched_url": "https://metr.org/blog/2026-01-29-time-horizon-1-1/",
+   "content_sha256": "0e8a5d6780f3e9e4ce33c94c4ba293449730a9e82be4cc13693acc3c7ecff918",
+   "verified_at": "2026-11-28T09:24:51Z",
+   "status": "found"
+  },
+  "3b95a2077776093a6986427979a44c9615930e0281b44bd7fd508dead22dd8ad": {
+   "source_id": "emberson2026price",
+   "path": "laws.0.stats.games_decline_percent_per_quarter_high",
+   "kind": "param",
+   "method": "httpx",
+   "fetched_url": "https://epoch.ai/publications/the-plunging-price-of-thought",
+   "content_sha256": "706601d17dd5b9ace71487efe584e96834d999679a11876936e9199248d7260e",
+   "verified_at": "2026-11-28T09:24:54Z",
+   "status": "found"
+  },
+  "3cd3ca96cf9c2e425a06ba5343e9346167a90f34c7742d1c5736f9421b4b6909": {
+   "source_id": "owid2025scaling",
+   "path": "laws.0.stats.largest_parameter_count",
+   "kind": "param",
+   "method": "httpx",
+   "fetched_url": "https://ourworldindata.org/scaling-up-ai",
+   "content_sha256": "ce82ab1f3ffeb1ffdcf57d9f3a4939756af31fd3b1d9a800ca12a2916b334479",
+   "verified_at": "2026-11-28T09:24:55Z",
+   "status": "found"
+  },
+  "3dbb84e19bcfadc5e92c29bd8e516976d3579074cdd72e35636e0a984e3ed2ee": {
+   "source_id": "emberson2026price",
+   "path": "laws.0.stats.two_years_later_decline_percent_per_quarter",
+   "kind": "param",
+   "method": "httpx",
+   "fetched_url": "https://epoch.ai/publications/the-plunging-price-of-thought",
+   "content_sha256": "706601d17dd5b9ace71487efe584e96834d999679a11876936e9199248d7260e",
+   "verified_at": "2026-11-28T09:24:54Z",
    "status": "found"
   },
   "3eaabba0e8a35d9fb235abefd80d36db373dee8d0be65a8e1add0f86fff6fe37": {
@@ -292,6 +724,28 @@
    "verified_at": "2026-11-28T08:26:14Z",
    "status": "found"
   },
+  "3f479b38765dd8ee73e7858d8459d4ab059568fcb52989d4f510fa1013f1de53": {
+   "source_id": "epoch2025gpt5",
+   "path": "quotes.0",
+   "kind": "quote",
+   "method": "httpx",
+   "fetched_url": "https://epoch.ai/gradient-updates/why-gpt5-used-less-training-compute-than-gpt45-but-gpt6-probably-wont",
+   "content_sha256": "71be19d9c8577188a77eda852468d3e26ac3dfb75a6e2cf5e4057b056a8b31d4",
+   "verified_at": "2026-11-28T09:24:55Z",
+   "status": "verbatim",
+   "score": 100.0,
+   "offset": 2717
+  },
+  "3f909d194f6d96b66dd4e83c5c687956ea0e5891beb1b3fe6ec09bb527ab93bc": {
+   "source_id": "ho2024algorithmic",
+   "path": "laws.0.stats.transformer_compute_equivalent_gain",
+   "kind": "param",
+   "method": "arxiv-html",
+   "fetched_url": "https://arxiv.org/html/2403.05812v1",
+   "content_sha256": "36c607aa8fecd05d14e541547e9d23a9a4f23d365d3270e93ac5ad52c3a3ba98",
+   "verified_at": "2026-11-28T09:24:52Z",
+   "status": "found"
+  },
   "4047ecc5ceb41cee559511be8066ab7d87b2f8f706a85756b490605da5f4fd89": {
    "source_id": "metr2026timehorizons",
    "path": "laws.0.stats.doubling_days_from_2023",
@@ -300,6 +754,80 @@
    "fetched_url": "data/external/metr/benchmark_results_1_1.yaml",
    "content_sha256": "ebf41f3c3dfc23df546d2fceaf081aafd414d7680955f29202d066a69d216b91",
    "verified_at": "2026-11-28T08:23:39Z",
+   "status": "found"
+  },
+  "4235f0075563687396e760eaddb2552404f294f513e69a88ee53c9a102eaf89a": {
+   "source_id": "epoch2025gpt5",
+   "path": "laws.0.stats.pretraining_to_posttraining_ratio_before",
+   "kind": "param",
+   "method": "httpx",
+   "fetched_url": "https://epoch.ai/gradient-updates/why-gpt5-used-less-training-compute-than-gpt45-but-gpt6-probably-wont",
+   "content_sha256": "71be19d9c8577188a77eda852468d3e26ac3dfb75a6e2cf5e4057b056a8b31d4",
+   "verified_at": "2026-11-28T09:24:55Z",
+   "status": "found"
+  },
+  "427b6bf75b8cc96f8ffd92955771ab39233295d3dd3801dc0616f96b22c909ad": {
+   "source_id": "sevilla2024compute",
+   "path": "laws.0.stats.recent_top_lm_x_per_year",
+   "kind": "param",
+   "method": "httpx",
+   "fetched_url": "https://epoch.ai/publications/training-compute-of-frontier-ai-models-grows-by-4-5x-per-year",
+   "content_sha256": "e62f60498d9a21b24ca2aefe66883ec24d4017482eb0f4f117f9b8db0e56a91a",
+   "verified_at": "2026-11-28T09:24:51Z",
+   "status": "found"
+  },
+  "42c39458c60f2e87ae038de098bad1bf399e1f7220f468ede99cd008151a3015": {
+   "source_id": "ho2024algorithmic",
+   "path": "laws.0.stats.doubling_months_effective_compute",
+   "kind": "param",
+   "method": "arxiv-html",
+   "fetched_url": "https://arxiv.org/html/2403.05812v1",
+   "content_sha256": "36c607aa8fecd05d14e541547e9d23a9a4f23d365d3270e93ac5ad52c3a3ba98",
+   "verified_at": "2026-11-28T09:24:52Z",
+   "status": "found"
+  },
+  "435187d9396938de8e1434f67311b5e6423ee29783ec09415f80059a538437f2": {
+   "source_id": "emberson2026price",
+   "path": "quotes.2",
+   "kind": "quote",
+   "method": "httpx",
+   "fetched_url": "https://epoch.ai/publications/the-plunging-price-of-thought",
+   "content_sha256": "706601d17dd5b9ace71487efe584e96834d999679a11876936e9199248d7260e",
+   "verified_at": "2026-11-28T09:24:54Z",
+   "status": "verbatim",
+   "score": 100.0,
+   "offset": 31368
+  },
+  "439c917b6aa98dc51a94ebe346788ace049f8b1a752e8c6b00cfb86c5efdc8eb": {
+   "source_id": "kwa2025metr",
+   "path": "laws.0.stats.o3_p50_horizon_minutes",
+   "kind": "param",
+   "method": "arxiv-html",
+   "fetched_url": "https://arxiv.org/html/2503.14499v4",
+   "content_sha256": "cd06be8b810b57a604aa1c174c4047b543a346158ab9ad255bc967849b13a949",
+   "verified_at": "2026-11-28T09:24:50Z",
+   "status": "found"
+  },
+  "46b60f45a2ba68af094c5fae4808c4e890a65e47933453a602a0305b6941e862": {
+   "source_id": "ho2024algorithmic",
+   "path": "quotes.0",
+   "kind": "quote",
+   "method": "arxiv-html",
+   "fetched_url": "https://arxiv.org/html/2403.05812v1",
+   "content_sha256": "36c607aa8fecd05d14e541547e9d23a9a4f23d365d3270e93ac5ad52c3a3ba98",
+   "verified_at": "2026-11-28T09:24:52Z",
+   "status": "verbatim",
+   "score": 100.0,
+   "offset": 2072
+  },
+  "47fd3d78ad2d9e6edc6547c3b209879f989ebb8b4dd0fc5733daf96711677261": {
+   "source_id": "aiindex2026",
+   "path": "laws.0.stats.industry_share_notable_frontier_models_percent",
+   "kind": "param",
+   "method": "httpx",
+   "fetched_url": "https://hai.stanford.edu/ai-index/2026-ai-index-report",
+   "content_sha256": "02af755ccb447406de937c5d88c87f29f6c4f5d40b63a4f122258527ec2db3df",
+   "verified_at": "2026-11-28T09:24:55Z",
    "status": "found"
   },
   "48805d3d71addce1d441d81d7b8e5f370a6e2d4bb8a8dcc4391ae9c7af4349bd": {
@@ -312,6 +840,48 @@
    "verified_at": "2026-11-28T08:31:15Z",
    "status": "found"
   },
+  "48accf805591d8423b9a06f272b8eaebf677ef5ea7779317e6b56511789ae77b": {
+   "source_id": "owid2025scaling",
+   "path": "laws.0.stats.gpt4_training_tokens",
+   "kind": "param",
+   "method": "httpx",
+   "fetched_url": "https://ourworldindata.org/scaling-up-ai",
+   "content_sha256": "ce82ab1f3ffeb1ffdcf57d9f3a4939756af31fd3b1d9a800ca12a2916b334479",
+   "verified_at": "2026-11-28T09:24:55Z",
+   "status": "found"
+  },
+  "4a01f0ccf3a8948104400c6e475ded4c953d660f73b0de83655031abe4b55ff5": {
+   "source_id": "kwa2025metr",
+   "path": "laws.0.stats.doubling_days_swebench_verified",
+   "kind": "param",
+   "method": "arxiv-html",
+   "fetched_url": "https://arxiv.org/html/2503.14499v4",
+   "content_sha256": "cd06be8b810b57a604aa1c174c4047b543a346158ab9ad255bc967849b13a949",
+   "verified_at": "2026-11-28T09:24:50Z",
+   "status": "found"
+  },
+  "4ca1d148b209523e981fe5899acc44c34cf02084a3fcfc86a2b2a7e63ecc2b6e": {
+   "source_id": "owid2025scaling",
+   "path": "quotes.1",
+   "kind": "quote",
+   "method": "httpx",
+   "fetched_url": "https://ourworldindata.org/scaling-up-ai",
+   "content_sha256": "ce82ab1f3ffeb1ffdcf57d9f3a4939756af31fd3b1d9a800ca12a2916b334479",
+   "verified_at": "2026-11-28T09:24:55Z",
+   "status": "verbatim",
+   "score": 100.0,
+   "offset": 7185
+  },
+  "500777570d5f5d1f7729ad777ae985f5099ed0caffe8006738d44c2e9e31ed0a": {
+   "source_id": "hobbhahn2023hardware",
+   "path": "laws.0.stats.flops_fp32_doubling_years",
+   "kind": "param",
+   "method": "httpx",
+   "fetched_url": "https://epoch.ai/publications/trends-in-machine-learning-hardware",
+   "content_sha256": "98876c3deefd2e46ac6e2eb15e72f632857f5f6b34fa1b51262012735efae5bf",
+   "verified_at": "2026-11-28T09:24:54Z",
+   "status": "found"
+  },
   "504628e1f5421b7faa97602600db34a6a40c5111eaf29d1a63a93db2c8e54498": {
    "source_id": "khatri2025scalerl",
    "path": "laws.10.stats.B_window_5k_50k",
@@ -320,6 +890,16 @@
    "fetched_url": "https://arxiv.org/html/2510.13786v1",
    "content_sha256": "743251ffcc5d8f51b7366f014dcc1870ece2e7eeb703a5b6bc17129cec777107",
    "verified_at": "2026-11-28T08:26:14Z",
+   "status": "found"
+  },
+  "50ae53de45a28a70dc5bda3ddb7f8bc1e3a7890b3748e8add925b9d458dcd8f2": {
+   "source_id": "sevilla2024compute",
+   "path": "laws.0.stats.notable_x_per_year",
+   "kind": "param",
+   "method": "httpx",
+   "fetched_url": "https://epoch.ai/publications/training-compute-of-frontier-ai-models-grows-by-4-5x-per-year",
+   "content_sha256": "e62f60498d9a21b24ca2aefe66883ec24d4017482eb0f4f117f9b8db0e56a91a",
+   "verified_at": "2026-11-28T09:24:51Z",
    "status": "found"
   },
   "50c0080db2640976f8532ae78000514eccb1a650fb953d3bb07e67e407d9e8e4": {
@@ -332,6 +912,18 @@
    "verified_at": "2026-11-28T08:26:14Z",
    "status": "found"
   },
+  "5116b8a6b58fba7a021ba03c9757f6ccec5ff2a289a5f0904796c26b29b8dc0c": {
+   "source_id": "kwa2025metr",
+   "path": "quotes.0",
+   "kind": "quote",
+   "method": "arxiv-html",
+   "fetched_url": "https://arxiv.org/html/2503.14499v4",
+   "content_sha256": "cd06be8b810b57a604aa1c174c4047b543a346158ab9ad255bc967849b13a949",
+   "verified_at": "2026-11-28T09:24:50Z",
+   "status": "verbatim",
+   "score": 100.0,
+   "offset": 4631
+  },
   "51aad2e663d58d0a8d7706e6d44030e58e158876ac417b6078734d19c135284c": {
    "source_id": "openai2024o1",
    "path": "laws.2.stats.rerank1000_percent",
@@ -340,6 +932,16 @@
    "fetched_url": "https://openai.com/index/learning-to-reason-with-llms/",
    "content_sha256": "39f62128247cf817941ab0855717337da23515302f1a55a6aef4357d8de26e59",
    "verified_at": "2026-11-28T08:31:14Z",
+   "status": "found"
+  },
+  "5455a5ab8d45a3c1bf09afac6ac93622917151b629250165bf2237fae5631f30": {
+   "source_id": "sevilla2024scaling2030",
+   "path": "laws.0.stats.power_distributed_low_flop",
+   "kind": "param",
+   "method": "httpx",
+   "fetched_url": "https://epoch.ai/publications/can-ai-scaling-continue-through-2030",
+   "content_sha256": "a879c5f9b2684bad9ec954a426c494ca9c4af55fce627794a84df83c97fe6dd2",
+   "verified_at": "2026-11-28T09:24:52Z",
    "status": "found"
   },
   "54775d925ed2b554235144a09b347ac5d31b3dccb5be1c165a65f71cc8ea1b92": {
@@ -351,6 +953,18 @@
    "content_sha256": "0edc55425f4a2d61d42cb53db3eedcf7cedefaa885215dfa93081f13ac1ceb14",
    "verified_at": "2026-11-28T08:21:19Z",
    "status": "found"
+  },
+  "556ea7401fde13f8916a116002a987fcf0f6ebb1d4fb9fe261b804c41dbde84a": {
+   "source_id": "sevilla2024compute",
+   "path": "quotes.2",
+   "kind": "quote",
+   "method": "httpx",
+   "fetched_url": "https://epoch.ai/publications/training-compute-of-frontier-ai-models-grows-by-4-5x-per-year",
+   "content_sha256": "e62f60498d9a21b24ca2aefe66883ec24d4017482eb0f4f117f9b8db0e56a91a",
+   "verified_at": "2026-11-28T09:24:51Z",
+   "status": "verbatim",
+   "score": 100.0,
+   "offset": 3857
   },
   "55b7dfa2fa41a5644ce2437b7225f06e2f8664181d7acf4c92898172b1cc67e8": {
    "source_id": "hoffmann2022",
@@ -372,6 +986,28 @@
    "verified_at": "2026-11-28T08:26:14Z",
    "status": "found"
   },
+  "5749610dd40cee95f74bd12ed0fc98ad9bda09e2a100dfad797bd11fe3d0563f": {
+   "source_id": "cottier2025prices",
+   "path": "laws.0.stats.gpqa_gpt4_level_decline_x_per_year",
+   "kind": "param",
+   "method": "httpx",
+   "fetched_url": "https://epoch.ai/data-insights/llm-inference-price-trends",
+   "content_sha256": "0aadb7e92f9bbd9aaebdb517318a9b8cb4135eed866d28f71cfe71b72924365c",
+   "verified_at": "2026-11-28T09:24:53Z",
+   "status": "found"
+  },
+  "589ba15c6164f10c96f256856cf34531782c8e61d738fba6b38ca0af1dafeb0f": {
+   "source_id": "hobbhahn2023hardware",
+   "path": "quotes.1",
+   "kind": "quote",
+   "method": "httpx",
+   "fetched_url": "https://epoch.ai/publications/trends-in-machine-learning-hardware",
+   "content_sha256": "98876c3deefd2e46ac6e2eb15e72f632857f5f6b34fa1b51262012735efae5bf",
+   "verified_at": "2026-11-28T09:24:54Z",
+   "status": "verbatim",
+   "score": 100.0,
+   "offset": 3639
+  },
   "593e4e101359b83a8ebae686ec2289e26c8a10cbb7cdda3226441005ab4d4330": {
    "source_id": "besiroglu2024",
    "path": "laws.1.params.B",
@@ -380,6 +1016,16 @@
    "fetched_url": "https://arxiv.org/html/2404.10102v2",
    "content_sha256": "1ee763faf48118f14f5cd570f6f0c17c06014b672a123e80b0984ec3d69ce347",
    "verified_at": "2026-11-28T09:01:14Z",
+   "status": "found"
+  },
+  "5a15d3a0ea44c8b675ae305046149da46c3033539eacf5e71944fefbed8077dd": {
+   "source_id": "sevilla2024compute",
+   "path": "laws.0.stats.recent_frontier_x_per_year",
+   "kind": "param",
+   "method": "httpx",
+   "fetched_url": "https://epoch.ai/publications/training-compute-of-frontier-ai-models-grows-by-4-5x-per-year",
+   "content_sha256": "e62f60498d9a21b24ca2aefe66883ec24d4017482eb0f4f117f9b8db0e56a91a",
+   "verified_at": "2026-11-28T09:24:51Z",
    "status": "found"
   },
   "5ac4ac06b32a24a592e539e707daadc167ee428b1b4e2fc6148116f4c4092609": {
@@ -392,6 +1038,62 @@
    "verified_at": "2026-11-28T08:26:14Z",
    "status": "found"
   },
+  "5b62f3b166ea1d2b71bb703cc6140b643d905194f7ed1d3fde328d7c6b04cbcf": {
+   "source_id": "hobbhahn2023hardware",
+   "path": "quotes.0",
+   "kind": "quote",
+   "method": "httpx",
+   "fetched_url": "https://epoch.ai/publications/trends-in-machine-learning-hardware",
+   "content_sha256": "98876c3deefd2e46ac6e2eb15e72f632857f5f6b34fa1b51262012735efae5bf",
+   "verified_at": "2026-11-28T09:24:54Z",
+   "status": "verbatim",
+   "score": 100.0,
+   "offset": 1701
+  },
+  "5dae5fae604763828d886505e626b167757288bc96b2c9936855140ff2bebbda": {
+   "source_id": "kwa2025metr",
+   "path": "laws.0.stats.doubling_days_2023_2025_non_swaa",
+   "kind": "param",
+   "method": "arxiv-html",
+   "fetched_url": "https://arxiv.org/html/2503.14499v4",
+   "content_sha256": "cd06be8b810b57a604aa1c174c4047b543a346158ab9ad255bc967849b13a949",
+   "verified_at": "2026-11-28T09:24:50Z",
+   "status": "found"
+  },
+  "5ea9f496f87c667f578b7cc3be83cf7e6810961eca49cf374a7f2bb43c4aac2d": {
+   "source_id": "kwa2025metr",
+   "path": "quotes.1",
+   "kind": "quote",
+   "method": "arxiv-html",
+   "fetched_url": "https://arxiv.org/html/2503.14499v4",
+   "content_sha256": "cd06be8b810b57a604aa1c174c4047b543a346158ab9ad255bc967849b13a949",
+   "verified_at": "2026-11-28T09:24:50Z",
+   "status": "verbatim",
+   "score": 100.0,
+   "offset": 20603
+  },
+  "5ef970d7fabf29beb98cd016900c37c1ef77153d10542555e3d8f6bb7c44a576": {
+   "source_id": "sevilla2024compute",
+   "path": "quotes.0",
+   "kind": "quote",
+   "method": "httpx",
+   "fetched_url": "https://epoch.ai/publications/training-compute-of-frontier-ai-models-grows-by-4-5x-per-year",
+   "content_sha256": "e62f60498d9a21b24ca2aefe66883ec24d4017482eb0f4f117f9b8db0e56a91a",
+   "verified_at": "2026-11-28T09:24:51Z",
+   "status": "verbatim",
+   "score": 100.0,
+   "offset": 4831
+  },
+  "60e160bd88343539e218fab33af361e3028497eeb55e0cb4e6318d3cb39cdd29": {
+   "source_id": "xiao2024densing",
+   "path": "laws.0.stats.rate_per_day_highlights",
+   "kind": "param",
+   "method": "arxiv-html",
+   "fetched_url": "https://arxiv.org/html/2412.04315v2",
+   "content_sha256": "67a86108ecd159219bdca5da25920c33125ca5daa47ec16d5f884afe2f1ce929",
+   "verified_at": "2026-11-28T09:24:55Z",
+   "status": "found"
+  },
   "6105cb16d325d83ae3f24fdac4e8fd9cce32905cb4b26af92242c330fe7e8d04": {
    "source_id": "khatri2025scalerl",
    "path": "laws.3.params.C_mid",
@@ -400,6 +1102,16 @@
    "fetched_url": "https://arxiv.org/html/2510.13786v1",
    "content_sha256": "743251ffcc5d8f51b7366f014dcc1870ece2e7eeb703a5b6bc17129cec777107",
    "verified_at": "2026-11-28T08:26:14Z",
+   "status": "found"
+  },
+  "61928053345a2ad18b2b1edf0b08958e7875d8ae7f2ea0455b7eb384d4761661": {
+   "source_id": "ho2024algorithmic",
+   "path": "laws.0.stats.transformer_reducible_loss_reduction_percent",
+   "kind": "param",
+   "method": "arxiv-html",
+   "fetched_url": "https://arxiv.org/html/2403.05812v1",
+   "content_sha256": "36c607aa8fecd05d14e541547e9d23a9a4f23d365d3270e93ac5ad52c3a3ba98",
+   "verified_at": "2026-11-28T09:24:52Z",
    "status": "found"
   },
   "627beb051838a35798a0a3aca797e6770a8d8582029cd9ac04f9297b79e3d901": {
@@ -422,6 +1134,18 @@
    "verified_at": "2026-11-28T08:31:14Z",
    "status": "found"
   },
+  "649e33dcc1218b51cdfca743b38dd60421b1c093c2a7ebcde80a9e9b0ea6f8fe": {
+   "source_id": "hobbhahn2023hardware",
+   "path": "quotes.2",
+   "kind": "quote",
+   "method": "httpx",
+   "fetched_url": "https://epoch.ai/publications/trends-in-machine-learning-hardware",
+   "content_sha256": "98876c3deefd2e46ac6e2eb15e72f632857f5f6b34fa1b51262012735efae5bf",
+   "verified_at": "2026-11-28T09:24:54Z",
+   "status": "verbatim",
+   "score": 100.0,
+   "offset": 6037
+  },
   "655be1461ea0f3971a02366a0c3bbc06a1fad3b0fea60005be64b4c38bf1df9c": {
    "source_id": "khatri2025scalerl",
    "path": "laws.9.params.A",
@@ -430,6 +1154,36 @@
    "fetched_url": "https://arxiv.org/html/2510.13786v1",
    "content_sha256": "743251ffcc5d8f51b7366f014dcc1870ece2e7eeb703a5b6bc17129cec777107",
    "verified_at": "2026-11-28T08:26:14Z",
+   "status": "found"
+  },
+  "65b0a5a3a88a2952a4c4857322cbb875f4ef9e00bd589e6ef88f00a3071f448e": {
+   "source_id": "sevilla2024scaling2030",
+   "path": "laws.0.stats.gpt4_flop",
+   "kind": "param",
+   "method": "httpx",
+   "fetched_url": "https://epoch.ai/publications/can-ai-scaling-continue-through-2030",
+   "content_sha256": "a879c5f9b2684bad9ec954a426c494ca9c4af55fce627794a84df83c97fe6dd2",
+   "verified_at": "2026-11-28T09:24:52Z",
+   "status": "found"
+  },
+  "675f53147072c98f12484f4465fb718fe847d04b75900b8b0e6ee95ba8cadf75": {
+   "source_id": "epoch2026eci",
+   "path": "laws.0.stats.anchor_claude_3_5_sonnet",
+   "kind": "param",
+   "method": "httpx",
+   "fetched_url": "https://epoch.ai/eci",
+   "content_sha256": "84e70ac698881dafa6d485406e640a6de42a984f099d5bb21eb2de0fb801b4fb",
+   "verified_at": "2026-11-28T09:24:53Z",
+   "status": "found"
+  },
+  "69a864211d7a05d25fbed7c70ef18ed6ef27f3c4563dc5b18b848bbda95aa5f2": {
+   "source_id": "emberson2026price",
+   "path": "laws.0.stats.new_sota_decline_x_per_year",
+   "kind": "param",
+   "method": "httpx",
+   "fetched_url": "https://epoch.ai/publications/the-plunging-price-of-thought",
+   "content_sha256": "706601d17dd5b9ace71487efe584e96834d999679a11876936e9199248d7260e",
+   "verified_at": "2026-11-28T09:24:54Z",
    "status": "found"
   },
   "69d24c8a7e2a8323685aaac0c7c43e6950eb3664c37844a7ab03c5b54c5cac98": {
@@ -442,6 +1196,16 @@
    "verified_at": "2026-11-28T09:01:14Z",
    "status": "found"
   },
+  "6bd10f5dcc62533b801b31731c77978bb510e23e5b53c066e74e2b951dd12590": {
+   "source_id": "hobbhahn2023hardware",
+   "path": "laws.0.stats.memory_capacity_doubling_years",
+   "kind": "param",
+   "method": "httpx",
+   "fetched_url": "https://epoch.ai/publications/trends-in-machine-learning-hardware",
+   "content_sha256": "98876c3deefd2e46ac6e2eb15e72f632857f5f6b34fa1b51262012735efae5bf",
+   "verified_at": "2026-11-28T09:24:54Z",
+   "status": "found"
+  },
   "6dabed754a0cfdc4419cf152c38497cfb184201e674230623b7bfae896ebc29f": {
    "source_id": "khatri2025scalerl",
    "path": "laws.6.params.A",
@@ -451,6 +1215,28 @@
    "content_sha256": "743251ffcc5d8f51b7366f014dcc1870ece2e7eeb703a5b6bc17129cec777107",
    "verified_at": "2026-11-28T08:26:14Z",
    "status": "found"
+  },
+  "6e1872e2ace62379a1b55cb0a03b5b4b913adcbd09d048e76c3c66118a722ba8": {
+   "source_id": "hobbhahn2023hardware",
+   "path": "laws.0.stats.energy_efficiency_doubling_years",
+   "kind": "param",
+   "method": "httpx",
+   "fetched_url": "https://epoch.ai/publications/trends-in-machine-learning-hardware",
+   "content_sha256": "98876c3deefd2e46ac6e2eb15e72f632857f5f6b34fa1b51262012735efae5bf",
+   "verified_at": "2026-11-28T09:24:54Z",
+   "status": "found"
+  },
+  "6f1ff7ce7d83c9265636aa327f944d1e4ab4de83b643886f4a6a0563d47c2337": {
+   "source_id": "sevilla2024scaling2030",
+   "path": "quotes.2",
+   "kind": "quote",
+   "method": "httpx",
+   "fetched_url": "https://epoch.ai/publications/can-ai-scaling-continue-through-2030",
+   "content_sha256": "a879c5f9b2684bad9ec954a426c494ca9c4af55fce627794a84df83c97fe6dd2",
+   "verified_at": "2026-11-28T09:24:52Z",
+   "status": "verbatim",
+   "score": 100.0,
+   "offset": 28935
   },
   "6fb6d4ea81096799013054616d943a3db29de9d25c9fee7e52de188f9362f8c8": {
    "source_id": "khatri2025scalerl",
@@ -462,6 +1248,58 @@
    "verified_at": "2026-11-28T08:26:14Z",
    "status": "found"
   },
+  "700c398490530f5bc6ea2c561f1876edb9095cd56faabe64f5da73bee55a8ab2": {
+   "source_id": "xiao2024densing",
+   "path": "laws.0.stats.chip_price_performance_doubling_years",
+   "kind": "param",
+   "method": "arxiv-html",
+   "fetched_url": "https://arxiv.org/html/2412.04315v2",
+   "content_sha256": "67a86108ecd159219bdca5da25920c33125ca5daa47ec16d5f884afe2f1ce929",
+   "verified_at": "2026-11-28T09:24:55Z",
+   "status": "found"
+  },
+  "71d644d7b5a5038bacb772644b6092db35f64de62560606aa524389b29bc8a33": {
+   "source_id": "emberson2026price",
+   "path": "quotes.0",
+   "kind": "quote",
+   "method": "httpx",
+   "fetched_url": "https://epoch.ai/publications/the-plunging-price-of-thought",
+   "content_sha256": "706601d17dd5b9ace71487efe584e96834d999679a11876936e9199248d7260e",
+   "verified_at": "2026-11-28T09:24:54Z",
+   "status": "verbatim",
+   "score": 100.0,
+   "offset": 2387
+  },
+  "73f3bf0de91f61faf2eb0a7dae8f69a9b6758b3ae160bbd90da4a2ae7f93e410": {
+   "source_id": "ho2024algorithmic",
+   "path": "laws.0.stats.doubling_months_numerical",
+   "kind": "param",
+   "method": "arxiv-html",
+   "fetched_url": "https://arxiv.org/html/2403.05812v1",
+   "content_sha256": "36c607aa8fecd05d14e541547e9d23a9a4f23d365d3270e93ac5ad52c3a3ba98",
+   "verified_at": "2026-11-28T09:24:52Z",
+   "status": "found"
+  },
+  "74dcdf25624969ad06428a6dd83ff623f49130ea5cb3a58a74d69515d9a4d731": {
+   "source_id": "epoch2026trends",
+   "path": "laws.0.stats.eci_points_per_year_non_reasoning",
+   "kind": "param",
+   "method": "httpx",
+   "fetched_url": "https://epoch.ai/trends",
+   "content_sha256": "22046f66372b4d2506e05c2671ad4aaf5fd6351563b057ad198c8b90f4cf06ff",
+   "verified_at": "2026-11-28T09:24:51Z",
+   "status": "found"
+  },
+  "74e7044094f31845a1d1f7561d7d4b32f198e42e87e9d84c0801f7ae3a12b79a": {
+   "source_id": "xiao2024densing",
+   "path": "laws.0.stats.r2_highlights",
+   "kind": "param",
+   "method": "arxiv-html",
+   "fetched_url": "https://arxiv.org/html/2412.04315v2",
+   "content_sha256": "67a86108ecd159219bdca5da25920c33125ca5daa47ec16d5f884afe2f1ce929",
+   "verified_at": "2026-11-28T09:24:55Z",
+   "status": "found"
+  },
   "7659c242fad7738c71a78b20fdc57d68b49e2b6c7c180b094c3a22bf0507b902": {
    "source_id": "hoffmann2022",
    "path": "laws.4.points.8",
@@ -470,6 +1308,26 @@
    "fetched_url": "https://arxiv.org/html/2203.15556v1",
    "content_sha256": "0edc55425f4a2d61d42cb53db3eedcf7cedefaa885215dfa93081f13ac1ceb14",
    "verified_at": "2026-11-28T08:21:19Z",
+   "status": "found"
+  },
+  "76cfd268eb27e1d9550ab31cca1f0ccb1f55fc5c0eea605477cf29f245c5ecdc": {
+   "source_id": "ho2024algorithmic",
+   "path": "laws.0.stats.doubling_months_top10_models",
+   "kind": "param",
+   "method": "arxiv-html",
+   "fetched_url": "https://arxiv.org/html/2403.05812v1",
+   "content_sha256": "36c607aa8fecd05d14e541547e9d23a9a4f23d365d3270e93ac5ad52c3a3ba98",
+   "verified_at": "2026-11-28T09:24:52Z",
+   "status": "found"
+  },
+  "7813d2bbbb8733d207fe05e1219b85e0c3da5dae114c085aed44db7c0c930c74": {
+   "source_id": "epoch2026models",
+   "path": "laws.0.stats.frontier_top_n",
+   "kind": "param",
+   "method": "httpx",
+   "fetched_url": "https://epoch.ai/data/ai-models",
+   "content_sha256": "ab16c36c8eb52450de2bc3bb4bbc5ff81e630e26eb157b1b85076888b98d6750",
+   "verified_at": "2026-11-28T09:24:55Z",
    "status": "found"
   },
   "79f630356f6029e10aaf71dcb51ed5ea53dd29444016146f03b587ddf52dc089": {
@@ -502,6 +1360,26 @@
    "verified_at": "2026-11-28T08:26:14Z",
    "status": "found"
   },
+  "7c25cd0b2102ce9a7a334c5226dd0506797f8cd2d6da8c14dd5dcb6e67a0c3fa": {
+   "source_id": "epoch2026trends",
+   "path": "laws.0.stats.training_cost_x_per_year",
+   "kind": "param",
+   "method": "httpx",
+   "fetched_url": "https://epoch.ai/trends",
+   "content_sha256": "22046f66372b4d2506e05c2671ad4aaf5fd6351563b057ad198c8b90f4cf06ff",
+   "verified_at": "2026-11-28T09:24:51Z",
+   "status": "found"
+  },
+  "7ed4335ff2b039b840f7b326acb2f2dc5425a4d0701108549722d98185ee99a1": {
+   "source_id": "hobbhahn2023hardware",
+   "path": "laws.0.stats.tensor_fp16_speedup_x",
+   "kind": "param",
+   "method": "httpx",
+   "fetched_url": "https://epoch.ai/publications/trends-in-machine-learning-hardware",
+   "content_sha256": "98876c3deefd2e46ac6e2eb15e72f632857f5f6b34fa1b51262012735efae5bf",
+   "verified_at": "2026-11-28T09:24:54Z",
+   "status": "found"
+  },
   "801b1bc7c5a1e7d4095b8ab22cb8fdc5969137ee6274731e06ce1f2ef9522040": {
    "source_id": "besiroglu2024",
    "path": "laws.1.stats.a_printed",
@@ -512,6 +1390,28 @@
    "verified_at": "2026-11-28T09:01:14Z",
    "status": "found"
   },
+  "82014540af8545e093a562684ea94d2be68efc7eecd9ed893ed55f7b76bec7da": {
+   "source_id": "epoch2026trends",
+   "path": "laws.0.stats.training_compute_doubling_months",
+   "kind": "param",
+   "method": "httpx",
+   "fetched_url": "https://epoch.ai/trends",
+   "content_sha256": "22046f66372b4d2506e05c2671ad4aaf5fd6351563b057ad198c8b90f4cf06ff",
+   "verified_at": "2026-11-28T09:24:51Z",
+   "status": "found"
+  },
+  "825fbf154bade532f1ea40fbf57b9934bb25daca683538783c0767bfcd7fbbf9": {
+   "source_id": "owid2025scaling",
+   "path": "quotes.2",
+   "kind": "quote",
+   "method": "httpx",
+   "fetched_url": "https://ourworldindata.org/scaling-up-ai",
+   "content_sha256": "ce82ab1f3ffeb1ffdcf57d9f3a4939756af31fd3b1d9a800ca12a2916b334479",
+   "verified_at": "2026-11-28T09:24:55Z",
+   "status": "verbatim",
+   "score": 100.0,
+   "offset": 8638
+  },
   "829c289293a90924e702c10f0c0daeb992eedbb949536290cd574653dad8fd59": {
    "source_id": "besiroglu2024",
    "path": "laws.1.params.E",
@@ -520,6 +1420,16 @@
    "fetched_url": "https://arxiv.org/html/2404.10102v2",
    "content_sha256": "1ee763faf48118f14f5cd570f6f0c17c06014b672a123e80b0984ec3d69ce347",
    "verified_at": "2026-11-28T09:01:14Z",
+   "status": "found"
+  },
+  "82b11757083e83416718129a3a5adf422e7c6b44ee6f8109fcd5b15e5f2c23e7": {
+   "source_id": "hobbhahn2023hardware",
+   "path": "laws.0.stats.accelerators",
+   "kind": "param",
+   "method": "httpx",
+   "fetched_url": "https://epoch.ai/publications/trends-in-machine-learning-hardware",
+   "content_sha256": "98876c3deefd2e46ac6e2eb15e72f632857f5f6b34fa1b51262012735efae5bf",
+   "verified_at": "2026-11-28T09:24:54Z",
    "status": "found"
   },
   "830b22cbca7c9b022d51437c505365f9d3eeae3fe8d6caa03a04a2af77a687ce": {
@@ -562,6 +1472,16 @@
    "verified_at": "2026-11-28T08:31:15Z",
    "status": "found"
   },
+  "850f9ddbf387af11393d7c00ef1e5d1de8a899c753c17029de13a37c970aa9f7": {
+   "source_id": "kwa2025metr",
+   "path": "laws.0.stats.r2_exponential_fit_min",
+   "kind": "param",
+   "method": "arxiv-html",
+   "fetched_url": "https://arxiv.org/html/2503.14499v4",
+   "content_sha256": "cd06be8b810b57a604aa1c174c4047b543a346158ab9ad255bc967849b13a949",
+   "verified_at": "2026-11-28T09:24:50Z",
+   "status": "found"
+  },
   "85ac9351684d033326a58bb35408cb6f2244041bb03353bd56ea29a8317d93bd": {
    "source_id": "hoffmann2022",
    "path": "laws.5.points.8",
@@ -570,6 +1490,16 @@
    "fetched_url": "https://arxiv.org/html/2203.15556v1",
    "content_sha256": "0edc55425f4a2d61d42cb53db3eedcf7cedefaa885215dfa93081f13ac1ceb14",
    "verified_at": "2026-11-28T08:21:19Z",
+   "status": "found"
+  },
+  "85e5367b23c9e1de9e0891afe1321889bd2dc3923abad0a4d1ed2cb239579915": {
+   "source_id": "epoch2026trends",
+   "path": "laws.0.stats.chip_price_performance_x_per_year",
+   "kind": "param",
+   "method": "httpx",
+   "fetched_url": "https://epoch.ai/trends",
+   "content_sha256": "22046f66372b4d2506e05c2671ad4aaf5fd6351563b057ad198c8b90f4cf06ff",
+   "verified_at": "2026-11-28T09:24:51Z",
    "status": "found"
   },
   "86570167423246f1d1c23959d8ded78ef4e38bfd322879d3d407f347e9c08fdf": {
@@ -592,6 +1522,40 @@
    "verified_at": "2026-11-28T08:21:19Z",
    "status": "found"
   },
+  "8becfc3379a23e9515d900c7a99aba25c72cb629cd39157d168162bf457efaf6": {
+   "source_id": "sevilla2024scaling2030",
+   "path": "quotes.0",
+   "kind": "quote",
+   "method": "httpx",
+   "fetched_url": "https://epoch.ai/publications/can-ai-scaling-continue-through-2030",
+   "content_sha256": "a879c5f9b2684bad9ec954a426c494ca9c4af55fce627794a84df83c97fe6dd2",
+   "verified_at": "2026-11-28T09:24:52Z",
+   "status": "verbatim",
+   "score": 100.0,
+   "offset": 1841
+  },
+  "8c3f94e39133d53002a178b47fefb4dc300d2788537d8455d58b6a46320510ce": {
+   "source_id": "aiindex2026",
+   "path": "quotes.0",
+   "kind": "quote",
+   "method": "httpx",
+   "fetched_url": "https://hai.stanford.edu/ai-index/2026-ai-index-report",
+   "content_sha256": "02af755ccb447406de937c5d88c87f29f6c4f5d40b63a4f122258527ec2db3df",
+   "verified_at": "2026-11-28T09:24:55Z",
+   "status": "verbatim",
+   "score": 100.0,
+   "offset": 1760
+  },
+  "8c8b406b0664831a4d4fb42c7bc98ffb2a2fd12d7cc0f82c81a7046d3a8d1bc3": {
+   "source_id": "xiao2024densing",
+   "path": "laws.0.stats.api_price_reduction_x",
+   "kind": "param",
+   "method": "arxiv-html",
+   "fetched_url": "https://arxiv.org/html/2412.04315v2",
+   "content_sha256": "67a86108ecd159219bdca5da25920c33125ca5daa47ec16d5f884afe2f1ce929",
+   "verified_at": "2026-11-28T09:24:55Z",
+   "status": "found"
+  },
   "8ebb5383d15074f809a097debbed894863e1e986598814e1011c77774996da84": {
    "source_id": "khatri2025scalerl",
    "path": "laws.2.params.B",
@@ -600,6 +1564,16 @@
    "fetched_url": "https://arxiv.org/html/2510.13786v1",
    "content_sha256": "743251ffcc5d8f51b7366f014dcc1870ece2e7eeb703a5b6bc17129cec777107",
    "verified_at": "2026-11-28T08:26:14Z",
+   "status": "found"
+  },
+  "8fae82633648d1c8eb230360bbe9b7d6106464f5fcd2b119171888e00e03332d": {
+   "source_id": "metr2026q4",
+   "path": "laws.0.stats.lifecycle_cost_delay_months",
+   "kind": "param",
+   "method": "httpx",
+   "fetched_url": "https://metr.org/blog/2026-11-20-q4-2026-capability-update/",
+   "content_sha256": "b7f1b98bb26d01a67bcc8b5629db2005a51f8b21864e7e7b00d5207ca7206055",
+   "verified_at": "2026-11-28T09:24:51Z",
    "status": "found"
   },
   "90f6eeb8cd57c908d919229ac5a2b73172e3d1c625769793f58c18be6a55b556": {
@@ -612,6 +1586,50 @@
    "verified_at": "2026-11-28T08:21:19Z",
    "status": "found"
   },
+  "943c970414bb5a92c7dd9b3bf19bb7fa89d4eff4b1f3e1488ad74a9271dccded": {
+   "source_id": "epoch2025gpt5",
+   "path": "laws.0.stats.equivalent_pretraining_cost_usd",
+   "kind": "param",
+   "method": "httpx",
+   "fetched_url": "https://epoch.ai/gradient-updates/why-gpt5-used-less-training-compute-than-gpt45-but-gpt6-probably-wont",
+   "content_sha256": "71be19d9c8577188a77eda852468d3e26ac3dfb75a6e2cf5e4057b056a8b31d4",
+   "verified_at": "2026-11-28T09:24:55Z",
+   "status": "found"
+  },
+  "953277cd0e7b07a2d6f74e2022b7975b9746e9a520dd6f32792c8ac295decfa2": {
+   "source_id": "xiao2024densing",
+   "path": "quotes.2",
+   "kind": "quote",
+   "method": "arxiv-html",
+   "fetched_url": "https://arxiv.org/html/2412.04315v2",
+   "content_sha256": "67a86108ecd159219bdca5da25920c33125ca5daa47ec16d5f884afe2f1ce929",
+   "verified_at": "2026-11-28T09:24:55Z",
+   "status": "verbatim",
+   "score": 100.0,
+   "offset": 29628
+  },
+  "95c78b1fe0d629238a5c9c519292e7d402eb554e35f922dbaa2781d9b35bdaa7": {
+   "source_id": "epoch2026models",
+   "path": "laws.0.stats.database_models",
+   "kind": "param",
+   "method": "httpx",
+   "fetched_url": "https://epoch.ai/data/ai-models",
+   "content_sha256": "ab16c36c8eb52450de2bc3bb4bbc5ff81e630e26eb157b1b85076888b98d6750",
+   "verified_at": "2026-11-28T09:24:55Z",
+   "status": "found"
+  },
+  "97a23da186ccf64e9aaec9d885a248ef9df9a5ac2086fbf88de5cfde887caaf6": {
+   "source_id": "sevilla2022eras",
+   "path": "quotes.0",
+   "kind": "quote",
+   "method": "arxiv-html",
+   "fetched_url": "https://arxiv.org/html/2202.05924v2",
+   "content_sha256": "f8402d3012f55cc3fa14153ebbece4f33437cde1f213505ce02020d1b36f6d08",
+   "verified_at": "2026-11-28T09:24:52Z",
+   "status": "verbatim",
+   "score": 100.0,
+   "offset": 1490
+  },
   "9800c65d5a9a9ccf0d6a0ab9edc7d218087c80a1d41c4e7802fcb49196898b9e": {
    "source_id": "khatri2025scalerl",
    "path": "laws.1.params.A",
@@ -622,6 +1640,26 @@
    "verified_at": "2026-11-28T08:26:14Z",
    "status": "found"
   },
+  "9827d503f02c7f3622bb870e001a85728e255337b1386abc4ca7e174b5b056c1": {
+   "source_id": "metr2026th11",
+   "path": "laws.0.stats.doubling_days_from_2024",
+   "kind": "param",
+   "method": "httpx",
+   "fetched_url": "https://metr.org/blog/2026-01-29-time-horizon-1-1/",
+   "content_sha256": "0e8a5d6780f3e9e4ce33c94c4ba293449730a9e82be4cc13693acc3c7ecff918",
+   "verified_at": "2026-11-28T09:24:51Z",
+   "status": "found"
+  },
+  "99b7655a536329fa7b132e310cf66670a24bed453da60cc9646f7feb1848a00e": {
+   "source_id": "sevilla2024scaling2030",
+   "path": "laws.0.stats.latency_low_flop",
+   "kind": "param",
+   "method": "httpx",
+   "fetched_url": "https://epoch.ai/publications/can-ai-scaling-continue-through-2030",
+   "content_sha256": "a879c5f9b2684bad9ec954a426c494ca9c4af55fce627794a84df83c97fe6dd2",
+   "verified_at": "2026-11-28T09:24:52Z",
+   "status": "found"
+  },
   "99e962717baa572ac0d836d342941bbce41698184f5b1ac3d805ab48791c9cee": {
    "source_id": "ord2025rlscale",
    "path": "laws.0.stats.inference_to_percent",
@@ -630,6 +1668,82 @@
    "fetched_url": "https://www.tobyord.com/writing/how-well-does-rl-scale",
    "content_sha256": "07b2744d4d20c2a3451da87049050070c01df87c1c362786cc77eeb011767830",
    "verified_at": "2026-11-28T08:31:15Z",
+   "status": "found"
+  },
+  "9a94c0a12df6f0173e91c158930a1ae99e98e0e7cecee97dd5efc7d6d4c45e64": {
+   "source_id": "emberson2026price",
+   "path": "quotes.1",
+   "kind": "quote",
+   "method": "httpx",
+   "fetched_url": "https://epoch.ai/publications/the-plunging-price-of-thought",
+   "content_sha256": "706601d17dd5b9ace71487efe584e96834d999679a11876936e9199248d7260e",
+   "verified_at": "2026-11-28T09:24:54Z",
+   "status": "verbatim",
+   "score": 100.0,
+   "offset": 3247
+  },
+  "9accf38d79f66f905ec58287870b01a30d25a4e2aaa00f042c4072dccd205c60": {
+   "source_id": "metr2026q4",
+   "path": "laws.0.stats.doubling_months_th2_verifiable_from_gpt4o",
+   "kind": "param",
+   "method": "httpx",
+   "fetched_url": "https://metr.org/blog/2026-11-20-q4-2026-capability-update/",
+   "content_sha256": "b7f1b98bb26d01a67bcc8b5629db2005a51f8b21864e7e7b00d5207ca7206055",
+   "verified_at": "2026-11-28T09:24:51Z",
+   "status": "found"
+  },
+  "9c07022fd08d7cdd737b08aea361ba5df2a188f6e40d0ab075c37dcaf64af316": {
+   "source_id": "sevilla2024compute",
+   "path": "laws.0.stats.frontier_x_per_year",
+   "kind": "param",
+   "method": "httpx",
+   "fetched_url": "https://epoch.ai/publications/training-compute-of-frontier-ai-models-grows-by-4-5x-per-year",
+   "content_sha256": "e62f60498d9a21b24ca2aefe66883ec24d4017482eb0f4f117f9b8db0e56a91a",
+   "verified_at": "2026-11-28T09:24:51Z",
+   "status": "found"
+  },
+  "9d2c8354bffafa0d941a27e95a0ea061d9d16169f1741f857d0acc45dea225e2": {
+   "source_id": "owid2025scaling",
+   "path": "quotes.0",
+   "kind": "quote",
+   "method": "httpx",
+   "fetched_url": "https://ourworldindata.org/scaling-up-ai",
+   "content_sha256": "ce82ab1f3ffeb1ffdcf57d9f3a4939756af31fd3b1d9a800ca12a2916b334479",
+   "verified_at": "2026-11-28T09:24:55Z",
+   "status": "verbatim",
+   "score": 100.0,
+   "offset": 4551
+  },
+  "9d50e354ac3c754f4f296ed4fadeaf58364b3d5f966a5ca4ba8202044856d447": {
+   "source_id": "metr2026th11",
+   "path": "laws.1.stats.tasks_8h_plus",
+   "kind": "param",
+   "method": "httpx",
+   "fetched_url": "https://metr.org/blog/2026-01-29-time-horizon-1-1/",
+   "content_sha256": "0e8a5d6780f3e9e4ce33c94c4ba293449730a9e82be4cc13693acc3c7ecff918",
+   "verified_at": "2026-11-28T09:24:51Z",
+   "status": "found"
+  },
+  "9ec7b234cefca15944ef10ad2fbbe8d0f0a848ed49f2c0a4164518e396375e24": {
+   "source_id": "metr2026q4",
+   "path": "quotes.0",
+   "kind": "quote",
+   "method": "httpx",
+   "fetched_url": "https://metr.org/blog/2026-11-20-q4-2026-capability-update/",
+   "content_sha256": "b7f1b98bb26d01a67bcc8b5629db2005a51f8b21864e7e7b00d5207ca7206055",
+   "verified_at": "2026-11-28T09:24:51Z",
+   "status": "verbatim",
+   "score": 100.0,
+   "offset": 47398
+  },
+  "9ef088d0807c7c241d42eedbbc3b0fdadf82b6a9654122d2b36cb9c285a9b9ef": {
+   "source_id": "sevilla2022eras",
+   "path": "laws.0.stats.milestone_models",
+   "kind": "param",
+   "method": "arxiv-html",
+   "fetched_url": "https://arxiv.org/html/2202.05924v2",
+   "content_sha256": "f8402d3012f55cc3fa14153ebbece4f33437cde1f213505ce02020d1b36f6d08",
+   "verified_at": "2026-11-28T09:24:52Z",
    "status": "found"
   },
   "9ef3428e73b2e0e9f7e723ec96887ed5ccd6195320dc988dbf398beec99f7cf3": {
@@ -662,6 +1776,16 @@
    "verified_at": "2026-11-28T09:01:14Z",
    "status": "found"
   },
+  "a7896153758f8ce407df817026be40c90e33c23d6df968e8711a149ada5c1cbd": {
+   "source_id": "emberson2026price",
+   "path": "laws.0.stats.two_years_later_decline_x_per_year",
+   "kind": "param",
+   "method": "httpx",
+   "fetched_url": "https://epoch.ai/publications/the-plunging-price-of-thought",
+   "content_sha256": "706601d17dd5b9ace71487efe584e96834d999679a11876936e9199248d7260e",
+   "verified_at": "2026-11-28T09:24:54Z",
+   "status": "found"
+  },
   "a7c5dded2e47c3c24c96b4bed0e9b6d0e302fdc9819cf9a2ecaf7e684e9e9f3d": {
    "source_id": "khatri2025scalerl",
    "path": "laws.1.params.B",
@@ -670,6 +1794,16 @@
    "fetched_url": "https://arxiv.org/html/2510.13786v1",
    "content_sha256": "743251ffcc5d8f51b7366f014dcc1870ece2e7eeb703a5b6bc17129cec777107",
    "verified_at": "2026-11-28T08:26:14Z",
+   "status": "found"
+  },
+  "a8494366a20ddad3bd20e0116a22481aef192dd3dc9615db1709e5048ccb13be": {
+   "source_id": "sevilla2024compute",
+   "path": "laws.0.stats.openai_x_per_year",
+   "kind": "param",
+   "method": "httpx",
+   "fetched_url": "https://epoch.ai/publications/training-compute-of-frontier-ai-models-grows-by-4-5x-per-year",
+   "content_sha256": "e62f60498d9a21b24ca2aefe66883ec24d4017482eb0f4f117f9b8db0e56a91a",
+   "verified_at": "2026-11-28T09:24:51Z",
    "status": "found"
   },
   "a8984c60739487cccf05ba000e31906a52df23c460e2a63f304ce2574cfc5da2": {
@@ -682,6 +1816,50 @@
    "verified_at": "2026-11-28T08:26:14Z",
    "status": "found"
   },
+  "a96b3ae1ff74847c496e58ba30009881a5534411a6c48f6a8ef4e0803b5b021a": {
+   "source_id": "epoch2025gpt5",
+   "path": "quotes.2",
+   "kind": "quote",
+   "method": "httpx",
+   "fetched_url": "https://epoch.ai/gradient-updates/why-gpt5-used-less-training-compute-than-gpt45-but-gpt6-probably-wont",
+   "content_sha256": "71be19d9c8577188a77eda852468d3e26ac3dfb75a6e2cf5e4057b056a8b31d4",
+   "verified_at": "2026-11-28T09:24:55Z",
+   "status": "verbatim",
+   "score": 100.0,
+   "offset": 4715
+  },
+  "aa82d5c227e7f4bc2d99aecbc155e33bf6ff8a31cb972447694b25eb01b9daad": {
+   "source_id": "epoch2026eci",
+   "path": "quotes.0",
+   "kind": "quote",
+   "method": "httpx",
+   "fetched_url": "https://epoch.ai/eci",
+   "content_sha256": "84e70ac698881dafa6d485406e640a6de42a984f099d5bb21eb2de0fb801b4fb",
+   "verified_at": "2026-11-28T09:24:53Z",
+   "status": "verbatim",
+   "score": 100.0,
+   "offset": 1708
+  },
+  "aac96bd6776a8d18506f21807598f8f715a26306dc5434940f7e635cfe674452": {
+   "source_id": "sevilla2024scaling2030",
+   "path": "laws.0.stats.trend_x_per_year",
+   "kind": "param",
+   "method": "httpx",
+   "fetched_url": "https://epoch.ai/publications/can-ai-scaling-continue-through-2030",
+   "content_sha256": "a879c5f9b2684bad9ec954a426c494ca9c4af55fce627794a84df83c97fe6dd2",
+   "verified_at": "2026-11-28T09:24:52Z",
+   "status": "found"
+  },
+  "ac2df87974243f4b825056182f275c196c4f9b4b1b9bb04937f52f0fd4d34c92": {
+   "source_id": "emberson2026price",
+   "path": "laws.0.stats.games_decline_percent_per_quarter_low",
+   "kind": "param",
+   "method": "httpx",
+   "fetched_url": "https://epoch.ai/publications/the-plunging-price-of-thought",
+   "content_sha256": "706601d17dd5b9ace71487efe584e96834d999679a11876936e9199248d7260e",
+   "verified_at": "2026-11-28T09:24:54Z",
+   "status": "found"
+  },
   "acdd4fd280ef3c5861b114cd19c7ce0e3ce9b09b06928b78e9aac07c14169061": {
    "source_id": "ord2025rlscale",
    "path": "laws.0.stats.rl_scaleup_for_inference_gain_x",
@@ -690,6 +1868,26 @@
    "fetched_url": "https://www.tobyord.com/writing/how-well-does-rl-scale",
    "content_sha256": "07b2744d4d20c2a3451da87049050070c01df87c1c362786cc77eeb011767830",
    "verified_at": "2026-11-28T08:31:15Z",
+   "status": "found"
+  },
+  "aceaf451cec6247d02fe4dc62caec1d450856e2a11a59c0350a22b0f4802df27": {
+   "source_id": "epoch2026trends",
+   "path": "laws.0.stats.eci_points_per_year_reasoning",
+   "kind": "param",
+   "method": "httpx",
+   "fetched_url": "https://epoch.ai/trends",
+   "content_sha256": "22046f66372b4d2506e05c2671ad4aaf5fd6351563b057ad198c8b90f4cf06ff",
+   "verified_at": "2026-11-28T09:24:51Z",
+   "status": "found"
+  },
+  "ad0545fcf8371f0415da476b6367c26be6a6a3b034d2aa9cd75346b44f364459": {
+   "source_id": "hobbhahn2023hardware",
+   "path": "laws.0.stats.price_performance_doubling_years",
+   "kind": "param",
+   "method": "httpx",
+   "fetched_url": "https://epoch.ai/publications/trends-in-machine-learning-hardware",
+   "content_sha256": "98876c3deefd2e46ac6e2eb15e72f632857f5f6b34fa1b51262012735efae5bf",
+   "verified_at": "2026-11-28T09:24:54Z",
    "status": "found"
   },
   "adc9f6298dd018bdb3f8ffbc72a3516d33c8e0a87162fe28620d808215936b48": {
@@ -702,6 +1900,60 @@
    "verified_at": "2026-11-28T08:21:19Z",
    "status": "found"
   },
+  "ade4a99b3ca45aa5090df7cb48dc3aaec2f68ef5aa759c73cab689f30c75be46": {
+   "source_id": "sevilla2024scaling2030",
+   "path": "quotes.1",
+   "kind": "quote",
+   "method": "httpx",
+   "fetched_url": "https://epoch.ai/publications/can-ai-scaling-continue-through-2030",
+   "content_sha256": "a879c5f9b2684bad9ec954a426c494ca9c4af55fce627794a84df83c97fe6dd2",
+   "verified_at": "2026-11-28T09:24:52Z",
+   "status": "verbatim",
+   "score": 100.0,
+   "offset": 4268
+  },
+  "ae27f327ffeb2c183a986c9dfaa1c6fd59f0225e387ab0b23e3bb15ed9d31028": {
+   "source_id": "sevilla2022eras",
+   "path": "laws.0.stats.large_scale_doubling_months",
+   "kind": "param",
+   "method": "arxiv-html",
+   "fetched_url": "https://arxiv.org/html/2202.05924v2",
+   "content_sha256": "f8402d3012f55cc3fa14153ebbece4f33437cde1f213505ce02020d1b36f6d08",
+   "verified_at": "2026-11-28T09:24:52Z",
+   "status": "found"
+  },
+  "ae33face504607194085ff5a5a82c6b2cf3699863c2c666b8091302829263373": {
+   "source_id": "xiao2024densing",
+   "path": "laws.0.stats.effective_params_per_chip_price_doubling_days",
+   "kind": "param",
+   "method": "arxiv-html",
+   "fetched_url": "https://arxiv.org/html/2412.04315v2",
+   "content_sha256": "67a86108ecd159219bdca5da25920c33125ca5daa47ec16d5f884afe2f1ce929",
+   "verified_at": "2026-11-28T09:24:55Z",
+   "status": "found"
+  },
+  "af41eb716405ccd127c706f0b3f4e87ae8938cee9183d7e5e1a12dd7ca952188": {
+   "source_id": "epoch2026trends",
+   "path": "laws.0.stats.chip_compute_sold_x_per_year",
+   "kind": "param",
+   "method": "httpx",
+   "fetched_url": "https://epoch.ai/trends",
+   "content_sha256": "22046f66372b4d2506e05c2671ad4aaf5fd6351563b057ad198c8b90f4cf06ff",
+   "verified_at": "2026-11-28T09:24:51Z",
+   "status": "found"
+  },
+  "afc573235b9c59807e2ec5e18c5cbc05f4240e0c9f752acb185416dd32e7cd32": {
+   "source_id": "cottier2025prices",
+   "path": "quotes.0",
+   "kind": "quote",
+   "method": "httpx",
+   "fetched_url": "https://epoch.ai/data-insights/llm-inference-price-trends",
+   "content_sha256": "0aadb7e92f9bbd9aaebdb517318a9b8cb4135eed866d28f71cfe71b72924365c",
+   "verified_at": "2026-11-28T09:24:53Z",
+   "status": "verbatim",
+   "score": 100.0,
+   "offset": 2133
+  },
   "afe7a5965389854c102e27e535908987c04bd353ff3e1a795f082f29fb368158": {
    "source_id": "hoffmann2022",
    "path": "laws.4.points.3",
@@ -710,6 +1962,16 @@
    "fetched_url": "https://arxiv.org/html/2203.15556v1",
    "content_sha256": "0edc55425f4a2d61d42cb53db3eedcf7cedefaa885215dfa93081f13ac1ceb14",
    "verified_at": "2026-11-28T08:21:19Z",
+   "status": "found"
+  },
+  "b137bd5bb81bf037c49bfeb4554433a2eed15a1343d77ff5377578ec5efdb1dc": {
+   "source_id": "kwa2025metr",
+   "path": "laws.0.stats.doubling_days_2019_2025",
+   "kind": "param",
+   "method": "arxiv-html",
+   "fetched_url": "https://arxiv.org/html/2503.14499v4",
+   "content_sha256": "cd06be8b810b57a604aa1c174c4047b543a346158ab9ad255bc967849b13a949",
+   "verified_at": "2026-11-28T09:24:50Z",
    "status": "found"
   },
   "b209629c10e587b6080623b275b28f800c638b9d267ef72ad770cb8a12cb2a31": {
@@ -724,6 +1986,28 @@
    "score": 100.0,
    "offset": 5171
   },
+  "b20fb7b636e0a97710830c9e776495921264b3a3230cc6a901ac0cf644da1299": {
+   "source_id": "sevilla2024compute",
+   "path": "laws.0.stats.previous_analysis_x_per_year",
+   "kind": "param",
+   "method": "httpx",
+   "fetched_url": "https://epoch.ai/publications/training-compute-of-frontier-ai-models-grows-by-4-5x-per-year",
+   "content_sha256": "e62f60498d9a21b24ca2aefe66883ec24d4017482eb0f4f117f9b8db0e56a91a",
+   "verified_at": "2026-11-28T09:24:51Z",
+   "status": "found"
+  },
+  "b366884fff9f834ca34d9042ae49be002a482e7701f04c093970bb57297451bf": {
+   "source_id": "sevilla2024compute",
+   "path": "quotes.1",
+   "kind": "quote",
+   "method": "httpx",
+   "fetched_url": "https://epoch.ai/publications/training-compute-of-frontier-ai-models-grows-by-4-5x-per-year",
+   "content_sha256": "e62f60498d9a21b24ca2aefe66883ec24d4017482eb0f4f117f9b8db0e56a91a",
+   "verified_at": "2026-11-28T09:24:51Z",
+   "status": "verbatim",
+   "score": 100.0,
+   "offset": 3421
+  },
   "b5d043e5bc7870aa5170c3b4a3ea7e69ef7105df7e4e6cf7377c8a7e6fa4a240": {
    "source_id": "hoffmann2022",
    "path": "laws.5.points.5",
@@ -732,6 +2016,16 @@
    "fetched_url": "https://arxiv.org/html/2203.15556v1",
    "content_sha256": "0edc55425f4a2d61d42cb53db3eedcf7cedefaa885215dfa93081f13ac1ceb14",
    "verified_at": "2026-11-28T08:21:19Z",
+   "status": "found"
+  },
+  "b7256b8436d9583831cc0893516fb3a8a337d6ab1ed8857cb0da383f51a7f3b5": {
+   "source_id": "metr2026th11",
+   "path": "laws.1.stats.tasks",
+   "kind": "param",
+   "method": "httpx",
+   "fetched_url": "https://metr.org/blog/2026-01-29-time-horizon-1-1/",
+   "content_sha256": "0e8a5d6780f3e9e4ce33c94c4ba293449730a9e82be4cc13693acc3c7ecff918",
+   "verified_at": "2026-11-28T09:24:51Z",
    "status": "found"
   },
   "b8bf8b6e6a13ff510846afef05d5c27452df32df8f4bee717a802292f3bf8147": {
@@ -744,6 +2038,36 @@
    "verified_at": "2026-11-28T08:21:19Z",
    "status": "found"
   },
+  "b99be48330a7fdc2412898ba390c9afc4ccb6d923fc58e2e771a442387ffde46": {
+   "source_id": "emberson2026price",
+   "path": "laws.0.stats.decline_x_per_year",
+   "kind": "param",
+   "method": "httpx",
+   "fetched_url": "https://epoch.ai/publications/the-plunging-price-of-thought",
+   "content_sha256": "706601d17dd5b9ace71487efe584e96834d999679a11876936e9199248d7260e",
+   "verified_at": "2026-11-28T09:24:54Z",
+   "status": "found"
+  },
+  "b9f236bafc202f7c6a19acb5ef81e7365c022bfeefc6d374469f6530f69b8ad3": {
+   "source_id": "emberson2026price",
+   "path": "laws.0.stats.math_decline_percent_per_quarter_low",
+   "kind": "param",
+   "method": "httpx",
+   "fetched_url": "https://epoch.ai/publications/the-plunging-price-of-thought",
+   "content_sha256": "706601d17dd5b9ace71487efe584e96834d999679a11876936e9199248d7260e",
+   "verified_at": "2026-11-28T09:24:54Z",
+   "status": "found"
+  },
+  "ba1389214dd3ee927386a582d8a5191d190be5f026e8273e3bd933620e8fe86b": {
+   "source_id": "owid2025scaling",
+   "path": "laws.0.stats.gpu_price_performance_doubling_years",
+   "kind": "param",
+   "method": "httpx",
+   "fetched_url": "https://ourworldindata.org/scaling-up-ai",
+   "content_sha256": "ce82ab1f3ffeb1ffdcf57d9f3a4939756af31fd3b1d9a800ca12a2916b334479",
+   "verified_at": "2026-11-28T09:24:55Z",
+   "status": "found"
+  },
   "baa0625df193f103031d73c0e88dfc6e6f95a74de06ab542b5f063a8e61d0d7e": {
    "source_id": "hoffmann2022",
    "path": "laws.1.params.a",
@@ -752,6 +2076,26 @@
    "fetched_url": "https://arxiv.org/html/2203.15556v1",
    "content_sha256": "0edc55425f4a2d61d42cb53db3eedcf7cedefaa885215dfa93081f13ac1ceb14",
    "verified_at": "2026-11-28T08:21:19Z",
+   "status": "found"
+  },
+  "baafdf1284d8bd35d6331cfff9c41c59d5fce77bf82d2d82aa713dd41f32b8c7": {
+   "source_id": "epoch2026trends",
+   "path": "laws.0.stats.consumer_hardware_lag_months",
+   "kind": "param",
+   "method": "httpx",
+   "fetched_url": "https://epoch.ai/trends",
+   "content_sha256": "22046f66372b4d2506e05c2671ad4aaf5fd6351563b057ad198c8b90f4cf06ff",
+   "verified_at": "2026-11-28T09:24:51Z",
+   "status": "found"
+  },
+  "bba693b85fd4a962c2e6a5c731047839db0d1c3411038879a404db393c752580": {
+   "source_id": "metr2026q4",
+   "path": "laws.0.stats.doubling_months_openai_internal",
+   "kind": "param",
+   "method": "httpx",
+   "fetched_url": "https://metr.org/blog/2026-11-20-q4-2026-capability-update/",
+   "content_sha256": "b7f1b98bb26d01a67bcc8b5629db2005a51f8b21864e7e7b00d5207ca7206055",
+   "verified_at": "2026-11-28T09:24:51Z",
    "status": "found"
   },
   "bd42f9b38b0eb765fb34f553ac6b75fd8cc4c182b176a7dfe367c3c28c8ca5f0": {
@@ -786,6 +2130,38 @@
    "verified_at": "2026-11-28T08:31:15Z",
    "status": "found"
   },
+  "bdf3fac22d9dca68d075fad0337ff6cceb0047a9a8477671c275d74eedffe012": {
+   "source_id": "epoch2026trends",
+   "path": "laws.0.stats.context_window_x_per_year",
+   "kind": "param",
+   "method": "httpx",
+   "fetched_url": "https://epoch.ai/trends",
+   "content_sha256": "22046f66372b4d2506e05c2671ad4aaf5fd6351563b057ad198c8b90f4cf06ff",
+   "verified_at": "2026-11-28T09:24:51Z",
+   "status": "found"
+  },
+  "beb7214ec947a388d93387af1e6d1608e3e05897bff071d131711f828a8841c8": {
+   "source_id": "metr2026q4",
+   "path": "laws.0.stats.doubling_days_previous_th11",
+   "kind": "param",
+   "method": "httpx",
+   "fetched_url": "https://metr.org/blog/2026-11-20-q4-2026-capability-update/",
+   "content_sha256": "b7f1b98bb26d01a67bcc8b5629db2005a51f8b21864e7e7b00d5207ca7206055",
+   "verified_at": "2026-11-28T09:24:51Z",
+   "status": "found"
+  },
+  "c12fcd4cb746f9302adbcbc4f1eebf1be12713bb83e2a78ced4d1e018fdd959c": {
+   "source_id": "cottier2025prices",
+   "path": "quotes.2",
+   "kind": "quote",
+   "method": "httpx",
+   "fetched_url": "https://epoch.ai/data-insights/llm-inference-price-trends",
+   "content_sha256": "0aadb7e92f9bbd9aaebdb517318a9b8cb4135eed866d28f71cfe71b72924365c",
+   "verified_at": "2026-11-28T09:24:53Z",
+   "status": "verbatim",
+   "score": 100.0,
+   "offset": 262887
+  },
   "c422a9f36bd4b599f61d709a19db9f9af79701606cb1cac2ad4e2a3481a473b2": {
    "source_id": "hoffmann2022",
    "path": "laws.5.points.1",
@@ -806,6 +2182,16 @@
    "verified_at": "2026-11-28T09:01:14Z",
    "status": "found"
   },
+  "c6616476ea7f9166a3b49d92081304ef5f7abff84af6d62d98479f4a2b8557a9": {
+   "source_id": "sevilla2024compute",
+   "path": "laws.0.stats.meta_x_per_year",
+   "kind": "param",
+   "method": "httpx",
+   "fetched_url": "https://epoch.ai/publications/training-compute-of-frontier-ai-models-grows-by-4-5x-per-year",
+   "content_sha256": "e62f60498d9a21b24ca2aefe66883ec24d4017482eb0f4f117f9b8db0e56a91a",
+   "verified_at": "2026-11-28T09:24:51Z",
+   "status": "found"
+  },
   "c6d4f419c2938233ea040a799aeeb627fcf5350f1f95dde51dd36e837deebd0f": {
    "source_id": "khatri2025scalerl",
    "path": "laws.3.params.A",
@@ -824,6 +2210,16 @@
    "fetched_url": "https://arxiv.org/html/2510.13786v1",
    "content_sha256": "743251ffcc5d8f51b7366f014dcc1870ece2e7eeb703a5b6bc17129cec777107",
    "verified_at": "2026-11-28T08:26:14Z",
+   "status": "found"
+  },
+  "c74feda925895e151f2f01fb126b587eab4c3daa58c96e9512665a669ae7a591": {
+   "source_id": "sevilla2024scaling2030",
+   "path": "laws.0.stats.power_single_campus_high_flop",
+   "kind": "param",
+   "method": "httpx",
+   "fetched_url": "https://epoch.ai/publications/can-ai-scaling-continue-through-2030",
+   "content_sha256": "a879c5f9b2684bad9ec954a426c494ca9c4af55fce627794a84df83c97fe6dd2",
+   "verified_at": "2026-11-28T09:24:52Z",
    "status": "found"
   },
   "cbd7b82a11448acf3c5fd93ccda25c83f83e12177ebd695f03f96f7ba46e5e6e": {
@@ -866,6 +2262,80 @@
    "verified_at": "2026-11-28T08:21:19Z",
    "status": "found"
   },
+  "d33b015e5fa5e42b8ce527523057c06a41fb07182803671e0de69fececaee663": {
+   "source_id": "sevilla2024compute",
+   "path": "laws.0.stats.google_deepmind_x_per_year",
+   "kind": "param",
+   "method": "httpx",
+   "fetched_url": "https://epoch.ai/publications/training-compute-of-frontier-ai-models-grows-by-4-5x-per-year",
+   "content_sha256": "e62f60498d9a21b24ca2aefe66883ec24d4017482eb0f4f117f9b8db0e56a91a",
+   "verified_at": "2026-11-28T09:24:51Z",
+   "status": "found"
+  },
+  "d5f68e052cea4d23df7d7ab146a7519b18e4144a00655d21c2580177caec63a4": {
+   "source_id": "metr2026q4",
+   "path": "laws.0.stats.doubling_months_combined",
+   "kind": "param",
+   "method": "httpx",
+   "fetched_url": "https://metr.org/blog/2026-11-20-q4-2026-capability-update/",
+   "content_sha256": "b7f1b98bb26d01a67bcc8b5629db2005a51f8b21864e7e7b00d5207ca7206055",
+   "verified_at": "2026-11-28T09:24:51Z",
+   "status": "found"
+  },
+  "d849ca97cba06d3ba241d2a1cef55c628b93fa53a8e440b6fd59aa3ceff7def8": {
+   "source_id": "epoch2026trends",
+   "path": "laws.0.stats.memory_bandwidth_x_per_year",
+   "kind": "param",
+   "method": "httpx",
+   "fetched_url": "https://epoch.ai/trends",
+   "content_sha256": "22046f66372b4d2506e05c2671ad4aaf5fd6351563b057ad198c8b90f4cf06ff",
+   "verified_at": "2026-11-28T09:24:51Z",
+   "status": "found"
+  },
+  "d86839a27232fb6b8e5ad9c6de9c1e6fb49a971d5d0ff86ea5e0f6f8738a837a": {
+   "source_id": "kwa2025metr",
+   "path": "laws.0.stats.doubling_days_2024_models",
+   "kind": "param",
+   "method": "arxiv-html",
+   "fetched_url": "https://arxiv.org/html/2503.14499v4",
+   "content_sha256": "cd06be8b810b57a604aa1c174c4047b543a346158ab9ad255bc967849b13a949",
+   "verified_at": "2026-11-28T09:24:50Z",
+   "status": "found"
+  },
+  "d89789264b286c02cccf26a34c1f5c2700806ae0ea0f01c1c5dc8a834368b439": {
+   "source_id": "kwa2025metr",
+   "path": "quotes.2",
+   "kind": "quote",
+   "method": "arxiv-html",
+   "fetched_url": "https://arxiv.org/html/2503.14499v4",
+   "content_sha256": "cd06be8b810b57a604aa1c174c4047b543a346158ab9ad255bc967849b13a949",
+   "verified_at": "2026-11-28T09:24:50Z",
+   "status": "verbatim",
+   "score": 100.0,
+   "offset": 102146
+  },
+  "d8dde4c7bf2e0b6d234aa4e7ad5bfda52d641f883dac2c54e9088c740010dcc2": {
+   "source_id": "cottier2025prices",
+   "path": "quotes.1",
+   "kind": "quote",
+   "method": "httpx",
+   "fetched_url": "https://epoch.ai/data-insights/llm-inference-price-trends",
+   "content_sha256": "0aadb7e92f9bbd9aaebdb517318a9b8cb4135eed866d28f71cfe71b72924365c",
+   "verified_at": "2026-11-28T09:24:53Z",
+   "status": "verbatim",
+   "score": 100.0,
+   "offset": 2236
+  },
+  "d8e0b7021f94da66cb82176ef8617d6f8c2c8c836e250d7337f324886d2729d0": {
+   "source_id": "xiao2024densing",
+   "path": "laws.0.stats.inference_cost_halving_months",
+   "kind": "param",
+   "method": "arxiv-html",
+   "fetched_url": "https://arxiv.org/html/2412.04315v2",
+   "content_sha256": "67a86108ecd159219bdca5da25920c33125ca5daa47ec16d5f884afe2f1ce929",
+   "verified_at": "2026-11-28T09:24:55Z",
+   "status": "found"
+  },
   "d8f3896de89114e3b7e630b66eb5225075e167328146970d91a36461151f0b2d": {
    "source_id": "khatri2025scalerl",
    "path": "laws.7.params.A",
@@ -874,6 +2344,90 @@
    "fetched_url": "https://arxiv.org/html/2510.13786v1",
    "content_sha256": "743251ffcc5d8f51b7366f014dcc1870ece2e7eeb703a5b6bc17129cec777107",
    "verified_at": "2026-11-28T08:26:14Z",
+   "status": "found"
+  },
+  "d93ae02dea8054737955582c8a8aecb82dc1f859da3b7ed29cf6fb757b9d0789": {
+   "source_id": "emberson2026price",
+   "path": "laws.0.stats.math_decline_percent_per_quarter_high",
+   "kind": "param",
+   "method": "httpx",
+   "fetched_url": "https://epoch.ai/publications/the-plunging-price-of-thought",
+   "content_sha256": "706601d17dd5b9ace71487efe584e96834d999679a11876936e9199248d7260e",
+   "verified_at": "2026-11-28T09:24:54Z",
+   "status": "found"
+  },
+  "d9789b94fa3f54fc78e05a7b4057245157d95ef1691afe0e6ee8406906ce5ab2": {
+   "source_id": "metr2026th11",
+   "path": "quotes.0",
+   "kind": "quote",
+   "method": "httpx",
+   "fetched_url": "https://metr.org/blog/2026-01-29-time-horizon-1-1/",
+   "content_sha256": "0e8a5d6780f3e9e4ce33c94c4ba293449730a9e82be4cc13693acc3c7ecff918",
+   "verified_at": "2026-11-28T09:24:51Z",
+   "status": "verbatim",
+   "score": 100.0,
+   "offset": 5528
+  },
+  "dba12142b6cd2ad7a18ef06a3028bbdf8fdf9c77379844a45370d037a4868069": {
+   "source_id": "metr2026th11",
+   "path": "laws.0.stats.models",
+   "kind": "param",
+   "method": "httpx",
+   "fetched_url": "https://metr.org/blog/2026-01-29-time-horizon-1-1/",
+   "content_sha256": "0e8a5d6780f3e9e4ce33c94c4ba293449730a9e82be4cc13693acc3c7ecff918",
+   "verified_at": "2026-11-28T09:24:51Z",
+   "status": "found"
+  },
+  "dcd72e2445fe572d85e81a207ae15a91a220c64c14683c384b4100cee96c821f": {
+   "source_id": "xiao2024densing",
+   "path": "quotes.1",
+   "kind": "quote",
+   "method": "arxiv-html",
+   "fetched_url": "https://arxiv.org/html/2412.04315v2",
+   "content_sha256": "67a86108ecd159219bdca5da25920c33125ca5daa47ec16d5f884afe2f1ce929",
+   "verified_at": "2026-11-28T09:24:55Z",
+   "status": "verbatim",
+   "score": 100.0,
+   "offset": 3492
+  },
+  "dd03046f4b23e8dc9960a2f1c934b636648156b9d8d6a4d1e1bee1a5fe3b69d2": {
+   "source_id": "epoch2025gpt5",
+   "path": "laws.0.stats.gpt45_posttraining_cost_usd",
+   "kind": "param",
+   "method": "httpx",
+   "fetched_url": "https://epoch.ai/gradient-updates/why-gpt5-used-less-training-compute-than-gpt45-but-gpt6-probably-wont",
+   "content_sha256": "71be19d9c8577188a77eda852468d3e26ac3dfb75a6e2cf5e4057b056a8b31d4",
+   "verified_at": "2026-11-28T09:24:55Z",
+   "status": "found"
+  },
+  "dda575a3d0bb6cc13493a7a9a7672bbb83789752aa0d77840a2c69ccf9393a59": {
+   "source_id": "ho2024algorithmic",
+   "path": "laws.0.stats.halving_months_headline",
+   "kind": "param",
+   "method": "arxiv-html",
+   "fetched_url": "https://arxiv.org/html/2403.05812v1",
+   "content_sha256": "36c607aa8fecd05d14e541547e9d23a9a4f23d365d3270e93ac5ad52c3a3ba98",
+   "verified_at": "2026-11-28T09:24:52Z",
+   "status": "found"
+  },
+  "dda5e3d925b23b43af25e1f5c9d43e7c3a629fc7836bb5113889ead20c7903dd": {
+   "source_id": "sevilla2022eras",
+   "path": "laws.0.stats.amodei_hernandez_doubling_months",
+   "kind": "param",
+   "method": "arxiv-html",
+   "fetched_url": "https://arxiv.org/html/2202.05924v2",
+   "content_sha256": "f8402d3012f55cc3fa14153ebbece4f33437cde1f213505ce02020d1b36f6d08",
+   "verified_at": "2026-11-28T09:24:52Z",
+   "status": "found"
+  },
+  "dfdf3b9c282b263dde24e03d01315a6de8e63cc774d09eeb37faa83e0b590126": {
+   "source_id": "aiindex2026",
+   "path": "laws.0.stats.osworld_start_percent",
+   "kind": "param",
+   "method": "httpx",
+   "fetched_url": "https://hai.stanford.edu/ai-index/2026-ai-index-report",
+   "content_sha256": "02af755ccb447406de937c5d88c87f29f6c4f5d40b63a4f122258527ec2db3df",
+   "verified_at": "2026-11-28T09:24:55Z",
    "status": "found"
   },
   "e11dbdde88f92dafc9bd0dfda6c52614de7e55c6a198426d48c47992c2fbcaa1": {
@@ -887,6 +2441,26 @@
    "status": "verbatim",
    "score": 100.0,
    "offset": 910
+  },
+  "e1d7fe393457670314829f6cdb6c2f93175e0ae64f0cb7bee46e497149fd589d": {
+   "source_id": "owid2025scaling",
+   "path": "laws.0.stats.largest_training_compute_petaflop",
+   "kind": "param",
+   "method": "httpx",
+   "fetched_url": "https://ourworldindata.org/scaling-up-ai",
+   "content_sha256": "ce82ab1f3ffeb1ffdcf57d9f3a4939756af31fd3b1d9a800ca12a2916b334479",
+   "verified_at": "2026-11-28T09:24:55Z",
+   "status": "found"
+  },
+  "e25745cd9df0f2ea60857439f05b3b312cdb9b45d7922c71721fffa210e559e0": {
+   "source_id": "sevilla2024scaling2030",
+   "path": "laws.0.stats.feasible_flop_2030",
+   "kind": "param",
+   "method": "httpx",
+   "fetched_url": "https://epoch.ai/publications/can-ai-scaling-continue-through-2030",
+   "content_sha256": "a879c5f9b2684bad9ec954a426c494ca9c4af55fce627794a84df83c97fe6dd2",
+   "verified_at": "2026-11-28T09:24:52Z",
+   "status": "found"
   },
   "e260cae7ede7b902cb0c2efd455ed801dbe47b1b7a08170a84ea99e5fd70c866": {
    "source_id": "hoffmann2022",
@@ -910,6 +2484,26 @@
    "verified_at": "2026-11-28T09:01:14Z",
    "status": "found"
   },
+  "e53e720af748480b3d6ba0b577a5f377637e1d9d01e535021a1c757957c57076": {
+   "source_id": "epoch2025gpt5",
+   "path": "laws.0.stats.gpt45_pretraining_cost_usd",
+   "kind": "param",
+   "method": "httpx",
+   "fetched_url": "https://epoch.ai/gradient-updates/why-gpt5-used-less-training-compute-than-gpt45-but-gpt6-probably-wont",
+   "content_sha256": "71be19d9c8577188a77eda852468d3e26ac3dfb75a6e2cf5e4057b056a8b31d4",
+   "verified_at": "2026-11-28T09:24:55Z",
+   "status": "found"
+  },
+  "e53fed9a33dec42eb4594f0201ea9c1e5baec20dccb66cf77e491189d937d709": {
+   "source_id": "sevilla2024compute",
+   "path": "laws.0.stats.frontier_with_alphago_x_per_year",
+   "kind": "param",
+   "method": "httpx",
+   "fetched_url": "https://epoch.ai/publications/training-compute-of-frontier-ai-models-grows-by-4-5x-per-year",
+   "content_sha256": "e62f60498d9a21b24ca2aefe66883ec24d4017482eb0f4f117f9b8db0e56a91a",
+   "verified_at": "2026-11-28T09:24:51Z",
+   "status": "found"
+  },
   "e586b141ee2f0246a8a017118e844e935944ebe55a15367dfcd315438c26586b": {
    "source_id": "hoffmann2022",
    "path": "laws.5.points.2",
@@ -918,6 +2512,16 @@
    "fetched_url": "https://arxiv.org/html/2203.15556v1",
    "content_sha256": "0edc55425f4a2d61d42cb53db3eedcf7cedefaa885215dfa93081f13ac1ceb14",
    "verified_at": "2026-11-28T08:21:19Z",
+   "status": "found"
+  },
+  "e739de075b1f1d5cf5b532c3f03730e436cf8a58d11c0ad53e842ee093765e11": {
+   "source_id": "sevilla2024scaling2030",
+   "path": "laws.0.stats.power_single_campus_low_flop",
+   "kind": "param",
+   "method": "httpx",
+   "fetched_url": "https://epoch.ai/publications/can-ai-scaling-continue-through-2030",
+   "content_sha256": "a879c5f9b2684bad9ec954a426c494ca9c4af55fce627794a84df83c97fe6dd2",
+   "verified_at": "2026-11-28T09:24:52Z",
    "status": "found"
   },
   "e91dd8e2f2f6dcbfd581e69ac26447ded60bb648fd79ee9e6c7a476bbf62fb10": {
@@ -932,6 +2536,26 @@
    "score": 100.0,
    "offset": 2885
   },
+  "e9a1ac3bbe9772a6b57c72cbbdca5fd3f0c8ecf3faff30ca7b16d07aff8ce659": {
+   "source_id": "metr2026th11",
+   "path": "laws.1.stats.doubling_days_from_2024",
+   "kind": "param",
+   "method": "httpx",
+   "fetched_url": "https://metr.org/blog/2026-01-29-time-horizon-1-1/",
+   "content_sha256": "0e8a5d6780f3e9e4ce33c94c4ba293449730a9e82be4cc13693acc3c7ecff918",
+   "verified_at": "2026-11-28T09:24:51Z",
+   "status": "found"
+  },
+  "eb558086ec620db08547389595e744e1468b6b8a9f79830c880eae5f4624b87d": {
+   "source_id": "sevilla2022eras",
+   "path": "laws.0.stats.large_scale_ooms_per_year",
+   "kind": "param",
+   "method": "arxiv-html",
+   "fetched_url": "https://arxiv.org/html/2202.05924v2",
+   "content_sha256": "f8402d3012f55cc3fa14153ebbece4f33437cde1f213505ce02020d1b36f6d08",
+   "verified_at": "2026-11-28T09:24:52Z",
+   "status": "found"
+  },
   "ec46bd6b0a3ba31d3c5c24937a9f8a72662710cd5edb9f7f540b532b35dfe5fb": {
    "source_id": "khatri2025scalerl",
    "path": "laws.4.params.A",
@@ -940,6 +2564,66 @@
    "fetched_url": "https://arxiv.org/html/2510.13786v1",
    "content_sha256": "743251ffcc5d8f51b7366f014dcc1870ece2e7eeb703a5b6bc17129cec777107",
    "verified_at": "2026-11-28T08:26:14Z",
+   "status": "found"
+  },
+  "ec4a40bc8809576df9dddeb660b0a3d739ce8b052bbed25d97b9a90822f7f6bb": {
+   "source_id": "sevilla2024compute",
+   "path": "laws.0.stats.notable_lm_x_per_year",
+   "kind": "param",
+   "method": "httpx",
+   "fetched_url": "https://epoch.ai/publications/training-compute-of-frontier-ai-models-grows-by-4-5x-per-year",
+   "content_sha256": "e62f60498d9a21b24ca2aefe66883ec24d4017482eb0f4f117f9b8db0e56a91a",
+   "verified_at": "2026-11-28T09:24:51Z",
+   "status": "found"
+  },
+  "ec4e5d9ec522ffca148c274ceef76b83a38590066ffcda6378698ff50705b9f2": {
+   "source_id": "cottier2025prices",
+   "path": "laws.0.stats.fastest_decline_x_per_year",
+   "kind": "param",
+   "method": "httpx",
+   "fetched_url": "https://epoch.ai/data-insights/llm-inference-price-trends",
+   "content_sha256": "0aadb7e92f9bbd9aaebdb517318a9b8cb4135eed866d28f71cfe71b72924365c",
+   "verified_at": "2026-11-28T09:24:53Z",
+   "status": "found"
+  },
+  "ee15dace805aed8a74ffe00639b3f5a67c5bbd8a6794276d1b39a690ddf04a2e": {
+   "source_id": "metr2026th11",
+   "path": "laws.1.stats.doubling_days_from_2023",
+   "kind": "param",
+   "method": "httpx",
+   "fetched_url": "https://metr.org/blog/2026-01-29-time-horizon-1-1/",
+   "content_sha256": "0e8a5d6780f3e9e4ce33c94c4ba293449730a9e82be4cc13693acc3c7ecff918",
+   "verified_at": "2026-11-28T09:24:51Z",
+   "status": "found"
+  },
+  "efb7749b8449d748fed92e4de49ffbaa7a2ac64ba11ddbe5fba5171717cf352d": {
+   "source_id": "metr2026th11",
+   "path": "laws.0.stats.tasks",
+   "kind": "param",
+   "method": "httpx",
+   "fetched_url": "https://metr.org/blog/2026-01-29-time-horizon-1-1/",
+   "content_sha256": "0e8a5d6780f3e9e4ce33c94c4ba293449730a9e82be4cc13693acc3c7ecff918",
+   "verified_at": "2026-11-28T09:24:51Z",
+   "status": "found"
+  },
+  "f02bec01dd44f84a524a871ac90b0b9069bdd21422e2fbd3d2f353dbb7e157b7": {
+   "source_id": "sevilla2024compute",
+   "path": "laws.0.stats.since_2022_x_per_year",
+   "kind": "param",
+   "method": "httpx",
+   "fetched_url": "https://epoch.ai/publications/training-compute-of-frontier-ai-models-grows-by-4-5x-per-year",
+   "content_sha256": "e62f60498d9a21b24ca2aefe66883ec24d4017482eb0f4f117f9b8db0e56a91a",
+   "verified_at": "2026-11-28T09:24:51Z",
+   "status": "found"
+  },
+  "f0d09fe161d972fff199dc64e858e51c70cd194e94961d602f67041de1fc7273": {
+   "source_id": "ho2024algorithmic",
+   "path": "laws.0.stats.doubling_months_non_transformers",
+   "kind": "param",
+   "method": "arxiv-html",
+   "fetched_url": "https://arxiv.org/html/2403.05812v1",
+   "content_sha256": "36c607aa8fecd05d14e541547e9d23a9a4f23d365d3270e93ac5ad52c3a3ba98",
+   "verified_at": "2026-11-28T09:24:52Z",
    "status": "found"
   },
   "f41b9e5410635070a6b97d86e6db8eda2e09e78b2b3cabd9e00e91bf472fc792": {
@@ -952,6 +2636,16 @@
    "verified_at": "2026-11-28T08:26:14Z",
    "status": "found"
   },
+  "f447074aae9d51a151d22fe0961257c4cd7a6e82942795e80dc1b3bb1ba0fffe": {
+   "source_id": "emberson2026price",
+   "path": "laws.0.stats.new_sota_decline_percent_per_quarter",
+   "kind": "param",
+   "method": "httpx",
+   "fetched_url": "https://epoch.ai/publications/the-plunging-price-of-thought",
+   "content_sha256": "706601d17dd5b9ace71487efe584e96834d999679a11876936e9199248d7260e",
+   "verified_at": "2026-11-28T09:24:54Z",
+   "status": "found"
+  },
   "f4f5b025d658677f02438cfe666f2bbcb0f574ea24c08692595ca03f8ce7ce38": {
    "source_id": "hoffmann2022",
    "path": "laws.2.params.a",
@@ -960,6 +2654,38 @@
    "fetched_url": "https://arxiv.org/html/2203.15556v1",
    "content_sha256": "0edc55425f4a2d61d42cb53db3eedcf7cedefaa885215dfa93081f13ac1ceb14",
    "verified_at": "2026-11-28T08:21:19Z",
+   "status": "found"
+  },
+  "f56d9a4e1e8dbfba119ffe45466d4382a97b5d2ad5ced5f84e202545251dead1": {
+   "source_id": "epoch2026eci",
+   "path": "laws.0.stats.anchor_gpt5",
+   "kind": "param",
+   "method": "httpx",
+   "fetched_url": "https://epoch.ai/eci",
+   "content_sha256": "84e70ac698881dafa6d485406e640a6de42a984f099d5bb21eb2de0fb801b4fb",
+   "verified_at": "2026-11-28T09:24:53Z",
+   "status": "found"
+  },
+  "f5e7d24b79a2b450d59fa2aa5574298d542f016f928bb29a344b69c2d4fb23eb": {
+   "source_id": "ho2024algorithmic",
+   "path": "quotes.1",
+   "kind": "quote",
+   "method": "arxiv-html",
+   "fetched_url": "https://arxiv.org/html/2403.05812v1",
+   "content_sha256": "36c607aa8fecd05d14e541547e9d23a9a4f23d365d3270e93ac5ad52c3a3ba98",
+   "verified_at": "2026-11-28T09:24:52Z",
+   "status": "verbatim",
+   "score": 100.0,
+   "offset": 25188
+  },
+  "f773a0c967bebc3fc6417a2b09a62bf310e1935c40ccb4a358972531a6c30461": {
+   "source_id": "epoch2026trends",
+   "path": "laws.0.stats.chip_price_performance_doubling_years",
+   "kind": "param",
+   "method": "httpx",
+   "fetched_url": "https://epoch.ai/trends",
+   "content_sha256": "22046f66372b4d2506e05c2671ad4aaf5fd6351563b057ad198c8b90f4cf06ff",
+   "verified_at": "2026-11-28T09:24:51Z",
    "status": "found"
   },
   "f9f154bfd9b110c270a8fc2cafcc211e1804b370e29c18e96ff558317840b4db": {
@@ -974,6 +2700,18 @@
    "score": 100.0,
    "offset": 22962
   },
+  "fb29a3bd11e2586e87f59468109de456b8fd395184f57cae16ab2dd6792f7b51": {
+   "source_id": "ho2024algorithmic",
+   "path": "quotes.2",
+   "kind": "quote",
+   "method": "arxiv-html",
+   "fetched_url": "https://arxiv.org/html/2403.05812v1",
+   "content_sha256": "36c607aa8fecd05d14e541547e9d23a9a4f23d365d3270e93ac5ad52c3a3ba98",
+   "verified_at": "2026-11-28T09:24:52Z",
+   "status": "verbatim",
+   "score": 100.0,
+   "offset": 602
+  },
   "fb63f696503dab3e69a42c1c2acf65a046c27736ada8e75bcf8fb5ff18ba3939": {
    "source_id": "besiroglu2024",
    "path": "laws.1.params.beta",
@@ -982,6 +2720,16 @@
    "fetched_url": "https://arxiv.org/html/2404.10102v2",
    "content_sha256": "1ee763faf48118f14f5cd570f6f0c17c06014b672a123e80b0984ec3d69ce347",
    "verified_at": "2026-11-28T09:01:14Z",
+   "status": "found"
+  },
+  "fbfb9e525a49421588591ed8d5cc2f7033f734cf1f10cec7349423de82e63ade": {
+   "source_id": "epoch2026eci",
+   "path": "laws.0.stats.min_benchmarks_per_model",
+   "kind": "param",
+   "method": "httpx",
+   "fetched_url": "https://epoch.ai/eci",
+   "content_sha256": "84e70ac698881dafa6d485406e640a6de42a984f099d5bb21eb2de0fb801b4fb",
+   "verified_at": "2026-11-28T09:24:53Z",
    "status": "found"
   },
   "fded3695a13402a470cb06c11cd6cdfa37e91ee1c985f472d15877b616f1a672": {

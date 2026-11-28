@@ -1,0 +1,102 @@
+# Epoch AI report on the growth of training compute (2010 to May 2024). The page states that Epoch
+# AI's work is free to use under the Creative Commons Attribution license (CC BY 4.0 in its JSON-LD).
+# Growth rates are from Table A8 (Appendix C: summary of main results). The underlying database is
+# committed as data/external/epoch/notable_ai_models.csv and plotted in epoch2026models.
+id: sevilla2024compute
+title: Training compute of frontier AI models grows by 4-5x per year
+authors: [Jaime Sevilla, Edu Roldán]
+org: Epoch AI
+date: 2024-05-28
+type: blog
+url: https://epoch.ai/publications/training-compute-of-frontier-ai-models-grows-by-4-5x-per-year
+accessed: 2026-11-28
+license: CC-BY-4.0
+tier: featured
+categories: [macro, pretraining]
+claim_strength: trend
+quotes:
+  - text: "we find that the amount of compute used to train notable models has grown about 4.1x/year (90% CI: 3.7x to 4.6x) between 2010 to May 2024"
+    locator: {kind: text, ref: "The overall trend of training compute growth has held"}
+  - text: "recent frontier growth since 2018 is better described as a 4x/year trend"
+    locator: {kind: text, ref: "Introduction"}
+  - text: "we recommend summarizing the recent trend of compute growth for notable and frontier models with the 4-5x/year figure"
+    locator: {kind: text, ref: "Introduction"}
+laws:
+  - id: compute-growth
+    name: Growth rate of training compute per year, by model population
+    summary: Multiplicative growth per year of the training compute of notable, frontier and language models, from exponential fits to Epoch AI's model database.
+    stats:
+      notable_x_per_year:
+        value: 4.1
+        ci: [3.7, 4.6]
+        locator: {kind: table, ref: "Table A8"}
+        note: Notable models, 2010 to May 2024; 90% CI.
+      frontier_x_per_year:
+        value: 5.3
+        ci: [4.9, 5.7]
+        locator: {kind: table, ref: "Table A8"}
+        note: Frontier models (running top ten by training compute), 2010 to May 2024; 90% CI.
+      recent_frontier_x_per_year:
+        value: 4.2
+        ci: [3.6, 4.9]
+        locator: {kind: table, ref: "Table A8"}
+        note: Frontier models after a slowdown around 2018 (AlphaGo Master and Zero excluded); 90% CI.
+      frontier_with_alphago_x_per_year:
+        value: 3.3
+        ci: [2.8, 4.1]
+        locator: {kind: text}
+        note: Recent frontier rate when the AlphaGo models are included; 90% CI.
+      notable_lm_x_per_year:
+        value: 9.5
+        ci: [7.4, 12.2]
+        locator: {kind: table, ref: "Table A8"}
+        note: Notable language models, June 2017 to May 2024; 90% CI.
+      recent_top_lm_x_per_year:
+        value: 5.0
+        ci: [3.1, 7.3]
+        locator: {kind: table, ref: "Table A8"}
+        note: Running top ten language models after a deceleration around mid-2020. Table A8 labels the interval 80% CI; the body text labels the same bounds 90% CI.
+      since_2022_x_per_year:
+        value: 4.4
+        ci: [1.5, 11.8]
+        locator: {kind: text, ref: "The overall trend of training compute growth has held"}
+        note: Notable models since the February 2022 update; 90% CI, which the post calls wide.
+      openai_x_per_year:
+        value: 5.3
+        ci: [2.5, 10.2]
+        locator: {kind: table, ref: "Table A8"}
+        note: OpenAI top models, Aug 2017 to May 2024; 90% CI.
+      google_deepmind_x_per_year:
+        value: 4.9
+        ci: [3.8, 6.1]
+        locator: {kind: table, ref: "Table A8"}
+        note: Google DeepMind top models, July 2012 to May 2024; 90% CI.
+      meta_x_per_year:
+        value: 7.1
+        ci: [4.8, 10.1]
+        locator: {kind: table, ref: "Table A8"}
+        note: Meta AI top models, July 2015 to May 2024; 80% CI.
+      previous_analysis_x_per_year:
+        value: 4.4
+        ci: [3.8, 5.3]
+        locator: {kind: text, ref: "Notes"}
+        note: Epoch's 2022 analysis of models from 2010 to 2022; 95% CI.
+    x: {label: Publication date, unit: year, scale: linear}
+    y: {label: Training compute, unit: FLOP, scale: log}
+    setup:
+      metric: training compute of the final training run
+      metric_unit: FLOP; growth reported as a multiplier per year
+      eval_set: Epoch AI database of notable machine-learning models
+      compute_unit: FLOP
+      notes: Log-linear (exponential) fits by model population and date range; model selection between simple, piecewise and hyperbolic fits by BIC and cross-validation (Appendix tables).
+    fit_method: "Log-linear regression of training compute on publication date with bootstrap intervals; break points compared by BIC and K-fold MSE (Tables A1-A7)"
+caveats:
+  - text: The post calls its conclusion tentative; the frontier rate depends on whether a discontinuity is allowed and on excluding compute outliers such as the AlphaGo models.
+    cites: [self]
+  - text: The notable-model database now includes models released after this post, so refits on the current data can differ; the atlas plots the current database separately.
+    cites: [epoch2026models]
+  - text: The earlier eras paper on the same database reports its trends as doubling times in months rather than yearly multipliers; this post states that its new estimates are consistent with the previous analysis.
+    cites: [self, sevilla2022eras]
+explain:
+  layman: The computing power used to train notable AI models has been multiplied by a roughly constant factor every year since 2010, about {{compute-growth.notable_x_per_year}}x per year, and the largest models have kept pace.
+  expert: Exponential fits to Epoch AI's database give {{compute-growth.notable_x_per_year}}x per year for notable models and {{compute-growth.frontier_x_per_year}}x per year for frontier models (2010 to May 2024), with a possible slowdown to {{compute-growth.recent_frontier_x_per_year}}x per year for the frontier after about 2018. Notable language models grew faster, {{compute-growth.notable_lm_x_per_year}}x per year since June 2017, slowing to about {{compute-growth.recent_top_lm_x_per_year}}x per year among the largest ones after mid-2020.

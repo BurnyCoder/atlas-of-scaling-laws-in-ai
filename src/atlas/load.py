@@ -88,6 +88,22 @@ class Atlas:
     forms: dict[str, Form]
 
 
+def load_selected(ids: list[str], data_dir: Path = DATA) -> Atlas:
+    """Load and fully check only the sources `ids` (used by `atlas verify --source` while other
+    files are being edited). Cross-references may point to any file present in data/sources/."""
+    forms = load_forms(data_dir / "forms.yaml")
+    names = load_names(data_dir / "names.yaml")
+    sources = [load_source(data_dir / "sources" / f"{i}.yaml") for i in ids]
+    present = {p.stem for p in (data_dir / "sources").glob("*.yaml")}
+    placeholders = [s for s in present if s not in ids]
+    errors = [e for e in cross_errors(sources, forms) if not any(f"'{p}'" in e for p in placeholders)]
+    for src in sources:
+        errors += quote_errors(src) + prose_errors(src, names)
+    if errors:
+        raise ValueError("Validation of selected sources failed:\n  " + "\n  ".join(errors))
+    return Atlas(sources=sources, forms=forms)
+
+
 def load_all(data_dir: Path = DATA) -> Atlas:
     """Load, validate and policy-check all sources; raise ValueError listing every problem."""
     forms = load_forms(data_dir / "forms.yaml")

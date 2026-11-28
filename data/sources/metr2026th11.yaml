@@ -1,0 +1,80 @@
+# METR blog post releasing Time Horizon 1.1 (larger task suite, new eval infrastructure).
+# Numbers from the appendix table "Comparison of Old and New Estimates" on the page.
+id: metr2026th11
+title: Time Horizon 1.1
+authors: [METR]
+org: METR
+date: 2026-01-29
+type: blog
+url: https://metr.org/blog/2026-01-29-time-horizon-1-1/
+accessed: 2026-11-28
+license: all-rights-reserved
+tier: featured
+categories: [macro, agents]
+claim_strength: trend
+quotes:
+  - text: "The post-2023 doubling-time is 131 days under TH1.1, compared to 165 days under TH1"
+    locator: {kind: text}
+laws:
+  - id: doubling-th11
+    name: Doubling time of the 50% time horizon under Time Horizon 1.1
+    summary: Doubling times of the 50% time horizon of frontier models re-estimated on the larger Time Horizon 1.1 task suite, over three fit windows.
+    stats:
+      doubling_days_stitched:
+        value: 196.5
+        locator: {kind: appendix, ref: "Comparison of Old and New Estimates"}
+        note: Stitched trend that uses original-suite estimates for the pre-2023 models missing from TH1.1; no interval reported.
+      doubling_days_from_2023:
+        value: 130.8
+        ci: [107, 161]
+        locator: {kind: appendix, ref: "Comparison of Old and New Estimates"}
+        note: Models released in 2023 or later; interval from bootstrapping over task families, tasks and runs.
+      doubling_days_from_2024:
+        value: 88.6
+        locator: {kind: appendix, ref: "Comparison of Old and New Estimates"}
+        note: Models released in 2024 or later; no interval reported.
+      tasks: {value: 228, locator: {kind: appendix, ref: "Comparison of Old and New Estimates"}}
+      tasks_8h_plus: {value: 31, locator: {kind: appendix, ref: "Comparison of Old and New Estimates"}}
+      models: {value: 14, locator: {kind: appendix, ref: "Comparison of Old and New Estimates"}}
+    x: {label: Model release date, unit: year, scale: linear}
+    y: {label: 50% time horizon, unit: minutes, scale: log}
+    setup:
+      metric: task duration (human expert time) at which the fitted logistic success curve crosses one half
+      metric_unit: minutes of human expert time
+      eval_set: METR Time Horizon 1.1 task suite
+      notes: Doubling times come from exponential fits to frontier models over the stated release-date windows.
+  - id: doubling-th1-rereported
+    name: The same doubling times on the original suite, as re-reported in the post
+    summary: METR's comparison column for the original task suite, over the same three windows.
+    stats:
+      doubling_days_all:
+        value: 195.8
+        ci: [162, 223]
+        locator: {kind: appendix, ref: "Comparison of Old and New Estimates"}
+      doubling_days_from_2023:
+        value: 165.3
+        ci: [129, 211]
+        locator: {kind: appendix, ref: "Comparison of Old and New Estimates"}
+      doubling_days_from_2024:
+        value: 108.9
+        locator: {kind: appendix, ref: "Comparison of Old and New Estimates"}
+      tasks: {value: 170, locator: {kind: appendix, ref: "Comparison of Old and New Estimates"}}
+      tasks_8h_plus: {value: 14, locator: {kind: appendix, ref: "Comparison of Old and New Estimates"}}
+      models: {value: 33, locator: {kind: appendix, ref: "Comparison of Old and New Estimates"}}
+    x: {label: Model release date, unit: year, scale: linear}
+    y: {label: 50% time horizon, unit: minutes, scale: log}
+    setup:
+      metric: task duration (human expert time) at which the fitted logistic success curve crosses one half
+      metric_unit: minutes of human expert time
+      eval_set: METR original time-horizon task suite (HCAST, RE-Bench, SWAA)
+      notes: Doubling times come from exponential fits to frontier models over the stated release-date windows.
+caveats:
+  - text: METR notes the trend is somewhat sensitive to task composition, and the new suite still has few tasks that the latest models fail, so the newest horizons remain poorly constrained.
+    cites: [self]
+  - text: The post's original-suite estimate over the full period is shorter than the headline of the original paper and rests on a larger model set, so the two are not independent confirmations.
+    cites: [self, kwa2025metr]
+  - text: Doubling times shrink as the fit window moves later, so a single rate summarises the record poorly; later updates report still shorter doubling times on harder tasks.
+    cites: [self, metr2026q4]
+explain:
+  layman: METR re-ran its measurement of how long a task AI agents can finish with more and longer tasks. On the new suite the full-record trend is unchanged, but progress among models released since 2023 looks faster than the original suite suggested.
+  expert: On TH1.1 the doubling time of the 50% time horizon is {{doubling-th11.doubling_days_from_2023}} days for models since 2023 (original suite {{doubling-th1-rereported.doubling_days_from_2023}} days) and {{doubling-th11.doubling_days_from_2024}} days for models since 2024, while the stitched full-period trend ({{doubling-th11.doubling_days_stitched}} days) is essentially unchanged. The suite grew from {{doubling-th1-rereported.tasks}} to {{doubling-th11.tasks}} tasks.
