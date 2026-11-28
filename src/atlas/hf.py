@@ -76,7 +76,7 @@ configs:
 
 # Atlas of Scaling Laws in AI (dataset)
 
-A curated, machine-verified database of scaling laws reported across AI: pretraining, architecture and efficiency, test-time compute, RL compute, agents and swarms, other modalities, macro trends, and critiques. It is the data behind the interactive atlas at https://burnycoder.github.io/atlas-of-scaling-laws-in-ai/ (code: https://github.com/{REPO}).
+A curated database of scaling laws reported across AI, checked by machine against the source texts: pretraining, architecture and efficiency, test-time compute, RL compute, agents and swarms, other modalities, macro trends, and critiques. It is the data behind the interactive atlas at https://burnycoder.github.io/atlas-of-scaling-laws-in-ai/ (code: https://github.com/{REPO}).
 
 Version {m.atlas_version}, built {m.build_date} from commit `{m.git_sha}`: {m.n_sources} sources, {m.n_laws} laws and measurements, {len(constants)} constants and statistics, {m.n_points} points, {m.n_quotes} quotes.
 
@@ -89,7 +89,7 @@ Version {m.atlas_version}, built {m.build_date} from commit `{m.git_sha}`: {m.n_
 - `atlas.json`: the complete export, including functional forms (as LaTeX) and explanations.
 
 ## How it was made
-Each source was curated into a YAML file following a pre-registered protocol. A script fetches every source and checks each quote (verbatim after typographic normalization), each constant and each tabulated value against the source text, and arXiv metadata against arXiv. Digitized points come from reproducible calibration files. See the repository's `reports/preregistration.md` and `docs/adding-a-source.md`.
+Each source was curated into a YAML file following a pre-registered protocol. A script fetches every source and checks each quote (verbatim after typographic normalization), each constant and each tabulated value against the source text, and arXiv metadata against arXiv. A passing verdict means the value is written in the source; it does not establish its meaning (symbol, unit, axis, sign). An adversarial review read a random sample of sources for meaning, its errors were fixed and every batch was re-checked (`reports/reviews/`). Digitized points come from reproducible calibration files. See the repository's `reports/preregistration.md` and `docs/adding-a-source.md`.
 
 ## Licensing and attribution
 The curation (structure, metadata, extracted values, explanations) is CC BY 4.0, by Libor "Burny" Burian. Verbatim quotes remain the copyright of their authors and are included as short, attributed scholarly quotations. Trend data derived from Epoch AI (epoch.ai) and METR (metr.org) is used under CC BY 4.0. Always cite the original source of any law you use; each source row has its URL.

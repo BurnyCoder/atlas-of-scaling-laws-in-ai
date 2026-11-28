@@ -17,21 +17,17 @@
 |---|---|
 | Sources | 135 |
 | Featured sources (full explorers) | 59 |
-| Laws and measurements | 297 |
-| Fitted constants and reported statistics | 1160 |
-| Verbatim quotes | 225 |
+| Laws and measurements | 299 |
+| Fitted constants and reported statistics | 1177 |
+| Verbatim quotes | 226 |
 | Functional forms (sympy) | 32 |
-| Checked items passing verification | 1587 / 1587 |
+| Checked items passing verification | 1630 / 1630 |
 <!-- END atlas:atlas-counts -->
 
 - **Analyses:**
-  - A1 reproduces METR's doubling time from its data.
-  - A2 reproduces Epoch's compute growth within the published interval.
-  - A3 found inconsistencies inside published sources:
-    - Chinchilla's printed Approach 3 interval
-    - the Table 3 row against 6ND
-    - rounding-sensitive tokens per parameter
-    - four of Aghajanyan et al.'s implausible absolute fits
+  - A1 is a computational reproduction of METR's doubling time. Window dependence is not established: the paired-bootstrap interval for the difference includes zero.
+  - A2 reproduces Epoch's compute growth within the published interval, and (post hoc) its frontier estimate with Epoch's running-top-ten definition.
+  - A3 reproduces Besiroglu et al.'s Chinchilla points and passes the pre-registered DeepSeek and Jones checks. It reports a Table 3 row outside the paper's C/6ND range (a FLOP-counting convention), Llama 3's constants vs its own extrapolation, and that Aghajanyan et al.'s constants describe perplexity rather than loss (their Eq. 3).
   - See [experiments/](experiments/).
 - **Website:**
   - atlas map

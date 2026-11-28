@@ -19,17 +19,19 @@ Flow from candidates to included sources:
 | Included (candidate ids) | 135 |
 | Included sources added during curation (not in the candidate list) | 0 |
 | Candidates not included | 0 |
+| Items left out within included sources (curation; see data/screening.yaml) | 8 |
+| Items left out within included sources (recheck; see data/screening.yaml) | 4 |
 <!-- END atlas:candidate-flow -->
 
 <!-- BEGIN atlas:chapter-counts -->
 | Chapter | Sources | Featured | Laws |
 |---|---|---|---|
-| Pretraining | 19 | 10 | 60 |
+| Pretraining | 19 | 10 | 61 |
 | Architecture & efficiency | 10 | 8 | 29 |
 | Test-time compute | 23 | 9 | 44 |
 | RL compute | 15 | 5 | 44 |
 | Agents & swarms | 20 | 8 | 38 |
-| Other modalities & domains | 14 | 8 | 48 |
+| Other modalities & domains | 14 | 8 | 49 |
 | Macro trends | 18 | 9 | 19 |
 | Limits, critiques & safety | 16 | 2 | 15 |
 <!-- END atlas:chapter-counts -->
@@ -93,7 +95,7 @@ Flow from candidates to included sources:
 - **Industry systems** report large gains from parallel sub-agents and that token usage explains most of the variance in performance ([Anthropic](https://www.anthropic.com/engineering/multi-agent-research-system); Moonshot's Kimi swarms; both vendor-reported). Failure taxonomies show where multi-agent systems break ([Cemri et al.](https://arxiv.org/abs/2503.13657)).
 
 ## 6. Other modalities and domains
-- **Same form, many modalities.** Generative models of images, video and math follow power laws with irreducible floors, with modality-specific exponents ([Henighan et al.](https://arxiv.org/abs/2010.14701)). Mixed-modal models add interaction terms between modalities ([Aghajanyan et al.](https://arxiv.org/abs/2301.03728)); the atlas flags implausible absolute losses for four of their printed fits.
+- **Same form, many modalities.** Generative models of images, video and math follow power laws with irreducible floors, with modality-specific exponents ([Henighan et al.](https://arxiv.org/abs/2010.14701)). Mixed-modal models add interaction terms between modalities ([Aghajanyan et al.](https://arxiv.org/abs/2301.03728)); their printed constants describe perplexity rather than loss (their Eq. 3 fits the log-sum-exp to the loss itself), which the atlas draws accordingly.
 - **Domain-specific laws** cover:
   - contrastive image-text models, where the exponents depend on the training data ([Cherti et al.](https://arxiv.org/abs/2212.07143))
   - speech language models ([Cuervo & Marxer](https://arxiv.org/abs/2404.00685))
@@ -120,11 +122,27 @@ Flow from candidates to included sources:
 - **Interpretability tools** scale too: sparse autoencoders follow a joint law in latents and sparsity ([Gao et al. 2024](https://arxiv.org/abs/2406.04093)).
 
 ## Cross-cutting themes
-1. **Functional forms.** Pure power laws are the exception. Most fitted laws have:
+1. **Functional forms.** Pure power laws are common, especially for allocation rules and macro trends, but most fitted loss laws add structure:
    - an irreducible floor (pretraining, modalities);
    - saturation (RL sigmoids, coverage);
    - or several regimes (broken power laws, the eras of compute).
-2. **Fit ranges matter.** Many headline prescriptions are extrapolations far beyond the fitted range. The atlas draws this explicitly.
+
+   The counts per chapter are in the table below.
+2. **Fit ranges matter.** Many headline prescriptions are extrapolations far beyond the fitted range. The atlas draws a curve solid only where the source states the range it was fitted on, dashed beyond it, and dotted where no range is stated.
 3. **Reproducibility is uneven.** Releasing raw data (Epoch AI, METR, Porian, Farseer) makes reproduction possible. Figure-only reporting (launch posts) does not, and unlabelled axes prevent quantitative use.
-4. **Vendor-reported results** dominate test-time and agent scaling evidence, so independent replication is thin.
+4. **Vendor-reported results** are a substantial minority of the test-time and agent scaling evidence (counts below), and much of it is published only as figures, so independent replication is thin.
+
+<!-- BEGIN atlas:evidence-mix -->
+| Chapter (primary) | Sources | Vendor-reported | Laws drawn from a form | of which a pure power law |
+|---|---|---|---|---|
+| Pretraining | 19 | 4 | 45 | 35 |
+| Architecture & efficiency | 10 | 2 | 16 | 7 |
+| Test-time compute | 23 | 8 | 18 | 3 |
+| RL compute | 15 | 5 | 25 | 2 |
+| Agents & swarms | 20 | 6 | 7 | 0 |
+| Other modalities & domains | 14 | 4 | 35 | 21 |
+| Macro trends | 18 | 0 | 0 | 0 |
+| Limits, critiques & safety | 16 | 0 | 1 | 0 |
+| All chapters | 135 | 29 | 147 | 68 |
+<!-- END atlas:evidence-mix -->
 5. **Disagreements are informative.** Kaplan vs Chinchilla, the Chinchilla replication, RL vs base models at large k, debate vs voting, and the time-horizon doubling estimates over time all show how sensitive scaling conclusions are to setup and fitting choices.
