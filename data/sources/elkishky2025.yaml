@@ -1,0 +1,50 @@
+# OpenAI: competitive programming with o1, o1-ioi and o3 (general RL vs hand-engineered inference).
+# Verified against arXiv HTML v2 (https://arxiv.org/html/2502.06807v2).
+id: elkishky2025
+title: Competitive Programming with Large Reasoning Models
+authors: [OpenAI, Ahmed El-Kishky, Alexander Wei, Andre Saraiva, Borys Minaiev, Daniel Selsam, David Dohan, Francis Song, Hunter Lightman, Ignasi Clavera, Jakub Pachocki, Jerry Tworek, Lorenz Kuhn, Lukasz Kaiser, Mark Chen, Max Schwarzer, Mostafa Rohaninejad, Nat McAleese, o3 contributors, Oleg Mürk, Rhythm Garg, Rui Shu, Szymon Sidor, Vineet Kosaraju, Wenda Zhou]
+org: OpenAI
+date: 2025-02-03
+type: paper
+url: https://arxiv.org/abs/2502.06807
+arxiv_id: "2502.06807"
+arxiv_version: 2
+accessed: 2026-11-28
+license: arXiv-nonexclusive
+tier: catalog
+categories: [rl, test-time]
+claim_strength: observation
+vendor_reported: true
+quotes:
+  - text: "scaling general-purpose reinforcement learning, rather than relying on domain-specific techniques"
+    locator: {kind: abstract}
+laws:
+  - id: codeforces-ratings
+    name: CodeForces ratings of successive OpenAI reasoning models
+    summary: Estimated CodeForces rating rises from a non-reasoning model through o1 and a coding-specialised o1 variant to o3, which needs no hand-crafted test-time strategy.
+    stats:
+      gpt4o_rating: {value: 808, locator: {kind: section, ref: "Sec. 2.1"}}
+      o1_preview_rating: {value: 1258, locator: {kind: section, ref: "Sec. 2.1"}}
+      o1_rating: {value: 1673, locator: {kind: section, ref: "Sec. 2.1"}}
+      o1_ioi_rating: {value: 1807, locator: {kind: section, ref: "Sec. 3.3"}}
+      o1_ioi_public_test_filter_rating: {value: 2092, locator: {kind: section, ref: "Sec. 3.3"}}
+      o1_ioi_full_strategy_rating: {value: 2214, locator: {kind: section, ref: "Sec. 3.3"}}
+      o3_rating: {value: 2724, locator: {kind: section, ref: "Sec. 4.1"}}
+      o3_percentile: {value: 99.8, locator: {kind: section, ref: "Sec. 4.1"}}
+    x: {label: Model, unit: "", scale: linear}
+    y: {label: Estimated CodeForces rating, unit: Elo-like rating, scale: linear}
+    setup:
+      metric: estimated CodeForces rating from simulated contest participation (App. B.4)
+      metric_unit: CodeForces rating
+      eval_set: CodeForces contests (App. B)
+      param_def: unknown
+      compute_unit: unknown
+      notes: Training compute of the models is not disclosed; the comparison is by model generation, not by compute.
+caveats:
+  - text: The paper attributes the gains to further RL training but reports no training compute, so the ratings cannot be placed on a compute axis.
+    cites: [self]
+  - text: The results are reported by the developer about its own models, with ratings estimated from simulated contests rather than live participation (except at the olympiad).
+    cites: [self]
+explain:
+  layman: OpenAI compared a coding model with hand-designed contest tricks against simply training a general reasoning model with more reinforcement learning. The general model, o3, ended up stronger than the specialised system without any of the tricks.
+  expert: Estimated CodeForces ratings go from {{codeforces-ratings.o1_rating}} for o1 to {{codeforces-ratings.o1_ioi_full_strategy_rating}} for o1-ioi with its full hand-engineered test-time strategy, and to {{codeforces-ratings.o3_rating}} ({{codeforces-ratings.o3_percentile}}th percentile) for o3 without such heuristics, which the authors read as evidence for scaling general-purpose RL over domain-specific pipelines.

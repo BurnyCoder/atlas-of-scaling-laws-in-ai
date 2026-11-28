@@ -1,0 +1,39 @@
+# Toby Ord (Oxford Martin AIGI): information efficiency of RL versus pretraining.
+# Verified against the page the short link https://aigi.ox.ac.uk/?p=609 redirects to
+# (dated October 9, 2025 on the page).
+id: ord2025rlineff
+title: The Extreme Inefficiency of RL for Frontier Models
+authors: [Toby Ord]
+org: Oxford Martin AI Governance Initiative
+date: 2025-10-09
+type: blog
+url: https://aigi.ox.ac.uk/blog-post/the-extreme-inefficiency-of-rl-for-frontier-models/
+accessed: 2026-11-28
+license: all-rights-reserved
+tier: catalog
+categories: [limits, rl]
+claim_strength: observation
+quotes:
+  - text: "reduces the amount of information a model can learn from per hour of training"
+    locator: {kind: text, ref: "Summary"}
+laws:
+  - id: information-per-token
+    name: Information learned per generated token, RL versus pretraining
+    summary: Ord's back-of-envelope estimate of how much less information RL on long reasoning chains gives a model per unit of training than next-token prediction.
+    stats:
+      inefficiency_factor_low: {value: 1000, locator: {kind: text, ref: "Summary"}}
+      inefficiency_factor_high: {value: 1000000, locator: {kind: text, ref: "Summary"}}
+      episode_tokens_min: {value: 10000, locator: {kind: text}, note: "Assumed episode length for o1-era long-reasoning RL."}
+      bits_per_token_rl: {value: 0.0001, locator: {kind: text}, note: "Upper bound at one bit per episode of that length."}
+    x: {label: Tokens per RL episode, unit: tokens, scale: log}
+    y: {label: Information per generated token, unit: bits, scale: log}
+    setup:
+      metric: bits of information revealed to the model per generated token
+      metric_unit: bits per token
+      notes: An argument from information theory with assumed episode lengths, not a measurement; pretraining is credited with roughly one token's worth of information per token.
+caveats:
+  - text: The estimate assumes about one bit of reward per episode at assumed episode lengths, because frontier labs do not publish their RL episode lengths; the essay notes that shorter episodes earlier in training carry more information per token.
+    cites: [self]
+explain:
+  layman: Ord argues that reinforcement learning on long reasoning tasks gives a model very little to learn from, because it only finds out whether its whole long answer was right at the end, whereas ordinary pretraining gives feedback on every word.
+  expert: With episodes of more than {{information-per-token.episode_tokens_min:,.0f}} tokens and at most one bit of reward each, RL yields under {{information-per-token.bits_per_token_rl}} bits per generated token, against about one token of information per token in pretraining, an information-efficiency gap the essay puts between {{information-per-token.inefficiency_factor_low:,.0f}} and {{information-per-token.inefficiency_factor_high:,.0f}} per hour of training.

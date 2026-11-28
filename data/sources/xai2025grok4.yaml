@@ -1,0 +1,41 @@
+# xAI Grok 4 launch post: RL run "at pretraining scale".
+# Verified against https://x.ai/news/grok-4 (dated Jul 9, 2025 on the page).
+id: xai2025grok4
+title: Grok 4
+authors: [xAI]
+org: xAI
+date: 2025-07-09
+type: blog
+url: https://x.ai/news/grok-4
+accessed: 2026-11-28
+license: all-rights-reserved
+tier: catalog
+categories: [rl]
+claim_strength: observation
+vendor_reported: true
+quotes:
+  - text: "run reinforcement learning training that refines Grok's reasoning abilities at pretraining scale"
+    locator: {kind: section, ref: "Scaling Up Reinforcement Learning"}
+laws:
+  - id: grok4-rl-scale
+    name: Scale of the Grok 4 reinforcement-learning run
+    summary: Hardware and efficiency figures the post gives for the RL run behind Grok 4.
+    stats:
+      cluster_gpus: {value: 200000, locator: {kind: section, ref: "Scaling Up Reinforcement Learning"}}
+      training_compute_efficiency_gain_x: {value: 6, locator: {kind: section, ref: "Scaling Up Reinforcement Learning"}, note: "Infrastructure and algorithmic improvements to training compute efficiency."}
+    x: {label: RL training compute, unit: unknown, scale: log}
+    y: {label: Humanity's Last Exam pass@1, unit: "%", scale: linear}
+    setup:
+      metric: pass@1 on Humanity's Last Exam (text-only subset) over training, shown only as a chart
+      metric_unit: percent
+      eval_set: Humanity's Last Exam
+      param_def: unknown
+      compute_unit: unknown (the chart's compute axis carries no numbers in the page text)
+caveats:
+  - text: The post's chart of performance over training labels its horizontal axis only as compute, without numbers in the page text, so the returns to RL compute cannot be quantified from it.
+    cites: [self, ord2025logx]
+  - text: The post states that the run used more than an order of magnitude more compute than before, but gives no absolute compute and no comparison with the pretraining compute it calls comparable.
+    cites: [self]
+explain:
+  layman: xAI says it trained Grok 4 with reinforcement learning on a scale comparable to ordinary pretraining, using a very large GPU cluster, and that performance kept improving smoothly as this training continued.
+  expert: The post reports RL on a cluster of {{grok4-rl-scale.cluster_gpus:,.0f}} GPUs with a {{grok4-rl-scale.training_compute_efficiency_gain_x}}x gain in training compute efficiency and smooth gains over the run, but publishes no compute numbers, so it supports only the qualitative claim that RL compute has approached pretraining scale at one lab.

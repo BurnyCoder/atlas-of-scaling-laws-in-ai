@@ -1,0 +1,160 @@
+# RL post-training scaling on math (Qwen2.5 0.5B-72B, Llama 3): log-linear loss in compute or data
+# with a learning-efficiency slope k(N) that saturates in model size.
+# Verified against arXiv HTML v4 (https://arxiv.org/html/2509.25300v4); constants from Table 6.
+id: tan2025rlpost
+title: "Scaling Behaviors of LLM Reinforcement Learning Post-Training: An Empirical Study in Mathematical Reasoning"
+authors: [Zelin Tan, Hejia Geng, Xiaohang Yu, Mulei Zhang, Guancheng Wan, Yifan Zhou, Qiang He, Xiangyuan Xue, Heng Zhou, Yutao Fan, Zhongzhi Li, Zaibin Zhang, Guibin Zhang, Chen Zhang, Zhenfei Yin, Philip Torr, Lei Bai]
+org: Shanghai AI Laboratory
+date: 2025-09-29
+type: paper
+url: https://arxiv.org/abs/2509.25300
+arxiv_id: "2509.25300"
+arxiv_version: 4
+accessed: 2026-11-28
+license: arXiv-nonexclusive
+tier: featured
+categories: [rl]
+claim_strength: law
+quotes:
+  - text: "RL learning efficiency exhibits a latent saturation trend with increasing model scale."
+    locator: {kind: abstract}
+laws:
+  - id: qwen-base-compute-intra
+    name: "Learning efficiency k_C(N), Qwen2.5 base, compute (intra-model fit)"
+    summary: Slope of log test loss against log training compute as a function of model size, for base models, fitted on every model's early training steps.
+    form: saturating_efficiency
+    params:
+      K_max: {value: 0.135, locator: {kind: table, ref: "Table 6"}}
+      N_0: {value: 13.1, locator: {kind: table, ref: "Table 6"}, note: "In billions of parameters."}
+    stats:
+      r_squared: {value: 0.996, locator: {kind: table, ref: "Table 6"}}
+    x: &n_qwen {label: Model size, symbol: N, unit: billion parameters, scale: log, fit_range: [0.5, 72]}
+    y: &k {label: Learning efficiency k (slope of log loss vs log resource), unit: dimensionless, scale: linear}
+    setup: &setup_c
+      metric: "learning efficiency k(N) in log L = -k(N) log X + E(N) (Eq. 1), with test loss L = 1 - pass rate"
+      metric_unit: dimensionless slope
+      eval_set: held-out mathematics problems (the paper's holdout benchmark)
+      param_def: total
+      compute_unit: cumulative training FLOPs (App. C.1)
+      notes: The intercept E(N) of Eq. 1 has no reported closed form, so only the slope k(N) can be drawn. N is in billions of parameters, as in Table 6.
+    fit_method: &fit_intra "Intra-model protocol: Eq. 1 fitted on each model's early training steps, then k(N) fitted with Eq. 2 across sizes (Sec. 2, App. C.3)"
+  - id: qwen-base-compute-inter
+    name: "Learning efficiency k_C(N), Qwen2.5 base, compute (inter-model fit)"
+    summary: The same quantity fitted only on the smaller models and used to extrapolate to the largest one.
+    form: saturating_efficiency
+    params:
+      K_max: {value: 0.152, locator: {kind: table, ref: "Table 6"}}
+      N_0: {value: 17.4, locator: {kind: table, ref: "Table 6"}, note: "In billions of parameters."}
+    stats:
+      r_squared: {value: 0.994, locator: {kind: table, ref: "Table 6"}}
+    x: {label: Model size, symbol: N, unit: billion parameters, scale: log, fit_range: [0.5, 32]}
+    y: *k
+    setup: *setup_c
+    fit_method: &fit_inter "Inter-model protocol: fitted on the smaller models only and extrapolated to the largest (Sec. 2)"
+  - id: qwen-instruct-compute-intra
+    name: "Learning efficiency k_C(N), Qwen2.5 instruct, compute (intra-model fit)"
+    summary: Compute learning efficiency against model size for instruction-tuned models.
+    form: saturating_efficiency
+    params:
+      K_max: {value: 0.128, locator: {kind: table, ref: "Table 6"}}
+      N_0: {value: 17.3, locator: {kind: table, ref: "Table 6"}, note: "In billions of parameters."}
+    stats:
+      r_squared: {value: 0.997, locator: {kind: table, ref: "Table 6"}}
+    x: *n_qwen
+    y: *k
+    setup: *setup_c
+    fit_method: *fit_intra
+  - id: qwen-instruct-compute-inter
+    name: "Learning efficiency k_C(N), Qwen2.5 instruct, compute (inter-model fit)"
+    summary: Compute learning efficiency for instruction-tuned models, fitted on the smaller models only.
+    form: saturating_efficiency
+    params:
+      K_max: {value: 0.144, locator: {kind: table, ref: "Table 6"}}
+      N_0: {value: 28.3, locator: {kind: table, ref: "Table 6"}, note: "In billions of parameters."}
+    stats:
+      r_squared: {value: 0.995, locator: {kind: table, ref: "Table 6"}}
+    x: {label: Model size, symbol: N, unit: billion parameters, scale: log, fit_range: [0.5, 32]}
+    y: *k
+    setup: *setup_c
+    fit_method: *fit_inter
+  - id: qwen-base-data-intra
+    name: "Learning efficiency k_D(N), Qwen2.5 base, data (intra-model fit)"
+    summary: Slope of log test loss against log number of training samples, for base models.
+    form: saturating_efficiency
+    params:
+      K_max: {value: 0.135, locator: {kind: table, ref: "Table 6"}}
+      N_0: {value: 11.5, locator: {kind: table, ref: "Table 6"}, note: "In billions of parameters."}
+    stats:
+      r_squared: {value: 0.995, locator: {kind: table, ref: "Table 6"}}
+    x: *n_qwen
+    y: *k
+    setup: &setup_d
+      metric: "learning efficiency k_D(N) in log L = -k_D(N) log D + E_D(N) (Eq. 8), with test loss L = 1 - pass rate"
+      metric_unit: dimensionless slope
+      eval_set: held-out mathematics problems (the paper's holdout benchmark)
+      param_def: total
+      compute_unit: training samples
+      notes: N is in billions of parameters, as in Table 6. The paper proves that the data and compute slopes coincide when compute is proportional to N times D (App. C.2).
+    fit_method: *fit_intra
+  - id: qwen-instruct-data-intra
+    name: "Learning efficiency k_D(N), Qwen2.5 instruct, data (intra-model fit)"
+    summary: Data learning efficiency against model size for instruction-tuned models.
+    form: saturating_efficiency
+    params:
+      K_max: {value: 0.133, locator: {kind: table, ref: "Table 6"}}
+      N_0: {value: 17.1, locator: {kind: table, ref: "Table 6"}, note: "In billions of parameters."}
+    stats:
+      r_squared: {value: 0.997, locator: {kind: table, ref: "Table 6"}}
+    x: *n_qwen
+    y: *k
+    setup: *setup_d
+    fit_method: *fit_intra
+  - id: llama-instruct-compute-intra
+    name: "Learning efficiency k_C(N), Llama 3 instruct, compute (intra-model fit)"
+    summary: The same law on a second model family, with a lower efficiency ceiling than Qwen.
+    form: saturating_efficiency
+    params:
+      K_max: {value: 0.089, locator: {kind: table, ref: "Table 6"}}
+      N_0: {value: 11.3, locator: {kind: table, ref: "Table 6"}, note: "In billions of parameters."}
+    stats:
+      r_squared: {value: 0.998, locator: {kind: table, ref: "Table 6"}}
+    x: {label: Model size, symbol: N, unit: billion parameters, scale: log, fit_range: [1, 70]}
+    y: *k
+    setup: *setup_c
+    fit_method: *fit_intra
+  - id: holdout-test-loss
+    name: Holdout test loss by model size (Table 5)
+    summary: Holdout test loss for each model size as reported in the paper's uncertainty analysis, for base and instruction-tuned starting points; larger models have lower loss.
+    x: {label: Model size, unit: billion parameters, scale: log}
+    y: {label: Holdout test loss (one minus pass rate), unit: fraction, scale: linear}
+    setup:
+      metric: holdout test loss L = 1 - pass rate (Table 5, 'Avg' column)
+      metric_unit: fraction
+      eval_set: held-out mathematics problems (the paper's holdout benchmark)
+      param_def: total
+      notes: Table 5 reports an average with its standard deviation and standard error but does not say what is averaged over.
+    points:
+      - {x: 0.5, y: 0.9419, series: Qwen2.5 base, label: 0.5B, provenance: table, locator: {kind: table, ref: "Table 5"}}
+      - {x: 1.5, y: 0.9129, series: Qwen2.5 base, label: 1.5B, provenance: table, locator: {kind: table, ref: "Table 5"}}
+      - {x: 3, y: 0.8582, series: Qwen2.5 base, label: 3B, provenance: table, locator: {kind: table, ref: "Table 5"}}
+      - {x: 7, y: 0.7148, series: Qwen2.5 base, label: 7B, provenance: table, locator: {kind: table, ref: "Table 5"}}
+      - {x: 14, y: 0.6051, series: Qwen2.5 base, label: 14B, provenance: table, locator: {kind: table, ref: "Table 5"}}
+      - {x: 32, y: 0.4937, series: Qwen2.5 base, label: 32B, provenance: table, locator: {kind: table, ref: "Table 5"}}
+      - {x: 72, y: 0.4359, series: Qwen2.5 base, label: 72B, provenance: table, locator: {kind: table, ref: "Table 5"}}
+      - {x: 0.5, y: 0.9458, series: Qwen2.5 instruct, label: 0.5B, provenance: table, locator: {kind: table, ref: "Table 5"}}
+      - {x: 1.5, y: 0.8988, series: Qwen2.5 instruct, label: 1.5B, provenance: table, locator: {kind: table, ref: "Table 5"}}
+      - {x: 3, y: 0.8281, series: Qwen2.5 instruct, label: 3B, provenance: table, locator: {kind: table, ref: "Table 5"}}
+      - {x: 7, y: 0.6777, series: Qwen2.5 instruct, label: 7B, provenance: table, locator: {kind: table, ref: "Table 5"}}
+      - {x: 14, y: 0.5588, series: Qwen2.5 instruct, label: 14B, provenance: table, locator: {kind: table, ref: "Table 5"}}
+      - {x: 32, y: 0.4579, series: Qwen2.5 instruct, label: 32B, provenance: table, locator: {kind: table, ref: "Table 5"}}
+      - {x: 72, y: 0.4320, series: Qwen2.5 instruct, label: 72B, provenance: table, locator: {kind: table, ref: "Table 5"}}
+caveats:
+  - text: Only the slope k(N) has published constants; without the intercept E(N) the law cannot predict absolute test loss for a new model size from this page alone.
+    cites: [self]
+  - text: All results are on mathematical reasoning with one RL algorithm (GRPO) and binary correctness rewards, and the test loss is one minus the pass rate on a single holdout set.
+    cites: [self]
+  - text: The saturation scale differs between fitting protocols and model families, so the location of the plateau is uncertain even though every fit reports a high R squared.
+    cites: [self]
+explain:
+  layman: When language models are trained with reinforcement learning on math problems, their error falls steadily as more compute or more training problems are used, and bigger models improve faster. But the advantage of size levels off, so beyond a certain size each extra parameter buys less extra learning speed.
+  expert: Test loss follows log L = -k(N) log X + E(N) in compute or data, where the slope k(N) rises with model size towards a ceiling K_max and reaches half of it at a saturation scale (Eq. 2). For Qwen2.5 base models (compute, intra-model fit) K_max = {{qwen-base-compute-intra.K_max}} with a saturation scale of {{qwen-base-compute-intra.N_0}}B parameters; fitting only the smaller models gives K_max = {{qwen-base-compute-inter.K_max}} and {{qwen-base-compute-inter.N_0}}B. Llama 3 instruct models saturate at a lower K_max = {{llama-instruct-compute-intra.K_max}}.

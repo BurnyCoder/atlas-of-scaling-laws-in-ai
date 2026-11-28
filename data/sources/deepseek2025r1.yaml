@@ -1,0 +1,64 @@
+# DeepSeek-R1: pure-RL "R1-Zero" run and the multi-stage R1 pipeline.
+# Verified against arXiv HTML v2 (https://arxiv.org/html/2501.12948v2). The arXiv author list is the
+# collective "DeepSeek-AI" followed by about two hundred named contributors; only the collective
+# author is listed here.
+id: deepseek2025r1
+title: "DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via Reinforcement Learning"
+authors: [DeepSeek-AI]
+org: DeepSeek-AI
+date: 2025-01-22
+type: paper
+url: https://arxiv.org/abs/2501.12948
+arxiv_id: "2501.12948"
+arxiv_version: 2
+accessed: 2026-11-28
+license: arXiv-nonexclusive
+tier: catalog
+categories: [rl, test-time]
+claim_strength: trend
+vendor_reported: true
+quotes:
+  - text: "the average pass@1 score on AIME 2024 shows a significant increase"
+    locator: {kind: section, ref: "Sec. 2 (Figure 1a discussion)"}
+laws:
+  - id: r1-zero-aime
+    name: DeepSeek-R1-Zero AIME 2024 accuracy during pure RL
+    summary: Single-sample AIME accuracy of the base model trained with RL alone (no supervised warm-up) rises steeply over the run; self-consistency voting raises it further.
+    stats:
+      aime_pass1_initial_percent: {value: 15.6, locator: {kind: section, ref: "Sec. 2"}}
+      aime_pass1_final_percent: {value: 77.9, locator: {kind: section, ref: "Sec. 2"}}
+      aime_self_consistency_percent: {value: 86.7, locator: {kind: section, ref: "Sec. 2"}}
+      rl_steps_total: {value: 10400, locator: {kind: text, ref: "R1-Zero training details"}, note: "Written as '10,400 steps'."}
+      length_limit_switch_step: {value: 8200, locator: {kind: text, ref: "R1-Zero training details"}, note: "Maximum length raised at the '8.2k step', where performance and response length jump."}
+      questions_per_step: {value: 32, locator: {kind: text, ref: "R1-Zero training details"}}
+    x: {label: RL training steps, unit: steps, scale: linear}
+    y: {label: AIME 2024 pass@1, unit: "%", scale: linear}
+    setup:
+      metric: average pass@1 on AIME 2024 (estimator described in Supplementary D.1)
+      metric_unit: percent
+      eval_set: AIME 2024
+      param_def: active
+      compute_unit: RL training steps (one policy update each)
+      notes: The model is a mixture of experts; the initial value is the base model before RL. The curve itself is only shown in Figure 1(a).
+  - id: r1-test-time
+    name: DeepSeek-R1 AIME 2024 accuracy with more samples
+    summary: The final DeepSeek-R1 model solves more AIME problems when several independent reasoning chains are sampled.
+    stats:
+      r1_pass1_percent: {value: 79.8, locator: {kind: appendix, ref: "Supplementary (limitations of long reasoning)"}}
+      r1_pass64_percent: {value: 90.0, locator: {kind: appendix, ref: "Supplementary (limitations of long reasoning)"}}
+      r1_majority_vote_percent: {value: 86.7, locator: {kind: appendix, ref: "Supplementary (limitations of long reasoning)"}}
+    x: {label: Samples per problem, unit: samples, scale: log}
+    y: {label: AIME 2024 accuracy, unit: "%", scale: linear}
+    setup:
+      metric: pass@1, pass@64 and majority-vote accuracy on AIME 2024
+      metric_unit: percent
+      eval_set: AIME 2024
+      param_def: active
+caveats:
+  - text: An earlier version of the paper reported a lower final pass@1 for R1-Zero from a shorter run; the values here are from the latest version, whose run raised the maximum response length partway through training.
+    cites: [self]
+  - text: The results are reported by the developer about its own model; the training curve is only published as a figure, and compute per step is not stated in FLOPs.
+    cites: [self]
+explain:
+  layman: DeepSeek showed that a large language model can learn to reason through long chains of thought using reinforcement learning alone, with only a reward for correct answers. Over a long run of training updates its score on a hard math competition rose from poor to roughly the level of the best reasoning models of the time.
+  expert: R1-Zero applies GRPO with rule-based rewards directly to the base model. AIME 2024 pass@1 rises from {{r1-zero-aime.aime_pass1_initial_percent}}% to {{r1-zero-aime.aime_pass1_final_percent}}% over {{r1-zero-aime.rl_steps_total:,.0f}} steps (self-consistency {{r1-zero-aime.aime_self_consistency_percent}}%), with a jump when the response-length cap is raised at step {{r1-zero-aime.length_limit_switch_step:,.0f}}. The full DeepSeek-R1 model reaches {{r1-test-time.r1_pass1_percent}}% pass@1, and {{r1-test-time.r1_pass64_percent}}% when any of many sampled chains may be correct (pass@k).

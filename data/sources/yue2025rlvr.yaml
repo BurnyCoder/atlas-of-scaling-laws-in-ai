@@ -1,0 +1,125 @@
+# Does RLVR expand reasoning beyond the base model? pass@k of base vs RL-trained models.
+# Verified against arXiv HTML v5 (https://arxiv.org/html/2504.13837v5); license CC BY 4.0.
+# The step numbers of Table 4 are printed inside row labels ("GRPO-step150"), which the number
+# matcher does not split from the word, so the step-150 and step-300 points carry manual notes.
+id: yue2025rlvr
+title: Does Reinforcement Learning Really Incentivize Reasoning Capacity in LLMs Beyond the Base Model?
+authors: [Yang Yue, Zhiqi Chen, Rui Lu, Andrew Zhao, Zhaokai Wang, Yang Yue, Shiji Song, Gao Huang]
+org: Tsinghua University
+date: 2025-04-18
+type: paper
+url: https://arxiv.org/abs/2504.13837
+arxiv_id: "2504.13837"
+arxiv_version: 5
+accessed: 2026-11-28
+license: CC-BY-4.0
+tier: featured
+categories: [rl, limits]
+claim_strength: observation
+quotes:
+  - text: "As RLVR training progresses, the average performance (i.e., pass@1) improves, but the coverage of solvable problems (i.e., pass@256) decreases"
+    locator: {kind: caption, ref: "Figure 1"}
+  - text: "base models consistently catch up to and eventually surpass RL-trained models across all benchmarks"
+    locator: {kind: section, ref: "Sec. 3.1"}
+  - text: "Even in the rare type 3 cases (e.g., 1% or about 5 problems in MATH500), the base model is able to solve all of them when sampling 1024 times."
+    locator: {kind: appendix, ref: "App. C.7"}
+laws:
+  - id: passk-vs-rl-steps
+    name: pass@1 and pass@256 on Omni-MATH-Test across GRPO training steps (Table 4)
+    summary: Along one GRPO run from a Qwen2.5 base model, single-sample accuracy on held-out problems rises while the share of problems solved within many samples falls.
+    x: {label: GRPO training steps, unit: steps, scale: linear}
+    y: {label: Accuracy on Omni-MATH-Test, unit: "%", scale: linear}
+    setup:
+      metric: pass@1 and pass@256 (unbiased estimator of Chen et al.) on Omni-MATH-Test
+      metric_unit: percent of problems
+      eval_set: Omni-MATH-Test (held out from the Omni-MATH-Train problems used for RL)
+      param_def: total
+      notes: The base model before RL scores the values in the base-model statistics below; Table 4 also reports Omni-MATH-Train and MATH500.
+    points:
+      - x: 150
+        y: 25.1
+        series: pass@1
+        label: GRPO step 150
+        provenance: table
+        locator: {kind: table, ref: "Table 4"}
+        manual: {date: 2026-11-28, evidence_url: "https://arxiv.org/html/2504.13837v5", note: "Table 4, row 'GRPO-step150', Omni-MATH-Test pass@1; the step number is fused with the row label."}
+      - x: 300
+        y: 27.1
+        series: pass@1
+        label: GRPO step 300
+        provenance: table
+        locator: {kind: table, ref: "Table 4"}
+        manual: {date: 2026-11-28, evidence_url: "https://arxiv.org/html/2504.13837v5", note: "Table 4, row 'GRPO-step300', Omni-MATH-Test pass@1; the step number is fused with the row label."}
+      - {x: 450, y: 28.3, series: pass@1, label: GRPO step 450, provenance: table, locator: {kind: table, ref: "Table 4"}}
+      - x: 150
+        y: 68.3
+        series: pass@256
+        label: GRPO step 150
+        provenance: table
+        locator: {kind: table, ref: "Table 4"}
+        manual: {date: 2026-11-28, evidence_url: "https://arxiv.org/html/2504.13837v5", note: "Table 4, row 'GRPO-step150', Omni-MATH-Test pass@256; the step number is fused with the row label."}
+      - x: 300
+        y: 66.6
+        series: pass@256
+        label: GRPO step 300
+        provenance: table
+        locator: {kind: table, ref: "Table 4"}
+        manual: {date: 2026-11-28, evidence_url: "https://arxiv.org/html/2504.13837v5", note: "Table 4, row 'GRPO-step300', Omni-MATH-Test pass@256; the step number is fused with the row label."}
+      - {x: 450, y: 63.9, series: pass@256, label: GRPO step 450, provenance: table, locator: {kind: table, ref: "Table 4"}}
+    stats:
+      base_pass1_test: {value: 10.2, locator: {kind: table, ref: "Table 4"}, note: "Qwen2.5-7B base, Omni-MATH-Test pass@1."}
+      base_pass256_test: {value: 69.1, locator: {kind: table, ref: "Table 4"}, note: "Qwen2.5-7B base, Omni-MATH-Test pass@256."}
+      base_pass1_math500: {value: 34.5, locator: {kind: table, ref: "Table 4"}}
+      base_pass256_math500: {value: 96.2, locator: {kind: table, ref: "Table 4"}}
+      step450_pass1_math500: {value: 76.3, locator: {kind: table, ref: "Table 4"}}
+      step450_pass256_math500: {value: 95.4, locator: {kind: table, ref: "Table 4"}}
+  - id: rl-algorithms
+    name: pass@1 and pass@256 on Omni-MATH-Test by RL algorithm (Table 3)
+    summary: Every RL algorithm tested raises pass@1 well above the base model, while pass@256 stays close to, or below, the base model.
+    stats:
+      base_pass1: {value: 10.2, locator: {kind: table, ref: "Table 3"}}
+      base_pass256: {value: 69.1, locator: {kind: table, ref: "Table 3"}}
+      grpo_pass1: {value: 25.1, locator: {kind: table, ref: "Table 3"}}
+      grpo_pass256: {value: 68.3, locator: {kind: table, ref: "Table 3"}}
+      ppo_pass1: {value: 26.8, locator: {kind: table, ref: "Table 3"}}
+      ppo_pass256: {value: 69.2, locator: {kind: table, ref: "Table 3"}}
+      reinforcepp_pass1: {value: 28.0, locator: {kind: table, ref: "Table 3"}, note: "Reinforce++."}
+      reinforcepp_pass256: {value: 69.7, locator: {kind: table, ref: "Table 3"}}
+      dapo_pass1: {value: 26.5, locator: {kind: table, ref: "Table 3"}}
+      dapo_pass256: {value: 67.0, locator: {kind: table, ref: "Table 3"}}
+    x: {label: Samples per problem k, unit: samples, scale: log}
+    y: {label: pass@k on Omni-MATH-Test, unit: "%", scale: linear}
+    setup:
+      metric: pass@1 and pass@256 on Omni-MATH-Test
+      metric_unit: percent of problems
+      eval_set: Omni-MATH-Test
+      param_def: total
+      notes: All algorithms start from Qwen2.5-7B and train on Omni-MATH-Train (Sec. 4.3).
+  - id: solvable-coverage
+    name: Which problems are solvable by the base and the RL model (Table 2)
+    summary: Problems solved by the RL-trained model are almost all already solvable by the base model, while the reverse does not hold.
+    stats:
+      aime24_both_percent: {value: 63.3, locator: {kind: table, ref: "Table 2"}}
+      aime24_base_only_percent: {value: 13.3, locator: {kind: table, ref: "Table 2"}}
+      aime24_rl_only_percent: {value: 0.0, locator: {kind: table, ref: "Table 2"}}
+      aime24_neither_percent: {value: 23.3, locator: {kind: table, ref: "Table 2"}}
+      math500_both_percent: {value: 92.4, locator: {kind: table, ref: "Table 2"}}
+      math500_base_only_percent: {value: 3.6, locator: {kind: table, ref: "Table 2"}}
+      math500_rl_only_percent: {value: 1.0, locator: {kind: table, ref: "Table 2"}}
+      math500_neither_percent: {value: 3.0, locator: {kind: table, ref: "Table 2"}}
+    x: {label: Problem category, unit: "", scale: linear}
+    y: {label: Share of problems, unit: "%", scale: linear}
+    setup:
+      metric: share of problems solved at least once within k samples, by the base model, the RL model, both or neither
+      metric_unit: percent of problems
+      eval_set: AIME24 (k = 1024) and MATH500 (k = 128)
+      param_def: total
+      notes: Base model Qwen2.5-7B against its SimpleRLZoo RL-trained version.
+caveats:
+  - text: Large-k coverage can in principle be reached by chance with enough samples; the authors address this by checking chains of thought manually on a subset and by using coding tasks, where guessing is implausible.
+    cites: [self]
+  - text: The RL runs studied are comparatively short; a later study with much longer and more diverse RL training reports tasks where the trained model solves problems that the base model fails at any sampling budget.
+    cites: [liu2025prorl]
+explain:
+  layman: Reinforcement learning makes a model more likely to get a math problem right on its first try, but when both models are allowed many attempts, the original model solves at least as many problems. The training mostly teaches the model to pick answers it could already find, rather than new ways to reason.
+  expert: On Omni-MATH-Test, a short GRPO run raises pass@1 from {{passk-vs-rl-steps.base_pass1_test}}% (base) to {{rl-algorithms.grpo_pass1}}%, while pass@256 slips from {{passk-vs-rl-steps.base_pass256_test}}% to {{rl-algorithms.grpo_pass256}}%; longer training continues both trends. On AIME 2024 with many samples per problem, {{solvable-coverage.aime24_base_only_percent}}% of problems are solved only by the base model and {{solvable-coverage.aime24_rl_only_percent}}% only by the RL model.

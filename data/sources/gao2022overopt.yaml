@@ -1,0 +1,49 @@
+# Reward-model overoptimization (OpenAI): gold reward as a function of d = sqrt(KL) for best-of-n and RL.
+# Verified against arXiv HTML v1 (https://arxiv.org/html/2210.10760v1).
+# Catalog: the coefficients alpha and beta of both forms are reported only in figures (Fig. 3), so
+# no constants are given here; digitizing Fig. 3 would allow a featured entry.
+id: gao2022overopt
+title: Scaling Laws for Reward Model Overoptimization
+authors: [Leo Gao, John Schulman, Jacob Hilton]
+org: OpenAI
+date: 2022-10-19
+type: paper
+url: https://arxiv.org/abs/2210.10760
+arxiv_id: "2210.10760"
+arxiv_version: 1
+accessed: 2026-11-28
+license: arXiv-nonexclusive
+tier: catalog
+categories: [limits, rl]
+claim_strength: law
+quotes:
+  - text: "its coefficients scale smoothly with the number of reward model parameters"
+    locator: {kind: abstract}
+laws:
+  - id: validation-and-setup
+    name: Validation of the best-of-n form and the fixed experimental settings
+    summary: The best-of-n form was chosen on data up to a moderate KL and then confirmed by an advance prediction at a much larger number of samples; policy size and reward-model data were held fixed in the reward-model size sweep.
+    stats:
+      bon_n_hypothesis: {value: 1000, locator: {kind: section, ref: "Sec. 3.1"}}
+      bon_kl_hypothesis_nats: {value: 6, locator: {kind: section, ref: "Sec. 3.1"}}
+      bon_n_validation: {value: 60000, locator: {kind: section, ref: "Sec. 3.1"}, note: "Written as 'n=60,000'."}
+      bon_kl_validation_nats: {value: 10, locator: {kind: section, ref: "Sec. 3.1"}}
+      policy_params: {value: 1.2e9, locator: {kind: section, ref: "Sec. 3.2"}, note: "Written as '1.2B'."}
+      rm_data_comparisons: {value: 90000, locator: {kind: section, ref: "Sec. 3.2"}}
+      min_useful_rm_data_comparisons: {value: 2000, locator: {kind: section, ref: "Sec. 3.3"}, note: "Below about this many comparisons there is very little improvement over near-chance loss."}
+    x: {label: Square root of KL from the initial policy, unit: sqrt(nats), scale: linear}
+    y: {label: Gold reward-model score, unit: gold RM units, scale: linear}
+    setup:
+      metric: gold reward-model score of the optimized policy
+      metric_unit: gold RM score (R(0) = 0 by definition)
+      eval_set: synthetic setup in which a fixed gold reward model labels the comparisons used to train proxy reward models
+      param_def: total
+      notes: "Best-of-n: R(d) = d (alpha_bon - beta_bon d); RL: R(d) = d (alpha_RL - beta_RL log d), with d the square root of the KL divergence from the initial policy. Coefficients appear only in figures."
+caveats:
+  - text: The gold reward model stands in for human labellers, so the forms describe overoptimization of one learned model against another; the authors also note that the RL form has infinite slope at the origin and likely does not hold there.
+    cites: [self]
+  - text: The coefficients are plotted rather than tabulated, so the atlas cannot draw the curves without digitizing the figures.
+    cites: [self]
+explain:
+  layman: When a chatbot is trained to please a learned reward model, pushing too hard eventually makes it worse by the true standard, because the reward model is only an imperfect stand-in. This paper measures that effect with a synthetic setup and finds simple formulas for when the true score peaks and falls, with bigger reward models delaying the decline.
+  expert: With d the square root of the KL from the initial policy, the gold score follows d(alpha - beta d) for best-of-n and d(alpha - beta log d) for RL; both coefficients scale smoothly with reward-model parameters, and for RL alpha can be held fixed across sizes. The best-of-n form, chosen on data up to n = {{validation-and-setup.bon_n_hypothesis:,.0f}}, predicted results out to n = {{validation-and-setup.bon_n_validation:,.0f}}. RL is far less KL-efficient than best-of-n, and an explicit KL penalty acts like early stopping rather than changing the frontier.

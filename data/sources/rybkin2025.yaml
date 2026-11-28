@@ -1,0 +1,73 @@
+# Value-based off-policy deep RL (SAC, BRO, PQL) scales predictably; data-compute Pareto frontier
+# controlled by the updates-to-data ratio. Verified against arXiv HTML v2
+# (https://arxiv.org/html/2502.04327v2); license CC BY 4.0. Fitted relations are in App. C.
+id: rybkin2025
+title: Value-Based Deep RL Scales Predictably
+authors: [Oleh Rybkin, Michal Nauman, Preston Fu, Charlie Snell, Pieter Abbeel, Sergey Levine, Aviral Kumar]
+org: UC Berkeley
+date: 2025-02-06
+type: paper
+url: https://arxiv.org/abs/2502.04327
+arxiv_id: "2502.04327"
+arxiv_version: 2
+accessed: 2026-11-28
+license: CC-BY-4.0
+tier: catalog
+categories: [rl]
+claim_strength: law
+quotes:
+  - text: "we show that value-based off-policy RL methods are predictable despite community lore regarding their pathological behavior."
+    locator: {kind: abstract}
+  - text: "By estimating this frontier, we can predict this data requirement when given more compute, and this compute requirement when given more data."
+    locator: {kind: abstract}
+laws:
+  - id: utd-fits-dmc
+    name: Fitted relations for DeepMind Control (App. C, Eq. C.1)
+    summary: Exponents of the optimal learning rate and batch size in the updates-to-data ratio, and of the data needed to reach a target return.
+    stats:
+      lr_utd_exponent: {value: -0.26, locator: {kind: appendix, ref: "Eq. C.1"}}
+      batch_utd_exponent: {value: -0.47, locator: {kind: appendix, ref: "Eq. C.1"}}
+      data_utd_scale: {value: 0.45, locator: {kind: appendix, ref: "Eq. C.1"}, note: "UTD ratio at which the data requirement is twice its minimum."}
+      data_utd_exponent: {value: -0.74, locator: {kind: appendix, ref: "Eq. C.1"}}
+      optimal_utd_budget_exponent: {value: -0.53, locator: {kind: appendix, ref: "Eq. C.1"}}
+    x: {label: Updates-to-data ratio, unit: gradient steps per environment step, scale: log}
+    y: {label: Data to reach target return, unit: environment steps, scale: log}
+    setup:
+      metric: environment steps needed to reach a target return J, and optimal hyperparameters, as functions of the updates-to-data ratio
+      metric_unit: environment steps
+      eval_set: DeepMind Control tasks (BRO agent)
+      param_def: not-applicable
+      notes: "Data requirement D_J = D_min (1 + (sigma/sigma_0)^-alpha), with per-task D_min in Table 2; returns are preprocessed with isotonic regression (App. D)."
+  - id: utd-fits-gym
+    name: Fitted relations for OpenAI Gym (App. C, Eq. C.2)
+    summary: The same relations for OpenAI Gym locomotion tasks.
+    stats:
+      lr_utd_exponent: {value: -0.30, locator: {kind: appendix, ref: "Eq. C.2"}}
+      batch_utd_exponent: {value: -0.33, locator: {kind: appendix, ref: "Eq. C.2"}}
+      data_utd_scale: {value: 4.02, locator: {kind: appendix, ref: "Eq. C.2"}}
+      data_utd_exponent: {value: -0.69, locator: {kind: appendix, ref: "Eq. C.2"}}
+    x: {label: Updates-to-data ratio, unit: gradient steps per environment step, scale: log}
+    y: {label: Data to reach target return, unit: environment steps, scale: log}
+    setup:
+      metric: environment steps needed to reach a target return, and optimal hyperparameters, as functions of the updates-to-data ratio
+      metric_unit: environment steps
+      eval_set: OpenAI Gym tasks (SAC agent)
+      param_def: not-applicable
+  - id: frontier-extrapolation
+    name: Error of Pareto-frontier extrapolation (Table 5)
+    summary: Relative error when the fitted data-compute frontier is extrapolated to larger compute or to larger data.
+    stats:
+      error_larger_compute_percent: {value: 7.8, locator: {kind: table, ref: "Table 5"}}
+      error_larger_data_percent: {value: 10.6, locator: {kind: table, ref: "Table 5"}}
+    x: {label: Compute, unit: FLOPs, scale: log}
+    y: {label: Data, unit: environment steps, scale: log}
+    setup:
+      metric: relative error of the extrapolated data-compute Pareto frontier
+      metric_unit: percent
+      param_def: not-applicable
+caveats:
+  - text: The fits are for continuous-control benchmarks with networks far smaller than language models, and the per-environment coefficients are fixed to medians rather than fitted, so the transfer of these exponents to large models is untested.
+    cites: [self]
+explain:
+  layman: Off-policy reinforcement learning has a reputation for being erratic, but this paper finds that, once a few hyperparameters are set by simple rules, the data and compute needed to reach a given score trade off along a predictable curve that can be extrapolated from small runs.
+  expert: The updates-to-data ratio sigma moves runs along a data-compute Pareto frontier; data needed to reach a target return falls as a power law in sigma towards a floor, with exponent {{utd-fits-dmc.data_utd_exponent}} on DeepMind Control and {{utd-fits-gym.data_utd_exponent}} on OpenAI Gym, and the optimal batch size and learning rate fall with sigma as power laws. Extrapolating the frontier gives errors of {{frontier-extrapolation.error_larger_compute_percent}}% towards larger compute and {{frontier-extrapolation.error_larger_data_percent}}% towards larger data.

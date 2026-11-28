@@ -1,0 +1,48 @@
+# Epoch AI Gradient Updates: reply to Toby Ord on RL scaling and the inference cost burden.
+# Verified against https://epoch.ai/gradient-updates/how-persistent-is-the-inference-cost-burden
+# (page dated Feb. 16, 2026; licensed CC BY 4.0 per the page). The post links Ord's
+# "How Well Does RL Scale?" (ord2025rlscale) as the argument it answers.
+id: denain2026
+title: How persistent is the inference cost burden?
+authors: [Jean-Stanislas Denain]
+org: Epoch AI
+date: 2026-02-16
+type: blog
+url: https://epoch.ai/gradient-updates/how-persistent-is-the-inference-cost-burden
+accessed: 2026-11-28
+license: CC-BY-4.0
+tier: catalog
+categories: [rl, limits]
+claim_strength: observation
+disputes:
+  - id: ord2025rlscale
+    note: Argues that the cost of reaching a given capability falls quickly, so the inference burden is less persistent, and that the RL-scaling evidence behind the claimed poor returns to RL is too thin to support it.
+quotes:
+  - text: "While the framing is useful, the cost to reach a given capability level falls fast, and the RL scaling data is thin."
+    locator: {kind: text, ref: "Summary"}
+  - text: "Overall, the trend seems to be very roughly a 5-10x cost reduction per year for reaching a given capability level."
+    locator: {kind: text}
+laws:
+  - id: cost-decline
+    name: Cost of reaching a fixed capability level
+    summary: An example of falling inference cost at a fixed benchmark score, and the rough annual rate of decline the author infers.
+    stats:
+      frontiermath_accuracy_percent: {value: 27, locator: {kind: text}}
+      tokens_april_2025: {value: 4.3e7, locator: {kind: text}, note: "o4-mini, high reasoning effort."}
+      tokens_december_2025: {value: 5.0e6, locator: {kind: text}, note: "GPT-5.2, low reasoning effort."}
+      cost_reduction_over_eight_months_x: {value: 3, locator: {kind: text}}
+      cost_reduction_per_year_low_x: {value: 5, locator: {kind: text}}
+      cost_reduction_per_year_high_x: {value: 10, locator: {kind: text}}
+    x: {label: Date, unit: year, scale: linear}
+    y: {label: Cost to reach a fixed capability, unit: relative, scale: log}
+    setup:
+      metric: output tokens and cost needed to reach about the same FrontierMath accuracy
+      metric_unit: tokens; relative cost
+      eval_set: FrontierMath
+      notes: A single benchmark example plus a rough trend; the post says the decline might slow and may partly reflect benchmark-specific gains of distilled models.
+caveats:
+  - text: The annual cost decline is described by the author as very rough and partly an artifact of measuring capability with benchmarks on which distilled models do well.
+    cites: [self]
+explain:
+  layman: Toby Ord argued that scaling up reinforcement learning mostly pays off by making models think longer, which makes every use more expensive forever. This reply agrees with the framing but argues that the cost of reaching any given level of capability has been falling quickly, and that the evidence on how well RL scales is thin.
+  expert: On FrontierMath, matching roughly {{cost-decline.frontiermath_accuracy_percent}}% accuracy took about {{cost-decline.tokens_april_2025:,.0f}} output tokens in April 2025 but about {{cost-decline.tokens_december_2025:,.0f}} in December 2025, about a {{cost-decline.cost_reduction_over_eight_months_x}}x cost reduction; the author estimates a {{cost-decline.cost_reduction_per_year_low_x}} to {{cost-decline.cost_reduction_per_year_high_x}}x annual decline, and questions reading a precise RL-versus-inference exchange rate off the two panels of the o1 chart.

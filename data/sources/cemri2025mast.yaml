@@ -1,0 +1,44 @@
+# MAST: a taxonomy and dataset of failures of multi-agent LLM systems.
+# Verified against arXiv HTML v3 (https://arxiv.org/html/2503.13657v3); license CC BY-NC-ND 4.0, so
+# one short quote only.
+id: cemri2025mast
+title: Why Do Multi-Agent LLM Systems Fail?
+authors: [Mert Cemri, Melissa Z. Pan, Shuyi Yang, Lakshya A. Agrawal, Bhavya Chopra, Rishabh Tiwari, Kurt Keutzer, Aditya Parameswaran, Dan Klein, Kannan Ramchandran, Matei Zaharia, Joseph E. Gonzalez, Ion Stoica]
+org: UC Berkeley
+date: 2025-03-17
+type: paper
+url: https://arxiv.org/abs/2503.13657
+arxiv_id: "2503.13657"
+arxiv_version: 3
+accessed: 2026-11-28
+license: CC-BY-NC-ND-4.0
+tier: catalog
+categories: [limits, agents]
+claim_strength: observation
+quotes:
+  - text: "their performance gains on popular benchmarks are often minimal"
+    locator: {kind: abstract}
+laws:
+  - id: mast-dataset
+    name: Size and reliability of the MAST failure taxonomy and dataset
+    summary: Number of annotated traces, frameworks and failure modes, and the agreement between annotators.
+    stats:
+      annotated_traces: {value: 1642, locator: {kind: section, ref: "Sec. 3"}}
+      frameworks: {value: 7, locator: {kind: abstract}}
+      failure_modes: {value: 14, locator: {kind: abstract}}
+      failure_categories: {value: 3, locator: {kind: abstract}}
+      human_agreement_kappa: {value: 0.88, locator: {kind: abstract}}
+      llm_annotator_kappa: {value: 0.77, locator: {kind: section, ref: "Sec. 1"}}
+      intervention_success_gain_percent: {value: 9.4, locator: {kind: section, ref: "Sec. 1"}, note: "ChatDev case study after a workflow change guided by the taxonomy."}
+    x: {label: Failure category, unit: "", scale: linear}
+    y: {label: Share of failures, unit: "%", scale: linear}
+    setup:
+      metric: counts of annotated traces and failure modes; Cohen's kappa between annotators
+      eval_set: execution traces of open-source multi-agent frameworks on coding, math and general agent tasks
+      param_def: not-applicable
+caveats:
+  - text: The taxonomy is derived from a limited set of frameworks and tasks, and the authors state that it does not claim to cover every failure pattern; most of the dataset is labelled by an LLM judge calibrated against human annotators.
+    cites: [self]
+explain:
+  layman: Systems in which several AI agents work together often do little better than a single agent. This paper studies many recorded runs of such systems and sorts their failures into categories such as poor system design, agents misunderstanding each other and weak checking of results.
+  expert: MAST groups {{mast-dataset.failure_modes}} failure modes into {{mast-dataset.failure_categories}} categories (system design, inter-agent misalignment, task verification), built with grounded theory and validated at kappa = {{mast-dataset.human_agreement_kappa}}; an LLM annotator reaching kappa = {{mast-dataset.llm_annotator_kappa}} labels {{mast-dataset.annotated_traces:,.0f}} traces. It documents failure modes that can keep additional agents from improving results.

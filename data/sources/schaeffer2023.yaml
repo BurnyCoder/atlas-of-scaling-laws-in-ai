@@ -1,0 +1,44 @@
+# Are emergent abilities a mirage? Metric choice as the cause of apparent emergence.
+# Verified against arXiv HTML v2 (https://arxiv.org/html/2304.15004v2); license CC BY-NC-ND 4.0,
+# so one short quote only.
+id: schaeffer2023
+title: Are Emergent Abilities of Large Language Models a Mirage?
+authors: [Rylan Schaeffer, Brando Miranda, Sanmi Koyejo]
+org: Stanford University
+date: 2023-04-28
+type: paper
+url: https://arxiv.org/abs/2304.15004
+arxiv_id: "2304.15004"
+arxiv_version: 2
+accessed: 2026-11-28
+license: CC-BY-NC-ND-4.0
+tier: catalog
+categories: [limits]
+claim_strength: observation
+disputes:
+  - id: wei2022
+    note: Argues that the emergent abilities catalogued there arise from the choice of nonlinear or discontinuous metrics on fixed model outputs, and that continuous metrics or better statistics reveal smooth, predictable improvement.
+quotes:
+  - text: "emergent abilities appear due the researcher's choice of metric rather than due to fundamental changes"
+    locator: {kind: abstract}
+laws:
+  - id: bigbench-meta-analysis
+    name: Where emergence appears in BIG-Bench (meta-analysis)
+    summary: Apparent emergence concentrates in a handful of metrics rather than in particular tasks or model families.
+    stats:
+      metrics_with_emergence_max: {value: 5, locator: {kind: caption, ref: "Figure 5"}}
+      bigbench_metrics_total: {value: 39, locator: {kind: caption, ref: "Figure 5"}}
+      preferred_metrics_with_emergence: {value: 4, locator: {kind: caption, ref: "Figure 5"}}
+      share_under_two_metrics_percent: {value: 92, locator: {kind: caption, ref: "Figure 5"}, note: "Lower bound ('>92%') under Multiple Choice Grade or Exact String Match."}
+    x: {label: Metric, unit: "", scale: linear}
+    y: {label: Share of emergent abilities, unit: "%", scale: linear}
+    setup:
+      metric: number of BIG-Bench metrics, and share of claimed emergent abilities, under which emergence appears
+      eval_set: BIG-Bench
+      param_def: not-applicable
+caveats:
+  - text: The argument shows that metric choice can create or remove apparent emergence for fixed outputs; it does not show that no capability can ever change sharply with scale, and the meta-analysis covers BIG-Bench and one model family's arithmetic.
+    cites: [self]
+explain:
+  layman: This paper argues that many abilities said to appear suddenly in large language models only look sudden because of how they are scored. Marking an answer only fully right or fully wrong hides steady underlying progress that shows up when partial credit is given.
+  expert: For fixed outputs of the InstructGPT and GPT-3 family, switching from accuracy to token edit distance turns sharp arithmetic transitions into smooth curves, and higher-resolution test sets show above-chance accuracy in small models. In BIG-Bench, apparent emergence appears under at most {{bigbench-meta-analysis.metrics_with_emergence_max}} of {{bigbench-meta-analysis.bigbench_metrics_total}} metrics, and more than {{bigbench-meta-analysis.share_under_two_metrics_percent}}% of claimed emergent abilities appear under just two of them.

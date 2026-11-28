@@ -1,0 +1,31 @@
+# IsoCompute Playbook: compute-optimal allocation of RL sampling compute (rollouts per problem,
+# problems per batch, update steps). Verified against arXiv HTML v1
+# (https://arxiv.org/html/2603.12151v1); license CC BY 4.0.
+id: cheng2026isocompute
+title: "IsoCompute Playbook: Optimally Scaling Sampling Compute for LLM RL"
+authors: [Zhoujun Cheng, Yutao Xie, Yuxiao Qu, Amrith Setlur, Shibo Hao, Varad Pimpalkhute, Tongtong Liang, Feng Yao, Zhengzhong Liu, Eric Xing, Virginia Smith, Ruslan Salakhutdinov, Zhiting Hu, Taylor Killian, Aviral Kumar]
+org: UC San Diego, MBZUAI and Carnegie Mellon University
+date: 2026-03-12
+type: paper
+url: https://arxiv.org/abs/2603.12151
+arxiv_id: "2603.12151"
+arxiv_version: 1
+accessed: 2026-11-28
+license: CC-BY-4.0
+tier: catalog
+categories: [rl]
+claim_strength: trend
+quotes:
+  - text: "We find that the compute-optimal number of parallel rollouts per problem increases predictably with compute budget and then saturates."
+    locator: {kind: abstract}
+  - text: "This trend holds across both easy and hard problems, though driven by different mechanisms: solution sharpening on easy problems and coverage expansion on hard problems."
+    locator: {kind: abstract}
+  - text: "the number of problems per batch primarily affects training stability and can be chosen within a broad range."
+    locator: {kind: abstract}
+laws: []
+caveats:
+  - text: The allocation rules come from monotonic fits to record-breaking points on the compute frontier rather than from a closed-form law with published constants, so they cannot be drawn as a curve here.
+    cites: [self]
+explain:
+  layman: When a language model is trained with reinforcement learning, the training budget can be spent on trying each problem many times, on more problems per step, or on more steps. This paper finds that the best number of attempts per problem grows with the budget and then levels off.
+  expert: Sampling compute is factored as problems per batch times rollouts per problem times update steps. On the compute-optimal frontier, the optimal number of parallel rollouts per problem rises with budget and saturates; under a fixed batch size the optimum shifts from more problems at low budgets to more rollouts at high budgets, while the number of problems per batch matters mainly for stability.

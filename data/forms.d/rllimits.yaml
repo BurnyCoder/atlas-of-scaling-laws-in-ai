@@ -1,0 +1,52 @@
+# Functional forms added by the `rllimits` curation batch (RL compute; limits, critiques & safety).
+# Same fields as data/forms.yaml; every input and param is declared so sympy never substitutes its
+# own constants (E, N, I, gamma, zeta, eta, ...).
+
+hilton_intrinsic:
+  name: Intrinsic-performance power law (single-agent RL)
+  description: Intrinsic performance (the training compute an efficiently sized model needs to reach the same return) as a joint power law in model parameters and environment interactions, written as I to the power minus beta equal to the sum of one power-law term per resource.
+  inputs: [N, E]
+  params: [N_c, E_c, alpha_N, alpha_E, beta]
+  output: I
+  expr: "((N_c/N)**alpha_N + (E_c/E)**alpha_E)**(-1/beta)"
+  exponents: {alpha_N: N, alpha_E: E}
+  latex_names: {N_c: "N_{c}", E_c: "E_{c}", alpha_N: "\\alpha_{N}", alpha_E: "\\alpha_{E}"}
+  example:
+    inputs: {N: 1.0e6, E: 1.0e8}
+    params: {N_c: 0.0253, E_c: 2.49, alpha_N: 0.542, alpha_E: 0.462, beta: 0.249}
+
+saturating_efficiency:
+  name: Saturating learning efficiency in model size
+  description: A learning-efficiency coefficient that grows with model size and levels off at a maximum; half of the maximum is reached when the model size equals the saturation scale.
+  inputs: [N]
+  params: [K_max, N_0]
+  output: k
+  expr: "K_max/(1 + N_0/N)"
+  latex_names: {K_max: "K_{\\max}", N_0: "N_{0}"}
+  example:
+    inputs: {N: 7.0}
+    params: {K_max: 0.135, N_0: 13.1}
+
+sae_joint_latents_sparsity:
+  name: Joint scaling of sparse-autoencoder loss in latents and sparsity
+  description: Reconstruction loss of a k-sparse autoencoder as a reducible term that is a power law in the number of latents, with an exponent that depends on the sparsity, plus an irreducible term that is a power law in the sparsity.
+  inputs: [n, k]
+  params: [alpha, beta_k, beta_n, gamma, zeta, eta]
+  output: L
+  expr: "exp(alpha + beta_k*log(k) + beta_n*log(n) + gamma*log(k)*log(n)) + exp(zeta + eta*log(k))"
+  latex_names: {beta_k: "\\beta_{k}", beta_n: "\\beta_{n}"}
+  example:
+    inputs: {n: 1.0e6, k: 32.0}
+    params: {alpha: -0.50, beta_k: 0.26, beta_n: -0.017, gamma: -0.042, zeta: -1.32, eta: -0.085}
+
+elo_log10_compute:
+  name: Elo linear in the base-ten logarithm of compute
+  description: Compute-optimal performance measured as an Elo score that rises by a fixed number of points for every tenfold increase in training compute.
+  inputs: [C]
+  params: [a_Elo, d_Elo]
+  output: Elo
+  expr: "d_Elo*log(C, 10) + a_Elo"
+  latex_names: {a_Elo: "a_{\\mathrm{Elo}}", d_Elo: "d_{\\mathrm{Elo}}"}
+  example:
+    inputs: {C: 1.0e18}
+    params: {a_Elo: -3186.0, d_Elo: 240.97}

@@ -1,0 +1,41 @@
+# Downstream scaling laws are unreliable: meta-analysis of existing downstream scaling data.
+# Verified against arXiv HTML v2 (https://arxiv.org/html/2507.00885v2); license CC BY 4.0.
+id: lourie2025
+title: "Scaling Laws Are Unreliable for Downstream Tasks: A Reality Check"
+authors: [Nicholas Lourie, Michael Y. Hu, Kyunghyun Cho]
+org: New York University
+date: 2025-07-01
+type: paper
+url: https://arxiv.org/abs/2507.00885
+arxiv_id: "2507.00885"
+arxiv_version: 2
+accessed: 2026-11-28
+license: CC-BY-4.0
+tier: catalog
+categories: [limits]
+claim_strength: observation
+quotes:
+  - text: "we conduct a meta-analysis of existing data on downstream scaling laws, and we find that predictable scaling only occurs in a minority of cases: 39% of the time."
+    locator: {kind: abstract}
+  - text: "Changes to any one of these three factors can reverse which pretraining setup appears superior."
+    locator: {kind: section, ref: "Sec. 3"}
+laws:
+  - id: linear-scaling-share
+    name: Share of downstream tasks with linear scaling
+    summary: Re-examining the tasks of an earlier downstream scaling study, only a minority show the linear trend a downstream scaling law assumes.
+    stats:
+      tasks_examined: {value: 46, locator: {kind: section, ref: "Sec. 4"}}
+      linear_scaling_percent: {value: 39, locator: {kind: section, ref: "Sec. 4"}}
+      predictable_tasks: {value: 18, locator: {kind: caption, ref: "Figure 1"}}
+    x: {label: Scaling behaviour category, unit: "", scale: linear}
+    y: {label: Share of tasks, unit: "%", scale: linear}
+    setup:
+      metric: share of tasks whose downstream performance scales linearly after the usual transformation
+      eval_set: the tasks of Gadre et al. (2025), classified as predictable, inverse, nonmonotonic, noisy, trendless or breakthrough
+      param_def: not-applicable
+caveats:
+  - text: The headline share comes from one prior study's setting; the authors show that changing the pretraining corpus, validation corpus or task formatting can change or reverse scaling trends, so the share itself is setting-dependent.
+    cites: [self]
+explain:
+  layman: Researchers often predict how a bigger model will do on a specific task by extrapolating from smaller models. This paper re-analyses published data and finds that such predictions only work in a minority of cases, and that small changes to the setup can flip which training recipe looks better.
+  expert: Of the {{linear-scaling-share.tasks_examined}} downstream tasks re-examined, {{linear-scaling-share.linear_scaling_percent}}% show linear scaling; the rest show inverse, non-monotonic, noisy, trendless or breakthrough scaling. Whether lower validation perplexity translates into better downstream accuracy depends jointly on the task, the pretraining corpus and the validation corpus.
