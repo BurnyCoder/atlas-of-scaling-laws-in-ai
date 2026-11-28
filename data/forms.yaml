@@ -1,0 +1,136 @@
+# Functional forms used by the atlas, each written ONCE as a sympy expression.
+#
+# `uv run atlas build` turns this file into:
+#   * web/src/generated/forms.ts          (JavaScript evaluators via sympy's JS code printer)
+#   * web/src/generated/forms.golden.json (values computed in Python, checked by vitest)
+#   * the LaTeX shown on the site (sympy.latex of the unevaluated expression, in written order)
+# so the equation displayed is by construction the equation evaluated.
+#
+# Fields: name, description (plain language), inputs (variables on axes or sliders),
+# params (fitted constants), output (symbol of the predicted quantity), expr (sympy syntax, `**`
+# for powers), exponents (param -> input it is the exponent of; used by the exponent atlas),
+# latex_names (optional display overrides), example (golden test vector).
+# Every input and param is declared explicitly so that names like E (Euler's number in sympy) and
+# N (sympy's numeric-evaluation function) are parsed as plain symbols.
+
+power_law:
+  name: Pure power law
+  description: The predicted quantity falls as a power of the input, with no floor. A straight line on log-log axes.
+  inputs: [x]
+  params: [x_c, alpha]
+  output: y
+  expr: "(x_c/x)**alpha"
+  exponents: {alpha: x}
+  latex_names: {x_c: "x_{c}"}
+  example:
+    inputs: {x: 1.0e9}
+    params: {x_c: 8.8e13, alpha: 0.076}
+
+power_law_offset:
+  name: Power law with irreducible floor
+  description: A power law that levels off at an irreducible value as the input grows.
+  inputs: [x]
+  params: [L_inf, x_0, alpha]
+  output: L
+  expr: "L_inf + (x_0/x)**alpha"
+  exponents: {alpha: x}
+  latex_names: {L_inf: "L_{\\infty}", x_0: "x_{0}"}
+  example:
+    inputs: {x: 1.0e8}
+    params: {L_inf: 2.2, x_0: 63.0, alpha: 0.13}
+
+proportional:
+  name: Proportionality (exponent only)
+  description: Only the growth exponent is reported (y grows as x to the power a); the curve is shown relative to its value at a reference input.
+  inputs: [x, x_ref]
+  params: [a]
+  output: y
+  expr: "(x/x_ref)**a"
+  exponents: {a: x}
+  latex_names: {x_ref: "x_{\\mathrm{ref}}"}
+  example:
+    inputs: {x: 1.0e24, x_ref: 1.0e21}
+    params: {a: 0.5}
+
+power_law_scale:
+  name: Scaled power law
+  description: The output is a constant times the input raised to an exponent; used for compute-optimal allocation rules.
+  inputs: [x]
+  params: [k, a]
+  output: y
+  expr: "k*x**a"
+  exponents: {a: x}
+  example:
+    inputs: {x: 1.0e24}
+    params: {k: 0.1715, a: 0.5243}
+
+chinchilla:
+  name: Chinchilla parametric loss
+  description: An irreducible loss plus one power-law term that shrinks with parameters and one that shrinks with training tokens.
+  inputs: [N, D]
+  params: [E, A, B, alpha, beta]
+  output: L
+  expr: "E + A/N**alpha + B/D**beta"
+  exponents: {alpha: N, beta: D}
+  example:
+    inputs: {N: 7.0e10, D: 1.4e12}
+    params: {E: 1.69, A: 406.4, B: 410.7, alpha: 0.34, beta: 0.28}
+
+kaplan_nd:
+  name: Kaplan joint loss in parameters and data
+  description: Loss as a function of non-embedding parameters and dataset size, approaching each single-variable power law in its limit.
+  inputs: [N, D]
+  params: [N_c, D_c, alpha_N, alpha_D]
+  output: L
+  expr: "((N_c/N)**(alpha_N/alpha_D) + D_c/D)**alpha_D"
+  exponents: {alpha_N: N, alpha_D: D}
+  latex_names: {N_c: "N_{c}", D_c: "D_{c}", alpha_N: "\\alpha_{N}", alpha_D: "\\alpha_{D}"}
+  example:
+    inputs: {N: 1.0e9, D: 2.0e10}
+    params: {N_c: 6.4e13, D_c: 1.8e13, alpha_N: 0.076, alpha_D: 0.103}
+
+sigmoid_saturating:
+  name: Saturating sigmoid in compute
+  description: Performance rises from a starting value towards an asymptote; half of the gain is reached at the midpoint compute, and the exponent sets how sharply. The starting value is an input because papers often do not report it.
+  inputs: [C, R_0]
+  params: [A, B, C_mid]
+  output: R
+  expr: "R_0 + (A - R_0)/(1 + (C_mid/C)**B)"
+  latex_names: {R_0: "R_{0}", C_mid: "C_{\\mathrm{mid}}"}
+  example:
+    inputs: {C: 5000.0, R_0: 0.0}
+    params: {A: 0.61, B: 1.92, C_mid: 2542.0}
+
+exponential_doubling:
+  name: Exponential trend with doubling time
+  description: A quantity that doubles every fixed amount of time; a straight line on a log y-axis against calendar time.
+  inputs: [t]
+  params: [y_0, t_0, T_d]
+  output: y
+  expr: "y_0*2**((t - t_0)/T_d)"
+  latex_names: {y_0: "y_{0}", t_0: "t_{0}", T_d: "T_{d}"}
+  example:
+    inputs: {t: 2026.5}
+    params: {y_0: 1.0, t_0: 2024.0, T_d: 0.5}
+
+exponentiated_power_law:
+  name: Exponentiated power law
+  description: Coverage (the chance that at least one of k samples is correct) as the exponential of a power law in k.
+  inputs: [k]
+  params: [a, b]
+  output: c
+  expr: "exp(a*k**b)"
+  example:
+    inputs: {k: 100.0}
+    params: {a: -1.5, b: -0.4}
+
+logistic_log:
+  name: Logistic curve in log scale
+  description: An S-shaped curve in the logarithm of the input, rising from a floor to a ceiling.
+  inputs: [V]
+  params: [gamma, beta, alpha, delta]
+  output: f
+  expr: "gamma/(1 + exp(-beta*(log(V) - alpha))) + delta"
+  example:
+    inputs: {V: 16.0}
+    params: {gamma: 0.3, beta: 1.5, alpha: 2.0, delta: 0.5}
