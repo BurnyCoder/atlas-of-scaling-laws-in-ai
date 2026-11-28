@@ -41,4 +41,4 @@ caveats:
     cites: [self]
 explain:
   layman: Instead of training many models, the authors read the benchmark scores of public models and found that a few underlying abilities explain most of the differences. Using these, abilities that look sudden turn out to grow smoothly and can be predicted from weaker models.
-  expert: "Benchmark scores of about {{capability-space.public_models}} models form a low-rank matrix: the top principal components explain about {{capability-space.top3_pc_variance_percent}}% of the variance and the first alone about {{capability-space.pc1_variance_percent}}%. Downstream metrics are modelled as sigmoids of linear functions of these components, with families differing only in compute efficiency."
+  expert: "Benchmark scores of about {{capability-space.public_models}} models form a low-rank matrix: the top three principal components explain about {{capability-space.top3_pc_variance_percent}}% of the variance and the first alone about {{capability-space.pc1_variance_percent}}%. Downstream metrics are modelled as sigmoids of linear functions of these components, with families differing only in compute efficiency."

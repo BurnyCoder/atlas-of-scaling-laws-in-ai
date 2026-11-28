@@ -20,6 +20,35 @@ import { escapeHtml, h } from "../ui/dom";
 import { dataTable, locatorLink, locatorText, statTile, tex, verdictBadge } from "../ui/parts";
 import { axisTitle, fmtX, inputSliders } from "../ui/sliders";
 
+/**
+ * Verdict counts over the checked items of some sources, keeping apart what the script found in the
+ * text (verbatim, near, found) from weak matches (a common number with no describing words nearby)
+ * and manual checks (not found by the script; checked by a person), so neither is reported as found.
+ */
+export function verdictCounts(sources: SourceOut[]): { found: number; weak: number; manual: number; total: number } {
+  const c = { found: 0, weak: 0, manual: 0, total: 0 };
+  for (const s of sources) {
+    for (const v of Object.values(s.verification)) {
+      c.total++;
+      if (v.status === "weak") c.weak++;
+      else if (v.status === "manual") c.manual++;
+      else if (["verbatim", "near", "found"].includes(v.status)) c.found++;
+    }
+  }
+  return c;
+}
+
+const CHECKS_TITLE =
+  "Found: the script found the quote or number in the source text (anywhere in it, not necessarily at the cited location). Weak: a common number was found but without describing words nearby, which is weak evidence. Manual: the script could not find it (for example, it is in an equation image or a figure), and a person checked it and recorded where. Meaning (symbol, unit, axis, sign) is not machine-checked.";
+
+/** Badge such as "40/42 found in source · 1 weak · 1 manual"; `label` replaces "found in source". */
+export function checksBadge(sources: SourceOut[], label = "found in source"): HTMLElement | null {
+  const c = verdictCounts(sources);
+  if (!c.total) return null;
+  const extra = [c.weak ? `${c.weak} weak` : "", c.manual ? `${c.manual} manual` : ""].filter(Boolean);
+  return h("span", { class: `badge ${c.found === c.total ? "ok" : "warn"}`, title: CHECKS_TITLE }, [`${c.found}/${c.total}${label ? " " + label : ""}`, ...extra].join(" · "));
+}
+
 /** Group points into traces by series (or provenance when no series is given). */
 function groupPoints(points: Point[]): Map<string, Point[]> {
   const groups = new Map<string, Point[]>();

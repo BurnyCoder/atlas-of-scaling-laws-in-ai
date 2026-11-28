@@ -221,8 +221,12 @@ def verify_source(source: Source, fetcher: Fetcher) -> tuple[dict[str, dict], li
                 snippet, hits = context_evidence(payload.value, keywords, texts)
                 record["context"] = snippet[:240]
                 record["context_hits"] = hits
-                if hits < 2 and payload.manual is None:  # one shared word is often coincidence
-                    record["status"] = "weak"
+                if hits < 2:  # one shared word is often coincidence
+                    # Audit 2: with a manual note, a person located the value, so the verdict is
+                    # 'manual'; before, such items kept 'found' although the match was not convincing.
+                    record["status"] = "weak" if payload.manual is None else "manual"
+                    if payload.manual is not None:
+                        record.update(note=payload.manual.note, evidence_url=payload.manual.evidence_url)
         else:  # tabulated point: both coordinates must be written in the source
             ok = _value_written(payload.x, texts) and _value_written(payload.y, texts)
             record["status"] = "found" if ok else "fail"

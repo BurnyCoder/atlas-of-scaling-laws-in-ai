@@ -20,9 +20,9 @@ quotes:
 laws:
   - id: pruning-result
     name: Self-supervised data pruning on ImageNet
-    summary: A cheap self-supervised pruning metric removes a share of ImageNet without loss of accuracy, matching the best supervised metric.
+    summary: A cheap self-supervised pruning metric removes a share of ImageNet with top-five accuracy close to full-data training, on par with the best supervised metric.
     stats:
-      imagenet_discard_percent: {value: 20, locator: {kind: section, ref: "Sec. 7 (Discussion)"}}
+      imagenet_discard_percent: {value: 20, locator: {kind: section, ref: "Sec. 7 (Discussion)"}, note: "Table 1 (App. B): top-5 accuracy 90.466% at 80% of the data kept against 90.848% unpruned; App. F gives about 0.54 points as two standard deviations across training seeds."}
     x: {label: Fraction of training data kept, unit: fraction, scale: linear}
     y: {label: ImageNet top-5 validation accuracy, unit: "%", scale: linear}
     setup:
@@ -34,5 +34,5 @@ caveats:
   - text: Exponential scaling requires a high-quality pruning metric; the authors find most existing metrics scale poorly to ImageNet, and with an imperfect metric the theory predicts a return to power-law scaling at large data.
     cites: [self]
 explain:
-  layman: Error usually falls slowly as a power of the amount of training data. This paper shows, in theory and in image experiments, that carefully choosing which examples to keep can make error fall much faster, but only if there is a good way to rank examples.
-  expert: In a teacher-student perceptron model, pruning with a perfect difficulty metric turns the power law in pruned dataset size into an exponential, with the best strategy depending on the initial data size (keep easy examples when data are scarce, hard ones when abundant). A self-supervised prototypicality metric discards {{pruning-result.imagenet_discard_percent}}% of ImageNet without sacrificing performance.
+  layman: Error usually falls slowly as a power of the amount of training data. This paper shows, in theory and in image experiments, that carefully choosing which examples to keep can make error fall much faster, but only if there is a good way to rank examples and a growing pool of data to choose from.
+  expert: In a teacher-student perceptron model with a perfect difficulty metric, keeping any fixed fraction of the data gives an early exponential drop in error that settles back into the usual power law; error falls at least exponentially in pruned dataset size only along the Pareto frontier, which prunes ever more aggressively as the initial dataset grows. The best strategy depends on the initial data size (keep easy examples when data are scarce, hard ones when abundant). A self-supervised prototypicality metric discards {{pruning-result.imagenet_discard_percent}}% of ImageNet with top-five accuracy close to that of training on all of it, which the authors describe as no loss of performance.

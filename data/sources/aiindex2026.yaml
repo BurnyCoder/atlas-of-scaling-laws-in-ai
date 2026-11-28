@@ -28,7 +28,7 @@ laws:
       industry_share_notable_frontier_models_percent:
         value: 90
         locator: {kind: text, ref: "Top Takeaways, 1"}
-        note: Written as over this share of notable frontier models in 2025 produced by industry.
+        note: Written as over this share of notable frontier models in 2025 produced by industry. The report body (Ch. 1) states the share for Epoch AI's notable models (93 from industry and 2 from academia in 2025), not for a separate frontier subset.
       swebench_verified_start_percent:
         value: 60
         locator: {kind: text, ref: "Top Takeaways, 1"}

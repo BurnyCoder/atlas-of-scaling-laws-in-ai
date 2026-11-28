@@ -31,8 +31,8 @@ const VERDICT_TEXT: Record<string, [string, string]> = {
   verbatim: ["ok", "quote found verbatim"],
   near: ["near", "quote found (near-verbatim)"],
   found: ["ok", "found in source text"],
-  weak: ["warn", "found in source text, weak context"],
-  manual: ["manual", "checked manually"],
+  weak: ["warn", "common number, no describing words nearby (weak)"],
+  manual: ["manual", "checked by hand (not found by the script)"],
   fail: ["fail", "verification failed"],
   missing: ["missing", "not yet verified"],
 };

@@ -1,7 +1,8 @@
 # Zhang et al. (Google DeepMind): multiplicative joint scaling law for LLM fine-tuning.
 # Verified against arXiv HTML v1 (https://arxiv.org/html/2402.17193v1).
 # Eq. (1): L_hat(X, D_f) = A * 1/X^alpha * 1/D_f^beta + E, with X one of model size, pretraining data
-# size or parameter-efficient-tuning parameter count; constants are data-specific and shown in figures.
+# size or parameter-efficient-tuning parameter count; constants are data-specific and tabulated in Table 4
+# (one set per task, fine-tuning method and scaling factor); they are not extracted here.
 id: zhang2024finetune
 title: "When Scaling Meets LLM Finetuning: The Effect of Data, Model and Finetuning Method"
 authors: [Biao Zhang, Zhongtao Liu, Colin Cherry, Orhan Firat]
@@ -32,8 +33,8 @@ laws:
     setup:
       metric: downstream test loss or perplexity after fine-tuning
       eval_set: WMT translation (English-German, English-Chinese) and multilingual summarization
-      param_def: total
-      notes: "Eq. 1 is multiplicative in the scaling factor X and the fine-tuning data size; the fitted constants are task- and method-specific and are reported only in figures."
+      param_def: unknown
+      notes: "Eq. 1 is multiplicative in the scaling factor X and the fine-tuning data size; the fitted constants are task-, method- and factor-specific and are tabulated in Table 4 (not extracted in this record). The fitted quantity is test perplexity (Sec. 2, Evaluation). Model sizes are named, but whether the counts include embeddings is not stated."
 caveats:
   - text: The constants are fitted separately for each task and fine-tuning method (full fine-tuning, LoRA, prompt tuning), and only for bilingual models trained by the authors, so they do not transfer as a single law.
     cites: [self]

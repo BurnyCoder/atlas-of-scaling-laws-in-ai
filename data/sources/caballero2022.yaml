@@ -29,7 +29,7 @@ laws:
       vision_bnsl_best_percent: {value: 69.44, locator: {kind: table, ref: "Table 2"}}
       vision_m4_best_percent: {value: 13.89, locator: {kind: table, ref: "Table 2"}}
       language_bnsl_best_percent: {value: 75, locator: {kind: table, ref: "Table 2"}}
-      addition_min_dataset_size: {value: 720, locator: {kind: section, ref: "Sec. 6"}, note: "Four-digit addition was extrapolated accurately only when the fit included some runs with at least this training-set size, well past the break (Sec. 6)."}
+      addition_min_dataset_size: {value: 720, locator: {kind: section, ref: "Sec. 6"}, note: "Four-digit addition was extrapolated accurately only when the fit included some runs with at least this training-set size, past the break at around 415 (Sec. 6)."}
     x: {label: Functional form, unit: "", scale: linear}
     y: {label: Share of tasks best extrapolated, unit: "%", scale: linear}
     setup:
@@ -39,7 +39,7 @@ laws:
       param_def: not-applicable
       notes: Extrapolation is to larger points than those fitted; competing-form numbers were obtained from the benchmark's authors.
 caveats:
-  - text: The authors show that a sharp break, as in four-digit addition, could be extrapolated only once the fit included training runs well beyond the break; even in a noiseless simulation, runs up to the break itself were needed. Points from before a sharp break therefore cannot predict it, and a sharp break beyond the largest fitted point cannot currently be extrapolated.
+  - text: The authors show that a sharp break, as in four-digit addition, could be extrapolated only once the fit included training runs beyond the break; even in a noiseless simulation, runs up to the break itself were needed. Points from before a sharp break therefore cannot predict it, and a sharp break beyond the largest fitted point cannot currently be extrapolated.
     cites: [self]
 explain:
   layman: Real scaling curves are often not straight lines on log-log plots; they bend, plateau or even turn around. This paper proposes a flexible curve made of several straight segments joined smoothly, and shows it extrapolates better than earlier formulas on many tasks, while also showing that a sudden change of slope cannot be extrapolated until the fit includes runs from around or past it.

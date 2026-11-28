@@ -36,7 +36,7 @@ laws:
         value: 2.1
         ci: [1.6, 2.91]
         locator: {kind: table, ref: "Table 1"}
-        note: FP32 FLOP per dollar; 5th-95th percentile interval.
+        note: FP32 FLOP per dollar, using inflation-adjusted release prices amortized over two years (or Google Cloud rental prices with an assumed 40% margin where no release price exists); 5th-95th percentile interval.
       energy_efficiency_doubling_years:
         value: 3.0
         ci: [2.7, 3.3]
@@ -76,7 +76,7 @@ caveats:
     cites: [self]
   - text: The memory-bandwidth doubling time differs slightly between the executive summary and Table 1.
     cites: [self]
-  - text: Later Epoch AI dashboard figures measure price-performance differently (spending-weighted, in constant dollars, since 2023) and report a faster rate.
+  - text: Later Epoch AI dashboard figures measure price-performance differently (weighted by quarterly spending on chips and starting later) and report a faster rate; both analyses adjust prices for inflation.
     cites: [epoch2026trends]
 explain:
   layman: The chips used to train AI get faster, cheaper per operation and more energy efficient at a steady pace, doubling every few years, while their memory improves more slowly. Switching to lower-precision number formats gave a one-off jump much larger than years of ordinary progress.

@@ -28,12 +28,12 @@ laws:
       A: {value: 521, locator: {kind: equation, ref: "Eq. (17)"}}
       B: {value: 1488, locator: {kind: equation, ref: "Eq. (17)"}}
       E: {value: 1.87, locator: {kind: equation, ref: "Eq. (17)"}}
-      alpha: {value: 0.35, locator: {kind: equation, ref: "Eq. (17)"}}
-      beta: {value: 0.35, locator: {kind: equation, ref: "Eq. (17)"}}
+      alpha: {value: 0.35, locator: {kind: equation, ref: "Eq. (17)"}, note: "As printed in Eq. (17). App. B fits alpha = beta = 0.3526596 (Eq. (20) prints 0.353); the coarser rounding in Eq. (17) shifts predicted losses noticeably at large token counts (atlas computation)."}
+      beta: {value: 0.35, locator: {kind: equation, ref: "Eq. (17)"}, note: "As printed in Eq. (17); tied to alpha, fitted value 0.3526596 (App. B)."}
       R_N_star: {value: 5.3, locator: {kind: equation, ref: "Eq. (17)"}, note: "Rounded in Eq. (17); the fit gives the unrounded value recorded under fit-quality."}
       R_D_star: {value: 15.4, locator: {kind: equation, ref: "Eq. (17)"}, note: "Rounded in Eq. (17); the fit gives the unrounded value recorded under fit-quality."}
       k: {value: 0.051, locator: {kind: equation, ref: "Eq. (17)"}, note: "Eq. (17) ties the unique parameters to the unique tokens by this fixed ratio, the compute-optimal model size for the unique tokens."}
-    x: {label: "Data repetitions R_D (epochs minus one)", symbol: R_D, unit: repetitions, scale: linear, plot_range: [0, 60]}
+    x: {label: "Data repetitions R_D (epochs minus one)", symbol: R_D, unit: repetitions, scale: linear, fit_range: [0, 499], plot_range: [0, 60]}
     y: {label: Test loss, unit: cross-entropy, scale: linear}
     other_inputs:
       U_D: {label: Unique training tokens, unit: tokens, scale: log, default: 1.0e10}
@@ -46,7 +46,7 @@ laws:
       compute_unit: FLOPs
       flop_convention: "C = 6ND (Chinchilla convention); parameter counts include embedding parameters (App. S, Eq. 23)"
       loss_kind: total
-      notes: Eq. (17) assumes the model has at least the compute-optimal number of parameters for its unique tokens. R_D is the number of repetitions beyond the first epoch and R_N the number of times the unique-parameter allocation is repeated.
+      notes: Eq. (17) assumes the model has at least the compute-optimal number of parameters for its unique tokens. R_D is the number of repetitions beyond the first epoch and R_N the number of times the unique-parameter allocation is repeated. The decay constants were fitted on 182 runs with 7 million to 9 billion parameters and 1 to 500 epochs (Sec. 3.1), so the R_D fit range is 0 to 499; outlier runs whose loss rose with extra epochs or parameters were removed (App. F).
     fit_method: "Chinchilla constants refitted on C4 (App. B); the decay constants R_N* and R_D* then fitted with the other constants fixed, by Huber loss on the log-sum-exp form as in Hoffmann et al. (Sec. 3.1, Eq. 16, Table 1)"
   - id: fit-quality
     name: Decay constants and fit quality

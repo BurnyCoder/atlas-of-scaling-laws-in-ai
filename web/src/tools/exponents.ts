@@ -20,8 +20,8 @@ type ExponentKind = "decay_reducible" | "decay_total" | "growth" | "inner";
 
 /** Panel heading, axis title and short label for each declared kind of exponent. */
 const KIND_TEXT: Record<ExponentKind, { title: (resource: string, quantity: string) => string; axis: string; label: string }> = {
-  decay_reducible: { title: (r) => `How fast loss above its fitted floor falls with ${r}`, axis: "Exponent α (loss − floor ∝ resource^−α)", label: "loss decay, reducible part" },
-  decay_total: { title: (r) => `How fast loss falls with ${r} (no fitted floor)`, axis: "Exponent α (loss ∝ resource^−α)", label: "loss decay, total loss" },
+  decay_reducible: { title: (r, q) => `How fast ${q || "loss"} above its fitted floor falls with ${r}`, axis: "Exponent α (loss − floor ∝ resource^−α)", label: "loss decay, reducible part" },
+  decay_total: { title: (r, q) => `How fast ${q || "loss"} falls with ${r} (no fitted floor)`, axis: "Exponent α (loss ∝ resource^−α)", label: "loss decay, total loss" },
   growth: { title: (r, q) => `How ${q} scales with ${r}`, axis: "Exponent a (quantity ∝ resource^a)", label: "scaling of a quantity" },
   inner: { title: (r) => `Exponents of ${r} inside composite forms`, axis: "Exponent inside a composite form (see each law's equation)", label: "inside a composite form" },
 };
@@ -35,7 +35,21 @@ interface ExponentRow {
   hi: number | null;
   kind: ExponentKind;
   resource: string; // unit of the input the exponent applies to
-  quantity: string; // for growth exponents, the quantity that scales (the law's y axis); else ""
+  quantity: string; // for growth exponents, the quantity that scales (the law's y axis); for decay, "" (a loss) or "perplexity"
+}
+
+/**
+ * The quantity a panel is about. Growth panels are keyed by the y unit, or by the y label when the
+ * unit is only "relative to reference" (which would otherwise pool optimal parameters, optimal data
+ * and ratios). Decay panels pool losses in any unit (a unit change leaves the exponent unchanged), but
+ * not perplexity, whose reducible part is a different quantity from the loss's.
+ */
+function panelQuantity(kind: ExponentKind, law: Law): string {
+  if (kind === "growth") {
+    const q = law.y.unit && !law.y.unit.startsWith("relative") ? law.y.unit : law.y.label;
+    return /^[A-Z][a-z]/.test(q) ? q.charAt(0).toLowerCase() + q.slice(1) : q; // keep acronyms (FLOPs, FID)
+  }
+  return law.y.unit === "perplexity" ? "perplexity" : "";
 }
 
 /** Every exponent in the atlas, with the unit of the resource it scales. */
@@ -52,7 +66,7 @@ export function exponentRows(atlas: Atlas): ExponentRow[] {
         const axis = law.x.symbol === input ? law.x : law.other_inputs[input];
         const lo = p.ci ? p.ci[0] : p.se !== null ? p.value - 1.96 * p.se : null;
         const hi = p.ci ? p.ci[1] : p.se !== null ? p.value + 1.96 * p.se : null;
-        const quantity = kind === "growth" ? law.y.unit || law.y.label : "";
+        const quantity = panelQuantity(kind, law);
         rows.push({ source, law, param, value: p.value, lo, hi, kind, resource: axis?.unit || axis?.label || input, quantity });
       }
     }
@@ -93,7 +107,7 @@ export function exponentAtlasTool(atlas: Atlas): HTMLElement {
   return h(
     "div",
     {},
-    h("p", {}, "Every exponent in the atlas, one panel per kind of exponent and resource. Loss-decay exponents fitted above an irreducible floor (Chinchilla-type) are kept apart from those fitted without a floor (Kaplan-type), because the two exponents describe different quantities. Exponents of other quantities (optimal model size, optimal data, ratios, test-time compute) get one panel per quantity. Exponents come from different datasets, tokenizers, parameter definitions and losses, so the panels are for orientation; they are never averaged."),
+    h("p", {}, "Every exponent in the atlas, one panel per kind of exponent and resource. Loss-decay exponents fitted above an irreducible floor (Chinchilla-type) are kept apart from those fitted without a floor (Kaplan-type), because the two exponents describe different quantities; fits of perplexity rather than loss get their own panels. Exponents of other quantities (optimal model size, optimal data, ratios, test-time compute) get one panel per quantity. Exponents come from different datasets, tokenizers, parameter definitions and losses, so the panels are for orientation; they are never averaged."),
     charts.length ? charts : h("p", { class: "muted" }, "No exponents yet."),
     dataTable(
       ["Source", "Law", "Exponent", "Value", "Interval", "Kind", "Resource", "Quantity", "Metric"],

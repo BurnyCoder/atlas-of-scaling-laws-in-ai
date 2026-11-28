@@ -61,6 +61,8 @@ caveats:
     cites: [self]
   - text: The horizon here counts steps of a synthetic task, whereas METR's time horizon measures the human completion time of tasks at which a fitted success curve crosses one half, so the two horizons are on different scales and are not directly comparable.
     cites: [self, metr2026timehorizons]
+  - text: The abstract speaks of exponential improvements in task length, whereas the paper's own proposition makes horizon length grow hyperbolically in step accuracy, like the inverse of the per-step error rate; growth is exponential only if the error rate itself falls exponentially, for example over time (atlas inference).
+    cites: [self]
 explain:
   layman: If an AI gets each step of a long task right with high probability, small improvements in that probability let it finish far longer tasks, because errors compound step by step. So slow-looking progress on short benchmarks can hide fast progress on long tasks.
   expert: With constant step accuracy p, task success after H steps is p to the power H, so the half-success horizon is ln({{horizon-length.s}}) / ln p, which grows like the inverse of the per-step error rate as p approaches one (Appendix J). In one turn, GPT-5 executed {{single-turn-steps.gpt5_steps}} steps at the {{single-turn-steps.accuracy_threshold_percent}}% threshold versus {{single-turn-steps.claude4_sonnet_steps}} for Claude Sonnet 4, the next model the paper lists.

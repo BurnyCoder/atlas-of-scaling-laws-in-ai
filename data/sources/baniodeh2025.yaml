@@ -35,6 +35,7 @@ laws:
       eval_set: internal driving logs (validation split)
       param_def: non-embedding
       compute_unit: FLOPs
+      flop_convention: "Explicit count of the attention and feed-forward einsums of encoder and decoder, a multiply-add counted as two FLOPs, embeddings and normalization ignored (App. A)"
       notes: Data are counted in training examples (scenes) rather than tokens, because the number of tokens per example is fixed. The study trains models over a stated range of non-embedding sizes at several compute budgets spanning more than two orders of magnitude (Sec. 4.1), but the budgets are not given as numbers, so the plotted compute range is display-only.
     fit_method: &fit "Parabola fit in log size per iso-FLOP band, then a power law through the per-band optima, following Hoffmann et al. (Sec. 4.1)"
   - id: d-opt
@@ -54,7 +55,7 @@ laws:
     stats:
       model_vs_data_growth: {value: 1.5, locator: {kind: section, ref: "Sec. 4"}, note: "Optimal model size grows about this many times as fast as the number of training examples."}
       llm_size_ratio: {value: 50, locator: {kind: section, ref: "Sec. 1"}, note: "At equal training compute, an optimal language model is about this many times larger."}
-      dataset_thousand_hours: {value: 500, locator: {kind: abstract}, note: "Approximate size of the driving dataset in thousands of hours."}
+      dataset_thousand_hours: {value: 500, locator: {kind: abstract}, note: "Approximate size of the driving dataset in thousands of hours, as rounded in the abstract; Table 1 lists 447 thousand hours of driving."}
       models_trained: {value: 84, locator: {kind: section, ref: "Sec. 4.1"}, note: "Models trained across the compute budgets of the allocation study, ranging in size between the smallest and largest recorded here."}
       smallest_model_params: {value: 9.0e5, locator: {kind: section, ref: "Sec. 4.1"}}
       largest_model_params: {value: 1.18e8, locator: {kind: section, ref: "Sec. 4.1"}}
@@ -62,10 +63,10 @@ laws:
     y: {label: Compute-optimal parameters, unit: parameters, scale: log}
     setup: *setup
 caveats:
-  - text: The two printed allocation exponents sum to more than one, whereas a compute budget proportional to parameters times examples implies a sum of one; the excess is smaller than the uncertainties printed with the exponents, so it is consistent with separate fits with error (atlas check). With data counted in examples rather than tokens, the exponents should not be compared directly with language-model exponents.
+  - text: The two printed allocation exponents sum to more than one, whereas a compute budget proportional to parameters times examples implies a sum of one; the excess is smaller than the uncertainties printed with the exponents, so it is consistent with separate fits with error (atlas check). The paper's FLOP count (App. A) also includes attention terms that do not grow with the parameter count, so the sum need not be exactly one. With data counted in examples rather than tokens, the exponents should not be compared directly with language-model exponents.
     cites: [self, hoffmann2022]
   - text: The driving dataset and models are the developer's own, so the results cannot be reproduced independently, and the largest model in the allocation study is small by language-model standards.
     cites: [self]
 explain:
   layman: Self-driving models that predict how cars and pedestrians will move improve predictably with more training compute, like language models. At the same budget, though, the best driving model is much smaller than the best language model, and it should grow faster than its data.
-  expert: IsoFLOP analysis gives N_opt proportional to C^{{n-opt.a}} and D_opt proportional to C^{{d-opt.a}} (D in training examples), so model size should grow about {{comparisons.model_vs_data_growth}} times as fast as data. At equal compute an optimal language model is about {{comparisons.llm_size_ratio}} times larger, which the authors attribute at least in part to driving data needing more examples to cover less common driving modes.
+  expert: IsoFLOP analysis gives N_opt proportional to C^{{n-opt.a}} and D_opt proportional to C^{{d-opt.a}} (D in training examples), so model size should grow about {{comparisons.model_vs_data_growth}} times as fast as data. At equal compute an optimal language model is about {{comparisons.llm_size_ratio}} times larger, which the authors hypothesize is at least partly due to driving data needing more examples to cover less common driving modes.

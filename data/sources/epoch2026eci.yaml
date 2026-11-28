@@ -51,4 +51,4 @@ caveats:
     cites: [epoch2026trends, metr2026timehorizons]
 explain:
   layman: Epoch AI combines many benchmarks into one capability score, so that models can be compared across years even after individual tests become too easy. Like an Elo rating, the score has no maximum and no meaning on its own.
-  expert: The index places models and benchmarks on a shared latent scale, rescaled so that Claude 3.5 Sonnet scores {{eci-scale.anchor_claude_3_5_sonnet}} and GPT-5 scores {{eci-scale.anchor_gpt5}}. At launch, {{eci-scale.points_per_time_horizon_doubling}} points roughly corresponded to one doubling of METR's 50% time horizon.
+  expert: The index places models and benchmarks on a shared latent scale, rescaled so that Claude 3.5 Sonnet scores {{eci-scale.anchor_claude_3_5_sonnet}} and GPT-5 scores {{eci-scale.anchor_gpt5}}. At launch, {{eci-scale.points_per_time_horizon_doubling}} points roughly corresponded to one doubling of METR's time horizon.

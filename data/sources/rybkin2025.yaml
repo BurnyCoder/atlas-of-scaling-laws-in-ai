@@ -56,15 +56,16 @@ laws:
       notes: The batch-size and learning-rate rules are fitted on four UTD values and tested by extrapolating to one lower and one higher value (Figure 6 caption).
   - id: frontier-extrapolation
     name: Error of Pareto-frontier extrapolation (Table 5)
-    summary: Relative error when the fitted data-compute frontier is extrapolated to larger compute or to larger data.
+    summary: Error when the fitted data-compute frontier is extrapolated to larger compute or to larger data, holding out the update-to-data ratios with the largest compute or data requirement.
     stats:
       error_larger_compute_percent: {value: 7.8, locator: {kind: table, ref: "Table 5"}}
       error_larger_data_percent: {value: 10.6, locator: {kind: table, ref: "Table 5"}}
     x: {label: Compute, unit: FLOPs, scale: log}
     y: {label: Data, unit: environment steps, scale: log}
     setup:
-      metric: relative error of the extrapolated data-compute Pareto frontier
+      metric: error of the extrapolated data-compute Pareto frontier, as printed in Table 5 (the paper does not define the error measure)
       metric_unit: percent
+      eval_set: OpenAI Gym tasks (Sec. 4.4 and Figure 6 describe the frontier extrapolation on OpenAI Gym; Table 5 itself names no domain)
       param_def: not-applicable
 caveats:
   - text: The study treats model size as a constant and lists the trade-off with model size as an open question; the per-environment data coefficients are fixed to medians rather than fitted.

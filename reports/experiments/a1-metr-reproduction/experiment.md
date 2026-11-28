@@ -23,7 +23,9 @@ METR reports that the length of tasks frontier agents can complete with 50% reli
 
 **Post hoc** (added after seeing the data; see the [deviations addendum](../../preregistration.md#addendum-2026-11-28-deviations-from-this-protocol)):
 - A1e: including horizons above 16 h.
-- **Window difference:** a paired bootstrap over the 2023-onward models. Each resample refits both the 2023-onward and the 2024-onward window, giving a 95% interval for the difference in doubling time. The two windows are nested, so comparing their separate intervals would be misleading.
+- **Window difference, first version (superseded):** a paired bootstrap over the 2023-onward models. Each resample refits both the 2023-onward and the 2024-onward window, giving a 95% interval for the difference in doubling time. The two windows are nested, so comparing their separate intervals would be misleading.
+- **Window difference, audit 2 ([deviation D9](../../preregistration.md#audit-2-2026-11-28-further-deviations)):** the paired bootstrap turned out to be degenerate (see the results). It is replaced by Chow's predictive-failure test ([Chow 1960](https://doi.org/10.2307/1910133)). The test asks whether the models released in 2023 lie on the line fitted to the 2024-onward models: F = ((RSS_pooled − RSS_2024+) / n_2023) / (RSS_2024+ / (n_2024+ − 2)), compared with an F(n_2023, n_2024+ − 2) distribution.
+  - Each 2023 model's residual is also given in units of its prediction standard error ([NIST e-Handbook §4.5.2.2](https://www.itl.nist.gov/div898/handbook/pmd/section5/pmd522.htm)), with METR's own 95% interval for that model added in quadrature. This is necessary because the F test ignores measurement error.
 
 **Not run:** the release vs. evaluation date sensitivity, because the released file has release dates only.
 
@@ -33,7 +35,7 @@ METR reports that the length of tasks frontier agents can complete with 50% reli
 |---|---|---|---|
 | A1a_from_2023_sota_le16h | 14 | 128.7 | 101.5 – 154.8 |
 | A1b_all_time_sota_le16h | 17 | 187.8 | 131.2 – 210.7 |
-| A1c_from_2024_sota_le16h | 12 | 104.7 | 96.2 – 116.3 |
+| A1c_from_2024_sota_le16h | 13 | 102.1 | 94.4 – 112.4 |
 | A1d_from_2023_all_models_le16h | 22 | 124.9 | 103.9 – 147.3 |
 | A1e_from_2023_sota_including_over16h | 15 | 124.7 | 100.6 – 149.2 |
 | METR stored estimate, from 2023 on |  | 128.7 | 104.4 – 158.0 |
@@ -43,7 +45,9 @@ Data sha256 `aae31902b0519a4da73e16643915e5e8aca13cd3315c3aac893ce3d6dfe92ad9`. 
 <!-- END atlas:a1-results -->
 
 <!-- BEGIN atlas:a1-window -->
-Post hoc, paired bootstrap: A1a (from 2023) minus A1c (from 2024) doubling time, days: 24.0 days (95% CI 0.0 to 48.9); the interval includes zero, so the two windows are not statistically distinguishable.
+Post hoc. A1a (from 2023) minus A1c (from 2024) doubling time, days: 26.5 days.
+- **Paired bootstrap (superseded, degenerate):** 95% CI 0.0 to 48.9. Only 2 of the 14 models are in the 2023-onward window alone, so 10.9% of resamples contain none of them and give a difference of exactly zero. Because that share exceeds the 2.5% tail, the lower end is zero by construction: this interval cannot test whether the windows differ.
+- **Chow predictive-failure test** of the 2 models released in 2023 against the 2024-onward line: F(2, 10) = 18.2, p = 0.00046; it rejects consistency at the 5% level. Residuals from the back-extrapolated 2024-onward line, in doublings: gpt_4 +2.96, gpt_4_1106_inspect +0.71. In units of prediction error plus METR's own measurement error (z): gpt_4 4.1, gpt_4_1106_inspect 1.0. The test assumes normal, equal-variance residuals and, with two early models, cannot tell a change of slope from one atypical model.
 <!-- END atlas:a1-window -->
 
 <!-- BEGIN atlas:a1-verdict -->
@@ -54,7 +58,11 @@ Post hoc, paired bootstrap: A1a (from 2023) minus A1c (from 2024) doubling time,
 - **The point estimate matches: a computational reproduction.** The refit's estimates for A1a and A1b coincide with the two estimates stored in METR's file. This strongly suggests METR's point estimates are this same unweighted ordinary least-squares fit on state-of-the-art models up to 16 h. It reproduces the computation on METR's own per-model estimates; it is not an independent confirmation of the underlying measurements.
 - **The criterion has little power.** METR's interval is wide, so many different fits would pass it. The exact match of the point estimates is the stronger evidence.
 - **The interval width is similar but not identical.** Our bootstrap resamples whole models, while METR's resamples tasks and runs hierarchically.
-- **Window dependence is not established.** Starting the fit in 2024 gives a shorter point estimate than starting it in 2023, and using all years gives a longer one. But the paired-bootstrap interval for the 2023 vs 2024 difference includes zero (post hoc; see above), so with this few models the data do not show that the recent trend is faster. The two windows differ only by the models released in 2023 (compare the model counts of A1a and A1c). A resample that draws none of them gives a difference of exactly zero, which is why the interval's lower end sits at zero: the evidence for a difference rests on very few models. Adding models that were not state of the art, or the horizons above 16 h, changes the estimate little.
+- **The windows differ, but the evidence rests on one model (corrected by audit 2).** Starting the fit in 2024 gives a shorter doubling time than starting it in 2023, and using all years gives a longer one.
+  - An earlier version of this report said the paired bootstrap could not distinguish the 2023 and 2024 windows. That conclusion was an artifact. The windows differ only by the models released in 2023, and a resample that draws none of them makes both fits identical. Such resamples exceed the 2.5% tail, so the interval's lower end is zero whatever the data say.
+  - The replacement test, Chow's predictive-failure test, rejects the hypothesis that the 2023 models lie on the 2024-onward line. The rejection is driven by GPT-4 (March 2023). It lies several doublings above the line extrapolated back from 2024, and stays far outside even after METR's own measurement error is added (the z-scores above). The November 2023 GPT-4 model is consistent with the line.
+  - So the faster post-2024 trend does not extend back to early 2023. With two early models, the test cannot separate a change of slope from one atypical model. METR itself reports faster doubling for its recent windows (see the macro sources `metr2026th11` and `metr2026timehorizons`).
+  - Adding models that were not state of the art, or the horizons above 16 h, changes the estimate little.
 - **Small samples.** The windows contain only a dozen or so models. The trend is the slope of a line through few points, and the bootstrap intervals are correspondingly wide.
 
 ## Threats to validity

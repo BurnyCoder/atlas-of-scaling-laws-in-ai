@@ -47,7 +47,7 @@ laws:
       compute_unit: FLOPs
       flop_convention: "FLOPs(N, D) ≈ 6ND, with N excluding the output head as in Kaplan et al."
       loss_kind: total
-      notes: For this reproduction N counts all linear layers except the output head, and excludes embeddings, as in Kaplan et al. (Sec. 3.1). Because these alternative definitions of N have no validation-loss samples, the IsoFLOP curves use the smoothed training loss (Sec. 2.3, App. D); the paper reports that the smoothed training loss matches the validation loss roughly to its sampling error where both exist. The fitted range is the evaluation FLOP grid of Sec. 2.2, which doubles from its smallest to its largest budget.
+      notes: For this reproduction N counts all linear layers except the output head, and excludes embeddings, as in Kaplan et al. (Sec. 3.1). Because these alternative definitions of N have no validation-loss samples, the IsoFLOP curves use the smoothed training loss (Sec. 2.3, App. D); the paper reports that the smoothed training loss matches the validation loss roughly to its sampling error where both exist. The fitted range is the evaluation FLOP grid of Sec. 2.2, whose budgets double from one grid point to the next; a grid point is left out of the power-law fit when most estimates of its optimum fall on the edge of the model grid (App. D).
     fit_method: &fit "Noise-and-interpolate estimate of N* per FLOP budget (Akima interpolation of IsoFLOP curves), then a power-law fit; 95% bootstrap confidence intervals (Sec. 2.3, App. D)"
   - id: kaplan-repro-rw
     name: "Step 1: reproducing Kaplan et al. (RefinedWeb)"
@@ -85,7 +85,7 @@ laws:
       compute_unit: FLOPs
       flop_convention: "FLOPs(N, D) ≈ 6ND"
       loss_kind: total
-      notes: N counts all linear layers including the output head and excluding embeddings (no weight tying). The fitted range is the evaluation FLOP grid of Sec. 2.2, which doubles from its smallest to its largest budget.
+      notes: N counts all linear layers including the output head and excluding embeddings (no weight tying). The fitted range is the evaluation FLOP grid of Sec. 2.2, whose budgets double from one grid point to the next; a grid point is left out of the power-law fit when most estimates of its optimum fall on the edge of the model grid (App. D).
     fit_method: *fit
   - id: head-flops-rw
     name: "Step 2: counting last-layer FLOPs (RefinedWeb)"
@@ -218,8 +218,8 @@ laws:
 caveats:
   - text: The experiments use models far smaller than Chinchilla and a compute budget close to Kaplan et al.'s, so the agreement with the Chinchilla exponent is shown at small scale; the authors list computational scale as their main limitation.
     cites: [self]
-  - text: A concurrent analysis reaches a similar conclusion through parameter counting alone but does not identify the warmup effect, and therefore lands near Kaplan's batch-adjusted exponent rather than the raw one.
+  - text: A concurrent analysis reaches a similar conclusion mainly through parameter and FLOP counting (with small experiments on learning-rate schedules and tuning) but does not identify the warmup effect, and therefore lands near Kaplan's batch-adjusted exponent rather than the raw one.
     cites: [pearce2024]
 explain:
   layman: Two famous studies gave conflicting advice on how to split a training budget between model size and data. This paper reproduces the older result and then fixes three details of how it was measured one at a time; after the fixes, the older study's numbers turn into the newer study's numbers.
-  expert: "With Kaplan's conventions the compute-optimal exponent is {{kaplan-repro-rw.a}} on RefinedWeb. Counting the head's FLOPs gives {{head-flops-rw.a}}, a size-scaled warmup {{warmup-rw.a}}, budget-matched cosine decay {{cosine-rw.a}}, and per-scale tuning of batch size, learning rate and the AdamW second-moment decay {{tuned-rw.a}}. The compute-optimal tokens-per-parameter range over the grid narrows from {{kaplan-repro-rw.tokens_per_param_min}} to {{kaplan-repro-rw.tokens_per_param_max:.0f}} down to {{tuned-rw.tokens_per_param_min}} to {{tuned-rw.tokens_per_param_max}}."
+  expert: "With Kaplan's conventions the compute-optimal exponent is {{kaplan-repro-rw.a}} on RefinedWeb. Counting the head's FLOPs gives {{head-flops-rw.a}}, a size-scaled warmup {{warmup-rw.a}}, budget-matched cosine decay {{cosine-rw.a}}, and per-scale tuning of batch size, learning rate and the AdamW second-moment decay {{tuned-rw.a}}; this last step drops the cosine decay and uses a constant learning rate, which is why the paper concludes that careful decay is not needed for the Chinchilla exponent. The compute-optimal tokens-per-parameter range over the grid narrows from {{kaplan-repro-rw.tokens_per_param_min}} to {{kaplan-repro-rw.tokens_per_param_max:.0f}} down to {{tuned-rw.tokens_per_param_min}} to {{tuned-rw.tokens_per_param_max}}."

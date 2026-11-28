@@ -4,9 +4,9 @@
 // fixed palette slots so a variant keeps its color when others are toggled (dataviz rule).
 
 import type { Data } from "plotly.js";
-import { lawCard, lawLayout, lawTraces } from "../charts/lawChart";
+import { checksBadge, lawCard, lawLayout, lawTraces } from "../charts/lawChart";
 import type { Atlas } from "../data";
-import { byline, sourceSlot, verificationSummary } from "../data";
+import { byline, sourceSlot } from "../data";
 import type { Law, SourceOut } from "../generated/types";
 import { defaultInputs } from "../lib/lawModel";
 import { draw } from "../lib/plot";
@@ -83,7 +83,6 @@ export function sourceView(atlas: Atlas, id: string, focusLaw?: string): HTMLEle
   const source = atlas.byId.get(id);
   if (!source) return h("div", {}, h("h1", {}, "Not found"), h("p", {}, `No source with id ${id}.`));
   const slot = sourceSlot(atlas, source);
-  const ver = verificationSummary(source);
   const reverse = disputedBy(atlas, source);
   const view = h(
     "article",
@@ -99,7 +98,7 @@ export function sourceView(atlas: Atlas, id: string, focusLaw?: string): HTMLEle
       badge(source.claim_strength, undefined, "law: fitted functional form · trend: measured trend · observation: quantitative finding"),
       badge(source.tier),
       badge(source.license, undefined, source.license_note || "License of the source text; quotes follow the atlas quote policy"),
-      ver.total ? h("span", { class: `badge ${ver.pass === ver.total ? "ok" : "warn"}`, title: "Quotes, constants and tabulated points found in the source text. Their meaning (symbol, unit, axis, sign) is not machine-checked." }, `${ver.pass}/${ver.total} items found in source`) : null,
+      checksBadge([source], "items found in source"),
       source.vendor_reported ? h("span", { class: "badge warn", title: "Claims made by the developer about its own system, not independently reproduced" }, "vendor-reported") : null,
       source.post_cutoff ? h("span", { class: "badge warn", title: "Published after the curator model's knowledge cutoff (June 2026); verified by fetching the source only" }, "post-cutoff: fetch-verified") : null,
     ),

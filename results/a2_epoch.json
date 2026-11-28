@@ -84,7 +84,7 @@
    "config": {
     "since": "2010-01-01",
     "until": "2024-05-28",
-    "selection": "running top ten by training compute"
+    "selection": "running top ten by training compute, ranked among models from 2010 on"
    },
    "n": 112,
    "growth_per_year": 5.01915441304863,
@@ -99,21 +99,55 @@
     "t_0": 2018.3884836199245,
     "T_d": 0.42965581892013105
    }
+  },
+  "A2e_running_top10_full_history_2010_to_blog_date": {
+   "config": {
+    "since": "2010-01-01",
+    "until": "2024-05-28",
+    "selection": "running top ten by training compute ranked among all earlier models, same-date models pooled, AlphaGo Master and Zero excluded (Epoch's notebook)"
+   },
+   "n": 107,
+   "growth_per_year": 4.841404173646451,
+   "growth_per_year_ci": [
+    4.5882772098075675,
+    5.095194213067168
+   ],
+   "ci_level": 0.9,
+   "doubling_months": 5.273738820488867,
+   "line": {
+    "y_0": 2.336129140640145e+21,
+    "t_0": 2018.592360290553,
+    "T_d": 0.43947823504073896
+   }
   }
  },
  "post_hoc": [
   "A2b_notable_2010_to_today",
   "A2c_frontier_2010_to_today",
-  "A2d_running_top10_2010_to_blog_date"
+  "A2d_running_top10_2010_to_blog_date",
+  "A2e_running_top10_full_history_2010_to_blog_date"
  ],
  "frontier_comparison": {
-  "compared": "A2d (running top ten to the blog date) vs Epoch's published frontier estimate",
+  "compared": "A2e (running top ten among all earlier models, 2010 to the blog date) vs Epoch's published frontier estimate",
+  "our_growth": 4.841404173646451,
+  "our_ci90": [
+   4.5882772098075675,
+   5.095194213067168
+  ],
+  "within_published_ci": false,
+  "intervals_overlap": true,
+  "verdict": "not reproduced",
+  "pre_registered": false
+ },
+ "frontier_comparison_2010_ranking": {
+  "compared": "A2d (running top ten among models from 2010 on, to the blog date) vs Epoch's published frontier estimate",
   "our_growth": 5.01915441304863,
   "our_ci90": [
    4.733422161178717,
    5.304016724845776
   ],
   "within_published_ci": true,
+  "intervals_overlap": true,
   "verdict": "reproduced",
   "pre_registered": false
  },

@@ -25,9 +25,9 @@ laws:
     x: {label: Ensemble size (number of agents), unit: agents, scale: log}
     y: {label: Accuracy, unit: fraction, scale: linear}
     setup:
-      metric: accuracy (pass@1 for HumanEval)
+      metric: accuracy (for HumanEval, whether the single selected program is correct; the paper does not call it pass@1)
       metric_unit: fraction correct
-      eval_set: GSM8K, MATH, Chess state tracking, MMLU, HumanEval (test subsets, see App. A)
+      eval_set: GSM8K, MATH, Chess state tracking, MMLU, HumanEval (the number of evaluated problems per task is not stated)
       notes: Averaged over ten independent runs; Table 2 also prints standard errors. HumanEval answers are chosen by the highest cumulative BLEU similarity instead of exact-match voting.
     points:
       - {x: 1, y: 0.35, series: Llama2-13B GSM8K, label: single, provenance: table, locator: {kind: table, ref: "Table 2"}}
@@ -78,7 +78,7 @@ laws:
 caveats:
   - text: Only two ensemble sizes per model and task are tabulated; the intermediate sizes appear only in figures, so the shape of the curve between a single agent and the largest ensemble is not recoverable from the text.
     cites: [self]
-  - text: The method spends proportionally more tokens as the ensemble grows, a cost the paper acknowledges in its limitations; the comparison with a single query is not compute-matched.
+  - text: The method spends proportionally more tokens as the ensemble grows, a cost the paper acknowledges in its token-usage section (Sec. 5.5) and conclusions; the comparison with a single query is not compute-matched.
     cites: [self]
 explain:
   layman: Asking the same AI model the same question many times and taking the most common answer makes it noticeably more accurate, and the trick helps most when the question is hard for the model.

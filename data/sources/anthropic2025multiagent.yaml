@@ -22,7 +22,7 @@ laws:
     name: Multi-agent versus single-agent score on an internal research eval
     summary: An orchestrator with parallel subagents outperformed a single agent of the stronger model on Anthropic's internal research evaluation by {{multi-vs-single.relative_gain_percent}}%.
     stats:
-      relative_gain_percent: {value: 90.2, locator: {kind: section, ref: "Benefits of a multi-agent system"}, note: "Lead agent Claude Opus 4 with Claude Sonnet 4 subagents versus single-agent Claude Opus 4."}
+      relative_gain_percent: {value: 90.2, locator: {kind: section, ref: "Benefits of a multi-agent system"}, note: "Lead agent Claude Opus 4 with Claude Sonnet 4 subagents versus single-agent Claude Opus 4. The post says only 'outperformed ... by 90.2%'; reading it as a relative gain rather than percentage points is the atlas's interpretation."}
     x: {label: Agent configuration, unit: "", scale: linear}
     y: {label: Internal research eval score (relative), unit: "%", scale: linear}
     setup:

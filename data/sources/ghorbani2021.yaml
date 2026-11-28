@@ -22,7 +22,7 @@ quotes:
 laws:
   - id: model-range
     name: Range of encoder-decoder models studied
-    summary: Smallest and largest models used to fit the bivariate encoder-decoder law.
+    summary: Smallest and largest models trained in the study. Both are symmetric-scaling models, which the paper uses only as out-of-sample tests of the law fitted on the encoder-scaling and decoder-scaling runs.
     stats:
       smallest_non_embedding_params: {value: 9.2e7, locator: {kind: appendix, ref: "Model details (Tables 1-3)"}}
       largest_params_over: {value: 3.0e9, locator: {kind: appendix, ref: "Model details (Tables 1-3)"}, note: "Stated as more than this many parameters in total, a count that includes the softmax and embedding parameters (Tables 1-3); the smallest model is given in non-embedding parameters."}
@@ -32,10 +32,10 @@ laws:
       metric: per-token test cross-entropy of translation models
       eval_set: web-domain and other test sets for English to German and German to English, trained on an in-house web-crawled corpus
       param_def: non-embedding
-      notes: The law multiplies separate power laws in encoder and decoder size around a baseline encoder-decoder model and adds an irreducible loss; the fitted exponents are test-set specific and shown in figures.
+      notes: The law multiplies separate power laws in encoder and decoder size around a baseline encoder-decoder model and adds an irreducible loss; the fitted exponents are test-set specific and shown in figures. It is fitted on the encoder-scaling and decoder-scaling runs (Sec. 2.2, Figure 2) and checked out of sample on the symmetric-scaling runs (Figure 3), whose extremes are the stats recorded here.
 caveats:
   - text: The scaling exponents differ between encoder and decoder and between test sets, and the paper reports that composition bias of the training and test data (machine-generated or human-translated rather than natural text) strongly changes the scaling behaviour; on some test sets BLEU stops improving while loss keeps falling.
     cites: [self]
 explain:
   layman: For translation models with separate reading and writing halves, the paper shows that growing each half helps at a different rate, so the total model size alone does not predict the loss.
-  expert: Loss is modelled as alpha (N_e_bar/N_e)^p_e (N_d_bar/N_d)^p_d + L_inf, a product of encoder and decoder power laws around a baseline model, with separate exponents p_e and p_d. The fits cover models from about {{model-range.smallest_non_embedding_params}} non-embedding parameters upward, and the paper derives an optimal split of capacity between encoder and decoder.
+  expert: Loss is modelled as alpha (N_e_bar/N_e)^p_e (N_d_bar/N_d)^p_d + L_inf, a product of encoder and decoder power laws around a baseline model, with separate exponents p_e and p_d. The law is fitted jointly on runs that scale only the encoder or only the decoder, and it then predicts out of sample the symmetric models, which range from about {{model-range.smallest_non_embedding_params}} non-embedding parameters to beyond the fitted sizes. The paper also derives an optimal split of capacity between encoder and decoder.

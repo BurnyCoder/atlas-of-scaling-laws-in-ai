@@ -35,7 +35,7 @@ laws:
       metric: total reasoning turns (reasoning-response exchanges) per trial
       metric_unit: turns
       eval_set: six agentic benchmarks (Finance Agent, BrowseComp Plus, WorkBench, Plancraft, SWE-bench Verified, Terminal-Bench)
-      notes: Fitted across architecture-aggregated means; the paper notes substantial within-architecture variance. All configurations were matched for total reasoning-token budget. Agent counts in the data span one to four (log-transform note under Table 4); the paper itself extrapolates the fit to teams of six and ten, which the plot range covers.
+      notes: Fitted across architecture-aggregated means; the paper notes substantial within-architecture variance. All configurations were matched for total reasoning-token budget. Agent counts in the data span one to four (log-transform note under Eq. 1 in Sec. 4.3); App. E.2 fixes the team size per architecture (three agents for independent and decentralized, three sub-agents plus an orchestrator for centralized); the paper itself extrapolates the fit to teams of six and ten, which the plot range covers.
     fit_method: "Power-law fit across architecture-aggregated means (Sec. 4.4)"
   - id: message-density
     name: Success rate against message density
@@ -66,14 +66,14 @@ laws:
       max_relative_gain_percent: {value: 80.8, locator: {kind: abstract}, note: "Best multi-agent variant versus single agent (decomposable financial reasoning, centralized)."}
       max_relative_loss_percent: {value: 70.0, locator: {kind: abstract}, note: "Printed with a minus sign (sequential planning, independent agents)."}
       capability_ceiling_percent: {value: 45, locator: {kind: section, ref: "Sec. 1 (Introduction)"}, note: "Single-agent accuracy above which additional agents give negative returns."}
-      agent_count_coef: {value: 0.040, locator: {kind: table, ref: "Table 4"}, note: "Coefficient of log(1 + number of agents); p = 0.487, not significant."}
+      agent_count_coef: {value: 0.040, locator: {kind: table, ref: "Table 4"}, note: "Coefficient of log(1 + number of agents), with all predictors standardized after transformation (Sec. 4.3); p = 0.487, not significant."}
       baseline_x_agents_coef_magnitude: {value: 0.236, locator: {kind: table, ref: "Table 4"}, note: "Interaction of single-agent baseline with log agent count; printed as negative, p = 0.004 under naive OLS. Under cluster-robust standard errors the paper reports it only as a directional pattern."}
       error_amplification_independent_x: {value: 17.2, locator: {kind: section, ref: "Sec. 1 (Introduction)"}}
       error_amplification_centralized_x: {value: 4.4, locator: {kind: section, ref: "Sec. 1 (Introduction)"}}
     x: {label: Number of agents, unit: agents, scale: linear}
     y: {label: Benchmark performance relative to single agent, unit: "%", scale: linear}
     setup:
-      metric: agentic benchmark success rate (normalized per benchmark)
+      metric: agentic benchmark success rate or accuracy (Eq. 1 calls it performance P; whether it is normalized per benchmark is not stated)
       metric_unit: fraction of tasks
       eval_set: six agentic benchmarks; three LLM families (OpenAI, Google, Anthropic); five architectures
       notes: Cross-validated R squared with the Intelligence Index as the capability measure, and with the task-grounded Agentic Capability Index.
@@ -81,6 +81,10 @@ caveats:
   - text: The regression explains well under half of the held-out variance, and the paper reports several interaction terms only as directional patterns after cluster-robust and multiple-comparison corrections.
     cites: [self]
   - text: The turn-count fit uses architecture-aggregated means over few agent counts; within-architecture spread is large, so the fitted exponent describes the average architecture, not any single topology.
+    cites: [self]
+  - text: In the main experiments the team size is set by the architecture (agent configuration appendix), so agent count and coordination topology vary together and the turn-count fit cannot separate the effect of adding agents from the effect of switching topology.
+    cites: [self]
+  - text: Checked against the paper's table of architecture means, the message-density curve reproduces the decentralized and centralized means but predicts a far lower success rate than the hybrid architecture's mean at its lower message density (atlas arithmetic); the paper nevertheless describes the hybrid design as lying beyond the plateau. Table 5 describes the coordination metrics as architecture-level constants, which suggests the fit rests on few distinct densities (atlas inference).
     cites: [self]
 explain:
   layman: Adding more AI agents to a team does not reliably help. Whether a team beats a single agent depends on the task; teams help on tasks that split into independent parts and hurt on step-by-step planning, and once a single agent is already fairly good, extra agents mostly add overhead.

@@ -19,9 +19,9 @@ The field definitions are in [`src/atlas/schema.py`](../src/atlas/schema.py). Un
 
 ## 2. Metadata comes from the source, never from memory
 
-- **arXiv papers.** Run `uv run atlas meta <arxiv_id>` and copy the title, authors, v1 date (`date`), latest version (`arxiv_version`) and `license`. `atlas verify` compares these against arXiv and fails on any mismatch.
+- **arXiv papers.** Run `uv run atlas meta <arxiv_id>` and copy the title, authors, v1 date (`date`) and `license`. `atlas verify` fails if the title, the first author's last name, the v1 date or the license differs from arXiv's record, or if the pinned version is later than arXiv's latest.
   - `arXiv-nonexclusive` is arXiv's default license.
-  - Pin `arxiv_version` to the version you read.
+  - Pin `arxiv_version` to the version you read (usually the latest); verification reads that version.
 - **Blogs and model posts.**
   - `date`: the publication date printed on the page.
   - `license`: `all-rights-reserved`, unless the page links a Creative Commons license. If CC applies only to the data or plots, set `license_note`.
@@ -44,7 +44,7 @@ This prints the normalized source text around each match, which is the same text
 - **CC BY / CC BY-SA / CC BY-NC / CC BY-NC-SA / CC0:** up to 3 quotes of ≤40 words each.
 - **Pick the key claim**, usually from the abstract or a caption.
 - **Copy it verbatim.** Verification accepts typographic differences only. A near match must keep every digit identical.
-- **Add a `locator`** (`kind: abstract|section|equation|table|figure|caption|appendix|text`, `ref: "Table 2"`).
+- **Add a `locator`** (`kind: abstract|section|equation|table|figure|caption|appendix|text|page|dataset`, `ref: "Table 2"`). A constant with `kind: dataset` is checked against the law's committed data file instead of the source text.
 
 ## 5. Laws, constants, points and stats
 
@@ -55,7 +55,7 @@ This prints the normalized source text around each match, which is the same text
   - Set `x.fit_range` when the paper states the range of the data. Otherwise set a display-only `x.plot_range`.
 - **New functional form.** Add it to your batch file `data/forms.d/<batch>.yaml`, never to the shared file.
   - Use the same fields as `data/forms.yaml`, and declare every symbol.
-  - Add `exponents:` where a parameter is the exponent of an input.
+  - Add `exponents:` where a parameter is the exponent of an input, and then an `exponent_kind` (`decay_reducible`, `decay_total`, `growth` or `inner`, defined in `src/atlas/forms.py`); the build fails without it.
   - Add an `example:` vector with realistic values.
 - **Tabulated or stated numbers** go in `points:` with `provenance: table` or `text`. Both `x` and `y` must be written in the source; scale words such as "1.5 Trillion" are understood.
 - **Reported statistics that are not form constants** go in `stats:`, verified like constants. Examples: doubling time, R², "90.2% better", accuracy at k samples. A law may have only `stats`.
@@ -68,7 +68,7 @@ This prints the normalized source text around each match, which is the same text
 
 ## 6. Prose rule (enforced): no hand-typed numbers
 
-Prose in `explain`, `summary`, `notes`, `caveats` and `disputes` must not contain digits. Spelled-out magnitudes ("seventy million", "three times") are also flagged. Put numbers in prose only through templates:
+Prose in `explain`, a law's `summary` and `notes`, `caveats` and `disputes` must not contain digits; the same rule applies to notes in `data/overview.yaml`. (`setup.notes` and the `note` of a single constant or point are not checked and may cite numbers.) Spelled-out magnitudes ("seventy million", "three times") are also flagged. Put numbers in prose only through templates:
 
 - `{{<law-id>.<param-or-stat>}}`
 - `{{<law-id>.<param>:.2f}}`, with a Python format spec
@@ -89,5 +89,6 @@ uv run atlas verify --source <id> [<id> ...] --no-save   # fetch the source; che
 ```
 
 - Fix every `FAIL` and every metadata problem. Re-read the source; never adjust a value to make it pass unless the source says so.
-- If a value is only in an equation image or figure and cannot be matched in the text, add a `manual: {date, evidence_url, note}` to that item explaining where it is.
+- If a value is only in an equation image or figure and cannot be matched in the text, add a `manual: {date, evidence_url, note}` to that item explaining where it is. Its verdict is then `manual`, which the site counts separately from values the script found.
+- A common number (a whole number below 100, or a decimal with one or two significant digits) found without at least two describing words nearby gets the verdict `weak` (the describing words are taken from the constant's name, the law's name and the constant's `note`). A weak verdict passes CI but is weak evidence; read the value at its locator yourself.
 - When the batch is final, the maintainer runs `uv run atlas verify` without `--no-save` to record the verdicts. CI then requires a passing verdict for every item.

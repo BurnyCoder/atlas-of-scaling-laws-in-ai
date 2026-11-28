@@ -53,7 +53,7 @@ export function methodologyView(atlas: Atlas): HTMLElement {
   void loadResult<ReviewResult>("r1_review.json").then((r) => {
     if (!r) return;
     const c = r.critical_or_major;
-    reviewRate.textContent = `Review error rate: ${c.count} of ${r.sample_size} randomly sampled sources (${pct(c.share)}, 95% Wilson interval ${pct(c.ci95[0])} to ${pct(c.ci95[1])}) had at least one critical or major error in their data file; ${r.any_severity.count} of ${r.sample_size} had at least one finding of any severity.`;
+    reviewRate.textContent = `Review error rate: ${c.count} of ${r.sample_size} reviewed sources (${pct(c.share)}, 95% Wilson interval ${pct(c.ci95[0])} to ${pct(c.ci95[1])}) had at least one critical or major error in their data file; ${r.any_severity.count} of ${r.sample_size} had at least one finding of any severity. The interval assumes a random sample; the reviewer drew the sample with a seed but did not record which sources it drew, so the list was reconstructed afterwards from the review's own records and its randomness cannot be verified.`;
   });
   const pfDay = 1e15 * 86400; // one petaFLOP/s sustained for one day
   return h(
@@ -71,15 +71,16 @@ export function methodologyView(atlas: Atlas): HTMLElement {
       "ul",
       {},
       h("li", {}, "Quotes must appear verbatim after normalizing typography (minus signs, ligatures, curly quotes, line breaks). A near match counts only when every digit is identical."),
-      h("li", {}, "Every constant and every value copied from a table must be written in the source, including forms such as 8.8 × 10¹³ or 1.5 Trillion."),
+      h("li", {}, "Every constant and every value copied from a table must be written in the source, including forms such as 8.8 × 10¹³ or 1.5 Trillion. A common number (a whole number below 100, or a decimal with one or two significant digits) found without at least two describing words nearby is marked weak, because such numbers occur everywhere in a paper."),
+      h("li", {}, "A value the script cannot find, for example one printed only in an equation image or a figure, is marked manual: a person checked it and recorded where it is. Manual items were not found by the script."),
       h("li", {}, "Title, first author, first-version date, license and pinned version of arXiv papers must match arXiv's records."),
       h("li", {}, "Values from released datasets are checked against the committed data file, whose sha256 is recorded."),
       h("li", {}, "Verdicts are stored per item with a hash of the checked content, so editing a quote or a value invalidates its badge until it is verified again."),
     ),
-    h("p", {}, h("strong", {}, "What the check does not cover. "), "A passing verdict means the value occurs in the source text. It does not establish that the value means what the atlas says: the symbol, unit, axis, sign or the population of models it refers to are not machine-checked. An adversarial review read a random sample of sources against their text for meaning; its error rate is below, and its findings were fixed and the affected batches re-checked."),
+    h("p", {}, h("strong", {}, "What the check does not cover. "), "A found verdict means the value occurs somewhere in the source text, not necessarily at the cited location; a weak verdict is weaker evidence, and a manual verdict rests on a person's reading. None of them establishes that the value means what the atlas says: the symbol, unit, axis, sign or the population of models it refers to are not machine-checked. An adversarial review read a sample of sources against their text for meaning; its error rate is below. Its findings were fixed, and every curation batch was then re-checked for meaning."),
     reviewRate,
     dataTable(["Verdict", "Items"], [...statuses.entries()].map(([k, v]) => [k, v]), "verification-summary.csv"),
-    h("p", {}, "Consistency checks go further: where a source states a derived quantity (an allocation exponent, a predicted model size), the extracted constants must reproduce it. Mismatches found this way are reported on the source pages, not corrected."),
+    h("p", {}, "Consistency checks go further: where a source states a derived quantity (an allocation exponent, a predicted model size), the quantity is recomputed from the extracted constants and compared with it. Mismatches found this way are reported on the source pages, not corrected."),
     h("h2", {}, "Quotes and copyright"),
     h("p", {}, "Quotes are short and attributed. Sources that are not openly licensed get one quote of at most 15 words. CC BY and CC0 sources get up to three quotes of at most 40 words. Equations and numbers are re-typeset, and no figure image is copied: every chart is redrawn from numbers."),
     h("h2", {}, "Digitized figures"),
@@ -95,7 +96,7 @@ export function methodologyView(atlas: Atlas): HTMLElement {
       h("li", {}, "Inclusion depends on what the search found; coverage of non-English and industry-internal results is limited."),
       h("li", {}, "Vendor-reported results are flagged but cannot be independently checked."),
       h("li", {}, "Exponents from different setups are not commensurable and are never pooled."),
-      h("li", {}, "Verification is string matching: it finds a value in the source text but does not check its meaning (see Verification)."),
+      h("li", {}, "Verification is string matching: it finds a value somewhere in the source text but does not check where, or what it means (see Verification)."),
       h("li", {}, `Sources published after June 2026 were verified only by fetching the sources themselves. Sources in the atlas: ${atlas.sources.filter((s) => s.post_cutoff).length}.`),
     ),
   );

@@ -44,7 +44,7 @@ laws:
       compute_unit: PF-days
       loss_kind: total
       notes: Table 1 caption gives the unit (nats per token) and the compute unit (petaflop-days). The plotted x range is display-only; the paper shows the fitted model sizes in its figures but does not state them in the text.
-    fit_method: &fit "Least-squares fit of L(x) = L_inf + (x_0/x)^alpha (Eq. 1.1) to converged losses of models of different sizes"
+    fit_method: &fit "Fit of L(x) = L_inf + (x_0/x)^alpha (Eq. 1.1) to the losses of models of different sizes, each as close to convergence as feasible (Sec. 2.2); the fitting procedure is not stated"
   - id: image-16x16-n
     name: "Image modeling, 16x16 pixels: loss against model size"
     summary: The same fit for images downsampled to an intermediate resolution.
@@ -118,7 +118,7 @@ laws:
 caveats:
   - text: The largest models were not trained fully to convergence, so the irreducible losses and the reading of the reducible loss as a KL divergence are uncertain, as the paper itself cautions.
     cites: [self]
-  - text: Losses are in nats per token of each modality's own encoding (pixels, VQ codes, characters), so irreducible losses and exponents are comparable only within a modality and resolution, not across them.
+  - text: Losses are in nats per token of each modality's own encoding (pixels, VQ codes, characters), so irreducible losses and scale constants are comparable only within a modality and resolution, not across them; the exponents do not depend on the loss unit, but they still describe different prediction tasks.
     cites: [self]
   - text: The compute-optimal exponents are well above one half; later work on language models that tuned learning-rate schedules per run found compute-optimal model size growing more slowly with compute.
     cites: [hoffmann2022]

@@ -27,13 +27,13 @@ laws:
     stats:
       model_params: {value: 1.0e9, locator: {kind: abstract}}
       training_tokens: {value: 1.0e11, locator: {kind: abstract}}
-      default_mixture_extra_steps_percent: {value: 48, locator: {kind: abstract}, note: "Extra steps the default mixture needs to match the optimized mixture's final performance."}
+      default_mixture_extra_steps_percent: {value: 48, locator: {kind: abstract}, note: "Extra steps the default mixture would need to match the optimized mixture's final performance. Not measured: the Fig. 8 caption says it is estimated by the scaling law of training steps (dashed line), i.e. extrapolated beyond the trained steps."}
       optimized_mixture_steps_percent: {value: 73, locator: {kind: section, ref: "Sec. 4.2"}, note: "Share of steps the optimized mixture needs to match the default mixture's final performance."}
     x: {label: Training steps, unit: steps, scale: linear}
     y: {label: Validation loss, unit: unknown, scale: linear}
     setup:
-      metric: validation loss on a target mixture
-      eval_set: validation data composed of known domains (the loss is a proportion-weighted sum of per-domain losses)
+      metric: validation loss (shown as perplexity in Fig. 8) on the Pile validation set
+      eval_set: Pile validation set, for 1B models trained on RedPajama mixtures (Sec. 4.2, Figs. 8 and 9); the validation domains are not the training domains, so the mixing law uses implicit domain aggregation with learned validation proportions (Sec. 3.3)
       param_def: unknown
       notes: "Data mixing law (Eq. 1): L_i(r) = c_i + k_i exp(sum_j t_ij r_j) for the loss on domain i under mixture proportions r. Predictions for large runs nest scaling laws in training steps and model size with the mixing law, fitted on small runs."
 caveats:
@@ -41,4 +41,4 @@ caveats:
     cites: [self]
 explain:
   layman: The share of web pages, books, code and so on in the training data changes how good a model becomes. This paper finds a simple formula linking the shares to the loss, fits it on small runs, and uses it to pick shares that train a larger model faster.
-  expert: "Loss on each domain is modelled as an exponential of a linear function of the mixture proportions, nested with step and size scaling laws. The optimized mixture reaches the default mixture's final performance in {{mixture-optimization.optimized_mixture_steps_percent}}% of the steps; the default needs {{mixture-optimization.default_mixture_extra_steps_percent}}% more steps to match the optimized one."
+  expert: "Loss on each domain is modelled as an exponential of a linear function of the mixture proportions, nested with step and size scaling laws. The optimized mixture reaches the default mixture's final performance in {{mixture-optimization.optimized_mixture_steps_percent}}% of the steps; by the paper's extrapolation with a scaling law in training steps, the default would need {{mixture-optimization.default_mixture_extra_steps_percent}}% more steps to match the optimized one."

@@ -31,20 +31,29 @@ laws:
       eval_set: tasks from the cited papers (BIG-Bench, MMLU, TruthfulQA, arithmetic and others)
       param_def: total
       compute_unit: FLOPs
-      notes: Each row comes from a different model family and paper, so the points mix architectures and training recipes. The authors state that the emergence scale is not an immutable property of an ability.
+      notes: Rows come from different model families and papers, so the points mix architectures and training recipes; several rows share a model and therefore the same coordinates. The authors state that the emergence scale is not an immutable property of an ability.
     points:
       - {x: 2.3e22, y: 1.3e10, series: few-shot prompting, label: "Addition/subtraction, three digits (GPT-3)", provenance: table, locator: {kind: table, ref: "Table 1"}}
       - {x: 3.1e23, y: 1.75e11, series: few-shot prompting, label: "Addition/subtraction, four to five digits (GPT-3)", provenance: table, locator: {kind: table, ref: "Table 1"}}
+      - {x: 3.1e23, y: 1.75e11, series: few-shot prompting, label: "MMLU, fifty-seven topic average (GPT-3)", provenance: table, locator: {kind: table, ref: "Table 1"}}
       - {x: 1.3e22, y: 7.1e9, series: few-shot prompting, label: "Toxicity classification, CivilComments (Gopher)", provenance: table, locator: {kind: table, ref: "Table 1"}}
       - {x: 5.0e23, y: 2.8e11, series: few-shot prompting, label: "Truthfulness, TruthfulQA (Gopher)", provenance: table, locator: {kind: table, ref: "Table 1"}}
+      - {x: 5.0e23, y: 2.8e11, series: few-shot prompting, label: "MMLU, twenty-six topics (Gopher)", provenance: table, locator: {kind: table, ref: "Table 1"}}
+      - {x: 3.1e23, y: 1.75e11, series: few-shot prompting, label: "Grounded conceptual mappings (GPT-3)", provenance: table, locator: {kind: table, ref: "Table 1"}}
       - {x: 5.0e23, y: 7.0e10, series: few-shot prompting, label: "MMLU, thirty topics (Chinchilla)", provenance: table, locator: {kind: table, ref: "Table 1"}}
       - {x: 2.5e24, y: 5.4e11, series: few-shot prompting, label: "Word in Context (PaLM)", provenance: table, locator: {kind: table, ref: "Table 1"}}
       - {x: 1.3e23, y: 6.8e10, series: augmented prompting, label: "Instruction following, finetuning (FLAN)", provenance: table, locator: {kind: table, ref: "Table 1"}}
       - {x: 8.9e19, y: 4.0e7, series: augmented prompting, label: "Scratchpad, eight-digit addition (LaMDA)", provenance: table, locator: {kind: table, ref: "Table 1"}}
       - {x: 1.3e22, y: 7.1e9, series: augmented prompting, label: "Open-book fact checking (Gopher)", provenance: table, locator: {kind: table, ref: "Table 1"}}
+      - {x: 1.3e23, y: 6.8e10, series: augmented prompting, label: "Chain of thought, math word problems (LaMDA)", provenance: table, locator: {kind: table, ref: "Table 1"}}
       - {x: 2.9e23, y: 6.2e10, series: augmented prompting, label: "Chain of thought, StrategyQA (PaLM)", provenance: table, locator: {kind: table, ref: "Table 1"}}
       - {x: 3.3e22, y: 1.1e10, series: augmented prompting, label: "Differentiable search index (T5)", provenance: table, locator: {kind: table, ref: "Table 1"}}
+      - {x: 1.3e23, y: 6.8e10, series: augmented prompting, label: "Self-consistency decoding (LaMDA)", provenance: table, locator: {kind: table, ref: "Table 1"}}
+      - {x: 5.0e23, y: 2.8e11, series: augmented prompting, label: "Leveraging explanations in prompting (Gopher)", provenance: table, locator: {kind: table, ref: "Table 1"}}
+      - {x: 3.1e23, y: 1.75e11, series: augmented prompting, label: "Least-to-most prompting (GPT-3)", provenance: table, locator: {kind: table, ref: "Table 1"}}
+      - {x: 3.1e23, y: 1.75e11, series: augmented prompting, label: "Zero-shot chain of thought (GPT-3)", provenance: table, locator: {kind: table, ref: "Table 1"}}
       - {x: 2.6e23, y: 5.2e10, series: augmented prompting, label: "Calibration via P(True) (Anthropic)", provenance: table, locator: {kind: table, ref: "Table 1"}}
+      - {x: 2.9e23, y: 6.2e10, series: augmented prompting, label: "Multilingual chain of thought (PaLM)", provenance: table, locator: {kind: table, ref: "Table 1"}}
       - {x: 1.4e22, y: 6.0e9, series: augmented prompting, label: "Ask me anything prompting (EleutherAI)", provenance: table, locator: {kind: table, ref: "Table 1"}}
 caveats:
   - text: Observational scaling laws find that several abilities described as emergent follow smooth sigmoids against capability measures fitted across model families.

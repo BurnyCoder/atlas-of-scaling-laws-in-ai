@@ -50,8 +50,8 @@ laws:
       compute_unit: FLOPs
       flop_convention: "Training FLOPs as counted in App. A.2; F/6 used in the compute-optimal solution (Eq. 7)"
       loss_kind: total
-      notes: N_act counts active parameters including the embedding and unembedding (App. A.1). The fit ranges of active parameters, tokens and experts are the extremes of the training runs listed in App. E; the largest active size is also stated in Sec. 1. Experts are non-granular Switch-style layers.
-    fit_method: "LBFGS on the Huber loss (delta = 0.01) of the predicted log loss, Eq. 6 computed in log space with logsumexp, over all training runs with underperforming runs down-weighted, following Hoffmann et al. (Sec. 5.2, App. B)"
+      notes: N_act counts active parameters including the embedding and unembedding (App. A.1). The fit ranges of active parameters, tokens and experts are the extremes of the runs listed in App. E, which include the held-out lowest-loss runs used for validation; the largest active size is also stated in Sec. 1. Experts are non-granular Switch-style layers.
+    fit_method: "LBFGS on the Huber loss (delta = 0.01) of the predicted log loss, Eq. 6 computed in log space with logsumexp, with underperforming runs down-weighted rather than removed, following Hoffmann et al.; the 30 lowest-loss runs are held out (RMSE_v), and the coefficients are chosen from a grid of initializations by the sum of training and held-out RMSE (Sec. 5.2, App. B)"
   - id: optimal-active-params-1e21
     name: Compute-optimal active parameters at a fixed budget, by number of experts (Table 1)
     summary: At a fixed training budget, the compute-optimal number of active parameters falls as experts are added.

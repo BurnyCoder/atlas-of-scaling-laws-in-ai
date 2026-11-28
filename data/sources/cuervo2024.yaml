@@ -36,7 +36,7 @@ laws:
     setup: &setup
       metric: average test loss (Eq. 2)
       metric_unit: cross-entropy per token (unit not stated)
-      eval_set: test split of the speech training mixture
+      eval_set: held-out test sets of the speech datasets (the predefined ones, otherwise a random sample), excluding sTinyStories (Sec. 3.3.1)
       tokenizer: HuBERT discrete units
       param_def: unknown
       compute_unit: FLOPs
@@ -54,14 +54,14 @@ laws:
       B: {value: 8.90, locator: {kind: table, ref: "Table 5, Speech (Unigram)"}}
       alpha: {value: 0.15, locator: {kind: table, ref: "Table 5, Speech (Unigram)"}}
       beta: {value: 0.16, locator: {kind: table, ref: "Table 5, Speech (Unigram)"}}
-    x: *n
+    x: {label: Parameters, symbol: N, unit: parameters, scale: log, fit_range: [2.0e7, 3.09e8]}
     y: *loss
     other_inputs:
-      D: {label: Training tokens (unigram-compressed units), unit: tokens, scale: log, default: 4.0e9}
+      D: {label: Training tokens (unigram-compressed units), unit: tokens, scale: log, fit_range: [7.4e8, 6.31e9], default: 4.0e9}
     setup:
       <<: *setup
       tokenizer: HuBERT units compressed with unigram tokenization
-      notes: Model sizes span the Table 1 configurations. The token range of the compressed runs is not stated; compressed tokens are fewer than HuBERT units for the same audio. Losses are per compressed token.
+      notes: Sec. 4.4 states model sizes up to the upper end of the x range and data budgets spanning the D range; the lower end of the x range is the smallest Table 1 size (atlas assumption, the paper gives only the upper end). Compressed tokens are fewer than HuBERT units for the same audio. Losses are per compressed token.
     fit_method: *fit
   - id: repetition-decay
     name: Decay constants for repeated data and excess parameters (Eq. 7)
@@ -89,9 +89,9 @@ laws:
       metric: sBLIMP, spoken Topic Cloze and spoken Story Cloze accuracy (text versions for LLMs)
       compute_unit: FLOPs
 caveats:
-  - text: The speech constants are fitted on small models; the projected compute needed to match text models is a long extrapolation.
+  - text: The speech constants are fitted on small models; the projected compute needed to match text models is a long extrapolation. The paper itself calls its extrapolations optimistic, because the downstream fits ignore saturation and the Pythia text models are likely overtrained (Sec. 7).
     cites: [self]
-  - text: Interpreting the ratio of exponents as orders of magnitude of extra compute assumes both power laws keep holding over that span.
+  - text: Interpreting the ratio of exponents as orders of magnitude of extra compute assumes both power laws keep holding over that span. Strictly, the ratio says how many orders of magnitude of compute a speech model needs for each order of magnitude a text model needs for the same gain, so the gap in orders of magnitude is not fixed but grows with the size of the gain (atlas reading of the power laws).
     cites: [self]
   - text: The text comparison uses the constants of the data-constrained text law, fitted on a different corpus and tokenizer.
     cites: [muennighoff2023]

@@ -53,7 +53,7 @@ laws:
     y: {label: Compute-optimal parameters (relative), unit: relative to reference, scale: log}
     other_inputs:
       x_ref: {label: Reference compute, unit: FLOPs, scale: log, default: 5.76e23}
-    setup: {metric: compute-optimal number of parameters, param_def: total, compute_unit: FLOPs, flop_convention: "C = 6ND"}
+    setup: {metric: compute-optimal number of parameters, param_def: total, compute_unit: FLOPs, flop_convention: "All training FLOPs including embeddings, counted in full as in App. F (Table A4: within about 10% of 6ND); not the 6ND approximation"}
     fit_method: "Power-law fit to the minimum loss at each FLOP count across training curves; 10th-90th percentile bootstrap interval in parentheses"
   - id: approach2-a
     name: "Approach 2: N_opt ∝ C^a (IsoFLOP profiles)"
@@ -65,7 +65,7 @@ laws:
     y: {label: Compute-optimal parameters (relative), unit: relative to reference, scale: log}
     other_inputs:
       x_ref: {label: Reference compute, unit: FLOPs, scale: log, default: 5.76e23}
-    setup: {metric: compute-optimal number of parameters, param_def: total, compute_unit: FLOPs, flop_convention: "C = 6ND"}
+    setup: {metric: compute-optimal number of parameters, param_def: total, compute_unit: FLOPs, flop_convention: "All training FLOPs including embeddings, counted in full as in App. F (Table A4: within about 10% of 6ND); not the 6ND approximation"}
     fit_method: "Parabola per isoFLOP slice, then power law through the minima; 10th-90th percentile bootstrap interval in parentheses (Table 2)"
   - id: approach3-a
     name: "Approach 3: N_opt ∝ C^a (parametric loss)"
@@ -95,6 +95,16 @@ laws:
       - {x: 3.43e25, y: 5.2e11, label: 520B, provenance: table, locator: {kind: table, ref: "Table 3"}}
       - {x: 1.27e26, y: 1.0e12, label: 1T, provenance: table, locator: {kind: table, ref: "Table 3"}}
       - {x: 1.30e28, y: 1.0e13, label: 10T, provenance: table, locator: {kind: table, ref: "Table 3"}}
+  - id: flop-count
+    name: The paper's FLOP count against the 6ND approximation (App. F, Table A4)
+    summary: Ratio of the training FLOPs the paper computes per sequence to the common six-N-D approximation, for the model sizes listed in Table A4, and the paper's own FLOP count of the Gopher run. Used by the atlas's consistency checks.
+    stats:
+      ratio_ours_over_6nd_min: {value: 0.99, locator: {kind: appendix, ref: "App. F, Table A4 (6.8B row)"}, note: "Smallest FLOP ratio (Ours/6ND) in Table A4; the table covers models from 73M to 6.8B parameters."}
+      ratio_ours_over_6nd_max: {value: 1.10, locator: {kind: appendix, ref: "App. F, Table A4 (305M row)"}, note: "Largest FLOP ratio (Ours/6ND) in Table A4."}
+      gopher_flops_own_count: {value: 6.3e23, locator: {kind: appendix, ref: "App. F"}, note: "The paper's more accurate FLOP count of the Gopher run, compared to Rae et al.'s figure."}
+    x: {label: Parameters, unit: parameters, scale: log}
+    y: {label: FLOP ratio (paper's count over 6ND), unit: ratio, scale: linear}
+    setup: {metric: "ratio of the paper's FLOP count to 6ND", param_def: total, compute_unit: FLOPs, flop_convention: "App. F: all FLOPs including embedding matrices, backward pass counted as twice the forward pass"}
   - id: approach1-tokens
     name: Compute-optimal training tokens per FLOP budget (Approach 1, Table 3)
     summary: Projected compute-optimal number of training tokens for each training budget.

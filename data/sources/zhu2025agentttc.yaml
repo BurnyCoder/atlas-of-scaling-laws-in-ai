@@ -57,6 +57,8 @@ laws:
 caveats:
   - text: Pass@k counts a task as solved if any rollout succeeds, an oracle upper bound on what a selector could achieve; the validation set is small and single runs are reported without error bars.
     cites: [self]
+  - text: The GPT-4.1-only pass@k values at two and four rollouts correspond to whole numbers of solved tasks only out of a slightly smaller task set than the stated validation set, while every other overall score of the authors' agents in Tables 1, 2 and 5 fits the full set (atlas arithmetic); the single-model and mixed-model series may therefore not be scored on the same tasks. Some per-level scores, for example step-wise best-of-N in Table 1, also imply level sizes different from the stated ones.
+    cites: [self]
 explain:
   layman: Letting an AI research agent try a task several times, ideally with different underlying models, raises the chance that at least one attempt succeeds; picking the best full attempt worked better than trying to choose at every step.
   expert: On GAIA validation, pass@k of a GPT-4.1 agent rises from {{parallel-sampling.baseline_score}} at one rollout to the values in Table 5 at two and four, and mixing models raises it further. Trajectory-level best-of-N reached {{parallel-sampling.bon_score}} versus {{parallel-sampling.bon_wise_score}} for step-wise selection.

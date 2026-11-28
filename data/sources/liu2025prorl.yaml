@@ -16,7 +16,7 @@ categories: [rl]
 claim_strength: trend
 disputes:
   - id: yue2025rlvr
-    note: Argues that conclusions that RL does not expand reasoning stem from short training runs and math-heavy task mixes; with prolonged and more diverse RL it reports tasks the base model never solves, while agreeing that on some math benchmarks pass at large k does not improve.
+    note: Argues that conclusions that RL does not expand reasoning stem from short training runs and math-heavy task mixes; with prolonged and more diverse RL it reports tasks the base model never solves within the sampling budgets tested, while agreeing that on some math benchmarks pass at large k does not improve.
 quotes:
   - text: "ProRL demonstrates continued performance improvements after an unprecedented 2k training steps"
     locator: {kind: section, ref: "Sec. 1"}
@@ -44,12 +44,12 @@ laws:
       param_def: total
       notes: pass@1 estimated from sixteen samples per prompt for math, code and STEM (Sec. 3.4).
 caveats:
-  - text: All results are for a single small model; the authors list scalability to larger models as an open limitation, and the gains mix the effects of longer training, KL control, reference resets and a broader task mixture.
+  - text: All results are for a single small model, and the authors list scalability to larger models as an open limitation. Atlas inference, not stated by the authors - the gains over the starting model mix the effects of longer training, KL control, reference resets and a broader task mixture.
     cites: [self]
   - text: The paper prints two different sets of average gains over the same starting model, one in the introduction (from Figure 1) and one in the evaluation section (from the result tables), for example {{prolonged-rl-gains.math_gain_percent}} against {{prolonged-rl-gains.math_gain_percent_sec34}} on math; the introduction's figures are shown here. Atlas inference, not stated by the authors - the evaluation-section STEM and instruction-following gains equal the differences of the Table 3 scores, so the gains are absolute differences in percentage points, not relative changes.
     cites: [self]
   - text: On several math benchmarks the paper itself finds that pass at large k decreases or stays flat after RL, consistent with the earlier critique it disputes.
     cites: [self, yue2025rlvr]
 explain:
-  layman: NVIDIA trained a small reasoning model with reinforcement learning for much longer than usual and on many kinds of tasks, and found it kept improving and could solve some puzzles its starting model could never solve, no matter how many tries it was given.
+  layman: NVIDIA trained a small reasoning model with reinforcement learning for much longer than usual and on many kinds of tasks, and reports that it kept improving and could solve some puzzles that its starting model never solved, even with the largest number of tries the authors tested.
   expert: Starting from a distilled small reasoning model, ProRL runs more than {{prolonged-rl-gains.rl_steps_min:,.0f}} RL steps with KL regularisation and periodic reference-policy resets, raising average pass@1 by {{prolonged-rl-gains.math_gain_percent}}% on math, {{prolonged-rl-gains.coding_gain_percent}}% on code and {{prolonged-rl-gains.logic_puzzles_gain_percent}}% on logic puzzles. It reports three regimes for pass at large k (diminishing, plateauing and sustained gains), so whether RL extends the reasoning boundary depends on how much of the task the base model already covers.

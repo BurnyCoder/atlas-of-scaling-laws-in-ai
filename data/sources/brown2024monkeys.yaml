@@ -53,12 +53,12 @@ laws:
     notes: The paper fits the exponentiated power law of Eq. 3, coverage approximately exp(a k^b), to each curve with SciPy's curve_fit on log-spaced points, but prints the fitted a and b only in figures.
   - id: verifier-plateau
     name: Majority voting and reward models plateau (MATH)
-    summary: On MATH with a small instruct model, coverage keeps rising with more samples while the best answer-selection method barely moves over the same range.
+    summary: On MATH with a small instruct model, coverage keeps rising with more samples while even the answer-selection method that gains the most (among majority voting and reward models) barely moves over the same range.
     stats:
       coverage_100_samples_percent: {value: 82.9, locator: {kind: section, ref: "Sec. 1"}}
       coverage_10000_samples_percent: {value: 98.44, locator: {kind: section, ref: "Sec. 1"}}
-      best_selection_100_samples_percent: {value: 40.50, locator: {kind: section, ref: "Sec. 1"}}
-      best_selection_10000_samples_percent: {value: 41.41, locator: {kind: section, ref: "Sec. 1"}}
+      best_selection_100_samples_percent: {value: 40.50, locator: {kind: section, ref: "Sec. 1"}, note: "Start of the largest increase among the selection methods (majority vote, reward-model best-of-N, reward-model weighted vote), not necessarily the best-scoring method."}
+      best_selection_10000_samples_percent: {value: 41.41, locator: {kind: section, ref: "Sec. 1"}, note: "End of that largest increase, at the largest sample count."}
     x: {label: Samples per problem (k), unit: samples, scale: log}
     y: {label: Success rate, unit: "%", scale: linear}
     setup:
@@ -95,4 +95,4 @@ caveats:
     cites: [self]
 explain:
   layman: If you let a language model try a problem many times and have a reliable way to check answers, the chance that at least one try is right keeps climbing as you add tries, over a very wide range. A weaker model with many tries can beat a stronger model with one.
-  expert: Coverage (pass@k) often rises roughly log-linearly in k and is modelled as the exponential of a power law in k. On SWE-bench Lite an open coding model goes from {{coverage.swebench_one_sample_percent}}% with one sample to {{coverage.swebench_many_samples_percent}}% with {{coverage.swebench_many_samples_k}} samples, above the single-sample state of the art of {{coverage.swebench_single_sample_sota_percent}}%. On MATH, coverage reaches {{verifier-plateau.coverage_10000_samples_percent}}% while majority voting and reward-model selection stay near {{verifier-plateau.best_selection_10000_samples_percent}}%, so the gains require a verifier.
+  expert: Coverage (pass@k) often rises roughly log-linearly in k and is modelled as the exponential of a power law in k. On SWE-bench Lite an open coding model goes from {{coverage.swebench_one_sample_percent}}% with one sample to {{coverage.swebench_many_samples_percent}}% with {{coverage.swebench_many_samples_k}} samples, above the single-sample state of the art of {{coverage.swebench_single_sample_sota_percent}}%. On MATH, coverage reaches {{verifier-plateau.coverage_10000_samples_percent}}% while the selection method with the largest gain (among majority voting and reward-model selection) moves only from {{verifier-plateau.best_selection_100_samples_percent}}% to {{verifier-plateau.best_selection_10000_samples_percent}}% over the same range, so the gains require a verifier.

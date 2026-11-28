@@ -14,7 +14,7 @@
       note: The same functional form with three sets of constants. The replication refits points reconstructed from the original figure and disputes the original constants.
     - title: "From Kaplan to Chinchilla: the allocation exponent, one correction at a time"
       laws: [porian2024/kaplan-repro-owt2, porian2024/head-flops-owt2, porian2024/warmup-owt2, porian2024/cosine-owt2, porian2024/tuned-owt2]
-      note: Each curve is the compute-optimal model size after one more correction to the training setup; the slope falls from Kaplan's value towards Chinchilla's.
+      note: Each curve is the compute-optimal model size after one more step of the paper's sequence, starting from a reproduction of Kaplan's setup; counting the output layer's compute, correcting the warmup and tuning the optimizer at each scale lower the slope from close to Kaplan's value towards Chinchilla's, while matching the learning-rate decay to each budget changes it only a little.
     - title: "Compute-optimal allocation: DeepSeek LLM"
       laws: [deepseek2024llm/m-opt]
     - title: "Compute-optimal training tokens: Llama 3"
@@ -149,7 +149,7 @@
 
 - chapter: limits
   items:
-    - title: "Emergent abilities: the scale at which tasks are solved"
+    - title: "Emergent abilities: the scale at which performance first rises above chance"
       laws: [wei2022/emergence-scale]
     - title: "Sparse autoencoders: reconstruction against latents and sparsity"
       laws: [gao2024sae/joint-latents-sparsity]

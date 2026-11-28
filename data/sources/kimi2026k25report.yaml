@@ -29,7 +29,7 @@ laws:
       browsecomp_single_percent: {value: 60.6, locator: {kind: table, ref: "Table 6"}, note: "Single agent without context management."}
       browsecomp_single_discard_all_percent: {value: 74.9, locator: {kind: table, ref: "Table 4"}, note: "The same single agent with Discard-all context management (Sec. 5.1.2); not shown in Table 6."}
       widesearch_swarm_f1: {value: 79.0, locator: {kind: table, ref: "Table 6"}, note: "Item-level F1."}
-      widesearch_single_f1: {value: 72.7, locator: {kind: table, ref: "Table 6"}}
+      widesearch_single_f1: {value: 72.7, locator: {kind: table, ref: "Table 6"}, note: "Table 4 and Sec. 5.2 also give 72.7; Sec. 1 prints 72.8% for the same single-agent baseline (an inconsistency inside the report)."}
       swarmbench_swarm: {value: 58.3, locator: {kind: table, ref: "Table 6"}, note: "In-house Swarm Bench, designed to reward parallel decomposition."}
       swarmbench_single: {value: 41.6, locator: {kind: table, ref: "Table 6"}}
     x: {label: Configuration, unit: "", scale: linear}
@@ -41,7 +41,7 @@ laws:
       notes: App. E.8 gives the step limits in swarm mode (on BrowseComp the orchestrator gets fifteen steps and each sub-agent a hundred); the number of sub-agents actually used per task is not tabulated.
   - id: swarm-latency
     name: Execution time against target WideSearch F1
-    summary: As the target item-level F1 on WideSearch rises, single-agent execution time grows several-fold while the swarm's stays nearly constant.
+    summary: As the target item-level F1 on WideSearch rises, single-agent execution time grows several-fold while the swarm's stays far lower and grows much less in absolute terms; the developer calls it near-constant, although its own range also spans more than a factor of two.
     stats:
       max_latency_reduction_x: {value: 4.5, locator: {kind: abstract}}
       target_f1_low_percent: {value: 30, locator: {kind: caption, ref: "Figure 8"}}
@@ -60,5 +60,5 @@ caveats:
   - text: All results are reported by the developer on its own model, with the swarm compared to the same model run as a single agent without context management; the main results table gives the single agent a much higher BrowseComp score when Discard-all context management is used. The in-house benchmark is not released, and token or compute cost of the swarm is not reported alongside the scores.
     cites: [self]
 explain:
-  layman: The Kimi K2.5 report shows that letting the model run many helper agents in parallel raises its scores on web-research benchmarks and keeps the time to reach a given answer quality nearly flat, while one agent working alone takes ever longer.
+  layman: The Kimi K2.5 report shows that letting the model run many helper agents in parallel raises its scores on web-research benchmarks, and that the time to reach a given answer quality grows far more slowly than when one agent works alone.
   expert: Swarm mode raised BrowseComp from {{swarm-vs-single.browsecomp_single_percent}}% (single agent without context management; {{swarm-vs-single.browsecomp_single_discard_all_percent}}% with Discard-all context management) to {{swarm-vs-single.browsecomp_swarm_percent}}% and WideSearch item-F1 from {{swarm-vs-single.widesearch_single_f1}} to {{swarm-vs-single.widesearch_swarm_f1}}. As the WideSearch target F1 rises from {{swarm-latency.target_f1_low_percent}}% to {{swarm-latency.target_f1_high_percent}}%, single-agent time grows from about {{swarm-latency.single_time_low_x}}x to over {{swarm-latency.single_time_high_x}}x the baseline while the swarm stays within {{swarm-latency.swarm_time_low_x}}x to {{swarm-latency.swarm_time_high_x}}x.

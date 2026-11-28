@@ -28,10 +28,11 @@ laws:
         value: 128.744
         ci: [104.428, 158.012]
         locator: {kind: dataset, ref: "benchmark_results_1_1.yaml: doubling_time_in_days.from_2023_on"}
-        note: METR's estimate stored in the data file; it excludes points whose central estimate exceeds METR's stated reliability limit.
+        note: METR's estimate stored in the data file (comment in the file - excludes points with central estimate p50 > 16 hrs). Per METR's public analysis code (eval-analysis-public, horizon/plot/bootstrap_ci.py), the fit uses only SOTA models, those whose p50 is at least the highest p50 of any measured model released on or before the same date, released on or after 2023-01-01; the interval is the 2.5th-97.5th percentile of doubling times over METR's bootstrap samples.
       doubling_days_all_time:
         value: 187.778
         locator: {kind: dataset, ref: "benchmark_results_1_1.yaml: doubling_time_in_days.all_time_stitched"}
+        note: Point estimate only (no interval), fitted to SOTA models from 2019 on, with GPT-2, davinci-002 and gpt-3.5-turbo-instruct at their Time Horizon 1.0 estimates; the same 16-hour exclusion applies.
     x: {label: Model release date, unit: year, scale: linear}
     y: {label: 50% time horizon, unit: minutes, scale: log}
     setup:
@@ -42,7 +43,7 @@ laws:
 caveats:
   - text: METR's own doubling-time estimate has been revised across task suites and updates; the disagreements page shows the series of estimates.
     cites: [kwa2025metr, metr2026th11, metr2026q4]
-  - text: A statistical critique finds time-horizon estimates sensitive to modelling choices in the logistic fits and the trend.
+  - text: A statistical critique re-estimates the per-model horizons with more flexible difficulty curves than METR's logistic fits and finds some point estimates change, but it explicitly does not challenge the exponential trend over release dates.
     cites: [nguyen2026horizons]
   - text: METR states that its longest measured horizons are unreliable with the current task suite, so the newest points carry very wide intervals.
     cites: [self]

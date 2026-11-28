@@ -8,7 +8,7 @@
 
 import type { Data } from "plotly.js";
 import type { Atlas } from "../data";
-import { byline, lawIndex, sourceSlot, verificationSummary } from "../data";
+import { byline, lawIndex, sourceSlot } from "../data";
 import { FORMS } from "../generated/forms";
 import type { Law, OverviewItem, SourceOut } from "../generated/types";
 import { fmt } from "../lib/format";
@@ -17,8 +17,8 @@ import { draw, whenVisible } from "../lib/plot";
 import { slotColor } from "../theme";
 import { h } from "../ui/dom";
 import { badge, locatorText, quoteCard, tex, verdictBadge } from "../ui/parts";
-import { inputSliders } from "../ui/sliders";
-import { lawDataTable, lawLayout, lawTraces } from "./lawChart";
+import { axisTitle, inputSliders } from "../ui/sliders";
+import { checksBadge, lawDataTable, lawLayout, lawTraces, wrapTitle } from "./lawChart";
 
 const MAX_SERIES = 8; // dataviz: never a ninth categorical hue
 
@@ -101,6 +101,9 @@ export function overviewTile(atlas: Atlas, item: OverviewItem): HTMLElement {
     const sameFit = drawn.every((r) => JSON.stringify(r.law.x.fit_range) === JSON.stringify(base.x.fit_range));
     const layoutLaw = sameFit ? base : { ...base, x: { ...base.x, fit_range: null } };
     const layout = lawLayout(layoutLaw, scales, 340);
+    // Overlaid laws share units but may plot different quantities (e.g. optimal solutions and optimal
+    // verifications): then the y title names only the shared unit and the legend names each curve.
+    if (new Set(drawn.map((r) => axisTitle(r.law.y))).size > 1) layout.yaxis = { ...layout.yaxis, title: { text: wrapTitle(`${base.y.unit || "value"} (see legend)`) } };
     // Legend above the plot so it never collides with the x-axis title; none for a lone curve.
     const named = traces.filter((t) => (t as { showlegend?: boolean }).showlegend !== false).length;
     const showLegend = multi || drawn.some((r) => r.law.points.length || r.law.dataset);
@@ -141,10 +144,6 @@ export function overviewTile(atlas: Atlas, item: OverviewItem): HTMLElement {
   });
 
   const forms = [...new Set(drawn.map((r) => r.law.form).filter(Boolean))] as string[];
-  const ver = sources.reduce((acc, s) => {
-    const v = verificationSummary(s);
-    return { pass: acc.pass + v.pass, total: acc.total + v.total };
-  }, { pass: 0, total: 0 });
   const constantsRows = drawn.filter((r) => r.law.form && Object.keys(r.law.params).length);
 
   const tile = h(
@@ -161,7 +160,7 @@ export function overviewTile(atlas: Atlas, item: OverviewItem): HTMLElement {
       "div",
       { class: "badges" },
       badge(first.source.claim_strength),
-      ver.total ? h("span", { class: `badge ${ver.pass === ver.total ? "ok" : "warn"}`, title: "Quotes, constants and table values found in the source text. Their meaning (symbol, unit, axis, sign) is not machine-checked." }, `${ver.pass}/${ver.total} found in source`) : null,
+      checksBadge(sources),
       sources.some((s) => s.vendor_reported) ? h("span", { class: "badge warn", title: "Reported by the developer about its own system" }, "vendor-reported") : null,
       sources.some((s) => s.disputes.length || atlas.sources.some((o) => o.disputes.some((d) => d.id === s.id))) ? h("a", { class: "badge warn", href: "#/disagreements" }, "disputed") : null,
     ),

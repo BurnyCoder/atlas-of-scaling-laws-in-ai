@@ -40,8 +40,8 @@ laws:
       metric_unit: fraction of correct generations
       eval_set: held-out prompts from the Polaris math dataset (in-distribution)
       param_def: not-applicable
-      compute_unit: GPU-hours
-      notes: Table 1 reports C_mid, B and A only; the starting reward R0 is not reported, so the curve's lower end is set by a slider. Fits begin after an initial low-compute phase (Sec. 2.1) and, for the Section 5 runs of Table 1, end at half of each run's target budget, beyond which the curve is extrapolated (Sec. 5). The text states the end of the fitted window only for the dense batch-size-2048 run and the Scout run; for the other runs it is shown only in the figures, so no fitted range is recorded.
+      compute_unit: GPU-hours (Nvidia GB200 GPUs, Sec. 1)
+      notes: Table 1 reports C_mid, B and A only; the starting reward R0 is not reported, so the curve's lower end is set by a slider. Fits begin after an initial low-compute phase (Sec. 2.1) and, for the Section 5 runs of Table 1, end at half of each run's target budget, beyond which the curve is extrapolated (Sec. 5). The Scout run is an exception, since its fit is stated to end earlier than half of its run (Figure 1 caption). The text states the end of the fitted window only for the dense batch-size-2048 run and the Scout run; for the other runs it is shown only in the figures, so no fitted range is recorded.
     fit_method: &fit "Grid search over A and C_mid with B fitted for each candidate; fits begin after an initial low-compute phase unless noted (Sec. 2.1, App. A.5) and end at half the target budget (Sec. 5)"
   - id: scalerl-32k
     name: ScaleRL with longer generations (32k context)
@@ -163,7 +163,7 @@ laws:
       metric_unit: fraction of correct generations
       eval_set: code validation set (composition not described; code training prompts come from the Deepcoder dataset, App. A.3)
       param_def: not-applicable
-      compute_unit: GPU-hours
+      compute_unit: GPU-hours (Nvidia GB200 GPUs, Sec. 1)
       notes: Table 1 reports C_mid, B and A only; the starting reward R0 is not reported. The end of the fitted window is shown only in the figure.
     fit_method: *fit
   - id: fit-window-sensitivity
@@ -176,7 +176,7 @@ laws:
       B_window_0_100k: {value: 1.56, locator: {kind: appendix, ref: "App. A.7"}}
       A_window_5k_50k: {value: 0.645, locator: {kind: appendix, ref: "App. A.7"}}
       B_window_5k_50k: {value: 1.67, locator: {kind: appendix, ref: "App. A.7"}}
-      A_error_margin: {value: 0.02, locator: {kind: appendix, ref: "App. A.7"}, note: "From three independent runs of the recipe."}
+      A_error_margin: {value: 0.02, locator: {kind: appendix, ref: "App. A.5; Fig. 8a"}, note: "From three independent runs of the reference recipe (batch size 768, 14k generation length), not of the long dense-model run; their fitted A varied by at most 0.015 (App. A.5)."}
     x: *compute
     y: *passrate
     setup: *setup

@@ -43,7 +43,8 @@
     "ratio_to_E": 0.21039862273442828,
     "drawn_as": "loss",
     "implausible": false,
-    "implausible_if_read_as_loss": false
+    "implausible_if_read_as_loss": false,
+    "floor_below_one_as_perplexity": false
    },
    "aghajanyan2023/text": {
     "N_max": 6700000000.0,
@@ -54,7 +55,8 @@
     "ratio_to_E": 6.588886015174073,
     "drawn_as": "perplexity",
     "implausible": false,
-    "implausible_if_read_as_loss": false
+    "implausible_if_read_as_loss": false,
+    "floor_below_one_as_perplexity": false
    },
    "aghajanyan2023/code": {
     "N_max": 6700000000.0,
@@ -65,7 +67,8 @@
     "ratio_to_E": 9.348518052346712,
     "drawn_as": "perplexity",
     "implausible": false,
-    "implausible_if_read_as_loss": false
+    "implausible_if_read_as_loss": false,
+    "floor_below_one_as_perplexity": true
    },
    "aghajanyan2023/image": {
     "N_max": 6700000000.0,
@@ -76,7 +79,8 @@
     "ratio_to_E": 17.789502254168166,
     "drawn_as": "perplexity",
     "implausible": false,
-    "implausible_if_read_as_loss": true
+    "implausible_if_read_as_loss": true,
+    "floor_below_one_as_perplexity": false
    },
    "aghajanyan2023/image-text": {
     "N_max": 6700000000.0,
@@ -87,7 +91,8 @@
     "ratio_to_E": 25.024074645289563,
     "drawn_as": "perplexity",
     "implausible": false,
-    "implausible_if_read_as_loss": true
+    "implausible_if_read_as_loss": true,
+    "floor_below_one_as_perplexity": false
    },
    "aghajanyan2023/speech": {
     "N_max": 6700000000.0,
@@ -98,7 +103,8 @@
     "ratio_to_E": 0.2015754132918497,
     "drawn_as": "perplexity",
     "implausible": false,
-    "implausible_if_read_as_loss": false
+    "implausible_if_read_as_loss": false,
+    "floor_below_one_as_perplexity": false
    },
    "aghajanyan2023/speech-text": {
     "N_max": 6700000000.0,
@@ -109,7 +115,8 @@
     "ratio_to_E": 0.2475647764664897,
     "drawn_as": "perplexity",
     "implausible": false,
-    "implausible_if_read_as_loss": false
+    "implausible_if_read_as_loss": false,
+    "floor_below_one_as_perplexity": false
    },
    "aghajanyan2023/molecules": {
     "N_max": 6700000000.0,
@@ -120,7 +127,8 @@
     "ratio_to_E": 0.12468359855258791,
     "drawn_as": "perplexity",
     "implausible": false,
-    "implausible_if_read_as_loss": false
+    "implausible_if_read_as_loss": false,
+    "floor_below_one_as_perplexity": false
    },
    "sardana2023/fit-le100": {
     "N_max": 6000000000.0,
@@ -131,7 +139,8 @@
     "ratio_to_E": 12.040467306269987,
     "drawn_as": "loss",
     "implausible": false,
-    "implausible_if_read_as_loss": false
+    "implausible_if_read_as_loss": false,
+    "floor_below_one_as_perplexity": false
    },
    "sardana2023/fit-le250": {
     "N_max": 6000000000.0,
@@ -142,7 +151,8 @@
     "ratio_to_E": 1.3020255811947852,
     "drawn_as": "loss",
     "implausible": false,
-    "implausible_if_read_as_loss": false
+    "implausible_if_read_as_loss": false,
+    "floor_below_one_as_perplexity": false
    },
    "sardana2023/fit-le500": {
     "N_max": 6000000000.0,
@@ -153,7 +163,8 @@
     "ratio_to_E": 1.4006912817081878,
     "drawn_as": "loss",
     "implausible": false,
-    "implausible_if_read_as_loss": false
+    "implausible_if_read_as_loss": false,
+    "floor_below_one_as_perplexity": false
    },
    "sardana2023/fit-all": {
     "N_max": 6000000000.0,
@@ -164,7 +175,8 @@
     "ratio_to_E": 0.5177348675495776,
     "drawn_as": "loss",
     "implausible": false,
-    "implausible_if_read_as_loss": false
+    "implausible_if_read_as_loss": false,
+    "floor_below_one_as_perplexity": false
    },
    "krajewski2024/dense": {
     "N_max": 85000000.0,
@@ -175,7 +187,8 @@
     "ratio_to_E": 5.875888961146932,
     "drawn_as": "loss",
     "implausible": false,
-    "implausible_if_read_as_loss": false
+    "implausible_if_read_as_loss": false,
+    "floor_below_one_as_perplexity": false
    },
    "cuervo2024/speech": {
     "N_max": 823000000.0,
@@ -186,7 +199,20 @@
     "ratio_to_E": 0.14266774573997232,
     "drawn_as": "loss",
     "implausible": false,
-    "implausible_if_read_as_loss": false
+    "implausible_if_read_as_loss": false,
+    "floor_below_one_as_perplexity": false
+   },
+   "cuervo2024/speech-unigram": {
+    "N_max": 309000000.0,
+    "D_max": 6310000000.0,
+    "E": 1.42,
+    "reducible_at_corner": 0.44575030407078187,
+    "total_at_corner": 1.8657503040707817,
+    "ratio_to_E": 0.3139086648385788,
+    "drawn_as": "loss",
+    "implausible": false,
+    "implausible_if_read_as_loss": false,
+    "floor_below_one_as_perplexity": false
    },
    "besiroglu2024/replication-fit": {
     "N_max": 16000000000.0,
@@ -197,7 +223,8 @@
     "ratio_to_E": 0.13522974129952145,
     "drawn_as": "loss",
     "implausible": false,
-    "implausible_if_read_as_loss": false
+    "implausible_if_read_as_loss": false,
+    "floor_below_one_as_perplexity": false
    },
    "besiroglu2024/hoffmann-unrounded": {
     "N_max": 16000000000.0,
@@ -208,11 +235,109 @@
     "ratio_to_E": 0.19562611787261272,
     "drawn_as": "loss",
     "implausible": false,
-    "implausible_if_read_as_loss": false
+    "implausible_if_read_as_loss": false,
+    "floor_below_one_as_perplexity": false
    }
   },
   "llama3_tokens_from_printed_constants": 10463652401050.807,
-  "llama3_tokens_stated": 16550000000000.0
+  "llama3_tokens_stated": 16550000000000.0,
+  "hoffmann_printed_a_interval": [
+   0.44354838709677413,
+   0.4596774193548387
+  ],
+  "hoffmann_table2_a_interval": [
+   0.455,
+   0.465
+  ],
+  "hoffmann_printed_a_consistent_within_rounding": true,
+  "hoffmann_unrounded_a_interval": [
+   0.4564172408267906,
+   0.456577471559045
+  ],
+  "besiroglu_printed_a_unrounded_interval": [
+   0.4535,
+   0.4545
+  ],
+  "hoffmann_unrounded_a_consistent_within_rounding": false,
+  "hoffmann_printed_tokens_per_param_interval": [
+   43.788471331011465,
+   195.95781145923084
+  ],
+  "besiroglu_stated_tokens_per_param_hoffmann": 70.0,
+  "besiroglu_stated_tokens_per_param_replication": 20.0,
+  "hoffmann_unrounded_budget_for_stated_ratio": 4.046441989631965e+24,
+  "chinchilla_budget": 5.76e+23,
+  "chinchilla_table_a4_range": [
+   0.99,
+   1.1
+  ],
+  "chinchilla_table3_c_over_6nd_interval": {
+   "400M": [
+    0.8344226579520697,
+    1.2222222222222223
+   ],
+   "1B": [
+    0.6611796982167353,
+    2.009925558312655
+   ],
+   "10B": [
+    0.663471172854551,
+    2.007640412907421
+   ],
+   "67B": [
+    0.9167662285941856,
+    0.9964566588886008
+   ],
+   "175B": [
+    0.9737258626147515,
+    1.008752992895553
+   ],
+   "280B": [
+    0.9681065408619589,
+    1.030821030821031
+   ],
+   "520B": [
+    0.9454796411318152,
+    1.0587147480351362
+   ],
+   "1T": [
+    0.661437908496732,
+    2.0094562647754137
+   ],
+   "10T": [
+    0.6422607578676943,
+    2.081887578070784
+   ]
+  },
+  "chinchilla_table3_rows_below_a4_at_printed_values": [
+   "67B"
+  ],
+  "chinchilla_table3_rows_outside_a4_beyond_rounding": [],
+  "chinchilla_gopher_flops_own_count": 6.3e+23,
+  "chinchilla_gopher_row_own_count_over_6nd": 1.0447761194029852,
+  "llama3_tokens_interval_from_printed_constants": [
+   7606962504279.383,
+   14389427198248.004
+  ],
+  "llama3_stated_tokens_interval": [
+   16545000000000.0,
+   16555000000000.0
+  ],
+  "llama3_mismatch_beyond_rounding": true,
+  "jones_test_cut_interval_from_slope": [
+   14.12537544622754,
+   17.78279410038923
+  ],
+  "jones_consistent_within_rounding": true,
+  "deepseek_m_times_d_prefactor_interval": [
+   0.9998192475000001,
+   1.0004195575000001
+  ],
+  "deepseek_m_plus_d_exponents_interval": [
+   0.9999,
+   1.0001
+  ],
+  "vocab_ceiling_tokens": 1048576
  },
  "reproduction": {
   "verdict": "computed",

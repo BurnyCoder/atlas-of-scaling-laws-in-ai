@@ -141,4 +141,4 @@ caveats:
     cites: [self]
 explain:
   layman: If a model will answer a very large number of requests, it pays to train a smaller model on much more data than the usual rule suggests, because a smaller model is cheaper to run. Models kept improving even when trained on far more data per parameter than usual.
-  expert: "As runs with more tokens per parameter are added to the fit, the Chinchilla-form exponents change from alpha {{fit-le100.alpha}} and beta {{fit-le100.beta}} to alpha {{fit-all.alpha}} and beta {{fit-all.beta}} with a higher floor E of {{fit-all.E}}, so fits at typical ratios overestimate the gains from extra data at extreme ratios."
+  expert: "As runs with more tokens per parameter are added to the fit, the Chinchilla-form exponents change from alpha {{fit-le100.alpha}} and beta {{fit-le100.beta}} to alpha {{fit-all.alpha}} and beta {{fit-all.beta}} with a higher floor E of {{fit-all.E}}, and the fitted curves become flatter overall; the paper concludes that fits at typical ratios overestimate the gains from extra data at extreme ratios."

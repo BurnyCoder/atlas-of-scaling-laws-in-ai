@@ -109,7 +109,7 @@ laws:
     notes: Stated in the text of Sec. 4.3 but not listed in Table 1.
   - id: image-resnet-xent
     name: ImageNet classification, ResNet (cross-entropy)
-    summary: Validation cross-entropy of the same image models, which falls with a steeper exponent than the error rate.
+    summary: Validation cross-entropy of the same image models; its exponent is larger in magnitude than the top-1 error's and smaller than the top-5 error's, but the paper cautions that metrics with different ranges cannot be compared directly by their exponents.
     form: proportional
     params:
       a: {value: -0.350, locator: {kind: table, ref: "Table 1"}}
@@ -154,7 +154,7 @@ laws:
     y: {label: Parameters of the best-fitting model, unit: parameters, scale: log}
     setup:
       metric: number of parameters of the model with the best validation error at each shard size
-      param_def: total
+      param_def: unknown
   - id: data-exponent-range
     name: Range of data exponents across applications
     summary: The paper's summary range of generalization-error exponents in training-set size across the real applications it studied.

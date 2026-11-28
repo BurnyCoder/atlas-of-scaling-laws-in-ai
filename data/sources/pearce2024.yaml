@@ -44,8 +44,8 @@ laws:
 caveats:
   - text: The experiments use very small models and compute budgets far below those of Kaplan et al.
     cites: [self, porian2024]
-  - text: The analysis does not consider the long learning-rate warmup of Kaplan's setup; according to a concurrent study, this is why it lands near Kaplan's batch-adjusted exponent rather than the raw one.
-    cites: [porian2024]
+  - text: The analysis does not identify the long learning-rate warmup of Kaplan's setup as a cause (its limitations list warmup schedules only among minor differences); according to a concurrent study, this is why it lands near Kaplan's batch-adjusted exponent rather than the raw one.
+    cites: [self, porian2024]
 explain:
   layman: The older OpenAI scaling study counted only part of each model's parameters and used small models. Redoing the analysis with that choice reproduces the OpenAI advice, while counting all parameters reproduces the later Chinchilla advice.
   expert: "With total parameters and compute the fitted exponent is {{exponent-by-parameter-count.a_total_params}}; with non-embedding parameters it is {{exponent-by-parameter-count.a_non_embedding}}. Simulating the Chinchilla loss over Kaplan's model sizes gives local exponents of {{exponent-by-parameter-count.a_local_sim_chinchilla_spec}} and {{exponent-by-parameter-count.a_local_sim_epoch_spec}}, close to Kaplan's value, while changing the learning-rate schedule moves the exponent much less."

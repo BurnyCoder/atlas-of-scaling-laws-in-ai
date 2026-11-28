@@ -1,0 +1,43 @@
+{
+ "analysis": "verification negative control (audit 2, post hoc)",
+ "method": "each constant with a found or weak verdict is shifted by one unit in its last stored digit, both ways; the matcher (atlas.verify._value_written) is run on the same cached text",
+ "perturbations": {
+  "all": {
+   "perturbed_found": 742,
+   "perturbed_tested": 2326,
+   "share": 0.31900257953568356
+  },
+  "common_numbers": {
+   "perturbed_found": 551,
+   "perturbed_tested": 1000,
+   "share": 0.551
+  },
+  "distinctive_numbers": {
+   "perturbed_found": 191,
+   "perturbed_tested": 1326,
+   "share": 0.14404223227752638
+  }
+ },
+ "items": {
+  "all": {
+   "items_with_a_found_perturbation": 482,
+   "items_tested": 1163,
+   "share": 0.41444539982803097
+  },
+  "common_numbers": {
+   "items_with_a_found_perturbation": 334,
+   "items_tested": 500,
+   "share": 0.668
+  },
+  "distinctive_numbers": {
+   "items_with_a_found_perturbation": 148,
+   "items_tested": 663,
+   "share": 0.22322775263951736
+  }
+ },
+ "skipped_no_cached_text": 0,
+ "reproduction": {
+  "verdict": "computed",
+  "note": "Common numbers are those atlas.verify._needs_context flags (whole numbers below 100, decimals with at most two significant digits)."
+ }
+}

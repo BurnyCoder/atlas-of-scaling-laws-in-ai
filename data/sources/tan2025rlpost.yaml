@@ -33,10 +33,11 @@ laws:
     setup: &setup_c
       metric: "learning efficiency k(N) in log L = -k(N) log X + E(N) (Eq. 1), with test loss L = 1 - pass rate"
       metric_unit: dimensionless slope
-      eval_set: held-out mathematics problems (the paper's holdout benchmark)
+      eval_set: held-out set of 500 in-domain math problems sampled from the training distribution (Sec. 2)
       param_def: total
       compute_unit: cumulative training FLOPs (App. C.1)
-      notes: The intercept E(N) of Eq. 1 has no reported closed form, so only the slope k(N) can be drawn. N is in billions of parameters, as in Table 6.
+      flop_convention: "6 N T per training step (forward plus backward pass), with N the non-embedding parameters and T the tokens processed in the step, summed over steps (App. C.1); the formula has no separate term for rollout generation"
+      notes: The intercept E(N) of Eq. 1 has no reported closed form, so only the slope k(N) can be drawn. N is in billions of parameters, as in Table 6, and the fitted sizes are the nominal model sizes; App. C.1 counts non-embedding parameters for the FLOP calculation, and the paper does not say which count enters Eq. 2.
     fit_method: &fit_intra "Intra-model protocol: Eq. 1 fitted on each model's early training steps, then k(N) fitted with Eq. 2 across sizes (Sec. 2, App. C.3)"
   - id: qwen-base-compute-inter
     name: "Learning efficiency k_C(N), Qwen2.5 base, compute (inter-model fit)"
@@ -91,7 +92,7 @@ laws:
     setup: &setup_d
       metric: "learning efficiency k_D(N) in log L = -k_D(N) log D + E_D(N) (Eq. 8), with test loss L = 1 - pass rate"
       metric_unit: dimensionless slope
-      eval_set: held-out mathematics problems (the paper's holdout benchmark)
+      eval_set: held-out set of 500 in-domain math problems sampled from the training distribution (Sec. 2)
       param_def: total
       compute_unit: training samples
       notes: N is in billions of parameters, as in Table 6. The paper proves that the data and compute slopes coincide when compute is proportional to N times D (App. C.2).
@@ -130,9 +131,9 @@ laws:
     setup:
       metric: holdout test loss L = 1 - pass rate (Table 5, 'Avg' column)
       metric_unit: fraction
-      eval_set: held-out mathematics problems (the paper's holdout benchmark)
+      eval_set: held-out set of 500 in-domain math problems sampled from the training distribution (Sec. 2)
       param_def: total
-      notes: Table 5 reports an average with its standard deviation and standard error but does not say what is averaged over; the standard errors are consistent with the repeated runs per configuration stated in Sec. 3 (atlas inference).
+      notes: Table 5 reports an average with its standard deviation and standard error but does not say what is averaged over; the standard errors are consistent with the repeated runs per configuration stated in Sec. 3 (atlas inference). One minus these losses is below the held-out pass@1 that Table 4 reports for the same RL-tuned Qwen2.5 models at every size (for example 0.617 for the 72B instruct model against one minus 0.4320), so the two tables do not report the same statistic.
     points:
       - {x: 0.5, y: 0.9419, series: Qwen2.5 base, label: 0.5B, provenance: table, locator: {kind: table, ref: "Table 5"}}
       - {x: 1.5, y: 0.9129, series: Qwen2.5 base, label: 1.5B, provenance: table, locator: {kind: table, ref: "Table 5"}}
@@ -154,6 +155,8 @@ caveats:
   - text: All results are on mathematical reasoning with one RL algorithm (GRPO) and binary correctness rewards, and the test loss is one minus the pass rate on a single holdout set.
     cites: [self]
   - text: Atlas inference, not stated by the authors, from Table 6 - the saturation scale differs between fitting protocols and model families, so the location of the plateau is uncertain even though every fit reports a high R squared.
+    cites: [self]
+  - text: The paper prints different held-out accuracies for the same RL-tuned models in different places - the pass@1 of Table 4 is higher than one minus the average test loss of Table 5 at every Qwen size - without saying what each table averages over, so the absolute level of the holdout points is uncertain.
     cites: [self]
 explain:
   layman: When language models are trained with reinforcement learning on math problems, their error falls steadily as more compute or more training problems are used, and bigger models improve faster. But the advantage of size levels off, so beyond a certain size each extra parameter buys less extra learning speed.

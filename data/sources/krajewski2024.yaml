@@ -40,13 +40,13 @@ laws:
       D: {label: Training tokens, unit: tokens, scale: log, fit_range: [1.6e10, 1.3e11], default: 1.3e11}
       G: {label: Granularity (feed-forward width over expert width), unit: "", scale: log, fit_range: [1, 16], default: 8}
     setup: &setup
-      metric: final loss
+      metric: final smoothed training loss (the paper follows Hoffmann et al. in analysing the smoothed training loss, App. A)
       metric_unit: cross-entropy (unit not stated)
-      eval_set: C4
+      eval_set: C4 training stream (no held-out set; every run sees fewer tokens than the corpus, App. A)
       tokenizer: GPT-2
       param_def: total
       compute_unit: FLOPs
-      flop_convention: "Training FLOPs including the router cost of granularity (Sec. 6.1, App. E)"
+      flop_convention: "Training FLOPs including the router cost of granularity, excluding embedding and unembedding (Sec. 6.1 Eq. 10, App. E)"
       loss_kind: total
       notes: The expansion rate is held fixed in all fits, at the value recommended by Clark et al. N in the fit is the total number of non-embedding parameters, excluding the router (Sec. 5 and Sec. 6.1), not the active parameters; the paper labels models as E x N_act, and at the fixed expansion rate the total is a fixed multiple of the active count. The fitted N, token and granularity ranges are those of the training runs stated in Sec. 5.
     fit_method: &fit "Huber loss (delta = 0.1) minimized with BFGS, weight decay 5e-4 on the coefficients (Sec. 5.4)"

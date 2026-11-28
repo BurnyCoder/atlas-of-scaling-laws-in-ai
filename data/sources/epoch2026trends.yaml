@@ -25,7 +25,7 @@ laws:
         value: 5
         ci: [4, 6]
         locator: {kind: text, ref: "Training runs"}
-        note: Frontier language models since 2020; 90% CI.
+        note: Frontier language models since 2020, where the dashboard's frontier is the top-5 models by training compute; 90% CI.
       training_compute_doubling_months:
         value: 5.2
         ci: [4.6, 6.0]

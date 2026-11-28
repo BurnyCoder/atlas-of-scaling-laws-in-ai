@@ -58,7 +58,7 @@ proportional:
 
 power_law_scale:
   name: Scaled power law
-  description: The output is a constant times the input raised to an exponent; used for compute-optimal allocation rules.
+  description: The output is a constant times the input raised to an exponent; used for compute-optimal allocation rules, optimal hyperparameters and some loss or quality trends.
   inputs: [x]
   params: [k, a]
   output: y

@@ -21,7 +21,7 @@ quotes:
 laws:
   - id: inverted-u
     name: Accuracy against number of agents (inverted U)
-    summary: Accuracy first rises and then falls as agents are added, both with context length held fixed by padding and under a different (debate) architecture.
+    summary: On Abstract Algebra, accuracy first rises and then falls as agents are added, both with context length held fixed by padding and under a different (debate) architecture; Philosophy under the debate architecture only declines.
     x: {label: Number of agents, unit: agents, scale: linear}
     y: {label: Accuracy, unit: "%", scale: linear}
     setup:

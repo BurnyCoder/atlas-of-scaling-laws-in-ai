@@ -32,10 +32,10 @@ laws:
       param_def: unknown
       compute_unit: unknown (the chart's compute axis carries no numbers in the page text; the chart data embedded in the page give only ordinal positions)
 caveats:
-  - text: The post's chart of performance over training labels its horizontal axis only as compute, without numbers in the page text, so the returns to RL compute cannot be quantified from it.
+  - text: The post's chart of performance over training labels its horizontal axis only as compute, without numbers in the page text, so the returns to RL compute cannot be quantified from it. Ord made the same general point about unnumbered compute axes in earlier reasoning-model launch charts.
     cites: [self, ord2025logx]
   - text: The post states that the run used more than an order of magnitude more compute than before, but gives no absolute compute and no comparison with the pretraining compute it calls comparable.
     cites: [self]
 explain:
   layman: xAI says it trained Grok 4 with reinforcement learning on a scale comparable to ordinary pretraining, using a very large GPU cluster, and that performance kept improving smoothly as this training continued.
-  expert: The post reports RL on a cluster of {{grok4-rl-scale.cluster_gpus:,.0f}} GPUs with a {{grok4-rl-scale.training_compute_efficiency_gain_x}}x gain in training compute efficiency and smooth gains over the run, but publishes no compute numbers, so it supports only the qualitative claim that RL compute has approached pretraining scale at one lab.
+  expert: The post reports RL on a cluster of {{grok4-rl-scale.cluster_gpus:,.0f}} GPUs with a {{grok4-rl-scale.training_compute_efficiency_gain_x}}x gain in training compute efficiency and smooth gains over the run, but publishes no compute numbers, so it documents only the developer's own qualitative claim that its RL compute reached pretraining scale.

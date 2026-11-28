@@ -47,7 +47,7 @@ laws:
       notes: Qwen2.5-7B-Instruct and Llama3.1-8B-Instruct, five agents; debate variants run for two, three and five rounds. Table 3 repeats GSM8K and HellaSwag with Qwen2.5-32B-Instruct.
   - id: debate-rounds
     name: Mean agent accuracy across debate rounds (Qwen2.5-7B, decentralized debate)
-    summary: The authors describe the mean accuracy of the five agents over five debate rounds as essentially flat, consistent with the martingale result. In the atlas's reading of Table 6, most of the seven benchmarks change little, while Formal Logic and GSM8K decline over the first rounds.
+    summary: The authors describe the mean accuracy of the five agents over five debate rounds as essentially flat, consistent with the martingale result. In the atlas's reading of Table 6, most of the seven benchmarks change little, while Formal Logic declines over all rounds and Arithmetics and GSM8K drop between the first and second rounds.
     x: {label: Debate round, unit: rounds, scale: linear}
     y: {label: Mean accuracy of the agents, unit: fraction, scale: linear}
     setup:

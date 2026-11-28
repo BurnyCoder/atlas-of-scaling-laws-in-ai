@@ -49,7 +49,7 @@ laws:
       metric: lowest inference price among models reaching a benchmark score threshold
       metric_unit: USD per million tokens; decline as a factor per year
       eval_set: MMLU, GPQA Diamond, MATH-500, and other benchmarks including LMSys Chatbot Arena Elo
-      notes: Thresholds are scores at which a model beat all previous models; each threshold's prices are fitted with a log-linear model against release date (chosen over a linear model by BIC), requiring a minimum number of data points. Prices are 3:1 weighted averages of input and output token prices (Artificial Analysis methodology), and reasoning models are excluded.
+      notes: Thresholds are scores at which a model beat all previous models; each threshold's prices are fitted with a log-linear model against release date (chosen over a linear model by BIC), requiring a minimum number of data points. Prices are 3:1 weighted averages of input and output token prices (Artificial Analysis methodology), and reasoning models are excluded. The post does not state an inflation adjustment.
     fit_method: "Log-linear regression of price on release date per benchmark threshold"
 caveats:
   - text: The fastest declines come from the most recent year and may not persist; the trends also depend on the dataset covering the cheapest models, which the authors argue is likely because such models tend to be well known.
