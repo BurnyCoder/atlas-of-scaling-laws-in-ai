@@ -1,0 +1,37 @@
+id: ord2025rlscale
+title: How Well Does RL Scale?
+authors: [Toby Ord]
+org: Oxford
+date: 2025-10-20
+type: blog
+url: https://www.tobyord.com/writing/how-well-does-rl-scale
+accessed: 2026-11-28
+license: all-rights-reserved
+tier: catalog
+categories: [limits, rl]
+claim_strength: observation
+quotes:
+  - text: "going from 20 to 80 would require scaling up the RL training compute by 10,000x"
+    locator: {kind: text}
+laws:
+  - id: o1-chart-reading
+    name: Reading of the o1 launch chart
+    summary: Ord reads both o1 panels as spanning about two orders of magnitude and compares the accuracy gained across them.
+    stats:
+      assumed_span_x: {value: 100, locator: {kind: text}, note: "Read from the unnumbered log axes of the o1 chart."}
+      rl_from_percent: {value: 33, locator: {kind: text}}
+      rl_to_percent: {value: 66, locator: {kind: text}}
+      inference_from_percent: {value: 20, locator: {kind: text}}
+      inference_to_percent: {value: 80, locator: {kind: text}}
+      rl_scaleup_for_inference_gain_x: {value: 10000, locator: {kind: text}}
+    x: {label: Compute multiplier across the panel, unit: x, scale: log}
+    y: {label: AIME pass@1 accuracy, unit: "%", scale: linear}
+    setup:
+      metric: AIME pass@1 accuracy read from the o1 chart
+      notes: Ord's reading; the atlas digitizes the same chart in openai2024o1.
+caveats:
+  - text: The spans are read from axes without numbers; the minor-tick pattern of the same chart implies the plotted points span somewhat less than two orders of magnitude in each panel, more so for the test-time panel.
+    cites: [openai2024o1]
+explain:
+  layman: Ord argues that, on OpenAI's own chart, giving a reasoning model more training by reinforcement learning helped about half as much per step of compute as letting it think longer at answer time.
+  expert: Reading each panel as a {{o1-chart-reading.assumed_span_x}}-fold span, RL took AIME accuracy from {{o1-chart-reading.rl_from_percent}}% to {{o1-chart-reading.rl_to_percent}}% while inference took it from {{o1-chart-reading.inference_from_percent}}% to {{o1-chart-reading.inference_to_percent}}%, so matching the inference gain with RL would need a {{o1-chart-reading.rl_scaleup_for_inference_gain_x:,.0f}}-fold scale-up.

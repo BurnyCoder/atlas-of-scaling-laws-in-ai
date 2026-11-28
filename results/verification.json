@@ -1,0 +1,988 @@
+{
+ "generated_at": "2026-11-28T08:31:15Z",
+ "metadata_problems": [],
+ "items": {
+  "000d01ba7a6df5fcd4d55027769f077603c16bfe3606e2210ec2aa46051b3193": {
+   "source_id": "hoffmann2022",
+   "path": "laws.4.points.6",
+   "kind": "point",
+   "method": "arxiv-html",
+   "fetched_url": "https://arxiv.org/html/2203.15556v1",
+   "content_sha256": "0edc55425f4a2d61d42cb53db3eedcf7cedefaa885215dfa93081f13ac1ceb14",
+   "verified_at": "2026-11-28T08:21:19Z",
+   "status": "found"
+  },
+  "0023914b358bd17b8a64bdda2a28631a0da9c92af9b61d5af3ce4fe4ceb21d7f": {
+   "source_id": "besiroglu2024",
+   "path": "laws.0.params.E",
+   "kind": "param",
+   "method": "arxiv-html",
+   "fetched_url": "https://arxiv.org/html/2404.10102v2",
+   "content_sha256": "1ee763faf48118f14f5cd570f6f0c17c06014b672a123e80b0984ec3d69ce347",
+   "verified_at": "2026-11-28T08:21:21Z",
+   "status": "found"
+  },
+  "014ddca1b7c67b6c76dabebd8e6fbd6f7cd2d7e652be5f44bb31b9a3e0965f27": {
+   "source_id": "khatri2025scalerl",
+   "path": "laws.10.stats.A_window_5k_50k",
+   "kind": "param",
+   "method": "arxiv-html",
+   "fetched_url": "https://arxiv.org/html/2510.13786v1",
+   "content_sha256": "743251ffcc5d8f51b7366f014dcc1870ece2e7eeb703a5b6bc17129cec777107",
+   "verified_at": "2026-11-28T08:26:14Z",
+   "status": "found"
+  },
+  "028dde4b205fa5545bf57333e4109eb5e0ba9f365ebec4c1783efc4f51ca6f27": {
+   "source_id": "khatri2025scalerl",
+   "path": "laws.2.params.A",
+   "kind": "param",
+   "method": "arxiv-html",
+   "fetched_url": "https://arxiv.org/html/2510.13786v1",
+   "content_sha256": "743251ffcc5d8f51b7366f014dcc1870ece2e7eeb703a5b6bc17129cec777107",
+   "verified_at": "2026-11-28T08:26:14Z",
+   "status": "found"
+  },
+  "02de84cc46522c1e1b260e9cfff57f9269833be6337f5d16a1270fb50f996ee2": {
+   "source_id": "hoffmann2022",
+   "path": "laws.5.points.0",
+   "kind": "point",
+   "method": "arxiv-html",
+   "fetched_url": "https://arxiv.org/html/2203.15556v1",
+   "content_sha256": "0edc55425f4a2d61d42cb53db3eedcf7cedefaa885215dfa93081f13ac1ceb14",
+   "verified_at": "2026-11-28T08:21:19Z",
+   "status": "found"
+  },
+  "035eb257ac09d79fce530d706e5c7c9f5aa677e20daa16169723f23f16d99892": {
+   "source_id": "besiroglu2024",
+   "path": "laws.0.params.B",
+   "kind": "param",
+   "method": "arxiv-html",
+   "fetched_url": "https://arxiv.org/html/2404.10102v2",
+   "content_sha256": "1ee763faf48118f14f5cd570f6f0c17c06014b672a123e80b0984ec3d69ce347",
+   "verified_at": "2026-11-28T08:21:21Z",
+   "status": "found"
+  },
+  "05b4328c24702ed07bcc304ebabdb0ba415121666c50dd7f774828487abaf477": {
+   "source_id": "khatri2025scalerl",
+   "path": "quotes.2",
+   "kind": "quote",
+   "method": "arxiv-html",
+   "fetched_url": "https://arxiv.org/html/2510.13786v1",
+   "content_sha256": "743251ffcc5d8f51b7366f014dcc1870ece2e7eeb703a5b6bc17129cec777107",
+   "verified_at": "2026-11-28T08:26:14Z",
+   "status": "verbatim",
+   "score": 100.0,
+   "offset": 77616
+  },
+  "0ad41e4fb6385629d674edca132d6d9f21b8d6603ca2db2b38d3cf8affb21253": {
+   "source_id": "openai2024o1",
+   "path": "quotes.0",
+   "kind": "quote",
+   "method": "httpx",
+   "fetched_url": "https://openai.com/index/learning-to-reason-with-llms/",
+   "content_sha256": "39f62128247cf817941ab0855717337da23515302f1a55a6aef4357d8de26e59",
+   "verified_at": "2026-11-28T08:31:14Z",
+   "status": "verbatim",
+   "score": 100.0,
+   "offset": 2238
+  },
+  "0bd480a29496fd055bb1c5cc7f8e52e388398dc64c98a7bec08faf7a468f1491": {
+   "source_id": "metr2026timehorizons",
+   "path": "laws.0.stats.doubling_days_all_time",
+   "kind": "param",
+   "method": "dataset-file",
+   "fetched_url": "data/external/metr/benchmark_results_1_1.yaml",
+   "content_sha256": "ebf41f3c3dfc23df546d2fceaf081aafd414d7680955f29202d066a69d216b91",
+   "verified_at": "2026-11-28T08:23:39Z",
+   "status": "found"
+  },
+  "0fb483883be3c882842dc6549d897c2b8c4f8ae50617d6c866459bdef2e52b1b": {
+   "source_id": "hoffmann2022",
+   "path": "laws.4.points.0",
+   "kind": "point",
+   "method": "arxiv-html",
+   "fetched_url": "https://arxiv.org/html/2203.15556v1",
+   "content_sha256": "0edc55425f4a2d61d42cb53db3eedcf7cedefaa885215dfa93081f13ac1ceb14",
+   "verified_at": "2026-11-28T08:21:19Z",
+   "status": "found"
+  },
+  "13fe163d720b7fad5e824547917054b2907a6576c28df73620750daaacc8315f": {
+   "source_id": "khatri2025scalerl",
+   "path": "laws.0.params.C_mid",
+   "kind": "param",
+   "method": "arxiv-html",
+   "fetched_url": "https://arxiv.org/html/2510.13786v1",
+   "content_sha256": "743251ffcc5d8f51b7366f014dcc1870ece2e7eeb703a5b6bc17129cec777107",
+   "verified_at": "2026-11-28T08:26:14Z",
+   "status": "found"
+  },
+  "15a45c74046d8b8adc5e5f4a3eb78860d222d609f43cd053f00ca2caaba9feb6": {
+   "source_id": "khatri2025scalerl",
+   "path": "laws.5.params.C_mid",
+   "kind": "param",
+   "method": "arxiv-html",
+   "fetched_url": "https://arxiv.org/html/2510.13786v1",
+   "content_sha256": "743251ffcc5d8f51b7366f014dcc1870ece2e7eeb703a5b6bc17129cec777107",
+   "verified_at": "2026-11-28T08:26:14Z",
+   "status": "found"
+  },
+  "161983a5ded6e6f6d15536a967db6e8a8233f1d13cddfcff1ce41a7c1d150aea": {
+   "source_id": "besiroglu2024",
+   "path": "quotes.1",
+   "kind": "quote",
+   "method": "arxiv-html",
+   "fetched_url": "https://arxiv.org/html/2404.10102v2",
+   "content_sha256": "1ee763faf48118f14f5cd570f6f0c17c06014b672a123e80b0984ec3d69ce347",
+   "verified_at": "2026-11-28T08:21:21Z",
+   "status": "verbatim",
+   "score": 100.0,
+   "offset": 22499
+  },
+  "175c1a82c1fa2a1464b0f2200d0bc806c902ad79dae9eff0ce50819d700d6262": {
+   "source_id": "ord2025rlscale",
+   "path": "laws.0.stats.rl_to_percent",
+   "kind": "param",
+   "method": "httpx",
+   "fetched_url": "https://www.tobyord.com/writing/how-well-does-rl-scale",
+   "content_sha256": "07b2744d4d20c2a3451da87049050070c01df87c1c362786cc77eeb011767830",
+   "verified_at": "2026-11-28T08:31:15Z",
+   "status": "found"
+  },
+  "18458cceb143b7aabc6993865fa31d03ce443f3460e3908beb04c41d9e8b12d3": {
+   "source_id": "khatri2025scalerl",
+   "path": "laws.0.params.A",
+   "kind": "param",
+   "method": "arxiv-html",
+   "fetched_url": "https://arxiv.org/html/2510.13786v1",
+   "content_sha256": "743251ffcc5d8f51b7366f014dcc1870ece2e7eeb703a5b6bc17129cec777107",
+   "verified_at": "2026-11-28T08:26:14Z",
+   "status": "found"
+  },
+  "19dd958c23bb664c3bd021baeacdf189abde7d531e4e756d9c4010c6566b59c4": {
+   "source_id": "hoffmann2022",
+   "path": "laws.5.points.3",
+   "kind": "point",
+   "method": "arxiv-html",
+   "fetched_url": "https://arxiv.org/html/2203.15556v1",
+   "content_sha256": "0edc55425f4a2d61d42cb53db3eedcf7cedefaa885215dfa93081f13ac1ceb14",
+   "verified_at": "2026-11-28T08:21:19Z",
+   "status": "found"
+  },
+  "1b711b9756269d79d14f85a74dc8837e2f835477d9bfe7fb325604ef7ab8c155": {
+   "source_id": "khatri2025scalerl",
+   "path": "laws.10.stats.B_window_0_100k",
+   "kind": "param",
+   "method": "arxiv-html",
+   "fetched_url": "https://arxiv.org/html/2510.13786v1",
+   "content_sha256": "743251ffcc5d8f51b7366f014dcc1870ece2e7eeb703a5b6bc17129cec777107",
+   "verified_at": "2026-11-28T08:26:14Z",
+   "status": "found"
+  },
+  "1d22ae48f8672f8f560b50998f30799d31eeb1d489273ebed1765b8c520cf03b": {
+   "source_id": "besiroglu2024",
+   "path": "quotes.0",
+   "kind": "quote",
+   "method": "arxiv-html",
+   "fetched_url": "https://arxiv.org/html/2404.10102v2",
+   "content_sha256": "1ee763faf48118f14f5cd570f6f0c17c06014b672a123e80b0984ec3d69ce347",
+   "verified_at": "2026-11-28T08:21:21Z",
+   "status": "verbatim",
+   "score": 100.0,
+   "offset": 1422
+  },
+  "1d47379715d7776d93bdeda8ce6bb6c1c705ba3a744d5a034f847ae4bc2037e4": {
+   "source_id": "hoffmann2022",
+   "path": "laws.5.points.7",
+   "kind": "point",
+   "method": "arxiv-html",
+   "fetched_url": "https://arxiv.org/html/2203.15556v1",
+   "content_sha256": "0edc55425f4a2d61d42cb53db3eedcf7cedefaa885215dfa93081f13ac1ceb14",
+   "verified_at": "2026-11-28T08:21:19Z",
+   "status": "found"
+  },
+  "20cd355eb1f2e196d905dd6dc1a753315fa4d19633c178bf67c5f3004f4d6b9d": {
+   "source_id": "khatri2025scalerl",
+   "path": "laws.10.stats.A_window_1p5k_50k",
+   "kind": "param",
+   "method": "arxiv-html",
+   "fetched_url": "https://arxiv.org/html/2510.13786v1",
+   "content_sha256": "743251ffcc5d8f51b7366f014dcc1870ece2e7eeb703a5b6bc17129cec777107",
+   "verified_at": "2026-11-28T08:26:14Z",
+   "status": "found"
+  },
+  "243f6ba9edd3171c0cbd6836b1582b752e38f5e8a4caf63d3c9e4c4e7f9ecc44": {
+   "source_id": "openai2024o1",
+   "path": "laws.2.stats.pass1_percent",
+   "kind": "param",
+   "method": "httpx",
+   "fetched_url": "https://openai.com/index/learning-to-reason-with-llms/",
+   "content_sha256": "39f62128247cf817941ab0855717337da23515302f1a55a6aef4357d8de26e59",
+   "verified_at": "2026-11-28T08:31:14Z",
+   "status": "found"
+  },
+  "29316c3dde0896bd71ba12266c0ff5fe153a7a72828dbee8f5944194fa248b63": {
+   "source_id": "khatri2025scalerl",
+   "path": "laws.10.stats.B_window_1p5k_50k",
+   "kind": "param",
+   "method": "arxiv-html",
+   "fetched_url": "https://arxiv.org/html/2510.13786v1",
+   "content_sha256": "743251ffcc5d8f51b7366f014dcc1870ece2e7eeb703a5b6bc17129cec777107",
+   "verified_at": "2026-11-28T08:26:14Z",
+   "status": "found"
+  },
+  "2f17aa70c5b55cb6c80e57a4b673fc51468c0c9f4da1b631bf74b05e47010468": {
+   "source_id": "hoffmann2022",
+   "path": "laws.5.points.6",
+   "kind": "point",
+   "method": "arxiv-html",
+   "fetched_url": "https://arxiv.org/html/2203.15556v1",
+   "content_sha256": "0edc55425f4a2d61d42cb53db3eedcf7cedefaa885215dfa93081f13ac1ceb14",
+   "verified_at": "2026-11-28T08:21:19Z",
+   "status": "found"
+  },
+  "2ff9b9eeeba52bc75423df01782112bac243ea76e716a1ac3fde9d86aa6dd1cd": {
+   "source_id": "openai2024o1",
+   "path": "laws.2.stats.consensus64_percent",
+   "kind": "param",
+   "method": "httpx",
+   "fetched_url": "https://openai.com/index/learning-to-reason-with-llms/",
+   "content_sha256": "39f62128247cf817941ab0855717337da23515302f1a55a6aef4357d8de26e59",
+   "verified_at": "2026-11-28T08:31:14Z",
+   "status": "found"
+  },
+  "3442db3416b4c585ea3427ead936891124e7ef783153f1bcacde3d5a00a1966a": {
+   "source_id": "ord2025logx",
+   "path": "quotes.0",
+   "kind": "quote",
+   "method": "httpx",
+   "fetched_url": "https://www.forethought.org/research/inference-scaling-and-the-log-x-chart",
+   "content_sha256": "dea03211acaec7e94d92b2339c99ca7e099043b4093c1531bb9914e1b0db93e3",
+   "verified_at": "2026-11-28T08:31:15Z",
+   "status": "verbatim",
+   "score": 100.0,
+   "offset": 4447
+  },
+  "35506bfe5930dff366173ee565f4e7dcfe169a5731406370035c3cbe0a3a01e3": {
+   "source_id": "khatri2025scalerl",
+   "path": "laws.5.params.B",
+   "kind": "param",
+   "method": "arxiv-html",
+   "fetched_url": "https://arxiv.org/html/2510.13786v1",
+   "content_sha256": "743251ffcc5d8f51b7366f014dcc1870ece2e7eeb703a5b6bc17129cec777107",
+   "verified_at": "2026-11-28T08:26:14Z",
+   "status": "found"
+  },
+  "384ed1ec2a399a7280d38c141e2fc7b99fdd64204db05089e596ab41aabec18e": {
+   "source_id": "hoffmann2022",
+   "path": "laws.4.points.4",
+   "kind": "point",
+   "method": "arxiv-html",
+   "fetched_url": "https://arxiv.org/html/2203.15556v1",
+   "content_sha256": "0edc55425f4a2d61d42cb53db3eedcf7cedefaa885215dfa93081f13ac1ceb14",
+   "verified_at": "2026-11-28T08:21:19Z",
+   "status": "found"
+  },
+  "3eaabba0e8a35d9fb235abefd80d36db373dee8d0be65a8e1add0f86fff6fe37": {
+   "source_id": "khatri2025scalerl",
+   "path": "laws.10.stats.A_window_0_100k",
+   "kind": "param",
+   "method": "arxiv-html",
+   "fetched_url": "https://arxiv.org/html/2510.13786v1",
+   "content_sha256": "743251ffcc5d8f51b7366f014dcc1870ece2e7eeb703a5b6bc17129cec777107",
+   "verified_at": "2026-11-28T08:26:14Z",
+   "status": "found"
+  },
+  "4047ecc5ceb41cee559511be8066ab7d87b2f8f706a85756b490605da5f4fd89": {
+   "source_id": "metr2026timehorizons",
+   "path": "laws.0.stats.doubling_days_from_2023",
+   "kind": "param",
+   "method": "dataset-file",
+   "fetched_url": "data/external/metr/benchmark_results_1_1.yaml",
+   "content_sha256": "ebf41f3c3dfc23df546d2fceaf081aafd414d7680955f29202d066a69d216b91",
+   "verified_at": "2026-11-28T08:23:39Z",
+   "status": "found"
+  },
+  "48805d3d71addce1d441d81d7b8e5f370a6e2d4bb8a8dcc4391ae9c7af4349bd": {
+   "source_id": "ord2025rlscale",
+   "path": "laws.0.stats.rl_from_percent",
+   "kind": "param",
+   "method": "httpx",
+   "fetched_url": "https://www.tobyord.com/writing/how-well-does-rl-scale",
+   "content_sha256": "07b2744d4d20c2a3451da87049050070c01df87c1c362786cc77eeb011767830",
+   "verified_at": "2026-11-28T08:31:15Z",
+   "status": "found"
+  },
+  "504628e1f5421b7faa97602600db34a6a40c5111eaf29d1a63a93db2c8e54498": {
+   "source_id": "khatri2025scalerl",
+   "path": "laws.10.stats.B_window_5k_50k",
+   "kind": "param",
+   "method": "arxiv-html",
+   "fetched_url": "https://arxiv.org/html/2510.13786v1",
+   "content_sha256": "743251ffcc5d8f51b7366f014dcc1870ece2e7eeb703a5b6bc17129cec777107",
+   "verified_at": "2026-11-28T08:26:14Z",
+   "status": "found"
+  },
+  "50c0080db2640976f8532ae78000514eccb1a650fb953d3bb07e67e407d9e8e4": {
+   "source_id": "khatri2025scalerl",
+   "path": "laws.10.stats.A_error_margin",
+   "kind": "param",
+   "method": "arxiv-html",
+   "fetched_url": "https://arxiv.org/html/2510.13786v1",
+   "content_sha256": "743251ffcc5d8f51b7366f014dcc1870ece2e7eeb703a5b6bc17129cec777107",
+   "verified_at": "2026-11-28T08:26:14Z",
+   "status": "found"
+  },
+  "51aad2e663d58d0a8d7706e6d44030e58e158876ac417b6078734d19c135284c": {
+   "source_id": "openai2024o1",
+   "path": "laws.2.stats.rerank1000_percent",
+   "kind": "param",
+   "method": "httpx",
+   "fetched_url": "https://openai.com/index/learning-to-reason-with-llms/",
+   "content_sha256": "39f62128247cf817941ab0855717337da23515302f1a55a6aef4357d8de26e59",
+   "verified_at": "2026-11-28T08:31:14Z",
+   "status": "found"
+  },
+  "54775d925ed2b554235144a09b347ac5d31b3dccb5be1c165a65f71cc8ea1b92": {
+   "source_id": "hoffmann2022",
+   "path": "laws.4.points.1",
+   "kind": "point",
+   "method": "arxiv-html",
+   "fetched_url": "https://arxiv.org/html/2203.15556v1",
+   "content_sha256": "0edc55425f4a2d61d42cb53db3eedcf7cedefaa885215dfa93081f13ac1ceb14",
+   "verified_at": "2026-11-28T08:21:19Z",
+   "status": "found"
+  },
+  "55b7dfa2fa41a5644ce2437b7225f06e2f8664181d7acf4c92898172b1cc67e8": {
+   "source_id": "hoffmann2022",
+   "path": "laws.4.points.7",
+   "kind": "point",
+   "method": "arxiv-html",
+   "fetched_url": "https://arxiv.org/html/2203.15556v1",
+   "content_sha256": "0edc55425f4a2d61d42cb53db3eedcf7cedefaa885215dfa93081f13ac1ceb14",
+   "verified_at": "2026-11-28T08:21:19Z",
+   "status": "found"
+  },
+  "55cd883e5990eb9e74ea1005fd9e9f8d7b7f9ce1871bea0fe2d95cd9f8783c6e": {
+   "source_id": "khatri2025scalerl",
+   "path": "laws.8.params.B",
+   "kind": "param",
+   "method": "arxiv-html",
+   "fetched_url": "https://arxiv.org/html/2510.13786v1",
+   "content_sha256": "743251ffcc5d8f51b7366f014dcc1870ece2e7eeb703a5b6bc17129cec777107",
+   "verified_at": "2026-11-28T08:26:14Z",
+   "status": "found"
+  },
+  "593e4e101359b83a8ebae686ec2289e26c8a10cbb7cdda3226441005ab4d4330": {
+   "source_id": "besiroglu2024",
+   "path": "laws.1.params.B",
+   "kind": "param",
+   "method": "arxiv-html",
+   "fetched_url": "https://arxiv.org/html/2404.10102v2",
+   "content_sha256": "1ee763faf48118f14f5cd570f6f0c17c06014b672a123e80b0984ec3d69ce347",
+   "verified_at": "2026-11-28T08:21:21Z",
+   "status": "found"
+  },
+  "5ac4ac06b32a24a592e539e707daadc167ee428b1b4e2fc6148116f4c4092609": {
+   "source_id": "khatri2025scalerl",
+   "path": "laws.4.params.C_mid",
+   "kind": "param",
+   "method": "arxiv-html",
+   "fetched_url": "https://arxiv.org/html/2510.13786v1",
+   "content_sha256": "743251ffcc5d8f51b7366f014dcc1870ece2e7eeb703a5b6bc17129cec777107",
+   "verified_at": "2026-11-28T08:26:14Z",
+   "status": "found"
+  },
+  "6105cb16d325d83ae3f24fdac4e8fd9cce32905cb4b26af92242c330fe7e8d04": {
+   "source_id": "khatri2025scalerl",
+   "path": "laws.3.params.C_mid",
+   "kind": "param",
+   "method": "arxiv-html",
+   "fetched_url": "https://arxiv.org/html/2510.13786v1",
+   "content_sha256": "743251ffcc5d8f51b7366f014dcc1870ece2e7eeb703a5b6bc17129cec777107",
+   "verified_at": "2026-11-28T08:26:14Z",
+   "status": "found"
+  },
+  "627beb051838a35798a0a3aca797e6770a8d8582029cd9ac04f9297b79e3d901": {
+   "source_id": "hoffmann2022",
+   "path": "laws.4.points.5",
+   "kind": "point",
+   "method": "arxiv-html",
+   "fetched_url": "https://arxiv.org/html/2203.15556v1",
+   "content_sha256": "0edc55425f4a2d61d42cb53db3eedcf7cedefaa885215dfa93081f13ac1ceb14",
+   "verified_at": "2026-11-28T08:21:19Z",
+   "status": "found"
+  },
+  "6331315289a2acad0a881fc24447c4f76ba8718eef03cbe160e711e195baf67a": {
+   "source_id": "openai2024o1",
+   "path": "laws.2.stats.gpt4o_percent",
+   "kind": "param",
+   "method": "httpx",
+   "fetched_url": "https://openai.com/index/learning-to-reason-with-llms/",
+   "content_sha256": "39f62128247cf817941ab0855717337da23515302f1a55a6aef4357d8de26e59",
+   "verified_at": "2026-11-28T08:31:14Z",
+   "status": "found"
+  },
+  "655be1461ea0f3971a02366a0c3bbc06a1fad3b0fea60005be64b4c38bf1df9c": {
+   "source_id": "khatri2025scalerl",
+   "path": "laws.9.params.A",
+   "kind": "param",
+   "method": "arxiv-html",
+   "fetched_url": "https://arxiv.org/html/2510.13786v1",
+   "content_sha256": "743251ffcc5d8f51b7366f014dcc1870ece2e7eeb703a5b6bc17129cec777107",
+   "verified_at": "2026-11-28T08:26:14Z",
+   "status": "found"
+  },
+  "69d24c8a7e2a8323685aaac0c7c43e6950eb3664c37844a7ab03c5b54c5cac98": {
+   "source_id": "besiroglu2024",
+   "path": "laws.0.params.A",
+   "kind": "param",
+   "method": "arxiv-html",
+   "fetched_url": "https://arxiv.org/html/2404.10102v2",
+   "content_sha256": "1ee763faf48118f14f5cd570f6f0c17c06014b672a123e80b0984ec3d69ce347",
+   "verified_at": "2026-11-28T08:21:21Z",
+   "status": "found"
+  },
+  "6dabed754a0cfdc4419cf152c38497cfb184201e674230623b7bfae896ebc29f": {
+   "source_id": "khatri2025scalerl",
+   "path": "laws.6.params.A",
+   "kind": "param",
+   "method": "arxiv-html",
+   "fetched_url": "https://arxiv.org/html/2510.13786v1",
+   "content_sha256": "743251ffcc5d8f51b7366f014dcc1870ece2e7eeb703a5b6bc17129cec777107",
+   "verified_at": "2026-11-28T08:26:14Z",
+   "status": "found"
+  },
+  "6fb6d4ea81096799013054616d943a3db29de9d25c9fee7e52de188f9362f8c8": {
+   "source_id": "khatri2025scalerl",
+   "path": "laws.9.params.C_mid",
+   "kind": "param",
+   "method": "arxiv-html",
+   "fetched_url": "https://arxiv.org/html/2510.13786v1",
+   "content_sha256": "743251ffcc5d8f51b7366f014dcc1870ece2e7eeb703a5b6bc17129cec777107",
+   "verified_at": "2026-11-28T08:26:14Z",
+   "status": "found"
+  },
+  "7659c242fad7738c71a78b20fdc57d68b49e2b6c7c180b094c3a22bf0507b902": {
+   "source_id": "hoffmann2022",
+   "path": "laws.4.points.8",
+   "kind": "point",
+   "method": "arxiv-html",
+   "fetched_url": "https://arxiv.org/html/2203.15556v1",
+   "content_sha256": "0edc55425f4a2d61d42cb53db3eedcf7cedefaa885215dfa93081f13ac1ceb14",
+   "verified_at": "2026-11-28T08:21:19Z",
+   "status": "found"
+  },
+  "79f630356f6029e10aaf71dcb51ed5ea53dd29444016146f03b587ddf52dc089": {
+   "source_id": "hoffmann2022",
+   "path": "laws.4.points.2",
+   "kind": "point",
+   "method": "arxiv-html",
+   "fetched_url": "https://arxiv.org/html/2203.15556v1",
+   "content_sha256": "0edc55425f4a2d61d42cb53db3eedcf7cedefaa885215dfa93081f13ac1ceb14",
+   "verified_at": "2026-11-28T08:21:19Z",
+   "status": "found"
+  },
+  "7a6baef498f29bb46886f60c332e1274d7a0f1f588db4059ccd5bafef7109101": {
+   "source_id": "hoffmann2022",
+   "path": "laws.0.params.alpha",
+   "kind": "param",
+   "method": "arxiv-html",
+   "fetched_url": "https://arxiv.org/html/2203.15556v1",
+   "content_sha256": "0edc55425f4a2d61d42cb53db3eedcf7cedefaa885215dfa93081f13ac1ceb14",
+   "verified_at": "2026-11-28T08:21:19Z",
+   "status": "found"
+  },
+  "7ac258db5205ab4f3fabd08ef56f895b15f76b98980a448e6793a5cb4be824a1": {
+   "source_id": "khatri2025scalerl",
+   "path": "laws.5.params.A",
+   "kind": "param",
+   "method": "arxiv-html",
+   "fetched_url": "https://arxiv.org/html/2510.13786v1",
+   "content_sha256": "743251ffcc5d8f51b7366f014dcc1870ece2e7eeb703a5b6bc17129cec777107",
+   "verified_at": "2026-11-28T08:26:14Z",
+   "status": "found"
+  },
+  "829c289293a90924e702c10f0c0daeb992eedbb949536290cd574653dad8fd59": {
+   "source_id": "besiroglu2024",
+   "path": "laws.1.params.E",
+   "kind": "param",
+   "method": "arxiv-html",
+   "fetched_url": "https://arxiv.org/html/2404.10102v2",
+   "content_sha256": "1ee763faf48118f14f5cd570f6f0c17c06014b672a123e80b0984ec3d69ce347",
+   "verified_at": "2026-11-28T08:21:21Z",
+   "status": "found"
+  },
+  "830b22cbca7c9b022d51437c505365f9d3eeae3fe8d6caa03a04a2af77a687ce": {
+   "source_id": "khatri2025scalerl",
+   "path": "laws.1.params.C_mid",
+   "kind": "param",
+   "method": "arxiv-html",
+   "fetched_url": "https://arxiv.org/html/2510.13786v1",
+   "content_sha256": "743251ffcc5d8f51b7366f014dcc1870ece2e7eeb703a5b6bc17129cec777107",
+   "verified_at": "2026-11-28T08:26:14Z",
+   "status": "found"
+  },
+  "83608668ce8963928f8d066b7a552c28dc53aaee6b677fc09f2ab772aca51806": {
+   "source_id": "hoffmann2022",
+   "path": "laws.0.params.E",
+   "kind": "param",
+   "method": "arxiv-html",
+   "fetched_url": "https://arxiv.org/html/2203.15556v1",
+   "content_sha256": "0edc55425f4a2d61d42cb53db3eedcf7cedefaa885215dfa93081f13ac1ceb14",
+   "verified_at": "2026-11-28T08:21:19Z",
+   "status": "found"
+  },
+  "83b1bd81c9b34ead8f5efd8f14d37af3f6565997a7408497ab4f775b786483a7": {
+   "source_id": "khatri2025scalerl",
+   "path": "laws.9.params.B",
+   "kind": "param",
+   "method": "arxiv-html",
+   "fetched_url": "https://arxiv.org/html/2510.13786v1",
+   "content_sha256": "743251ffcc5d8f51b7366f014dcc1870ece2e7eeb703a5b6bc17129cec777107",
+   "verified_at": "2026-11-28T08:26:14Z",
+   "status": "found"
+  },
+  "8505c8ded1be2518e736d85b61ab0d833b8ef44a260146ad1f96c62b5be4e92d": {
+   "source_id": "ord2025rlscale",
+   "path": "laws.0.stats.inference_from_percent",
+   "kind": "param",
+   "method": "httpx",
+   "fetched_url": "https://www.tobyord.com/writing/how-well-does-rl-scale",
+   "content_sha256": "07b2744d4d20c2a3451da87049050070c01df87c1c362786cc77eeb011767830",
+   "verified_at": "2026-11-28T08:31:15Z",
+   "status": "found"
+  },
+  "85ac9351684d033326a58bb35408cb6f2244041bb03353bd56ea29a8317d93bd": {
+   "source_id": "hoffmann2022",
+   "path": "laws.5.points.8",
+   "kind": "point",
+   "method": "arxiv-html",
+   "fetched_url": "https://arxiv.org/html/2203.15556v1",
+   "content_sha256": "0edc55425f4a2d61d42cb53db3eedcf7cedefaa885215dfa93081f13ac1ceb14",
+   "verified_at": "2026-11-28T08:21:19Z",
+   "status": "found"
+  },
+  "86570167423246f1d1c23959d8ded78ef4e38bfd322879d3d407f347e9c08fdf": {
+   "source_id": "khatri2025scalerl",
+   "path": "laws.0.params.B",
+   "kind": "param",
+   "method": "arxiv-html",
+   "fetched_url": "https://arxiv.org/html/2510.13786v1",
+   "content_sha256": "743251ffcc5d8f51b7366f014dcc1870ece2e7eeb703a5b6bc17129cec777107",
+   "verified_at": "2026-11-28T08:26:14Z",
+   "status": "found"
+  },
+  "8833c6c589058de0a2df100df40b370e44b0dae77643bdfccf6912ee75f90a53": {
+   "source_id": "hoffmann2022",
+   "path": "laws.0.params.beta",
+   "kind": "param",
+   "method": "arxiv-html",
+   "fetched_url": "https://arxiv.org/html/2203.15556v1",
+   "content_sha256": "0edc55425f4a2d61d42cb53db3eedcf7cedefaa885215dfa93081f13ac1ceb14",
+   "verified_at": "2026-11-28T08:21:19Z",
+   "status": "found"
+  },
+  "8ebb5383d15074f809a097debbed894863e1e986598814e1011c77774996da84": {
+   "source_id": "khatri2025scalerl",
+   "path": "laws.2.params.B",
+   "kind": "param",
+   "method": "arxiv-html",
+   "fetched_url": "https://arxiv.org/html/2510.13786v1",
+   "content_sha256": "743251ffcc5d8f51b7366f014dcc1870ece2e7eeb703a5b6bc17129cec777107",
+   "verified_at": "2026-11-28T08:26:14Z",
+   "status": "found"
+  },
+  "90f6eeb8cd57c908d919229ac5a2b73172e3d1c625769793f58c18be6a55b556": {
+   "source_id": "hoffmann2022",
+   "path": "laws.3.params.a",
+   "kind": "param",
+   "method": "arxiv-html",
+   "fetched_url": "https://arxiv.org/html/2203.15556v1",
+   "content_sha256": "0edc55425f4a2d61d42cb53db3eedcf7cedefaa885215dfa93081f13ac1ceb14",
+   "verified_at": "2026-11-28T08:21:19Z",
+   "status": "found"
+  },
+  "9800c65d5a9a9ccf0d6a0ab9edc7d218087c80a1d41c4e7802fcb49196898b9e": {
+   "source_id": "khatri2025scalerl",
+   "path": "laws.1.params.A",
+   "kind": "param",
+   "method": "arxiv-html",
+   "fetched_url": "https://arxiv.org/html/2510.13786v1",
+   "content_sha256": "743251ffcc5d8f51b7366f014dcc1870ece2e7eeb703a5b6bc17129cec777107",
+   "verified_at": "2026-11-28T08:26:14Z",
+   "status": "found"
+  },
+  "99e962717baa572ac0d836d342941bbce41698184f5b1ac3d805ab48791c9cee": {
+   "source_id": "ord2025rlscale",
+   "path": "laws.0.stats.inference_to_percent",
+   "kind": "param",
+   "method": "httpx",
+   "fetched_url": "https://www.tobyord.com/writing/how-well-does-rl-scale",
+   "content_sha256": "07b2744d4d20c2a3451da87049050070c01df87c1c362786cc77eeb011767830",
+   "verified_at": "2026-11-28T08:31:15Z",
+   "status": "found"
+  },
+  "9ef3428e73b2e0e9f7e723ec96887ed5ccd6195320dc988dbf398beec99f7cf3": {
+   "source_id": "khatri2025scalerl",
+   "path": "laws.6.params.C_mid",
+   "kind": "param",
+   "method": "arxiv-html",
+   "fetched_url": "https://arxiv.org/html/2510.13786v1",
+   "content_sha256": "743251ffcc5d8f51b7366f014dcc1870ece2e7eeb703a5b6bc17129cec777107",
+   "verified_at": "2026-11-28T08:26:14Z",
+   "status": "found"
+  },
+  "a26227311d8268b54e04c521646965ccd6f3b77cec4dce13c76503d9ad9ffb90": {
+   "source_id": "khatri2025scalerl",
+   "path": "laws.8.params.A",
+   "kind": "param",
+   "method": "arxiv-html",
+   "fetched_url": "https://arxiv.org/html/2510.13786v1",
+   "content_sha256": "743251ffcc5d8f51b7366f014dcc1870ece2e7eeb703a5b6bc17129cec777107",
+   "verified_at": "2026-11-28T08:26:14Z",
+   "status": "found"
+  },
+  "a358347dffedb9e8a3fda0a1f5b233f47d6045ab523400f7a339e782a45ca0b2": {
+   "source_id": "besiroglu2024",
+   "path": "laws.1.params.A",
+   "kind": "param",
+   "method": "arxiv-html",
+   "fetched_url": "https://arxiv.org/html/2404.10102v2",
+   "content_sha256": "1ee763faf48118f14f5cd570f6f0c17c06014b672a123e80b0984ec3d69ce347",
+   "verified_at": "2026-11-28T08:21:21Z",
+   "status": "found"
+  },
+  "a7c5dded2e47c3c24c96b4bed0e9b6d0e302fdc9819cf9a2ecaf7e684e9e9f3d": {
+   "source_id": "khatri2025scalerl",
+   "path": "laws.1.params.B",
+   "kind": "param",
+   "method": "arxiv-html",
+   "fetched_url": "https://arxiv.org/html/2510.13786v1",
+   "content_sha256": "743251ffcc5d8f51b7366f014dcc1870ece2e7eeb703a5b6bc17129cec777107",
+   "verified_at": "2026-11-28T08:26:14Z",
+   "status": "found"
+  },
+  "a8984c60739487cccf05ba000e31906a52df23c460e2a63f304ce2574cfc5da2": {
+   "source_id": "khatri2025scalerl",
+   "path": "laws.8.params.C_mid",
+   "kind": "param",
+   "method": "arxiv-html",
+   "fetched_url": "https://arxiv.org/html/2510.13786v1",
+   "content_sha256": "743251ffcc5d8f51b7366f014dcc1870ece2e7eeb703a5b6bc17129cec777107",
+   "verified_at": "2026-11-28T08:26:14Z",
+   "status": "found"
+  },
+  "acdd4fd280ef3c5861b114cd19c7ce0e3ce9b09b06928b78e9aac07c14169061": {
+   "source_id": "ord2025rlscale",
+   "path": "laws.0.stats.rl_scaleup_for_inference_gain_x",
+   "kind": "param",
+   "method": "httpx",
+   "fetched_url": "https://www.tobyord.com/writing/how-well-does-rl-scale",
+   "content_sha256": "07b2744d4d20c2a3451da87049050070c01df87c1c362786cc77eeb011767830",
+   "verified_at": "2026-11-28T08:31:15Z",
+   "status": "found"
+  },
+  "adc9f6298dd018bdb3f8ffbc72a3516d33c8e0a87162fe28620d808215936b48": {
+   "source_id": "hoffmann2022",
+   "path": "laws.5.points.4",
+   "kind": "point",
+   "method": "arxiv-html",
+   "fetched_url": "https://arxiv.org/html/2203.15556v1",
+   "content_sha256": "0edc55425f4a2d61d42cb53db3eedcf7cedefaa885215dfa93081f13ac1ceb14",
+   "verified_at": "2026-11-28T08:21:19Z",
+   "status": "found"
+  },
+  "afe7a5965389854c102e27e535908987c04bd353ff3e1a795f082f29fb368158": {
+   "source_id": "hoffmann2022",
+   "path": "laws.4.points.3",
+   "kind": "point",
+   "method": "arxiv-html",
+   "fetched_url": "https://arxiv.org/html/2203.15556v1",
+   "content_sha256": "0edc55425f4a2d61d42cb53db3eedcf7cedefaa885215dfa93081f13ac1ceb14",
+   "verified_at": "2026-11-28T08:21:19Z",
+   "status": "found"
+  },
+  "b209629c10e587b6080623b275b28f800c638b9d267ef72ad770cb8a12cb2a31": {
+   "source_id": "ord2025rlscale",
+   "path": "quotes.0",
+   "kind": "quote",
+   "method": "httpx",
+   "fetched_url": "https://www.tobyord.com/writing/how-well-does-rl-scale",
+   "content_sha256": "07b2744d4d20c2a3451da87049050070c01df87c1c362786cc77eeb011767830",
+   "verified_at": "2026-11-28T08:31:15Z",
+   "status": "verbatim",
+   "score": 100.0,
+   "offset": 5171
+  },
+  "b5d043e5bc7870aa5170c3b4a3ea7e69ef7105df7e4e6cf7377c8a7e6fa4a240": {
+   "source_id": "hoffmann2022",
+   "path": "laws.5.points.5",
+   "kind": "point",
+   "method": "arxiv-html",
+   "fetched_url": "https://arxiv.org/html/2203.15556v1",
+   "content_sha256": "0edc55425f4a2d61d42cb53db3eedcf7cedefaa885215dfa93081f13ac1ceb14",
+   "verified_at": "2026-11-28T08:21:19Z",
+   "status": "found"
+  },
+  "b8bf8b6e6a13ff510846afef05d5c27452df32df8f4bee717a802292f3bf8147": {
+   "source_id": "hoffmann2022",
+   "path": "laws.0.params.A",
+   "kind": "param",
+   "method": "arxiv-html",
+   "fetched_url": "https://arxiv.org/html/2203.15556v1",
+   "content_sha256": "0edc55425f4a2d61d42cb53db3eedcf7cedefaa885215dfa93081f13ac1ceb14",
+   "verified_at": "2026-11-28T08:21:19Z",
+   "status": "found"
+  },
+  "baa0625df193f103031d73c0e88dfc6e6f95a74de06ab542b5f063a8e61d0d7e": {
+   "source_id": "hoffmann2022",
+   "path": "laws.1.params.a",
+   "kind": "param",
+   "method": "arxiv-html",
+   "fetched_url": "https://arxiv.org/html/2203.15556v1",
+   "content_sha256": "0edc55425f4a2d61d42cb53db3eedcf7cedefaa885215dfa93081f13ac1ceb14",
+   "verified_at": "2026-11-28T08:21:19Z",
+   "status": "found"
+  },
+  "bd42f9b38b0eb765fb34f553ac6b75fd8cc4c182b176a7dfe367c3c28c8ca5f0": {
+   "source_id": "khatri2025scalerl",
+   "path": "quotes.0",
+   "kind": "quote",
+   "method": "arxiv-html",
+   "fetched_url": "https://arxiv.org/html/2510.13786v1",
+   "content_sha256": "743251ffcc5d8f51b7366f014dcc1870ece2e7eeb703a5b6bc17129cec777107",
+   "verified_at": "2026-11-28T08:26:14Z",
+   "status": "verbatim",
+   "score": 100.0,
+   "offset": 3496
+  },
+  "bdcf5045b2df6ece08ddd0e6154b0ecbbd5135d2ba37a74bc63c592ce1121449": {
+   "source_id": "besiroglu2024",
+   "path": "laws.0.params.alpha",
+   "kind": "param",
+   "method": "arxiv-html",
+   "fetched_url": "https://arxiv.org/html/2404.10102v2",
+   "content_sha256": "1ee763faf48118f14f5cd570f6f0c17c06014b672a123e80b0984ec3d69ce347",
+   "verified_at": "2026-11-28T08:21:21Z",
+   "status": "found"
+  },
+  "bdeb7f1fe3055e908dd9122e3d468c932e75f88844d218f460efecc6e732608b": {
+   "source_id": "ord2025rlscale",
+   "path": "laws.0.stats.assumed_span_x",
+   "kind": "param",
+   "method": "httpx",
+   "fetched_url": "https://www.tobyord.com/writing/how-well-does-rl-scale",
+   "content_sha256": "07b2744d4d20c2a3451da87049050070c01df87c1c362786cc77eeb011767830",
+   "verified_at": "2026-11-28T08:31:15Z",
+   "status": "found"
+  },
+  "c422a9f36bd4b599f61d709a19db9f9af79701606cb1cac2ad4e2a3481a473b2": {
+   "source_id": "hoffmann2022",
+   "path": "laws.5.points.1",
+   "kind": "point",
+   "method": "arxiv-html",
+   "fetched_url": "https://arxiv.org/html/2203.15556v1",
+   "content_sha256": "0edc55425f4a2d61d42cb53db3eedcf7cedefaa885215dfa93081f13ac1ceb14",
+   "verified_at": "2026-11-28T08:21:19Z",
+   "status": "found"
+  },
+  "c6d4f419c2938233ea040a799aeeb627fcf5350f1f95dde51dd36e837deebd0f": {
+   "source_id": "khatri2025scalerl",
+   "path": "laws.3.params.A",
+   "kind": "param",
+   "method": "arxiv-html",
+   "fetched_url": "https://arxiv.org/html/2510.13786v1",
+   "content_sha256": "743251ffcc5d8f51b7366f014dcc1870ece2e7eeb703a5b6bc17129cec777107",
+   "verified_at": "2026-11-28T08:26:14Z",
+   "status": "found"
+  },
+  "c71375f51e2752c2dea12de0d76a19580377d7e1cb63c156107985858d947523": {
+   "source_id": "khatri2025scalerl",
+   "path": "laws.2.params.C_mid",
+   "kind": "param",
+   "method": "arxiv-html",
+   "fetched_url": "https://arxiv.org/html/2510.13786v1",
+   "content_sha256": "743251ffcc5d8f51b7366f014dcc1870ece2e7eeb703a5b6bc17129cec777107",
+   "verified_at": "2026-11-28T08:26:14Z",
+   "status": "found"
+  },
+  "cbd7b82a11448acf3c5fd93ccda25c83f83e12177ebd695f03f96f7ba46e5e6e": {
+   "source_id": "khatri2025scalerl",
+   "path": "laws.7.params.C_mid",
+   "kind": "param",
+   "method": "arxiv-html",
+   "fetched_url": "https://arxiv.org/html/2510.13786v1",
+   "content_sha256": "743251ffcc5d8f51b7366f014dcc1870ece2e7eeb703a5b6bc17129cec777107",
+   "verified_at": "2026-11-28T08:26:14Z",
+   "status": "found"
+  },
+  "cbe1220095b10ad6ca9f6a161b689f2d851df41cdb93ebb4446c2f3214ea2a60": {
+   "source_id": "besiroglu2024",
+   "path": "laws.0.params.beta",
+   "kind": "param",
+   "method": "arxiv-html",
+   "fetched_url": "https://arxiv.org/html/2404.10102v2",
+   "content_sha256": "1ee763faf48118f14f5cd570f6f0c17c06014b672a123e80b0984ec3d69ce347",
+   "verified_at": "2026-11-28T08:21:21Z",
+   "status": "found"
+  },
+  "cf609f256bb4067cd3c3f673e64002d30a3aac5a83f8bd49a823d66f55f21e51": {
+   "source_id": "khatri2025scalerl",
+   "path": "laws.7.params.B",
+   "kind": "param",
+   "method": "arxiv-html",
+   "fetched_url": "https://arxiv.org/html/2510.13786v1",
+   "content_sha256": "743251ffcc5d8f51b7366f014dcc1870ece2e7eeb703a5b6bc17129cec777107",
+   "verified_at": "2026-11-28T08:26:14Z",
+   "status": "found"
+  },
+  "d0b162df58fe7c466d912682d664b8c7ad7207d7d96dc531780bc99a2e50a85f": {
+   "source_id": "hoffmann2022",
+   "path": "laws.0.params.B",
+   "kind": "param",
+   "method": "arxiv-html",
+   "fetched_url": "https://arxiv.org/html/2203.15556v1",
+   "content_sha256": "0edc55425f4a2d61d42cb53db3eedcf7cedefaa885215dfa93081f13ac1ceb14",
+   "verified_at": "2026-11-28T08:21:19Z",
+   "status": "found"
+  },
+  "d8f3896de89114e3b7e630b66eb5225075e167328146970d91a36461151f0b2d": {
+   "source_id": "khatri2025scalerl",
+   "path": "laws.7.params.A",
+   "kind": "param",
+   "method": "arxiv-html",
+   "fetched_url": "https://arxiv.org/html/2510.13786v1",
+   "content_sha256": "743251ffcc5d8f51b7366f014dcc1870ece2e7eeb703a5b6bc17129cec777107",
+   "verified_at": "2026-11-28T08:26:14Z",
+   "status": "found"
+  },
+  "e11dbdde88f92dafc9bd0dfda6c52614de7e55c6a198426d48c47992c2fbcaa1": {
+   "source_id": "metr2026timehorizons",
+   "path": "quotes.0",
+   "kind": "quote",
+   "method": "httpx",
+   "fetched_url": "https://metr.org/time-horizons/",
+   "content_sha256": "ebf41f3c3dfc23df546d2fceaf081aafd414d7680955f29202d066a69d216b91",
+   "verified_at": "2026-11-28T08:23:39Z",
+   "status": "verbatim",
+   "score": 100.0,
+   "offset": 910
+  },
+  "e260cae7ede7b902cb0c2efd455ed801dbe47b1b7a08170a84ea99e5fd70c866": {
+   "source_id": "hoffmann2022",
+   "path": "quotes.0",
+   "kind": "quote",
+   "method": "arxiv-html",
+   "fetched_url": "https://arxiv.org/html/2203.15556v1",
+   "content_sha256": "0edc55425f4a2d61d42cb53db3eedcf7cedefaa885215dfa93081f13ac1ceb14",
+   "verified_at": "2026-11-28T08:21:19Z",
+   "status": "verbatim",
+   "score": 100.0,
+   "offset": 2711
+  },
+  "e533efba8332ae97485300312716f95b9c9f36943c681bce2d59a25b5ef1e598": {
+   "source_id": "besiroglu2024",
+   "path": "laws.1.params.alpha",
+   "kind": "param",
+   "method": "arxiv-html",
+   "fetched_url": "https://arxiv.org/html/2404.10102v2",
+   "content_sha256": "1ee763faf48118f14f5cd570f6f0c17c06014b672a123e80b0984ec3d69ce347",
+   "verified_at": "2026-11-28T08:21:21Z",
+   "status": "found"
+  },
+  "e586b141ee2f0246a8a017118e844e935944ebe55a15367dfcd315438c26586b": {
+   "source_id": "hoffmann2022",
+   "path": "laws.5.points.2",
+   "kind": "point",
+   "method": "arxiv-html",
+   "fetched_url": "https://arxiv.org/html/2203.15556v1",
+   "content_sha256": "0edc55425f4a2d61d42cb53db3eedcf7cedefaa885215dfa93081f13ac1ceb14",
+   "verified_at": "2026-11-28T08:21:19Z",
+   "status": "found"
+  },
+  "e91dd8e2f2f6dcbfd581e69ac26447ded60bb648fd79ee9e6c7a476bbf62fb10": {
+   "source_id": "khatri2025scalerl",
+   "path": "quotes.1",
+   "kind": "quote",
+   "method": "arxiv-html",
+   "fetched_url": "https://arxiv.org/html/2510.13786v1",
+   "content_sha256": "743251ffcc5d8f51b7366f014dcc1870ece2e7eeb703a5b6bc17129cec777107",
+   "verified_at": "2026-11-28T08:26:14Z",
+   "status": "verbatim",
+   "score": 100.0,
+   "offset": 2885
+  },
+  "ec46bd6b0a3ba31d3c5c24937a9f8a72662710cd5edb9f7f540b532b35dfe5fb": {
+   "source_id": "khatri2025scalerl",
+   "path": "laws.4.params.A",
+   "kind": "param",
+   "method": "arxiv-html",
+   "fetched_url": "https://arxiv.org/html/2510.13786v1",
+   "content_sha256": "743251ffcc5d8f51b7366f014dcc1870ece2e7eeb703a5b6bc17129cec777107",
+   "verified_at": "2026-11-28T08:26:14Z",
+   "status": "found"
+  },
+  "f41b9e5410635070a6b97d86e6db8eda2e09e78b2b3cabd9e00e91bf472fc792": {
+   "source_id": "khatri2025scalerl",
+   "path": "laws.6.params.B",
+   "kind": "param",
+   "method": "arxiv-html",
+   "fetched_url": "https://arxiv.org/html/2510.13786v1",
+   "content_sha256": "743251ffcc5d8f51b7366f014dcc1870ece2e7eeb703a5b6bc17129cec777107",
+   "verified_at": "2026-11-28T08:26:14Z",
+   "status": "found"
+  },
+  "f4f5b025d658677f02438cfe666f2bbcb0f574ea24c08692595ca03f8ce7ce38": {
+   "source_id": "hoffmann2022",
+   "path": "laws.2.params.a",
+   "kind": "param",
+   "method": "arxiv-html",
+   "fetched_url": "https://arxiv.org/html/2203.15556v1",
+   "content_sha256": "0edc55425f4a2d61d42cb53db3eedcf7cedefaa885215dfa93081f13ac1ceb14",
+   "verified_at": "2026-11-28T08:21:19Z",
+   "status": "found"
+  },
+  "f9f154bfd9b110c270a8fc2cafcc211e1804b370e29c18e96ff558317840b4db": {
+   "source_id": "besiroglu2024",
+   "path": "quotes.2",
+   "kind": "quote",
+   "method": "arxiv-html",
+   "fetched_url": "https://arxiv.org/html/2404.10102v2",
+   "content_sha256": "1ee763faf48118f14f5cd570f6f0c17c06014b672a123e80b0984ec3d69ce347",
+   "verified_at": "2026-11-28T08:21:21Z",
+   "status": "verbatim",
+   "score": 100.0,
+   "offset": 22962
+  },
+  "fb63f696503dab3e69a42c1c2acf65a046c27736ada8e75bcf8fb5ff18ba3939": {
+   "source_id": "besiroglu2024",
+   "path": "laws.1.params.beta",
+   "kind": "param",
+   "method": "arxiv-html",
+   "fetched_url": "https://arxiv.org/html/2404.10102v2",
+   "content_sha256": "1ee763faf48118f14f5cd570f6f0c17c06014b672a123e80b0984ec3d69ce347",
+   "verified_at": "2026-11-28T08:21:21Z",
+   "status": "found"
+  },
+  "fded3695a13402a470cb06c11cd6cdfa37e91ee1c985f472d15877b616f1a672": {
+   "source_id": "khatri2025scalerl",
+   "path": "laws.4.params.B",
+   "kind": "param",
+   "method": "arxiv-html",
+   "fetched_url": "https://arxiv.org/html/2510.13786v1",
+   "content_sha256": "743251ffcc5d8f51b7366f014dcc1870ece2e7eeb703a5b6bc17129cec777107",
+   "verified_at": "2026-11-28T08:26:14Z",
+   "status": "found"
+  },
+  "ffd7300676533fa34e942842c1b590479eb848b00eec80f7b90d6d2dc738f6f5": {
+   "source_id": "khatri2025scalerl",
+   "path": "laws.3.params.B",
+   "kind": "param",
+   "method": "arxiv-html",
+   "fetched_url": "https://arxiv.org/html/2510.13786v1",
+   "content_sha256": "743251ffcc5d8f51b7366f014dcc1870ece2e7eeb703a5b6bc17129cec777107",
+   "verified_at": "2026-11-28T08:26:14Z",
+   "status": "found"
+  }
+ }
+}

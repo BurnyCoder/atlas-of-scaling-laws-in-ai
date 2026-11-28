@@ -1,0 +1,1102 @@
+{
+ "$defs": {
+  "Axis": {
+   "additionalProperties": false,
+   "description": "An axis or slider: what is measured, in which unit, on which scale, over which fitted range.",
+   "properties": {
+    "default": {
+     "anyOf": [
+      {
+       "type": "number"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "description": "Default slider value for inputs not on the x axis.",
+     "title": "Default"
+    },
+    "fit_range": {
+     "anyOf": [
+      {
+       "maxItems": 2,
+       "minItems": 2,
+       "prefixItems": [
+        {
+         "type": "number"
+        },
+        {
+         "type": "number"
+        }
+       ],
+       "type": "array"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "description": "Range of the data the law was fitted on.",
+     "title": "Fit Range"
+    },
+    "label": {
+     "title": "Label",
+     "type": "string"
+    },
+    "scale": {
+     "default": "log",
+     "enum": [
+      "log",
+      "linear"
+     ],
+     "title": "Scale",
+     "type": "string"
+    },
+    "symbol": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "description": "Name of the form input this axis feeds, if any.",
+     "title": "Symbol"
+    },
+    "unit": {
+     "default": "",
+     "title": "Unit",
+     "type": "string"
+    }
+   },
+   "required": [
+    "label"
+   ],
+   "title": "Axis",
+   "type": "object"
+  },
+  "CategoryOut": {
+   "additionalProperties": false,
+   "description": "A chapter of the atlas.",
+   "properties": {
+    "id": {
+     "enum": [
+      "pretraining",
+      "efficiency",
+      "test-time",
+      "rl",
+      "agents",
+      "modalities",
+      "macro",
+      "limits"
+     ],
+     "title": "Id",
+     "type": "string"
+    },
+    "slot": {
+     "description": "Categorical palette slot, 1-8.",
+     "title": "Slot",
+     "type": "integer"
+    },
+    "title": {
+     "title": "Title",
+     "type": "string"
+    }
+   },
+   "required": [
+    "id",
+    "title",
+    "slot"
+   ],
+   "title": "CategoryOut",
+   "type": "object"
+  },
+  "Caveat": {
+   "additionalProperties": false,
+   "description": "A limitation or criticism, always attributed (source ids, or 'self' for the source itself).",
+   "properties": {
+    "cites": {
+     "items": {
+      "type": "string"
+     },
+     "minItems": 1,
+     "title": "Cites",
+     "type": "array"
+    },
+    "text": {
+     "title": "Text",
+     "type": "string"
+    }
+   },
+   "required": [
+    "text",
+    "cites"
+   ],
+   "title": "Caveat",
+   "type": "object"
+  },
+  "DatasetRef": {
+   "additionalProperties": false,
+   "description": "Points computed at build time from a committed third-party dataset.",
+   "properties": {
+    "extractor": {
+     "description": "Name of a function in atlas.datasets that returns the points.",
+     "title": "Extractor",
+     "type": "string"
+    },
+    "file": {
+     "title": "File",
+     "type": "string"
+    },
+    "options": {
+     "additionalProperties": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "number"
+       },
+       {
+        "type": "integer"
+       },
+       {
+        "type": "boolean"
+       }
+      ]
+     },
+     "title": "Options",
+     "type": "object"
+    }
+   },
+   "required": [
+    "file",
+    "extractor"
+   ],
+   "title": "DatasetRef",
+   "type": "object"
+  },
+  "Dispute": {
+   "additionalProperties": false,
+   "description": "A link to another source that contradicts or corrects this one.",
+   "properties": {
+    "id": {
+     "title": "Id",
+     "type": "string"
+    },
+    "note": {
+     "title": "Note",
+     "type": "string"
+    }
+   },
+   "required": [
+    "id",
+    "note"
+   ],
+   "title": "Dispute",
+   "type": "object"
+  },
+  "Explain": {
+   "additionalProperties": false,
+   "description": "Plain-language and expert explanations (prose: numbers only through templates).",
+   "properties": {
+    "expert": {
+     "title": "Expert",
+     "type": "string"
+    },
+    "layman": {
+     "title": "Layman",
+     "type": "string"
+    }
+   },
+   "required": [
+    "layman",
+    "expert"
+   ],
+   "title": "Explain",
+   "type": "object"
+  },
+  "FormOut": {
+   "additionalProperties": false,
+   "description": "Form metadata for the site (the evaluator itself is generated TypeScript).",
+   "properties": {
+    "description": {
+     "title": "Description",
+     "type": "string"
+    },
+    "exponents": {
+     "additionalProperties": {
+      "type": "string"
+     },
+     "description": "Exponent param -> input it scales.",
+     "title": "Exponents",
+     "type": "object"
+    },
+    "id": {
+     "title": "Id",
+     "type": "string"
+    },
+    "inputs": {
+     "items": {
+      "type": "string"
+     },
+     "title": "Inputs",
+     "type": "array"
+    },
+    "latex": {
+     "title": "Latex",
+     "type": "string"
+    },
+    "name": {
+     "title": "Name",
+     "type": "string"
+    },
+    "output": {
+     "title": "Output",
+     "type": "string"
+    },
+    "params": {
+     "items": {
+      "type": "string"
+     },
+     "title": "Params",
+     "type": "array"
+    }
+   },
+   "required": [
+    "id",
+    "name",
+    "description",
+    "inputs",
+    "params",
+    "output",
+    "latex"
+   ],
+   "title": "FormOut",
+   "type": "object"
+  },
+  "Law": {
+   "additionalProperties": false,
+   "description": "One reported relationship: a fitted law, a measured trend or a quantitative observation.",
+   "properties": {
+    "dataset": {
+     "anyOf": [
+      {
+       "$ref": "#/$defs/DatasetRef"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null
+    },
+    "fit_method": {
+     "default": "",
+     "title": "Fit Method",
+     "type": "string"
+    },
+    "form": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "description": "Key into data/forms.yaml; None for point-only trends.",
+     "title": "Form"
+    },
+    "id": {
+     "title": "Id",
+     "type": "string"
+    },
+    "name": {
+     "title": "Name",
+     "type": "string"
+    },
+    "notes": {
+     "default": "",
+     "title": "Notes",
+     "type": "string"
+    },
+    "other_inputs": {
+     "additionalProperties": {
+      "$ref": "#/$defs/Axis"
+     },
+     "title": "Other Inputs",
+     "type": "object"
+    },
+    "params": {
+     "additionalProperties": {
+      "$ref": "#/$defs/Param"
+     },
+     "title": "Params",
+     "type": "object"
+    },
+    "points": {
+     "items": {
+      "$ref": "#/$defs/Point"
+     },
+     "title": "Points",
+     "type": "array"
+    },
+    "setup": {
+     "$ref": "#/$defs/Setup"
+    },
+    "stats": {
+     "additionalProperties": {
+      "$ref": "#/$defs/Param"
+     },
+     "description": "Reported statistics that are not form constants (e.g. doubling time, R^2, percent gain).",
+     "title": "Stats",
+     "type": "object"
+    },
+    "summary": {
+     "title": "Summary",
+     "type": "string"
+    },
+    "x": {
+     "$ref": "#/$defs/Axis"
+    },
+    "y": {
+     "$ref": "#/$defs/Axis"
+    }
+   },
+   "required": [
+    "id",
+    "name",
+    "summary",
+    "x",
+    "y",
+    "setup"
+   ],
+   "title": "Law",
+   "type": "object"
+  },
+  "Locator": {
+   "additionalProperties": false,
+   "description": "Where in the source a quote, constant or point is stated.",
+   "properties": {
+    "anchor": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "description": "URL fragment for deep links, e.g. '#S3.T2' in arXiv HTML.",
+     "title": "Anchor"
+    },
+    "kind": {
+     "enum": [
+      "abstract",
+      "section",
+      "equation",
+      "table",
+      "figure",
+      "caption",
+      "appendix",
+      "text",
+      "page",
+      "dataset"
+     ],
+     "title": "Kind",
+     "type": "string"
+    },
+    "page": {
+     "anyOf": [
+      {
+       "type": "integer"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Page"
+    },
+    "ref": {
+     "default": "",
+     "description": "Human label, e.g. 'Eq. 10', 'Table 1', 'Sec. 3.3', 'Fig. 2 (left)'.",
+     "title": "Ref",
+     "type": "string"
+    }
+   },
+   "required": [
+    "kind"
+   ],
+   "title": "Locator",
+   "type": "object"
+  },
+  "ManualCheck": {
+   "additionalProperties": false,
+   "description": "A documented human/agent check, used only when automatic verification cannot apply.",
+   "properties": {
+    "date": {
+     "format": "date",
+     "title": "Date",
+     "type": "string"
+    },
+    "evidence_url": {
+     "title": "Evidence Url",
+     "type": "string"
+    },
+    "note": {
+     "title": "Note",
+     "type": "string"
+    }
+   },
+   "required": [
+    "date",
+    "evidence_url",
+    "note"
+   ],
+   "title": "ManualCheck",
+   "type": "object"
+  },
+  "MetaOut": {
+   "additionalProperties": false,
+   "description": "Build metadata stamped into the site footer and the Hugging Face card.",
+   "properties": {
+    "atlas_version": {
+     "title": "Atlas Version",
+     "type": "string"
+    },
+    "build_date": {
+     "title": "Build Date",
+     "type": "string"
+    },
+    "git_sha": {
+     "title": "Git Sha",
+     "type": "string"
+    },
+    "n_laws": {
+     "title": "N Laws",
+     "type": "integer"
+    },
+    "n_points": {
+     "title": "N Points",
+     "type": "integer"
+    },
+    "n_quotes": {
+     "title": "N Quotes",
+     "type": "integer"
+    },
+    "n_sources": {
+     "title": "N Sources",
+     "type": "integer"
+    }
+   },
+   "required": [
+    "atlas_version",
+    "git_sha",
+    "build_date",
+    "n_sources",
+    "n_laws",
+    "n_quotes",
+    "n_points"
+   ],
+   "title": "MetaOut",
+   "type": "object"
+  },
+  "Param": {
+   "additionalProperties": false,
+   "description": "A fitted constant exactly as reported, with its location and reported uncertainty.",
+   "properties": {
+    "ci": {
+     "anyOf": [
+      {
+       "maxItems": 2,
+       "minItems": 2,
+       "prefixItems": [
+        {
+         "type": "number"
+        },
+        {
+         "type": "number"
+        }
+       ],
+       "type": "array"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Ci"
+    },
+    "locator": {
+     "$ref": "#/$defs/Locator"
+    },
+    "manual": {
+     "anyOf": [
+      {
+       "$ref": "#/$defs/ManualCheck"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null
+    },
+    "note": {
+     "default": "",
+     "title": "Note",
+     "type": "string"
+    },
+    "se": {
+     "anyOf": [
+      {
+       "type": "number"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Se"
+    },
+    "value": {
+     "title": "Value",
+     "type": "number"
+    }
+   },
+   "required": [
+    "value",
+    "locator"
+   ],
+   "title": "Param",
+   "type": "object"
+  },
+  "Point": {
+   "additionalProperties": false,
+   "description": "One plotted observation with explicit provenance.",
+   "properties": {
+    "digitize": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "description": "Path of the digitize/*.yaml calibration that produced it.",
+     "title": "Digitize"
+    },
+    "label": {
+     "default": "",
+     "title": "Label",
+     "type": "string"
+    },
+    "locator": {
+     "$ref": "#/$defs/Locator"
+    },
+    "manual": {
+     "anyOf": [
+      {
+       "$ref": "#/$defs/ManualCheck"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null
+    },
+    "provenance": {
+     "enum": [
+      "equation",
+      "table",
+      "text",
+      "dataset",
+      "digitized",
+      "schematic"
+     ],
+     "title": "Provenance",
+     "type": "string"
+    },
+    "series": {
+     "default": "",
+     "title": "Series",
+     "type": "string"
+    },
+    "x": {
+     "title": "X",
+     "type": "number"
+    },
+    "x_err": {
+     "anyOf": [
+      {
+       "maxItems": 2,
+       "minItems": 2,
+       "prefixItems": [
+        {
+         "type": "number"
+        },
+        {
+         "type": "number"
+        }
+       ],
+       "type": "array"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "description": "(low, high) absolute x interval.",
+     "title": "X Err"
+    },
+    "y": {
+     "title": "Y",
+     "type": "number"
+    },
+    "y_err": {
+     "anyOf": [
+      {
+       "maxItems": 2,
+       "minItems": 2,
+       "prefixItems": [
+        {
+         "type": "number"
+        },
+        {
+         "type": "number"
+        }
+       ],
+       "type": "array"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "description": "(low, high) absolute y interval.",
+     "title": "Y Err"
+    }
+   },
+   "required": [
+    "x",
+    "y",
+    "provenance",
+    "locator"
+   ],
+   "title": "Point",
+   "type": "object"
+  },
+  "Quote": {
+   "additionalProperties": false,
+   "description": "A short verbatim quotation (word limits depend on the source license).",
+   "properties": {
+    "locator": {
+     "$ref": "#/$defs/Locator"
+    },
+    "manual": {
+     "anyOf": [
+      {
+       "$ref": "#/$defs/ManualCheck"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null
+    },
+    "text": {
+     "title": "Text",
+     "type": "string"
+    }
+   },
+   "required": [
+    "text",
+    "locator"
+   ],
+   "title": "Quote",
+   "type": "object"
+  },
+  "Setup": {
+   "additionalProperties": false,
+   "description": "Experimental setup needed to interpret a law (units, definitions, conventions).",
+   "properties": {
+    "compute_unit": {
+     "default": "",
+     "title": "Compute Unit",
+     "type": "string"
+    },
+    "eval_set": {
+     "default": "",
+     "title": "Eval Set",
+     "type": "string"
+    },
+    "flop_convention": {
+     "default": "",
+     "title": "Flop Convention",
+     "type": "string"
+    },
+    "loss_kind": {
+     "default": "not-applicable",
+     "enum": [
+      "reducible",
+      "total",
+      "not-applicable"
+     ],
+     "title": "Loss Kind",
+     "type": "string"
+    },
+    "metric": {
+     "title": "Metric",
+     "type": "string"
+    },
+    "metric_unit": {
+     "default": "",
+     "title": "Metric Unit",
+     "type": "string"
+    },
+    "notes": {
+     "default": "",
+     "title": "Notes",
+     "type": "string"
+    },
+    "param_def": {
+     "default": "not-applicable",
+     "enum": [
+      "non-embedding",
+      "total",
+      "active",
+      "not-applicable",
+      "unknown"
+     ],
+     "title": "Param Def",
+     "type": "string"
+    },
+    "tokenizer": {
+     "default": "",
+     "title": "Tokenizer",
+     "type": "string"
+    }
+   },
+   "required": [
+    "metric"
+   ],
+   "title": "Setup",
+   "type": "object"
+  },
+  "SourceOut": {
+   "additionalProperties": false,
+   "description": "A source as exported to the site.",
+   "properties": {
+    "accessed": {
+     "format": "date",
+     "title": "Accessed",
+     "type": "string"
+    },
+    "archive_url": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Archive Url"
+    },
+    "arxiv_id": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Arxiv Id"
+    },
+    "arxiv_version": {
+     "anyOf": [
+      {
+       "type": "integer"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Arxiv Version"
+    },
+    "authors": {
+     "items": {
+      "type": "string"
+     },
+     "minItems": 1,
+     "title": "Authors",
+     "type": "array"
+    },
+    "bibtex": {
+     "title": "Bibtex",
+     "type": "string"
+    },
+    "categories": {
+     "description": "First entry is the primary chapter.",
+     "items": {
+      "enum": [
+       "pretraining",
+       "efficiency",
+       "test-time",
+       "rl",
+       "agents",
+       "modalities",
+       "macro",
+       "limits"
+      ],
+      "type": "string"
+     },
+     "minItems": 1,
+     "title": "Categories",
+     "type": "array"
+    },
+    "caveats": {
+     "items": {
+      "$ref": "#/$defs/Caveat"
+     },
+     "title": "Caveats",
+     "type": "array"
+    },
+    "claim_strength": {
+     "enum": [
+      "law",
+      "trend",
+      "observation"
+     ],
+     "title": "Claim Strength",
+     "type": "string"
+    },
+    "date": {
+     "format": "date",
+     "title": "Date",
+     "type": "string"
+    },
+    "disputes": {
+     "items": {
+      "$ref": "#/$defs/Dispute"
+     },
+     "title": "Disputes",
+     "type": "array"
+    },
+    "doi": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Doi"
+    },
+    "explain": {
+     "$ref": "#/$defs/Explain"
+    },
+    "id": {
+     "title": "Id",
+     "type": "string"
+    },
+    "laws": {
+     "items": {
+      "$ref": "#/$defs/Law"
+     },
+     "title": "Laws",
+     "type": "array"
+    },
+    "license": {
+     "enum": [
+      "CC-BY-4.0",
+      "CC-BY-SA-4.0",
+      "CC-BY-NC-4.0",
+      "CC-BY-NC-SA-4.0",
+      "CC-BY-NC-ND-4.0",
+      "CC-BY-ND-4.0",
+      "CC0-1.0",
+      "arXiv-nonexclusive",
+      "all-rights-reserved",
+      "unknown"
+     ],
+     "title": "License",
+     "type": "string"
+    },
+    "license_note": {
+     "default": "",
+     "description": "Explains a license that differs from what the page links (e.g. CC BY covers only the data).",
+     "title": "License Note",
+     "type": "string"
+    },
+    "org": {
+     "title": "Org",
+     "type": "string"
+    },
+    "post_cutoff": {
+     "description": "Published after June 2026; verified by fetch only.",
+     "title": "Post Cutoff",
+     "type": "boolean"
+    },
+    "quotes": {
+     "items": {
+      "$ref": "#/$defs/Quote"
+     },
+     "minItems": 1,
+     "title": "Quotes",
+     "type": "array"
+    },
+    "supersedes": {
+     "items": {
+      "type": "string"
+     },
+     "title": "Supersedes",
+     "type": "array"
+    },
+    "tier": {
+     "enum": [
+      "featured",
+      "catalog"
+     ],
+     "title": "Tier",
+     "type": "string"
+    },
+    "title": {
+     "title": "Title",
+     "type": "string"
+    },
+    "type": {
+     "enum": [
+      "paper",
+      "blog",
+      "model-card",
+      "tech-report",
+      "dataset",
+      "dashboard"
+     ],
+     "title": "Type",
+     "type": "string"
+    },
+    "url": {
+     "title": "Url",
+     "type": "string"
+    },
+    "vendor_reported": {
+     "default": false,
+     "title": "Vendor Reported",
+     "type": "boolean"
+    },
+    "verification": {
+     "additionalProperties": {
+      "$ref": "#/$defs/VerdictOut"
+     },
+     "description": "Keyed by item path, e.g. 'quotes.0' or 'laws.0.params.alpha'.",
+     "title": "Verification",
+     "type": "object"
+    }
+   },
+   "required": [
+    "id",
+    "title",
+    "authors",
+    "org",
+    "date",
+    "type",
+    "url",
+    "accessed",
+    "license",
+    "tier",
+    "categories",
+    "claim_strength",
+    "quotes",
+    "explain",
+    "bibtex",
+    "post_cutoff"
+   ],
+   "title": "SourceOut",
+   "type": "object"
+  },
+  "VerdictOut": {
+   "additionalProperties": false,
+   "description": "Verification state of one checked item, as shown by the site's badges.",
+   "properties": {
+    "method": {
+     "default": "",
+     "title": "Method",
+     "type": "string"
+    },
+    "status": {
+     "enum": [
+      "verbatim",
+      "near",
+      "found",
+      "manual",
+      "fail",
+      "missing"
+     ],
+     "title": "Status",
+     "type": "string"
+    },
+    "verified_at": {
+     "default": "",
+     "title": "Verified At",
+     "type": "string"
+    }
+   },
+   "required": [
+    "status"
+   ],
+   "title": "VerdictOut",
+   "type": "object"
+  }
+ },
+ "additionalProperties": false,
+ "description": "Root of web/public/data/atlas.json.",
+ "properties": {
+  "categories": {
+   "items": {
+    "$ref": "#/$defs/CategoryOut"
+   },
+   "title": "Categories",
+   "type": "array"
+  },
+  "forms": {
+   "items": {
+    "$ref": "#/$defs/FormOut"
+   },
+   "title": "Forms",
+   "type": "array"
+  },
+  "meta": {
+   "$ref": "#/$defs/MetaOut"
+  },
+  "sources": {
+   "items": {
+    "$ref": "#/$defs/SourceOut"
+   },
+   "title": "Sources",
+   "type": "array"
+  }
+ },
+ "required": [
+  "meta",
+  "categories",
+  "forms",
+  "sources"
+ ],
+ "title": "AtlasOut",
+ "type": "object"
+}

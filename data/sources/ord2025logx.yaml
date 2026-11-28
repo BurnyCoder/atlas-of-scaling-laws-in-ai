@@ -1,0 +1,20 @@
+id: ord2025logx
+title: Inference Scaling & the Log-x Chart
+authors: [Toby Ord]
+org: Forethought
+date: 2025-01-21
+type: blog
+url: https://www.forethought.org/research/inference-scaling-and-the-log-x-chart
+accessed: 2026-11-28
+license: all-rights-reserved
+tier: catalog
+categories: [limits, test-time]
+claim_strength: observation
+quotes:
+  - text: "note the lack of numbers on the x -axis above"
+    locator: {kind: section, ref: "Brute force"}
+laws: []
+caveats: []
+explain:
+  layman: An essay arguing that charts with a logarithmic compute axis can make steep cost increases look like steady progress, especially when the axis has no numbers.
+  expert: Ord compares the reasoning-model launch charts with brute-force repeated sampling, whose coverage also rises roughly linearly in log compute, and argues that gains on a log-x chart should be judged against that baseline and against the absolute cost, which unlabelled axes hide.

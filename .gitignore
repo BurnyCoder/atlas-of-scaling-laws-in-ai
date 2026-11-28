@@ -33,3 +33,6 @@ reports/paper/*.typ
 Thumbs.db
 .vscode/
 .idea/
+
+# Generated website data (rebuilt by `uv run atlas build` locally and in CI)
+web/public/data/atlas.json
