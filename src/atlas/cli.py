@@ -13,7 +13,7 @@ Global context: this is the one wrapper that wires the pipeline phases together.
 * hf-export: write the Hugging Face dataset files to build/hf.
 * paper:   build reports/paper.pdf (generated tables, site figures, bibliography from sources).
 * report:  regenerate the numeric blocks of README.md and reports/ from data and results.
-* derive:  the pre-registered reproductions (A1 METR, A2 Epoch), see atlas.derive.
+* derive:  the reproductions (A1 METR, A2 Epoch), A3 consistency checks and the review error rate, see atlas.derive.
 """
 
 from __future__ import annotations
@@ -159,6 +159,13 @@ def main(argv: list[str] | None = None) -> int:
     """Parse arguments, set up logging and run one command."""
     from atlas.logging_setup import setup_logging
 
+    # On Windows the console defaults to a legacy code page; source text with Greek letters or
+    # math symbols would raise or be dropped when printed (seen with `atlas grep`). Force UTF-8.
+    # https://docs.python.org/3/library/io.html#io.TextIOWrapper.reconfigure
+    for stream in (sys.stdout, sys.stderr):
+        if hasattr(stream, "reconfigure"):
+            stream.reconfigure(encoding="utf-8", errors="replace")
+
     parser = argparse.ArgumentParser(prog="atlas", description=__doc__.splitlines()[0])
     parser.add_argument("-v", "--verbose", action="store_true")
     sub = parser.add_subparsers(dest="command", required=True)
@@ -193,7 +200,7 @@ def main(argv: list[str] | None = None) -> int:
     p = sub.add_parser("paper", help="build reports/paper.pdf from reports/paper/paper.md (pandoc + typst)")
     p.set_defaults(func=cmd_paper)
     p = sub.add_parser("derive", help="run a pre-registered reproduction")
-    p.add_argument("analysis", choices=["metr", "epoch", "consistency", "all"])
+    p.add_argument("analysis", choices=["metr", "epoch", "consistency", "review", "all"])
     p.set_defaults(func=cmd_derive)
     args = parser.parse_args(argv)
     log_path = setup_logging(args.command, ROOT / "logs", verbose=args.verbose)

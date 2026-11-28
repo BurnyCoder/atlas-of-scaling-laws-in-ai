@@ -35,3 +35,20 @@ def test_bootstrap_is_reproducible_with_seed():
     a = bootstrap_slopes(t, y, n=200, seed=42)
     b = bootstrap_slopes(t, y, n=200, seed=42)
     assert np.array_equal(a, b)
+
+
+def test_wilson_interval_matches_review_table():
+    """The review reports 5/34 sources with a critical or major error, 95% Wilson CI 6.4%-30.1%."""
+    from atlas.derive import wilson_ci
+
+    lo, hi = wilson_ci(5, 34)
+    assert (round(100 * lo, 1), round(100 * hi, 1)) == (6.4, 30.1)
+
+
+def test_review_error_rate_counts_only_sampled_sources():
+    from atlas.derive import run_review
+
+    r = run_review()
+    assert r["sample_size"] == 34
+    assert set(r["critical_or_major"]["sources"]) <= set(r["any_severity"]["sources"])
+    assert "krajewski2024" in r["critical_or_major"]["sources"]

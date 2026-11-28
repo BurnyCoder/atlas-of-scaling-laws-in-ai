@@ -38,3 +38,14 @@ def test_dataset_files_match_recorded_sha256():
     for rel, digest in rows:
         data = (ROOT / "data" / "external" / rel).read_bytes()
         assert hashlib.sha256(data).hexdigest() == digest, rel
+
+
+def test_screening_record_names_existing_sources():
+    """Review M13: every dropped item in data/screening.yaml names an existing source, a stage and a reason."""
+    from atlas.load import ROOT
+    from atlas.yamlio import load_yaml
+
+    record = load_yaml(ROOT / "data" / "screening.yaml")
+    for item in record["dropped"]:
+        assert (ROOT / "data" / "sources" / f"{item['source']}.yaml").exists(), item
+        assert item["stage"] in {"curation", "recheck"} and item["reason"], item

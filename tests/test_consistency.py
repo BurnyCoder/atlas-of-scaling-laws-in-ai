@@ -46,12 +46,27 @@ def test_original_fit_implies_far_more_tokens_per_parameter(c):
     assert c["hoffmann_printed_tokens_per_param_at_chinchilla_budget"] > c["hoffmann_unrounded_tokens_per_param_at_chinchilla_budget"]
 
 
-def test_chinchilla_table3_obeys_six_nd(c):
-    """Table 3 FLOPs vs C = 6ND. The paper's FLOP count differs from 6ND by factors of 0.99 to 1.10
-    (Table A4), so each row must fall in that range. Finding: one row (67B) deviates by about 5%."""
-    ratios = c["chinchilla_table3_6nd_over_c"]
-    assert all(0.99 <= r <= 1.10 for r in ratios.values())
-    assert [label for label, r in ratios.items() if abs(r - 1) >= 0.01] == ["67B"]
+def test_chinchilla_table3_against_six_nd(c):
+    """Table 3 FLOPs over 6ND, in the direction of Table A4 ("Ours/6ND", 0.99 to 1.10). Finding: every
+    row but one is within the range; the 67B row (the Gopher budget) is below it because Table 3
+    uses Rae et al.'s FLOP count for that budget, which the paper notes differs from its own."""
+    ratios = c["chinchilla_table3_c_over_6nd"]
+    outside = [label for label, r in ratios.items() if not 0.99 <= r <= 1.10]
+    assert outside == ["67B"]
+
+
+def test_deepseek_allocation_multiplies_back_to_compute(c):
+    """Pre-registered: DeepSeek LLM Eq. 4, M_opt * D_opt = C, so the prefactors multiply to one and the
+    exponents sum to one, within the four-decimal rounding of the printed constants."""
+    assert c["deepseek_m_times_d_prefactor"] == pytest.approx(1.0, abs=5e-4)
+    assert c["deepseek_m_plus_d_exponents"] == pytest.approx(1.0, abs=1e-4)
+
+
+def test_jones_slope_matches_stated_trade_off(c):
+    """Pre-registered: Jones 2021 Fig. 9's slope implies the stated test-compute cut per tenfold
+    training compute ("about 15x"); the printed slope has one decimal, i.e. 10^1.15-10^1.25."""
+    assert 10 ** 1.15 <= c["jones_test_cut_per_tenfold_from_slope"] <= 10 ** 1.25
+    assert c["jones_test_cut_per_tenfold_stated"] == pytest.approx(15)
 
 
 def test_scalerl_window_sensitivity_within_stated_margin(c):
@@ -70,15 +85,18 @@ def test_scalerl_sigmoid_reaches_half_gain_at_midpoint():
 
 
 def test_chinchilla_form_corner_plausibility_finding(c):
-    """Finding: evaluated in raw counts at the largest fitted N and D, Chinchilla's reducible loss is a
-    fraction of E, while four of Aghajanyan et al.'s uni-modal fits (text, code, image, image-text)
-    give a reducible loss several times E, i.e. constants that cannot reproduce measured losses as
-    printed (the paper does not state units). Flagged in the source's caveats."""
+    """Finding: read directly as losses, two of Aghajanyan et al.'s printed fits (image, image-text)
+    give, at the largest fitted N and D, a loss above a uniform guess over 2^20 tokens even in bits.
+    Their Eq. 3 fits the log-sum-exp of the terms to the loss itself (Sec. 5.1), so the constants
+    describe perplexity; drawn that way (atlas reading), every fit is plausible. Chinchilla, its
+    replication and Krajewski et al.'s dense baseline are plausible either way."""
     corners = c["chinchilla_form_corner_plausibility"]
-    assert corners["hoffmann2022/parametric-loss"]["ratio_to_E"] < 1
-    assert corners["besiroglu2024/replication-fit"]["ratio_to_E"] < 1
-    implausible = {law for law, v in corners.items() if v["ratio_to_E"] > 1}
-    assert implausible == {f"aghajanyan2023/{m}" for m in ("text", "code", "image", "image-text")}
+    assert not {law for law, v in corners.items() if v["implausible"]}
+    as_loss = {law for law, v in corners.items() if v["implausible_if_read_as_loss"]}
+    assert {"aghajanyan2023/image", "aghajanyan2023/image-text"} <= as_loss
+    assert all(law.startswith("aghajanyan2023/") for law in as_loss)
+    for law in ("hoffmann2022/parametric-loss", "besiroglu2024/replication-fit", "krajewski2024/dense"):
+        assert corners[law]["drawn_as"] == "loss" and not corners[law]["implausible_if_read_as_loss"], law
 
 
 def test_llama3_printed_constants_vs_stated_extrapolation_finding(c):

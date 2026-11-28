@@ -1,0 +1,69 @@
+{
+ "review": "reports/reviews/review-1.md",
+ "population": 135,
+ "sample_size": 34,
+ "sample_note": "The reviewer drew a seeded random sample but did not record the ids. They are reconstructed as the union of the sources named in review-1-findings.json and those listed under 'Sources checked and found correct' in review-1.md; the union has the stated sample size.",
+ "critical_or_major": {
+  "sources": [
+   "busbridge2025",
+   "krajewski2024",
+   "sadhukhan2025kinetics",
+   "zhang2024wukong",
+   "zheng2026rlcraftax"
+  ],
+  "count": 5,
+  "share": 0.14705882352941177,
+  "ci95": [
+   0.06449441403975859,
+   0.3012805663782785
+  ],
+  "extrapolated_sources": [
+   8.706745895367408,
+   40.672876461067595
+  ]
+ },
+ "any_severity": {
+  "sources": [
+   "anthropic2025claude37",
+   "anthropic2025extended",
+   "brandfonbrener2024",
+   "busbridge2025",
+   "caballero2022",
+   "choi2025debatevote",
+   "denain2026",
+   "epoch2025gpt5",
+   "ghorbani2021",
+   "hernandez2021",
+   "hu2024minicpm",
+   "jones2021",
+   "krajewski2024",
+   "kwa2025metr",
+   "muennighoff2025s1",
+   "nguyen2026horizons",
+   "ord2025rlscale",
+   "porian2024",
+   "sadhukhan2025kinetics",
+   "snell2024",
+   "tian2025ling",
+   "xai2025grok4",
+   "yu2026weather",
+   "zhai2024hstu",
+   "zhang2024wukong",
+   "zheng2026rlcraftax"
+  ],
+  "count": 26,
+  "share": 0.7647058823529411,
+  "ci95": [
+   0.6000386193800363,
+   0.8756301453064358
+  ],
+  "extrapolated_sources": [
+   81.0052136163049,
+   118.21006961636883
+  ]
+ },
+ "reproduction": {
+  "verdict": "computed",
+  "note": "Counts are sources in the sample named in a finding's data file; site-level findings are not counted."
+ }
+}
