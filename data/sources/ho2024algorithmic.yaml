@@ -1,0 +1,83 @@
+# Algorithmic progress in language models (Epoch AI, MIT). Augmented scaling-law fits to over 200
+# language-model evaluations on WikiText and Penn Treebank, 2012-2023.
+# Verified against arXiv HTML v1 (https://arxiv.org/html/2403.05812v1); license CC BY 4.0.
+id: ho2024algorithmic
+title: Algorithmic progress in language models
+authors: [Anson Ho, Tamay Besiroglu, Ege Erdil, David Owen, Robi Rahman, Zifan Carl Guo, David Atkinson, Neil Thompson, Jaime Sevilla]
+org: Epoch AI
+date: 2024-03-09
+type: paper
+url: https://arxiv.org/abs/2403.05812
+arxiv_id: "2403.05812"
+arxiv_version: 1
+accessed: 2026-11-28
+license: CC-BY-4.0
+tier: featured
+categories: [macro, efficiency]
+claim_strength: trend
+quotes:
+  - text: "the compute required to reach a set performance threshold has halved approximately every 8 months, with a 95% confidence interval of around 5 to 14 months"
+    locator: {kind: abstract}
+  - text: "the median doubling time for effective compute is 8.4 months, with a 95% confidence interval of 4.5 to 14.3 months"
+    locator: {kind: section, ref: "Sec. 3.1"}
+  - text: "Most recent performance gains in next-token prediction have been from compute-scaling"
+    locator: {kind: section, ref: "Sec. 3.2 (title)"}
+laws:
+  - id: algorithmic-halving
+    name: Halving time of the compute needed to reach a fixed language-modelling performance
+    summary: How quickly algorithmic progress has reduced the training compute needed to reach a given perplexity, estimated from augmented scaling laws with time-dependent effective parameters and data.
+    stats:
+      halving_months_headline:
+        value: 8
+        ci: [5, 14]
+        locator: {kind: abstract}
+        note: Rounded headline; the abstract writes the interval as around these bounds.
+      doubling_months_effective_compute:
+        value: 8.4
+        ci: [4.5, 14.3]
+        locator: {kind: section, ref: "Sec. 3.1"}
+        note: Preferred model; median doubling time of effective compute (equivalently, halving time of physical compute for fixed performance); 95% CI.
+      doubling_months_top10_models:
+        value: 7.8
+        ci: [1.5, 17.6]
+        locator: {kind: section, ref: "Sec. 3.1"}
+        note: Pooled estimates from the ten best models by cross-validation; 95% CI.
+      doubling_months_numerical:
+        value: 8.6
+        ci: [4.5, 14.5]
+        locator: {kind: section, ref: "Sec. 3.1"}
+        note: Numerical procedure instead of the closed form (Appendix G); 95% CI.
+      doubling_months_non_transformers:
+        value: 8.8
+        ci: [-30.6, 34.8]
+        locator: {kind: section, ref: "Sec. 3.3 (footnote)"}
+        note: Non-transformer models only; the paper states this estimate is not statistically significant.
+      transformer_compute_equivalent_gain:
+        value: 7.2
+        ci: [3.3, 45.7]
+        locator: {kind: section, ref: "Sec. 3.3"}
+        note: Compute-equivalent gain of the transformer at a frontier budget of about 1e25 FLOP; median of 100 bootstraps, 95% CI.
+      transformer_reducible_loss_reduction_percent:
+        value: 4.6
+        ci: [3.0, 7.0]
+        locator: {kind: section, ref: "Sec. 3.3"}
+        note: Proportional reduction of reducible loss from the transformer architecture; 95% CI.
+    x: {label: Year, unit: year, scale: linear}
+    y: {label: Compute needed for fixed performance (relative), unit: relative, scale: log}
+    setup:
+      metric: perplexity-based loss on WikiText-103, WikiText-2 and Penn Treebank, converted to effective compute
+      metric_unit: months per halving of required compute (or doubling of effective compute)
+      eval_set: over 200 published language-model evaluations on WikiText and Penn Treebank, 2012 to 2023
+      param_def: unknown
+      compute_unit: FLOP
+      flop_convention: "C = 6ND"
+      notes: Algorithmic progress is modelled as growth over time of effective parameters and effective data in a Chinchilla-style loss with dataset-specific constants.
+    fit_method: "Augmented scaling law (Eq. 8) fitted to published results; model selection by cross-validation; 95% intervals from bootstrapping"
+caveats:
+  - text: The data are sparse before 2017 and papers may omit information such as parameter counts, so intervals are wide; scaling and algorithmic innovations arrived together, which makes their contributions hard to separate.
+    cites: [self]
+  - text: Only pre-training algorithmic progress is measured, as perplexity on WikiText and Penn Treebank; post-training enhancements such as chain-of-thought prompting, better fine-tuning or search are explicitly excluded.
+    cites: [self]
+explain:
+  layman: Better training methods and architectures mean that a language model of a given quality needs less and less computing power. This paper estimates that the compute needed for a fixed level of performance halved roughly every {{algorithmic-halving.halving_months_headline}} months between 2012 and 2023, faster than hardware improved.
+  expert: In the preferred augmented scaling law the doubling time of effective compute is {{algorithmic-halving.doubling_months_effective_compute}} months (median of bootstrap; interval in the stats), with alternative estimators giving {{algorithmic-halving.doubling_months_top10_models}} and {{algorithmic-halving.doubling_months_numerical}} months. The transformer alone is worth a compute-equivalent gain of about {{algorithmic-halving.transformer_compute_equivalent_gain}}x, yet most of the recent performance gains came from scaling physical compute.

@@ -1,0 +1,61 @@
+# Epoch AI data insight on LLM inference prices at fixed performance. The original URL
+# (/data-insights/ai-inference-price-trends) redirects here. The page states that Epoch AI's work is
+# free to use under the Creative Commons Attribution license (CC BY 4.0 in its JSON-LD).
+id: cottier2025prices
+title: LLM inference prices have fallen rapidly but unequally across tasks
+authors: [Ben Cottier, Ben Snodin, David Owen, Tom Adamczewski]
+org: Epoch AI
+date: 2025-03-12
+type: blog
+url: https://epoch.ai/data-insights/llm-inference-price-trends
+accessed: 2026-11-28
+license: CC-BY-4.0
+tier: catalog
+categories: [macro, efficiency]
+claim_strength: trend
+quotes:
+  - text: "the price to achieve GPT-4's performance on a set of PhD-level science questions fell by 40x per year"
+    locator: {kind: text, ref: "Summary"}
+  - text: "The rate of decline varies dramatically depending on the performance milestone, ranging from 9x to 900x per year."
+    locator: {kind: text, ref: "Summary"}
+  - text: "we found prices declining between 9x per year and 900x per year, with a median of 50x per year"
+    locator: {kind: text, ref: "Learn more about this graph"}
+laws:
+  - id: price-decline
+    name: Yearly decline of the cheapest price to reach a fixed benchmark score
+    summary: How fast the lowest LLM inference price that reaches a given benchmark score has fallen, across six benchmarks and many performance thresholds.
+    stats:
+      gpqa_gpt4_level_decline_x_per_year:
+        value: 40
+        locator: {kind: text, ref: "Summary"}
+        note: Price to match GPT-4 on GPQA Diamond (PhD-level science questions).
+      slowest_decline_x_per_year:
+        value: 9
+        locator: {kind: text, ref: "Summary"}
+      fastest_decline_x_per_year:
+        value: 900
+        locator: {kind: text, ref: "Summary"}
+        note: The post notes the fastest drops occurred in the past year, so it is less clear they will persist.
+      median_decline_x_per_year:
+        value: 50
+        locator: {kind: text, ref: "Learn more about this graph"}
+        note: Median across benchmarks and thresholds.
+      min_points_per_regression:
+        value: 4
+        locator: {kind: text, ref: "Learn more about this graph"}
+    x: {label: Model release date, unit: year, scale: linear}
+    y: {label: Lowest price reaching the threshold, unit: USD per million tokens, scale: log}
+    setup:
+      metric: lowest inference price among models reaching a benchmark score threshold
+      metric_unit: USD per million tokens; decline as a factor per year
+      eval_set: MMLU, GPQA Diamond, MATH-500, and other benchmarks including LMSys Chatbot Arena Elo
+      notes: Thresholds are scores at which a model beat all previous models; each threshold's prices are fitted with a log-linear model against release date (chosen over a linear model by BIC), requiring a minimum number of data points. Prices are 3:1 weighted averages of input and output token prices (Artificial Analysis methodology), and reasoning models are excluded.
+    fit_method: "Log-linear regression of price on release date per benchmark threshold"
+caveats:
+  - text: The fastest declines come from the most recent year and may not persist; the trends also depend on the dataset covering the cheapest models, which the authors argue is likely because such models tend to be well known.
+    cites: [self]
+  - text: A later Epoch AI analysis, which measures the cost per question at fixed performance on a different set of benchmarks, reports a slower average decline.
+    cites: [emberson2026price]
+explain:
+  layman: Getting a given level of AI performance has become dramatically cheaper. For example, the cheapest model matching GPT-4 on hard science questions became about {{price-decline.gpqa_gpt4_level_decline_x_per_year}}x cheaper each year, but the speed of the drop depends heavily on the task and the level.
+  expert: Fitting log price against release date for each benchmark threshold gives declines from {{price-decline.slowest_decline_x_per_year}}x to {{price-decline.fastest_decline_x_per_year}}x per year (median {{price-decline.median_decline_x_per_year}}x). Reasoning models are excluded because they generate many more tokens, so per-token prices would understate their cost per task.

@@ -1,0 +1,80 @@
+# Epoch AI report on how fast the cost of a fixed level of AI performance falls. Post-cutoff source:
+# every number was copied from the fetched page text. The page states that Epoch AI's work is free
+# to use under the Creative Commons Attribution license (CC BY 4.0 in its JSON-LD).
+id: emberson2026price
+title: The plunging price of thought
+authors: [Luke Emberson, David Roodman]
+org: Epoch AI
+date: 2026-09-22
+type: blog
+url: https://epoch.ai/publications/the-plunging-price-of-thought
+accessed: 2026-11-28
+license: CC-BY-4.0
+tier: catalog
+categories: [macro, efficiency]
+claim_strength: trend
+quotes:
+  - text: "The cost of achieving a given level of AI performance has fallen about 47% per quarter since 2023, or 13x per year."
+    locator: {kind: text, ref: "Key takeaways"}
+  - text: "Averaging across all five, cost falls 66% per quarter (75x per year) for performance that has just debuted as SOTA."
+    locator: {kind: text, ref: "Key takeaways"}
+  - text: "we are not convinced that bootstrapping is credible enough here to justify the complexity"
+    locator: {kind: text, ref: "On bootstrapping"}
+laws:
+  - id: cost-decline
+    name: Decline of the cost of a fixed level of AI performance
+    summary: How fast the cost per question of reaching a given benchmark score has fallen since 2023, across five benchmarks in mathematics, hard sciences and games of skill.
+    stats:
+      decline_percent_per_quarter:
+        value: 47
+        locator: {kind: text, ref: "Key takeaways"}
+        note: Written as about this value; average across the five main benchmarks since 2023.
+      decline_x_per_year:
+        value: 13
+        locator: {kind: text, ref: "Key takeaways"}
+        note: The same rate per year.
+      games_decline_percent_per_quarter_low:
+        value: 39
+        locator: {kind: text, ref: "Key takeaways"}
+        note: Game-based puzzles, lower end of the stated range.
+      games_decline_percent_per_quarter_high:
+        value: 43
+        locator: {kind: text, ref: "Key takeaways"}
+      math_decline_percent_per_quarter_low:
+        value: 50
+        locator: {kind: text, ref: "Key takeaways"}
+        note: Math problems, lower end of the stated range.
+      math_decline_percent_per_quarter_high:
+        value: 52
+        locator: {kind: text, ref: "Key takeaways"}
+      new_sota_decline_percent_per_quarter:
+        value: 66
+        locator: {kind: text, ref: "Key takeaways"}
+        note: Performance that has just become state of the art; averaged across the five benchmarks.
+      new_sota_decline_x_per_year:
+        value: 75
+        locator: {kind: text, ref: "Key takeaways"}
+      two_years_later_decline_percent_per_quarter:
+        value: 32
+        locator: {kind: text, ref: "Key takeaways"}
+        note: The same performance level two years after it first became state of the art.
+      two_years_later_decline_x_per_year:
+        value: 4.7
+        locator: {kind: text, ref: "Key takeaways"}
+    x: {label: Date, unit: year, scale: linear}
+    y: {label: Cost to reach a fixed benchmark score, unit: USD per question, scale: log}
+    setup:
+      metric: cost per question of the cheapest model on the Pareto frontier that reaches a given benchmark score
+      metric_unit: percent decline per quarter, or factor per year
+      eval_set: five main benchmarks covering mathematics, hard sciences and games of skill
+      notes: A parametric model is fitted to the empirical cost-performance Pareto frontier over time; the authors decline to bootstrap the two-stage estimate, so no confidence intervals are reported.
+caveats:
+  - text: No uncertainty intervals are given, because the authors judge a bootstrap of their two-stage estimate not credible enough.
+    cites: [self]
+  - text: The decline tends to be fastest right after a performance level is first reached and to slow later, though not on every benchmark, so the average depends on the mix of levels tracked; the authors also added a caveat that the price of thought is an ambiguous concept.
+    cites: [self]
+  - text: An earlier Epoch AI analysis of per-token prices at fixed performance reported much faster and more variable declines.
+    cites: [cottier2025prices]
+explain:
+  layman: The price of getting a given level of AI performance has fallen faster than for any earlier transformative technology, by about {{cost-decline.decline_percent_per_quarter}}% every quarter since 2023. Prices often fall fastest just after a new level of performance is first reached.
+  expert: Averaged over five benchmarks the cost of fixed performance falls {{cost-decline.decline_percent_per_quarter}}% per quarter ({{cost-decline.decline_x_per_year}}x per year), slower on game puzzles and faster on math. For performance that has just become state of the art the decline is {{cost-decline.new_sota_decline_percent_per_quarter}}% per quarter ({{cost-decline.new_sota_decline_x_per_year}}x per year), slowing to {{cost-decline.two_years_later_decline_percent_per_quarter}}% per quarter two years later.

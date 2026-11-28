@@ -1,0 +1,91 @@
+# Epoch AI report on whether training compute can keep growing through 2030 (power, chips, data,
+# latency). The page states that Epoch AI's work is free to use under the Creative Commons
+# Attribution license (CC BY 4.0 in its JSON-LD). Candidate id was sevilla2024-2030.
+id: sevilla2024scaling2030
+title: Can AI scaling continue through 2030?
+authors: [Jaime Sevilla, Tamay Besiroglu, Ben Cottier, Josh You, Edu Roldán, Pablo Villalobos, Ege Erdil]
+org: Epoch AI
+date: 2024-08-20
+type: blog
+url: https://epoch.ai/publications/can-ai-scaling-continue-through-2030
+accessed: 2026-11-28
+license: CC-BY-4.0
+tier: catalog
+categories: [macro, limits]
+claim_strength: observation
+quotes:
+  - text: "We conclude that 2e29 FLOP training runs will likely be feasible by 2030."
+    locator: {kind: text, ref: "Summary"}
+  - text: "by 2030 it will be very likely possible to train models that exceed GPT-4 in scale to the same degree that GPT-4 exceeds GPT-2 in scale"
+    locator: {kind: text, ref: "Introduction"}
+  - text: "latency is not likely to be the binding constraint"
+    locator: {kind: text, ref: "Latency wall"}
+laws:
+  - id: constraints-2030
+    name: Largest training run each constraint would allow by 2030
+    summary: Epoch AI's estimates of the training compute that power supply, chip manufacturing, data availability and the latency wall would each permit by the end of the decade, against the size implied by continuing the historical trend.
+    stats:
+      feasible_flop_2030:
+        value: 2.0e29
+        locator: {kind: text, ref: "Summary"}
+        note: Training run judged likely feasible by 2030; also roughly what continuing the 4x/year trend would reach by then.
+      trend_x_per_year:
+        value: 4
+        locator: {kind: text, ref: "Introduction"}
+        note: Approximate recent growth rate of training compute assumed for the extrapolation.
+      gpt4_flop:
+        value: 2.0e25
+        locator: {kind: text, ref: "Introduction"}
+        note: Written as likely around this value, for reference.
+      power_single_campus_low_flop:
+        value: 1.0e28
+        locator: {kind: text, ref: "Power constraints"}
+        note: Data center campuses of one to five gigawatts by 2030 (lower end).
+      power_single_campus_high_flop:
+        value: 3.0e29
+        locator: {kind: text, ref: "Power constraints"}
+        note: Upper end of the same range.
+      power_distributed_low_flop:
+        value: 2.0e28
+        locator: {kind: text, ref: "Power constraints"}
+        note: Geographically distributed US training network of two to 45 gigawatts (lower end), assuming sufficient inter-data-center bandwidth.
+      power_distributed_high_flop:
+        value: 2.0e30
+        locator: {kind: text, ref: "Power constraints"}
+        note: Upper end of the same range.
+      chips_median_flop:
+        value: 9.0e29
+        ci: [1.0e29, 5.0e30]
+        locator: {kind: text, ref: "Chip manufacturing capacity"}
+        note: Median projection of about 100M H100-equivalents dedicated to training; the interval is the stated range of 20 million to 400 million H100-equivalents.
+      data_low_flop:
+        value: 6.0e28
+        locator: {kind: text, ref: "Data scarcity"}
+        note: Lower end of the training runs the available data would allow by 2030.
+      data_high_flop:
+        value: 2.0e32
+        locator: {kind: text, ref: "Data scarcity"}
+        note: Upper end, including multimodal data and multiple epochs; synthetic data could raise it further.
+      latency_low_flop:
+        value: 3.0e30
+        locator: {kind: text, ref: "Latency wall"}
+        note: Lower end of the cap from cumulative latency on modern GPU setups.
+      latency_high_flop:
+        value: 1.0e32
+        locator: {kind: text, ref: "Latency wall"}
+        note: Upper end of the same cap.
+    x: {label: Constraint, unit: "", scale: linear}
+    y: {label: Largest feasible training run by 2030, unit: FLOP, scale: log}
+    setup:
+      metric: largest training run (total training FLOP) that each constraint permits by 2030
+      metric_unit: FLOP
+      compute_unit: FLOP
+      notes: Conservative supply estimates under assumed training-run durations of two to nine months; the report's Figure 1 shows interquartile ranges and 80% intervals for each constraint.
+caveats:
+  - text: These are projections built from industry plans and historical trends, not measurements; the report stresses wide uncertainty, especially for chip supply, and the economic willingness to fund such runs is assessed separately.
+    cites: [self]
+  - text: The extrapolated growth rate comes from Epoch AI's measured trend in training compute.
+    cites: [sevilla2024compute]
+explain:
+  layman: Epoch AI asked whether the rapid growth of AI training can continue to the end of the decade, and checked power, chips, data and communication delays. It concludes that each of these allows training runs far larger than today's, so the trend can likely continue, though the required training clusters would be extremely expensive.
+  expert: Extrapolating roughly {{constraints-2030.trend_x_per_year}}x yearly growth gives runs of about {{constraints-2030.feasible_flop_2030}} FLOP by 2030, which the report judges feasible. Power would allow {{constraints-2030.power_single_campus_low_flop}} to {{constraints-2030.power_single_campus_high_flop}} FLOP from single campuses (up to {{constraints-2030.power_distributed_high_flop}} if distributed), chip production about {{constraints-2030.chips_median_flop}} FLOP, data {{constraints-2030.data_low_flop}} to {{constraints-2030.data_high_flop}} FLOP, and the latency wall at least {{constraints-2030.latency_low_flop}} FLOP. The report names power and chip availability as the most binding constraints.

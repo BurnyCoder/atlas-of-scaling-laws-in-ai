@@ -1,0 +1,69 @@
+# METR's Q4 2026 capability update (TH1.1 plus the harder TH2 task suite). Post-cutoff source:
+# every number below was copied from the fetched page text (atlas grep), not from memory.
+id: metr2026q4
+title: AI R&D-relevant model capabilities are improving rapidly and are getting harder to measure
+authors: [Megan Kinniment, Manish Shetty, Brian Goodrich, Matt Putz, Spruce Bondera, Rowan Huang, Nikola Jurkovic, Jonathan Gabor, Oscar Sykes, Rif A. Saurous, Beth Barnes]
+org: METR
+date: 2026-11-20
+type: blog
+url: https://metr.org/blog/2026-11-20-q4-2026-capability-update/
+accessed: 2026-11-28
+license: all-rights-reserved
+tier: catalog
+categories: [macro, agents]
+claim_strength: trend
+quotes:
+  - text: "time horizons are doubling roughly every 3.61 months (95% CI 2.08-4.94), or 110 days"
+    locator: {kind: section, ref: "Sec. 3.C.1"}
+laws:
+  - id: doubling-combined
+    name: Doubling time of the 50% time horizon on the combined TH1.1 and TH2 suites
+    summary: METR's late-2026 estimates of how fast the 50% time horizon of frontier models is doubling, on its combined task suites and on a harder verifiable subset.
+    stats:
+      doubling_months_combined:
+        value: 3.61
+        ci: [2.08, 4.94]
+        locator: {kind: section, ref: "Sec. 3.C.1, Figure 10"}
+        note: Combined TH1.1 and TH2 tasks; 95% interval.
+      doubling_days_combined:
+        value: 110
+        locator: {kind: section, ref: "Sec. 3.C.1"}
+        note: The same estimate expressed in days by METR.
+      doubling_days_previous_th11:
+        value: 105
+        locator: {kind: section, ref: "Sec. 3.C.1"}
+        note: METR's previous TH1.1 doubling trend as cited in this post; the fit window is not stated in the sentence.
+      doubling_months_th2_verifiable:
+        value: 1.65
+        ci: [0.79, 3.99]
+        locator: {kind: section, ref: "Sec. 3.C.1, Figure 11"}
+        note: Verifiable subset of TH2 only; METR calls the data noisy. 95% interval from bootstrapping over models, families and runs.
+      doubling_months_th2_verifiable_from_gpt4o:
+        value: 3.2
+        locator: {kind: text, ref: "Footnote 52"}
+        note: Written as approximately this many months; the same subset fitted over a longer range back to GPT-4o.
+      doubling_months_openai_internal:
+        value: 3.8
+        locator: {kind: section, ref: "Sec. 3.C.1"}
+        note: METR's reading of data published by OpenAI on its internal research tasks, not a METR measurement.
+      lifecycle_cost_delay_months:
+        value: 4.6
+        locator: {kind: section, ref: "Sec. 3.B.1"}
+        note: Delay in reaching a 50% success rate per doubling of a task's estimated lifecycle cost at fixed length.
+    x: {label: Model release date, unit: year, scale: linear}
+    y: {label: 50% time horizon, unit: minutes, scale: log}
+    setup:
+      metric: task duration (human expert time) at which the fitted logistic success curve crosses one half
+      metric_unit: minutes of human expert time (doubling times in months or days, as written)
+      eval_set: METR TH1.1 and TH2 task suites; TH2 (verifiable) subset; MirrorCode for comparison
+      notes: Trends are fitted to frontier models. TH2 tasks are harder at a given length, so horizons on the combined suite are lower than on TH1.1 alone, and TH2 time estimates are mostly METR's own rather than human baselines.
+caveats:
+  - text: METR says the faster doubling on the verifiable TH2 subset could reflect a real acceleration but also narrower task distributions or a shorter date range, and it does not settle which.
+    cites: [self]
+  - text: Most TH2 task durations are METR's own estimates rather than timed human baselines, and METR stresses that frontier capabilities are getting harder to measure with its suites.
+    cites: [self]
+  - text: The estimates form a time series with earlier METR numbers on different suites and windows, so successive doubling times are not directly comparable without matching the fit window.
+    cites: [kwa2025metr, metr2026th11, metr2026timehorizons]
+explain:
+  layman: METR's newest measurements, which add a harder set of tasks, find the length of tasks frontier agents can finish with even odds still doubling every few months, perhaps faster on a subset of harder tasks with automatic scoring.
+  expert: On the combined TH1.1 and TH2 suites the 50% time horizon doubles every {{doubling-combined.doubling_months_combined}} months ({{doubling-combined.doubling_days_combined}} days), close to the {{doubling-combined.doubling_days_previous_th11}}-day TH1.1 trend METR cites. The TH2 verifiable subset alone gives {{doubling-combined.doubling_months_th2_verifiable}} months over recent models but {{doubling-combined.doubling_months_th2_verifiable_from_gpt4o}} months when fitted back to GPT-4o.

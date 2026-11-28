@@ -1,0 +1,53 @@
+# Epoch AI "Data on AI Models" page (dated "Updated Nov. 24, 2026"), with the CC-BY notable-models
+# CSV committed in data/external/epoch/ (sha256 recorded in data/external/README.md). Candidate id
+# was epoch-models. Points are produced at build time by atlas.datasets.epoch_training_compute.
+id: epoch2026models
+title: Data on AI Models
+authors: [Epoch AI]
+org: Epoch AI
+date: 2026-11-24
+type: dataset
+url: https://epoch.ai/data/ai-models
+accessed: 2026-11-28
+license: all-rights-reserved
+license_note: The page licenses Epoch AI's data under CC BY 4.0, which covers the committed CSV; the page prose is quoted under the stricter short-quote policy.
+tier: featured
+categories: [macro, pretraining]
+claim_strength: trend
+quotes:
+  - text: "Our comprehensive database of over 3,700 models tracks key factors driving machine learning progress."
+    locator: {kind: text, ref: "AI models"}
+laws:
+  - id: training-compute-notable
+    name: Training compute of notable AI models over time
+    summary: Training compute of each notable model with an estimate in Epoch AI's database, plotted against its publication date since 2010, with models that were frontier at release marked separately.
+    dataset:
+      file: data/external/epoch/notable_ai_models.csv
+      extractor: epoch_training_compute
+      options: {since: 2010}
+    stats:
+      database_models:
+        value: 3700
+        locator: {kind: text, ref: "AI models"}
+        note: Written as over this many models in the full database; the notable subset is smaller, and only rows with a compute estimate are plotted.
+      frontier_top_n:
+        value: 5
+        locator: {kind: text, ref: "What are notable, frontier, and large-scale models?"}
+        note: Frontier models are those in the top this many by training compute at the time of their release.
+    x: {label: Publication date, unit: year, scale: linear}
+    y: {label: Training compute, unit: FLOP, scale: log}
+    setup:
+      metric: training compute of the final training run, as recorded by Epoch AI
+      metric_unit: FLOP
+      eval_set: Epoch AI notable AI models (notable_ai_models.csv, downloaded 2026-11-28)
+      compute_unit: FLOP
+      flop_convention: Taken from publications where possible; otherwise estimated by Epoch AI from architecture and training data, or from training hardware and duration (see Epoch's documentation)
+      notes: Rows without a training-compute estimate are skipped. The series split uses the CSV's frontier-model flag. The atlas refits the growth rate from this file in analysis A2.
+caveats:
+  - text: Compute values are estimates of varying confidence, some derived indirectly from training hardware and duration or from architecture and data, and coverage is limited by what companies and researchers disclose publicly.
+    cites: [self]
+  - text: Notability is a curated selection (state-of-the-art results, citations, historical relevance, use or cost), so the point cloud is not a census of all models; growth-rate fits depend on the population and window chosen.
+    cites: [self, sevilla2024compute]
+explain:
+  layman: Each dot is a notable AI model, placed by when it was published and how much computing power was used to train it. On a logarithmic axis the cloud rises almost in a straight line, which means training compute has grown exponentially for well over a decade.
+  expert: Points are Epoch AI's training-compute estimates for notable models since 2010, with frontier models (top {{training-compute-notable.frontier_top_n}} by compute at release) highlighted. Epoch's published growth-rate fits to earlier versions of this database are in its compute-trends report, and the atlas refits the trend from this exact file.

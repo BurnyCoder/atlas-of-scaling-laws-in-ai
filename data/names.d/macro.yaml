@@ -1,0 +1,9 @@
+# Names with digits used in prose by the macro batch (task suites, number formats, models).
+# Never add a bare number here.
+- "TH1.1"
+- "TH2"
+- "GPT-4.5"
+- "Claude 3.5 Sonnet"
+- "Llama-1"
+- "FP32"
+- "tensor-FP16"

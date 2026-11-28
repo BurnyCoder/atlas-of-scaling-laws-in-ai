@@ -1,0 +1,80 @@
+# METR's time-horizon paper (original task suite: HCAST, RE-Bench, SWAA).
+# Verified against arXiv HTML v4 (https://arxiv.org/html/2503.14499v4); license CC BY 4.0.
+# Later estimates on the larger suite: metr2026th11 (blog), metr2026timehorizons (data), metr2026q4.
+id: kwa2025metr
+title: Measuring AI Ability to Complete Long Software Tasks
+authors: [Thomas Kwa, Ben West, Joel Becker, Amy Deng, Katharyn Garcia, Max Hasin, Sami Jawhar, Megan Kinniment, Nate Rush, Sydney Von Arx, Ryan Bloom, Thomas Broadley, Haoxing Du, Brian Goodrich, Nikola Jurkovic, Luke Harold Miles, Seraphina Nix, Tao Lin, Chris Painter, Neev Parikh, David Rein, Lucas Jun Koba Sato, Hjalmar Wijk, Daniel M. Ziegler, Elizabeth Barnes, Lawrence Chan]
+org: METR
+date: 2025-03-18
+type: paper
+url: https://arxiv.org/abs/2503.14499
+arxiv_id: "2503.14499"
+arxiv_version: 4
+accessed: 2026-11-28
+license: CC-BY-4.0
+tier: featured
+categories: [macro, agents]
+claim_strength: trend
+quotes:
+  - text: "frontier AI time horizon has doubled approximately every seven months since 2019, though the trend may have accelerated since 2024"
+    locator: {kind: abstract}
+  - text: "time horizon has doubled every 207 days with a 95% bootstrapped confidence interval 166-240 days"
+    locator: {kind: section, ref: "Sec. 3.2"}
+  - text: "restricting our data further to 2024-only models produced a different trend with time horizon doubling about every three months"
+    locator: {kind: appendix, ref: "App. F.1"}
+laws:
+  - id: p50-horizon-doubling
+    name: Doubling time of the 50% time horizon (original METR task suite)
+    summary: How fast the length of software tasks, measured in human expert time, that frontier agents complete with half reliability has grown, fitted to models released from 2019 to early 2025.
+    stats:
+      doubling_days_2019_2025:
+        value: 207
+        ci: [166, 240]
+        locator: {kind: section, ref: "Sec. 3.2"}
+        note: Regression of log time horizon on release date; 95% interval from a hierarchical bootstrap over task families, tasks and task attempts.
+      doubling_months_headline:
+        value: 7
+        locator: {kind: caption, ref: "Figure 1"}
+        note: Rounded headline in the Figure 1 caption; the abstract writes it in words.
+      doubling_days_p80:
+        value: 204
+        locator: {kind: section, ref: "Sec. 3.2.1"}
+        note: Same fit for the 80% time horizon; the paper calls it similar to the 50% rate within margin of error.
+      doubling_days_2023_2025_non_swaa:
+        value: 172
+        locator: {kind: appendix, ref: "App. F.1"}
+        note: Trend from non-SWAA tasks and models released 2023 to 2025 only.
+      doubling_days_2024_models:
+        value: 143
+        locator: {kind: section, ref: "Sec. 4.1"}
+        note: HCAST, SWAA and RE-Bench, fitted to models released in 2024.
+      doubling_days_swebench_verified:
+        value: 70
+        locator: {kind: section, ref: "Sec. 4.1"}
+        note: Written as around this many days; SWE-bench Verified with annotator time estimates, which the paper argues shorten doubling times.
+      o3_p50_horizon_minutes:
+        value: 110
+        locator: {kind: abstract}
+        note: Written as around this many minutes.
+      r2_exponential_fit_min:
+        value: 0.96
+        locator: {kind: appendix, ref: "App. H.1"}
+        note: Lower bound of R squared of the exponential fit across data and methodology choices.
+    x: {label: Model release date, unit: year, scale: linear}
+    y: {label: 50% time horizon, unit: minutes, scale: log}
+    setup:
+      metric: task duration (human expert time) at which a logistic fit of the agent's success probability crosses one half
+      metric_unit: minutes of human professional time
+      eval_set: HCAST, RE-Bench and the Software Atomic Actions (SWAA) suite
+      notes: Frontier models from GPT-2 to o3; the trend is a least-squares fit of log time horizon against release date.
+    fit_method: "Ordinary least squares of log(time horizon) on release date; uncertainty from a three-level hierarchical bootstrap (Sec. 3.2)"
+caveats:
+  - text: All tasks are automatically scored; the paper notes that realistic tasks rarely are, and it reports lower success on messier tasks, so the horizon may overstate performance on real work.
+    cites: [self]
+  - text: The rate depends on the fit window; restricting to recent models gives markedly shorter doubling times, and the paper flags a possible acceleration since 2024.
+    cites: [self]
+  - text: METR later re-measured the trend on a larger task suite and new infrastructure, which shortened the estimated doubling time for recent models.
+    cites: [metr2026th11, metr2026timehorizons, metr2026q4]
+explain:
+  layman: METR timed skilled people on software tasks, then found the task length at which each AI agent succeeds half the time. Across models released from 2019 to 2025 that length doubled roughly every {{p50-horizon-doubling.doubling_months_headline}} months.
+  expert: Regressing log 50% time horizon on release date gives a doubling time of {{p50-horizon-doubling.doubling_days_2019_2025}} days (hierarchical bootstrap interval in the stats), versus {{p50-horizon-doubling.doubling_days_p80}} days for the 80% time horizon. Fits restricted to recent models are faster ({{p50-horizon-doubling.doubling_days_2023_2025_non_swaa}} days for non-SWAA tasks and models since 2023, {{p50-horizon-doubling.doubling_days_2024_models}} days for 2024 models), and SWE-bench Verified gives about {{p50-horizon-doubling.doubling_days_swebench_verified}} days.

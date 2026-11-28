@@ -1,0 +1,90 @@
+# Epoch AI "Trends in AI" dashboard (page dated "Updated Nov. 5, 2026"). Post-cutoff source: every
+# number was copied from the fetched page text. The page links no Creative Commons license for its
+# prose, so the short-quote policy applies. Values are revised as the dashboard updates.
+id: epoch2026trends
+title: Trends in AI
+authors: [Epoch AI]
+org: Epoch AI
+date: 2026-11-05
+type: dashboard
+url: https://epoch.ai/trends
+accessed: 2026-11-28
+license: all-rights-reserved
+tier: catalog
+categories: [macro]
+claim_strength: trend
+quotes:
+  - text: "Training compute for frontier language models has been growing at 5x per year since 2020."
+    locator: {kind: text, ref: "Training runs"}
+laws:
+  - id: dashboard-growth-rates
+    name: Headline growth rates on Epoch AI's trends dashboard
+    summary: Annual growth multipliers and doubling times that Epoch AI reports for training compute, training cost, AI chip sales, chip price-performance, memory bandwidth, context windows and its capabilities index.
+    stats:
+      training_compute_x_per_year:
+        value: 5
+        ci: [4, 6]
+        locator: {kind: text, ref: "Training runs"}
+        note: Frontier language models since 2020; 90% CI.
+      training_compute_doubling_months:
+        value: 5.2
+        ci: [4.6, 6.0]
+        locator: {kind: text, ref: "Training runs"}
+        note: Same trend as a doubling time; 90% CI.
+      training_cost_x_per_year:
+        value: 3.5
+        ci: [2.8, 4.4]
+        locator: {kind: text, ref: "Training runs"}
+        note: Cost to train frontier language models since 2020; 90% CI.
+      chip_compute_sold_x_per_year:
+        value: 2.5
+        ci: [2.3, 2.7]
+        locator: {kind: text, ref: "AI companies"}
+        note: Aggregate computing power of AI chips sold each quarter, since 2024; 90% CI.
+      chip_price_performance_x_per_year:
+        value: 1.49
+        ci: [1.36, 1.66]
+        locator: {kind: text, ref: "Hardware"}
+        note: AI chip performance per dollar since 2023, spending-weighted, constant 2025 dollars; 90% CI.
+      chip_price_performance_doubling_years:
+        value: 1.7
+        ci: [1.4, 2.3]
+        locator: {kind: text, ref: "Hardware"}
+      memory_bandwidth_x_per_year:
+        value: 1.28
+        ci: [1.24, 1.33]
+        locator: {kind: text, ref: "Hardware"}
+        note: GPU memory bandwidth since 2008; 90% CI.
+      context_window_x_per_year:
+        value: 30
+        ci: [10, 50]
+        locator: {kind: text, ref: "Model performance"}
+        note: LLM context windows since 2023; 90% CI.
+      eci_points_per_year_reasoning:
+        value: 14
+        ci: [12, 17]
+        locator: {kind: text, ref: "Model performance"}
+        note: Epoch Capabilities Index frontier since the first reasoning models (September 2024); 90% CI.
+      eci_points_per_year_non_reasoning:
+        value: 6
+        locator: {kind: text, ref: "Model performance"}
+        note: Non-reasoning models, for comparison.
+      consumer_hardware_lag_months:
+        value: 8
+        locator: {kind: text, ref: "Model performance"}
+        note: Lag between frontier performance and models that run on consumer hardware.
+    x: {label: Date, unit: year, scale: linear}
+    y: {label: Quantity (varies by trend), unit: various, scale: log}
+    setup:
+      metric: growth rates of AI inputs and outputs as reported on the dashboard
+      metric_unit: multiplier per year, doubling time, or index points per year, as written
+      eval_set: Epoch AI databases (models, chip sales, hardware, benchmarks)
+      notes: Each rate covers a different start year, stated in its note; the dashboard does not describe its fitting method on this page.
+caveats:
+  - text: The dashboard is updated continually, so these values describe the version dated in the metadata and differ from Epoch AI's earlier reports, which used other model populations and windows.
+    cites: [self, sevilla2024compute]
+  - text: Index points of the capabilities index have no absolute meaning; Epoch AI states that only relative changes in slope are informative.
+    cites: [epoch2026eci]
+explain:
+  layman: Epoch AI's dashboard collects the main growth rates behind AI progress. Training compute for frontier language models has grown about {{dashboard-growth-rates.training_compute_x_per_year}}x per year since 2020, much faster than chip price-performance improves; Epoch AI attributes the scale-up to more chips in parallel, longer training runs and better chips.
+  expert: Reported rates include {{dashboard-growth-rates.training_compute_x_per_year}}x per year for frontier training compute (doubling every {{dashboard-growth-rates.training_compute_doubling_months}} months), {{dashboard-growth-rates.training_cost_x_per_year}}x per year for training cost, {{dashboard-growth-rates.chip_compute_sold_x_per_year}}x per year for compute sold, {{dashboard-growth-rates.chip_price_performance_x_per_year}}x per year for chip price-performance, and {{dashboard-growth-rates.context_window_x_per_year}}x per year for context windows.

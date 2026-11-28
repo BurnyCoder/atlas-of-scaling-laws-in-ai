@@ -1,0 +1,90 @@
+# Densing Law: the capability density (effective / actual parameters) of open base LLMs grows
+# exponentially. Verified against arXiv HTML v2 (https://arxiv.org/html/2412.04315v2); CC BY 4.0.
+# The abstract, the Highlights and Sec. 3.3 state the doubling time differently; each is recorded
+# with its own locator (abstract wording is kept as a quote because it is written in words).
+id: xiao2024densing
+title: Densing Law of LLMs
+authors: [Chaojun Xiao, Jie Cai, Weilin Zhao, Guoyang Zeng, Biyuan Lin, Jie Zhou, Zhi Zheng, Xu Han, Zhiyuan Liu, Maosong Sun]
+org: Tsinghua University, ModelBest Inc.
+date: 2024-12-05
+type: paper
+url: https://arxiv.org/abs/2412.04315
+arxiv_id: "2412.04315"
+arxiv_version: 2
+accessed: 2026-11-28
+license: CC-BY-4.0
+tier: featured
+categories: [macro, efficiency]
+claim_strength: trend
+quotes:
+  - text: "using some widely used benchmarks for evaluation, the capability density of LLMs doubles approximately every three months"
+    locator: {kind: abstract}
+  - text: "This indicates the maximum capability density of LLMs doubles approximately every 3.3 months"
+    locator: {kind: text, ref: "Highlights"}
+  - text: "density is defined as the ratio of the effective parameter size to the actual parameter size"
+    locator: {kind: section, ref: "Sec. 3.4"}
+laws:
+  - id: density-growth
+    name: Growth of the maximum capability density of open-source base LLMs
+    summary: Exponential fit of the log of the maximum capability density of open-source base models against time since the release of Llama-1, with the doubling time it implies.
+    stats:
+      doubling_months_highlights:
+        value: 3.3
+        locator: {kind: text, ref: "Highlights"}
+        note: Stated with the rounded growth rate and R squared in the Highlights after the abstract.
+      rate_per_day_highlights:
+        value: 0.007
+        locator: {kind: text, ref: "Highlights"}
+        note: Rounded fitted slope A of ln(maximum density) per day.
+      r2_highlights:
+        value: 0.93
+        locator: {kind: text, ref: "Highlights"}
+        note: Written as approximately this value.
+      rate_per_day_body:
+        value: 0.0073
+        locator: {kind: equation, ref: "Eq. (5), Sec. 3.3"}
+        note: Fitted slope A in ln(rho_max) = A t + B, with t in days since Llama-1; B is not reported.
+      doubling_days_body:
+        value: 95
+        locator: {kind: section, ref: "Sec. 3.3"}
+        note: ln(2)/A as stated in Sec. 3.3.
+      r2_body:
+        value: 0.912
+        locator: {kind: section, ref: "Sec. 3.3"}
+      inference_cost_halving_months:
+        value: 2.6
+        locator: {kind: section, ref: "Sec. 3.4"}
+        note: Roughly stated; from API prices of models at comparable performance.
+      api_price_reduction_x:
+        value: 266.7
+        locator: {kind: section, ref: "Sec. 3.4"}
+        note: Price per million tokens of GPT-3.5 (December 2022) divided by that of Gemini-1.5-Flash (August 2024), as stated in the paper.
+      effective_params_per_chip_price_doubling_days:
+        value: 88
+        locator: {kind: section, ref: "Sec. 3.4"}
+        note: Combines the density trend with chip price-performance; approximately stated.
+      chip_price_performance_doubling_years:
+        value: 2.1
+        locator: {kind: section, ref: "Sec. 3.4"}
+        note: Cited from Hobbhahn et al. (2023).
+    x: {label: Release date, unit: year, scale: linear}
+    y: {label: Maximum capability density (effective over actual parameters), unit: ratio, scale: log}
+    setup:
+      metric: capability density, the ratio of effective parameter size (parameters a reference model family would need for the same performance) to actual parameter size
+      metric_unit: ratio (dimensionless)
+      eval_set: MMLU, BBH, MATH, HumanEval and MBPP
+      param_def: unknown
+      compute_unit: FLOP
+      flop_convention: "Compute = 6ND for the reference models"
+      notes: Effective size is estimated in two steps, parameters to loss with a scaling law fitted on reference models, then loss to downstream performance with a sigmoid function. Only open-source base models released since 2023 are included.
+    fit_method: "Linear regression of ln(maximum density) on days since the release of Llama-1 (Eq. 5)"
+caveats:
+  - text: The abstract rounds the doubling time to a whole number of months written in words; the Highlights give {{density-growth.doubling_months_highlights}} months alongside the rounded slope {{density-growth.rate_per_day_highlights}}, while Sec. 3.3 reports the slope {{density-growth.rate_per_day_body}} per day and a doubling every {{density-growth.doubling_days_body}} days, with a lower coefficient of determination ({{density-growth.r2_body}} against {{density-growth.r2_highlights}}).
+    cites: [self]
+  - text: The authors note that the density growth rate depends on the evaluation benchmarks and the reference models used to define effective parameter size.
+    cites: [self]
+  - text: The chip price-performance figure combined with density in the paper comes from Epoch AI's hardware analysis.
+    cites: [hobbhahn2023hardware]
+explain:
+  layman: Newer open language models pack more capability into each parameter. Measured by the size a reference model family would need to match them, the best models' capability per parameter has doubled every few months since 2023, so a model half the size can match the state of the art a few months later.
+  expert: Effective parameter size is obtained by inverting a reference-model scaling law from loss to downstream score. Regressing ln of maximum density on days since Llama-1 gives a slope of {{density-growth.rate_per_day_body}} per day, a doubling every {{density-growth.doubling_days_body}} days (Highlights {{density-growth.doubling_months_highlights}} months). The authors pair this with API prices halving about every {{density-growth.inference_cost_halving_months}} months.
