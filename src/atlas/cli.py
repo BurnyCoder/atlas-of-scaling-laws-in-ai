@@ -13,7 +13,7 @@ Global context: this is the one wrapper that wires the pipeline phases together.
 * hf-export: write the Hugging Face dataset files to build/hf.
 * paper:   build reports/paper.pdf (generated tables, site figures, bibliography from sources).
 * report:  regenerate the numeric blocks of README.md and reports/ from data and results.
-* derive:  the reproductions (A1 METR, A2 Epoch), A3 consistency checks and the review error rate, see atlas.derive.
+* derive:  the reproductions (A1 METR, A2 Epoch), A3 consistency checks, the review error rates and the verification negative control, see atlas.derive.
 """
 
 from __future__ import annotations
@@ -200,7 +200,7 @@ def main(argv: list[str] | None = None) -> int:
     p = sub.add_parser("paper", help="build reports/paper.pdf from reports/paper/paper.md (pandoc + typst)")
     p.set_defaults(func=cmd_paper)
     p = sub.add_parser("derive", help="run a pre-registered reproduction")
-    p.add_argument("analysis", choices=["metr", "epoch", "consistency", "review", "all"])
+    p.add_argument("analysis", choices=["metr", "epoch", "consistency", "review", "control", "audit2", "all"])
     p.set_defaults(func=cmd_derive)
     args = parser.parse_args(argv)
     log_path = setup_logging(args.command, ROOT / "logs", verbose=args.verbose)
