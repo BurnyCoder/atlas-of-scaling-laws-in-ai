@@ -155,19 +155,32 @@ def sha256(path: Path) -> str:
 
 
 def metr_points(sota_only: bool, max_minutes: float | None, since: dt.date | None) -> list[dict[str, Any]]:
-    """Models from METR's file with release date and p50 horizon (minutes), filtered."""
+    """Models from METR's file with release date and p50 horizon (minutes), filtered.
+
+    State of the art follows METR's code (audit 2): a model is SOTA if its p50 is at least the highest
+    p50 among the models METR measured that were released inside the window up to its release date;
+    METR recomputes this after cutting the window (get_sota_agents in
+    https://github.com/METR/eval-analysis-public, src/horizon/plot/bootstrap_ci.py). The 16-hour
+    exclusion, stated in the data file's comment, is applied afterwards. For this file the result
+    equals the file's all-time is_sota flag in the 2023-onward window.
+    """
     data = load_yaml(METR_FILE)
-    rows = []
+    window = []
     for model, record in data["results"].items():
         release = record["release_date"]
         release = release if isinstance(release, dt.date) else dt.date.fromisoformat(str(release))
-        metrics = record["metrics"]
+        if since is None or release >= since:
+            window.append((release, model, record["metrics"]))
+    window.sort(key=lambda w: (w[0], w[1]))
+    best = -math.inf
+    rows = []
+    for release, model, metrics in window:
         p50 = float(metrics["p50_horizon_length"]["estimate"])
-        if sota_only and not metrics.get("is_sota"):
+        is_sota = p50 >= best
+        best = max(best, p50)
+        if sota_only and not is_sota:
             continue
         if max_minutes is not None and p50 > max_minutes:
-            continue
-        if since is not None and release < since:
             continue
         p50_ci = metrics["p50_horizon_length"]
         rows.append({
@@ -316,14 +329,32 @@ def epoch_rows(since: dt.date | None, until: dt.date | None, frontier_only: bool
     return sorted(rows, key=lambda r: r["t"])
 
 
-def running_top(rows: list[dict[str, Any]], k: int = 10) -> list[dict[str, Any]]:
-    """Models that were among the k most compute-intensive released so far (a 'running top ten')."""
+def running_top(rows: list[dict[str, Any]], k: int = 10, pool_same_date: bool = False) -> list[dict[str, Any]]:
+    """Models that were among the k most compute-intensive released so far (a 'running top ten').
+
+    With pool_same_date, models published on the same date are ranked together, against every model
+    published on or before that date, as in Epoch's analysis notebook for the 2024 post
+    (https://colab.research.google.com/drive/14VCKN6bmBjTXxQjww8bQa8aEf6A4azXK, linked from its
+    footnote 3); otherwise models are added one at a time in date order.
+    """
+    ordered = sorted(rows, key=lambda r: r["t"])
     kept, seen = [], []
-    for r in sorted(rows, key=lambda r: r["t"]):
-        seen.append(r["compute"])
-        if r["compute"] >= sorted(seen, reverse=True)[:k][-1]:
-            kept.append(r)
+    if not pool_same_date:
+        for r in ordered:
+            seen.append(r["compute"])
+            if r["compute"] >= sorted(seen, reverse=True)[:k][-1]:
+                kept.append(r)
+        return kept
+    for day in sorted({r["t"] for r in ordered}):
+        same = [r for r in ordered if r["t"] == day]
+        seen += [r["compute"] for r in same]
+        threshold = sorted(seen, reverse=True)[:k][-1]
+        kept += [r for r in same if r["compute"] >= threshold]
     return kept
+
+
+# Epoch's notebook drops these two as outliers before fitting the frontier trend (filter_alphago_outliers).
+ALPHAGO_OUTLIERS = {"AlphaGo Master", "AlphaGo Zero"}
 
 
 def growth_fit(rows: list[dict[str, Any]], level: float = 0.90) -> dict[str, Any]:
@@ -349,7 +380,7 @@ def run_epoch() -> dict[str, Any]:
     configs = {
         "A2a_notable_2010_to_blog_date": dict(since=dt.date(2010, 1, 1), until=blog_date, frontier_only=False),
         "A2b_notable_2010_to_today": dict(since=dt.date(2010, 1, 1), until=None, frontier_only=False),
-        "A2c_frontier_2010_to_today": dict(since=dt.date(2010, 1, 1), until=None, frontier_only=True),
+        "A2c_frontier_2010_to_today": dict(since=dt.date(2010, 1, 1), until=None, frontier_only=True),  # the CSV flag: Epoch's current top-five definition (https://epoch.ai/data/ai-models)
     }
     fits = {}
     for name, cfg in configs.items():
@@ -361,11 +392,13 @@ def run_epoch() -> dict[str, Any]:
     # A2d ranks only models from 2010 on, so the first models of the 2010s count as top ten trivially.
     top = running_top(epoch_rows(since=dt.date(2010, 1, 1), until=blog_date, frontier_only=False))
     fits["A2d_running_top10_2010_to_blog_date"] = {"config": {"since": "2010-01-01", "until": blog_date.isoformat(), "selection": "running top ten by training compute, ranked among models from 2010 on"}, **growth_fit(top)}
-    # A2e (audit 2) ranks each model against every earlier model in the CSV, including those before 2010,
-    # which is the literal reading of Epoch's definition, and then keeps models from 2010 to the blog date.
+    # A2e (audit 2) follows Epoch's notebook: rank every model against all models published on or before
+    # its date, including those before 2010, with same-date models ranked together; then keep models
+    # after 2010-01-01 and drop AlphaGo Master and Zero as Epoch does.
     start = decimal_year(dt.date(2010, 1, 1))
-    top_full = [r for r in running_top(epoch_rows(since=None, until=blog_date, frontier_only=False)) if r["t"] >= start]
-    fits["A2e_running_top10_full_history_2010_to_blog_date"] = {"config": {"since": "2010-01-01", "until": blog_date.isoformat(), "selection": "running top ten by training compute, ranked among all earlier models"}, **growth_fit(top_full)}
+    ranked = running_top(epoch_rows(since=None, until=blog_date, frontier_only=False), pool_same_date=True)
+    top_full = [r for r in ranked if r["t"] > start and r["model"] not in ALPHAGO_OUTLIERS]
+    fits["A2e_running_top10_full_history_2010_to_blog_date"] = {"config": {"since": "2010-01-01", "until": blog_date.isoformat(), "selection": "running top ten by training compute ranked among all earlier models, same-date models pooled, AlphaGo Master and Zero excluded (Epoch's notebook)"}, **growth_fit(top_full)}
     # Published values are read from the verified source entry, not typed here (review m28).
     from atlas.load import load_source
 

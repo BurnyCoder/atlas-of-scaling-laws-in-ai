@@ -36,8 +36,10 @@ def _to_date(value: Any) -> dt.date:
 def metr_p50_horizons(path: Path, options: dict[str, Any]) -> list[Point]:
     """METR 50%-success time horizon (minutes) per model against its release date.
 
-    options: sota_only (bool, default False). METR marks state-of-the-art models with is_sota;
-    METR's own trend fits use SOTA models (see the CC-BY data file's `doubling_time_in_days`).
+    options: sota_only (bool, default False). METR marks state-of-the-art models with is_sota: a
+    model's p50 is at least the highest p50 among the models METR measured that were released
+    earlier (generate_benchmark_results.py in https://github.com/METR/eval-analysis-public). Its trend
+    fits recompute this flag inside each fit window (get_sota_agents in src/horizon/plot/bootstrap_ci.py).
     """
     data = load_yaml(path)
     points = []
@@ -53,7 +55,7 @@ def metr_p50_horizons(path: Path, options: dict[str, Any]) -> list[Point]:
                 y=p50["estimate"],
                 y_err=(p50["ci_low"], p50["ci_high"]),
                 label=model,
-                series="state of the art at release" if sota else "not state of the art",
+                series="state of the art among METR-measured models" if sota else "not state of the art among METR-measured models",
                 provenance="dataset",
                 locator=Locator(kind="dataset", ref=f"{path.name}: results.{model}.metrics.p50_horizon_length"),
             )

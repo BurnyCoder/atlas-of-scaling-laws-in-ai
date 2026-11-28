@@ -26,7 +26,7 @@ from atlas.verify import load_verdicts
 log = logging.getLogger(__name__)
 
 RESULTS = ROOT / "results"
-TARGETS = ["README.md", "docs/sources.md", "reports/summary.md", "reports/progress.md", "reports/literature-review.md", "reports/state-of-the-art-review.md"]
+TARGETS = ["README.md", "docs/sources.md", "reports/summary.md", "reports/progress.md", "reports/literature-review.md", "reports/state-of-the-art-review.md", "reports/reviews/audit-2/audit-2.md"]
 _BLOCK = re.compile(r"(<!-- BEGIN atlas:(?P<name>[a-z0-9\-]+) -->\n)(?P<body>.*?)(<!-- END atlas:(?P=name) -->)", re.S)
 
 
