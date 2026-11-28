@@ -25,6 +25,8 @@ export function loadPlotly(): Promise<PlotlyModule> {
 
 /** Shared layout: fonts, colors and axes from the current theme tokens. */
 export function baseLayout(extra: Partial<Layout> = {}): Partial<Layout> {
+  // Phones: tighter margins and smaller text so axis titles and legends fit (mobile check, 375 px).
+  const narrow = typeof window !== "undefined" && window.innerWidth < 640;
   const axis = {
     gridcolor: token("--grid"),
     linecolor: token("--axis"),
@@ -34,17 +36,17 @@ export function baseLayout(extra: Partial<Layout> = {}): Partial<Layout> {
     ticks: "outside" as const,
     exponentformat: "power" as const,
     automargin: true,
-    title: { font: { color: token("--ink-2"), size: 13 } },
-    tickfont: { color: token("--muted"), size: 12 },
+    title: { font: { color: token("--ink-2"), size: narrow ? 11 : 13 } },
+    tickfont: { color: token("--muted"), size: narrow ? 10 : 12 },
   };
   return {
     font: { family: 'system-ui, -apple-system, "Segoe UI", sans-serif', color: token("--ink-2"), size: 13 },
     paper_bgcolor: token("--surface"),
     plot_bgcolor: token("--surface"),
-    margin: { l: 64, r: 24, t: 24, b: 56 },
+    margin: narrow ? { l: 48, r: 8, t: 20, b: 48 } : { l: 64, r: 24, t: 24, b: 56 },
     hovermode: "closest",
     hoverlabel: { bgcolor: token("--surface"), bordercolor: token("--axis"), font: { color: token("--ink-1"), size: 13 } },
-    legend: { orientation: "h", x: 0, y: -0.22, font: { color: token("--ink-2"), size: 12 } },
+    legend: { orientation: "h", x: 0, y: narrow ? -0.35 : -0.22, font: { color: token("--ink-2"), size: narrow ? 10 : 12 } },
     ...extra,
     xaxis: { ...axis, ...(extra.xaxis ?? {}) },
     yaxis: { ...axis, ...(extra.yaxis ?? {}) },

@@ -77,7 +77,7 @@ export function timeHorizonsTool(atlas: Atlas): HTMLElement {
       const xs = law.points.filter((p) => fit.models.includes(p.label)).map((p) => p.x);
       const span: [number, number] = [Math.min(...xs), Math.max(...xs)];
       const traces = [...pointTraces(law, color), ...trendTraces(fit.line, span, 2027.5, token("--ink-2"), `Atlas refit: doubling every ${fit.doubling_days.toFixed(0)} days`)];
-      void draw(chart, traces, baseLayout({ height: 460, xaxis: { title: { text: "Model release date" } }, yaxis: { type: "log", title: { text: "50% time horizon (minutes of human expert time)" } } }));
+      void draw(chart, traces, baseLayout({ height: 460, xaxis: { title: { text: "Model release date" } }, yaxis: { type: "log", title: { text: "50% time horizon (minutes)" } } }));
     };
     select.addEventListener("change", redraw);
     redraw();
