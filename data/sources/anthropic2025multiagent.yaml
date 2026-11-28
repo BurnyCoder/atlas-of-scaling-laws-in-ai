@@ -1,0 +1,66 @@
+# Anthropic engineering post on the multi-agent Research feature (orchestrator plus parallel subagents).
+# Verified against the page text (the engineering URL redirects to /research/multi-agent-research-system).
+# Page states "Published Jun 13, 2025" and "Written by Jeremy Hadfield, Barry Zhang, Kenneth Lien, Florian Scholz, Jeremy Fox, and Daniel Ford".
+id: anthropic2025multiagent
+title: How we built our multi-agent research system
+authors: [Jeremy Hadfield, Barry Zhang, Kenneth Lien, Florian Scholz, Jeremy Fox, Daniel Ford]
+org: Anthropic
+date: 2025-06-13
+type: blog
+url: https://www.anthropic.com/engineering/multi-agent-research-system
+accessed: 2026-11-28
+license: all-rights-reserved
+tier: catalog
+categories: [agents]
+claim_strength: observation
+vendor_reported: true
+quotes:
+  - text: "Multi-agent systems work mainly because they help spend enough tokens to solve the problem."
+    locator: {kind: section, ref: "Benefits of a multi-agent system"}
+laws:
+  - id: multi-vs-single
+    name: Multi-agent versus single-agent score on an internal research eval
+    summary: An orchestrator with parallel subagents outperformed a single agent of the stronger model on Anthropic's internal research evaluation by {{multi-vs-single.relative_gain_percent}}%.
+    stats:
+      relative_gain_percent: {value: 90.2, locator: {kind: section, ref: "Benefits of a multi-agent system"}, note: "Lead agent Claude Opus 4 with Claude Sonnet 4 subagents versus single-agent Claude Opus 4."}
+    x: {label: Agent configuration, unit: "", scale: linear}
+    y: {label: Internal research eval score (relative), unit: "%", scale: linear}
+    setup:
+      metric: score on Anthropic's internal research evaluation
+      metric_unit: relative improvement in percent
+      eval_set: internal research eval (not released)
+      notes: Neither the absolute scores nor the size of the eval are reported.
+  - id: browsecomp-variance
+    name: Share of BrowseComp performance variance explained by token usage
+    summary: In Anthropic's analysis of BrowseComp runs, token usage alone explained {{browsecomp-variance.tokens_variance_percent}}% of the variance in performance, and three factors together explained {{browsecomp-variance.three_factor_variance_percent}}%.
+    stats:
+      tokens_variance_percent: {value: 80, locator: {kind: section, ref: "Benefits of a multi-agent system"}}
+      three_factor_variance_percent: {value: 95, locator: {kind: section, ref: "Benefits of a multi-agent system"}, note: "Token usage, number of tool calls and model choice."}
+    x: {label: Tokens used per task, unit: tokens, scale: log}
+    y: {label: BrowseComp performance, unit: "", scale: linear}
+    setup:
+      metric: share of performance variance explained (BrowseComp)
+      metric_unit: percent of variance
+      eval_set: BrowseComp
+      notes: The regression specification, sample size and models analysed are not reported.
+  - id: token-cost
+    name: Token usage of agents and multi-agent systems relative to chat
+    summary: Agents typically used several times more tokens than chat interactions ({{token-cost.agent_vs_chat_x}}x) and multi-agent systems more still ({{token-cost.multiagent_vs_chat_x}}x).
+    stats:
+      agent_vs_chat_x: {value: 4, locator: {kind: section, ref: "Benefits of a multi-agent system"}, note: "Stated as 'about'."}
+      multiagent_vs_chat_x: {value: 15, locator: {kind: section, ref: "Benefits of a multi-agent system"}, note: "Stated as 'about'."}
+      research_time_cut_percent: {value: 90, locator: {kind: section, ref: "Prompt engineering and evaluations for research agents"}, note: "Up to this much reduction in research time from parallel subagents and parallel tool calls on complex queries."}
+    x: {label: Interaction type, unit: "", scale: linear}
+    y: {label: Tokens relative to a chat interaction, unit: x, scale: log}
+    setup:
+      metric: tokens consumed relative to chat interactions
+      metric_unit: multiple of chat token usage
+      eval_set: Anthropic usage data (not released)
+caveats:
+  - text: All numbers are reported by the developer about its own product, on an internal evaluation and internal usage data that are not released, without absolute scores, sample sizes or uncertainty.
+    cites: [self]
+  - text: The comparison is not compute-matched; the multi-agent system spends far more tokens than the single agent, so the gain mixes the effect of the architecture with the effect of a larger token budget, which the post itself names as the main driver.
+    cites: [self]
+explain:
+  layman: Anthropic found that a lead AI agent which hands parts of a research question to several helper agents working in parallel did much better than one agent working alone, mainly because the team gets to read and think with many more words in total. The catch is cost; such teams burn through far more tokens than a normal chat.
+  expert: On an internal research eval the orchestrator-worker system beat the single agent by {{multi-vs-single.relative_gain_percent}}%. On BrowseComp, token usage explained {{browsecomp-variance.tokens_variance_percent}}% of performance variance (with tool calls and model choice, {{browsecomp-variance.three_factor_variance_percent}}%), so the architecture mainly works as a way to scale tokens across separate context windows. Multi-agent runs used about {{token-cost.multiagent_vs_chat_x}}x the tokens of a chat.

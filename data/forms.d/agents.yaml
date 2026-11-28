@@ -1,0 +1,50 @@
+# Functional forms added by the `agents` curation batch (same format as data/forms.yaml).
+# Each form is written once as a sympy expression; every input and param is declared explicitly.
+
+shifted_power_law:
+  name: Power law in a shifted input
+  description: The output is a constant times (input plus an offset) raised to an exponent. Kim et al. use it for the number of reasoning turns against the number of agents.
+  inputs: [n]
+  params: [k, n_0, a]
+  output: y
+  expr: "k*(n + n_0)**a"
+  exponents: {a: n}
+  latex_names: {n_0: "n_{0}"}
+  example:
+    inputs: {n: 4.0}
+    params: {k: 2.72, n_0: 0.5, a: 1.724}
+
+linear_in_log:
+  name: Linear in the natural logarithm
+  description: The output rises by a fixed amount each time the input is multiplied by e; a straight line on a log x-axis.
+  inputs: [c]
+  params: [a, b]
+  output: S
+  expr: "a + b*log(c)"
+  example:
+    inputs: {c: 0.39}
+    params: {a: 0.73, b: 0.28}
+
+horizon_compounding:
+  name: Horizon length from compounding step accuracy
+  description: If every step succeeds independently with probability p and errors are never corrected, a task of H steps succeeds with probability p to the power H, so the number of steps that still succeeds with probability s is log(s) divided by log(p).
+  inputs: [p]
+  params: [s]
+  output: H
+  expr: "log(s)/log(p)"
+  example:
+    inputs: {p: 0.99}
+    params: {s: 0.5}
+
+synthapi_composition:
+  name: Composition-dependent logistic law for synthetic tool-use data
+  description: Downstream score as a ceiling, a sigmoid in the base-two log of environment diversity X (apps times data profiles per task times data complexity), multiplied by a sigmoid in the base-two log of tasks per app T raised to a power.
+  inputs: [T, X]
+  params: [c_0, c_A, b_0, b_T, nu]
+  output: P
+  # sigma(z) = 1/(1 + exp(-z)); log base two written as log(.)/log(2) so the displayed LaTeX keeps the base.
+  expr: "(1 + exp(-(c_0 + c_A*log(X)/log(2))))**(-1) * (1 + exp(-(b_0 + b_T*log(T)/log(2))))**(-nu)"
+  latex_names: {c_0: "c_{0}", c_A: "c_{A}", b_0: "b_{0}", b_T: "b_{T}", nu: "\\nu"}
+  example:
+    inputs: {T: 128.0, X: 1024.0}
+    params: {c_0: -0.25, c_A: 0.236, b_0: -0.41, b_T: 0.495, nu: 1.46}

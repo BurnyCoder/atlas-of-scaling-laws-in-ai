@@ -1,0 +1,62 @@
+# Test-time scaling for LLM agents (OPPO PersonalAI): parallel sampling, reflection, verifiers and
+# diversified rollouts for a GPT-4.1 agent on the GAIA validation set.
+# Verified against arXiv HTML v1 (https://arxiv.org/html/2506.12928v1); license CC BY 4.0.
+id: zhu2025agentttc
+title: Scaling Test-time Compute for LLM Agents
+authors: [King Zhu, Hanhao Li, Siwei Wu, Tianshun Xing, Dehua Ma, Xiangru Tang, Minghao Liu, Jian Yang, Jiaheng Liu, Yuchen Eleanor Jiang, Changwang Zhang, Chenghua Lin, Jun Wang, Ge Zhang, Wangchunshu Zhou]
+org: OPPO
+date: 2025-06-15
+type: paper
+url: https://arxiv.org/abs/2506.12928
+arxiv_id: "2506.12928"
+arxiv_version: 1
+accessed: 2026-11-28
+license: CC-BY-4.0
+tier: featured
+categories: [agents, test-time]
+claim_strength: observation
+quotes:
+  - text: "Scaling test time compute could improve the performance of agents."
+    locator: {kind: abstract}
+  - text: "Increasing diversified rollouts exerts a positive effect on the agent's task performance."
+    locator: {kind: abstract}
+laws:
+  - id: pass-at-k
+    name: GAIA score against number of rollouts (pass@k)
+    summary: The share of GAIA validation tasks solved by at least one of k agent rollouts grows with k, and faster when the rollouts come from different models.
+    x: {label: Rollouts per task (k), unit: rollouts, scale: log}
+    y: {label: GAIA validation score (pass@k), unit: "%", scale: linear}
+    setup:
+      metric: pass@k on GAIA validation (task solved by any of k rollouts)
+      metric_unit: percent of tasks
+      eval_set: GAIA validation set
+      notes: Table 5; the mixed series pairs GPT-4.1 with other models (best pair at k of two, all four models at k of four), so its k of one point is the GPT-4.1 baseline.
+    points:
+      - {x: 1, y: 55.76, series: GPT-4.1 only, provenance: table, locator: {kind: table, ref: "Table 5"}}
+      - {x: 2, y: 60.49, series: GPT-4.1 only, provenance: table, locator: {kind: table, ref: "Table 5"}}
+      - {x: 4, y: 69.14, series: GPT-4.1 only, provenance: table, locator: {kind: table, ref: "Table 5"}}
+      - {x: 2, y: 64.24, series: mixed models, label: "GPT-4.1 with Claude-3-7 (or Claude-3-5)", provenance: table, locator: {kind: table, ref: "Table 5"}}
+      - {x: 4, y: 74.55, series: mixed models, label: all four models, provenance: table, locator: {kind: table, ref: "Table 5"}}
+  - id: parallel-sampling
+    name: Parallel sampling and reflection for a GAIA agent
+    summary: Best-of-N over whole trajectories gave the largest gain over the single-run baseline; step-wise variants helped less, and reflecting at every step slightly hurt.
+    stats:
+      baseline_score: {value: 55.76, locator: {kind: table, ref: "Table 1"}}
+      bon_score: {value: 63.03, locator: {kind: table, ref: "Table 1"}}
+      bon_wise_score: {value: 58.79, locator: {kind: table, ref: "Table 1"}}
+      beam_search_score: {value: 56.97, locator: {kind: table, ref: "Table 1"}}
+      reflection_every_step_score: {value: 55.15, locator: {kind: table, ref: "Table 2"}}
+      gaia_tasks: {value: 165, locator: {kind: section, ref: "Sec. 3.3"}}
+    x: {label: Method, unit: "", scale: linear}
+    y: {label: GAIA validation score, unit: "%", scale: linear}
+    setup:
+      metric: GAIA validation score
+      metric_unit: percent of tasks
+      eval_set: GAIA validation set
+      notes: GPT-4.1 base model; the sampling width used for Table 1 is not stated in the table (Figure 3 sweeps widths up to four).
+caveats:
+  - text: Pass@k counts a task as solved if any rollout succeeds, an oracle upper bound on what a selector could achieve; the validation set is small and single runs are reported without error bars.
+    cites: [self]
+explain:
+  layman: Letting an AI research agent try a task several times, ideally with different underlying models, raises the chance that at least one attempt succeeds; picking the best full attempt worked better than trying to choose at every step.
+  expert: On GAIA validation, pass@k of a GPT-4.1 agent rises from {{parallel-sampling.baseline_score}} at one rollout to the values in Table 5 at two and four, and mixing models raises it further. Trajectory-level best-of-N reached {{parallel-sampling.bon_score}} versus {{parallel-sampling.bon_wise_score}} for step-wise selection.

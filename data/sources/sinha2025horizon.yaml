@@ -1,0 +1,64 @@
+# Long-horizon execution (Cambridge, Max Planck, Stuttgart, Tuebingen): how per-step accuracy compounds into
+# the length of tasks a model completes, measured on a synthetic retrieve-then-compose task.
+# Verified against arXiv HTML v3 (https://arxiv.org/html/2509.09677v3); license CC BY 4.0.
+# The form horizon_compounding (data/forms.d/agents.yaml) is Proposition 1; its only parameter is the
+# success-rate threshold s, set to the paper's headline metric H_0.5 (s = 0.5, App. J.1).
+id: sinha2025horizon
+title: "The Illusion of Diminishing Returns: Measuring Long Horizon Execution in LLMs"
+authors: [Akshit Sinha, Arvindh Arun, Shashwat Goel, Steffen Staab, Jonas Geiping]
+org: University of Cambridge
+date: 2025-09-11
+type: paper
+url: https://arxiv.org/abs/2509.09677
+arxiv_id: "2509.09677"
+arxiv_version: 3
+accessed: 2026-11-28
+license: CC-BY-4.0
+tier: featured
+categories: [agents, limits]
+claim_strength: law
+quotes:
+  - text: "even marginal gains in single-step accuracy can compound into exponential improvements in the length of tasks a model can successfully complete"
+    locator: {kind: abstract}
+  - text: "This shows that the horizon length grows hyperbolically with the step accuracy."
+    locator: {kind: section, ref: "Sec. 2.1 (Proposition 1)"}
+  - text: "models become more likely to make mistakes when the context contains their errors from prior turns"
+    locator: {kind: abstract}
+laws:
+  - id: horizon-length
+    name: Horizon length from per-step accuracy (Proposition 1, half success)
+    summary: Assuming independent, constant per-step accuracy and no self-correction, the number of steps a model completes with half success is log one half divided by log of the step accuracy, which explodes as step accuracy approaches one.
+    form: horizon_compounding
+    params:
+      s: {value: 0.5, locator: {kind: appendix, ref: "App. J.1 (Implications for Horizon Length)"}, note: "Success-rate threshold defining the paper's Horizon Length metric; a definition, not a fitted constant."}
+    x: {label: Per-step accuracy, symbol: p, unit: probability, scale: linear, plot_range: [0.5, 0.995]}
+    y: {label: Horizon length at half success, unit: steps, scale: log}
+    setup:
+      metric: number of steps at which task success probability equals the threshold s
+      metric_unit: steps
+      eval_set: not applicable (analytic result; Proposition 1)
+      notes: Exact result under the stated assumptions (the paper rounds up to an integer; the atlas draws the continuous approximation). The paper measures that real per-step accuracy degrades over turns (self-conditioning), so measured horizons fall short of this idealisation.
+    fit_method: "Analytic derivation (Appendix J), no fitting"
+  - id: single-turn-steps
+    name: Steps executed in a single turn by frontier thinking models
+    summary: The largest number of retrieve-then-compose steps a model executes correctly in one turn with accuracy of at least {{single-turn-steps.accuracy_threshold_percent}}%, found by binary search.
+    stats:
+      accuracy_threshold_percent: {value: 80, locator: {kind: section, ref: "Sec. 3.3 (Setup)"}}
+      gpt5_steps: {value: 2176, locator: {kind: section, ref: "Sec. 3.3 (Result 7)"}}
+      claude4_sonnet_steps: {value: 432, locator: {kind: section, ref: "Sec. 3.3 (Result 7)"}}
+      grok4_steps: {value: 384, locator: {kind: section, ref: "Sec. 3.3 (Result 7)"}}
+      gemini25_pro_steps: {value: 120, locator: {kind: section, ref: "Sec. 3.3 (Result 7)"}}
+    x: {label: Model, unit: "", scale: linear}
+    y: {label: Steps executed in one turn, unit: steps, scale: log}
+    setup:
+      metric: highest turn complexity (number of keys summed in one turn) answered with at least the threshold accuracy
+      metric_unit: steps
+      eval_set: synthetic key-value retrieve-then-compose task (programmatically generated, contamination-free)
+caveats:
+  - text: The headline relation is an idealised model with constant, independent step accuracy; the paper itself finds that step accuracy falls as a model's own earlier errors accumulate in context.
+    cites: [self]
+  - text: The horizon here counts steps of a synthetic task, whereas METR's time horizon measures the human completion time of tasks at which a fitted success curve crosses one half, so the two horizons are on different scales and are not directly comparable.
+    cites: [self, metr2026timehorizons]
+explain:
+  layman: If an AI gets each step of a long task right with high probability, small improvements in that probability let it finish far longer tasks, because errors compound step by step. So slow-looking progress on short benchmarks can hide fast progress on long tasks.
+  expert: With constant step accuracy p, task success after H steps is p to the power H, so the half-success horizon is ln({{horizon-length.s}}) / ln p, which grows like the inverse of the per-step error rate as p approaches one (Appendix J). In one turn, GPT-5 thinking executed {{single-turn-steps.gpt5_steps}} steps at the {{single-turn-steps.accuracy_threshold_percent}}% threshold versus {{single-turn-steps.claude4_sonnet_steps}} for the next best model.

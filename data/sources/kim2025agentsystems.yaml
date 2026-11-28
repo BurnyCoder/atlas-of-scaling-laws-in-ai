@@ -1,0 +1,87 @@
+# Kim et al. (Google Research, Google DeepMind, MIT): controlled comparison of single- and multi-agent
+# architectures across six agentic benchmarks, with a regression "scaling principle" and two fitted curves.
+# Verified against arXiv HTML v3 (https://arxiv.org/html/2512.08296v3).
+id: kim2025agentsystems
+title: Towards a Science of Scaling Agent Systems
+authors: [Yubin Kim, Ken Gu, Chanwoo Park, Chunjong Park, Samuel Schmidgall, A. Ali Heydari, Yao Yan, Zhihan Zhang, Yuchen Zhuang, Yun Liu, Mark Malhotra, Paul Pu Liang, Hae Won Park, Yuzhe Yang, Xuhai Xu, Yilun Du, Shwetak Patel, Tim Althoff, Daniel McDuff, Xin Liu]
+org: Google Research
+date: 2025-12-09
+type: paper
+url: https://arxiv.org/abs/2512.08296
+arxiv_id: "2512.08296"
+arxiv_version: 3
+accessed: 2026-11-28
+license: arXiv-nonexclusive
+tier: featured
+categories: [agents]
+claim_strength: law
+quotes:
+  - text: "architecture-task alignment, not number of agents, determines collaborative success"
+    locator: {kind: section, ref: "Sec. 1 (Introduction)"}
+laws:
+  - id: turn-count
+    name: Reasoning turns against number of agents
+    summary: Total reasoning turns per trial grow faster than linearly with the number of agents, fitted on architecture-aggregated means with a power law in the agent count plus an offset.
+    form: shifted_power_law
+    params:
+      k: {value: 2.72, locator: {kind: equation, ref: "Sec. 4.4 (Turn count follows power-law scaling)"}}
+      n_0: {value: 0.5, locator: {kind: equation, ref: "Sec. 4.4 (Turn count follows power-law scaling)"}, note: "Offset added to the agent count inside the power."}
+      a: {value: 1.724, ci: [1.685, 1.763], locator: {kind: equation, ref: "Sec. 4.4 (Turn count follows power-law scaling)"}, note: "95% CI on the exponent as printed."}
+    stats:
+      r_squared: {value: 0.974, locator: {kind: equation, ref: "Sec. 4.4 (Turn count follows power-law scaling)"}}
+    x: {label: Number of agents, symbol: n, unit: agents, scale: linear, plot_range: [1, 9]}
+    y: {label: Total reasoning turns per trial, unit: turns, scale: log}
+    setup:
+      metric: total reasoning turns (reasoning-response exchanges) per trial
+      metric_unit: turns
+      eval_set: six agentic benchmarks (Finance Agent, BrowseComp Plus, WorkBench, Plancraft, SWE-bench Verified, Terminal-Bench)
+      notes: Fitted across architecture-aggregated means; the paper notes substantial within-architecture variance. All configurations were matched for total reasoning-token budget. The paper explores up to nine agents, so the plot range is display only.
+    fit_method: "Power-law fit across architecture-aggregated means (Sec. 4.4)"
+  - id: message-density
+    name: Success rate against message density
+    summary: Across communicating multi-agent architectures, success rate rises roughly with the logarithm of messages per reasoning turn and plateaus near a density of {{message-density.plateau_density}}.
+    form: linear_in_log
+    params:
+      a: {value: 0.73, locator: {kind: equation, ref: "Sec. 4.4 (Message Density Exhibits Logarithmic Saturation)"}}
+      b: {value: 0.28, locator: {kind: equation, ref: "Sec. 4.4 (Message Density Exhibits Logarithmic Saturation)"}}
+    stats:
+      r_squared: {value: 0.68, locator: {kind: equation, ref: "Sec. 4.4 (Message Density Exhibits Logarithmic Saturation)"}}
+      plateau_density: {value: 0.39, locator: {kind: section, ref: "Sec. 4.4 (Message Density Exhibits Logarithmic Saturation)"}, note: "Messages per turn at which performance plateaus."}
+    x: {label: Message density, symbol: c, unit: messages per reasoning turn, scale: log, plot_range: [0.2, 0.5]}
+    y: {label: Success rate, unit: fraction, scale: linear}
+    setup:
+      metric: task success rate
+      metric_unit: fraction of tasks
+      eval_set: six agentic benchmarks; single-agent and independent configurations excluded (zero message density)
+      notes: The paper calls this a descriptive trend rather than a universal functional form. The range of message densities in the fit is not stated, so the plot range is display only.
+    fit_method: "Logarithmic fit over communicating multi-agent configurations (Sec. 4.4)"
+  - id: scaling-principle
+    name: Regression scaling principle for agent systems
+    summary: A regression with interaction terms, fitted over all configurations, predicts held-out performance from model capability, agent count, task properties and measured coordination metrics, with modest cross-validated explanatory power.
+    stats:
+      configurations: {value: 260, locator: {kind: abstract}}
+      r2_cv_intelligence_index: {value: 0.373, locator: {kind: abstract}}
+      r2_cv_agentic_capability_index: {value: 0.413, locator: {kind: abstract}}
+      best_architecture_heldout_percent: {value: 87, locator: {kind: abstract}, note: "Share of held-out configurations for which the framework identifies the best-performing architecture."}
+      max_relative_gain_percent: {value: 80.8, locator: {kind: abstract}, note: "Best multi-agent variant versus single agent (decomposable financial reasoning, centralized)."}
+      max_relative_loss_percent: {value: 70.0, locator: {kind: abstract}, note: "Printed with a minus sign (sequential planning, independent agents)."}
+      capability_ceiling_percent: {value: 45, locator: {kind: section, ref: "Sec. 1 (Introduction)"}, note: "Single-agent accuracy above which additional agents give negative returns."}
+      agent_count_coef: {value: 0.040, locator: {kind: table, ref: "Table 4"}, note: "Coefficient of log(1 + number of agents); p = 0.487, not significant."}
+      baseline_x_agents_coef_magnitude: {value: 0.236, locator: {kind: table, ref: "Table 4"}, note: "Interaction of single-agent baseline with log agent count; printed as negative, p = 0.004."}
+      error_amplification_independent_x: {value: 17.2, locator: {kind: section, ref: "Sec. 1 (Introduction)"}}
+      error_amplification_centralized_x: {value: 4.4, locator: {kind: section, ref: "Sec. 1 (Introduction)"}}
+    x: {label: Number of agents, unit: agents, scale: linear}
+    y: {label: Benchmark performance relative to single agent, unit: "%", scale: linear}
+    setup:
+      metric: agentic benchmark success rate (normalized per benchmark)
+      metric_unit: fraction of tasks
+      eval_set: six agentic benchmarks; three LLM families (OpenAI, Google, Anthropic); five architectures
+      notes: Cross-validated R squared with the Intelligence Index as the capability measure, and with the task-grounded Agentic Capability Index.
+caveats:
+  - text: The regression explains well under half of the held-out variance, and the paper reports several interaction terms only as directional patterns after cluster-robust and multiple-comparison corrections.
+    cites: [self]
+  - text: The turn-count fit uses architecture-aggregated means over few agent counts; within-architecture spread is large, so the fitted exponent describes the average architecture, not any single topology.
+    cites: [self]
+explain:
+  layman: Adding more AI agents to a team does not reliably help. Whether a team beats a single agent depends on the task; teams help on tasks that split into independent parts and hurt on step-by-step planning, and once a single agent is already fairly good, extra agents mostly add overhead.
+  expert: Across {{scaling-principle.configurations}} configurations, the best multi-agent variant ranged from {{scaling-principle.max_relative_gain_percent}}% better to {{scaling-principle.max_relative_loss_percent}}% worse than a single agent. Reasoning turns scale as T = {{turn-count.k}} (n + {{turn-count.n_0}})^{{turn-count.a}}, so coordination cost grows super-linearly. The regression reaches a cross-validated R squared of {{scaling-principle.r2_cv_intelligence_index}}, and the log agent-count coefficient ({{scaling-principle.agent_count_coef}}) is not significant on its own.

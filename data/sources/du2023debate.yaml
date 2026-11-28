@@ -1,0 +1,65 @@
+# Multiagent debate (MIT, Google Brain): several instances of one model propose answers and revise them
+# over rounds after reading each other's responses. Verified against arXiv HTML v1
+# (https://arxiv.org/html/2305.14325v1); license CC BY 4.0.
+id: du2023debate
+title: Improving Factuality and Reasoning in Language Models through Multiagent Debate
+authors: [Yilun Du, Shuang Li, Antonio Torralba, Joshua B. Tenenbaum, Igor Mordatch]
+org: MIT
+date: 2023-05-23
+type: paper
+url: https://arxiv.org/abs/2305.14325
+arxiv_id: "2305.14325"
+arxiv_version: 1
+accessed: 2026-11-28
+license: CC-BY-4.0
+tier: catalog
+categories: [agents, test-time]
+claim_strength: observation
+quotes:
+  - text: "Using both multiple model agents and multiple rounds of debate are important to achieve the best performance."
+    locator: {kind: section, ref: "Sec. 1 (Introduction)"}
+  - text: "Performance improves as the number of underlying agents involved in debate increases."
+    locator: {kind: caption, ref: "Figure 10 (a)"}
+  - text: "Performance rises as the number of rounds of underlying debate increases."
+    locator: {kind: caption, ref: "Figure 10 (b)"}
+laws:
+  - id: debate-vs-voting
+    name: Debate versus single agent and majority voting (reasoning tasks)
+    summary: With three agents and two rounds, debate scored above a single agent, self-reflection and majority voting over the same number of agents on arithmetic and grade-school math.
+    stats:
+      arithmetic_single_percent: {value: 67.0, locator: {kind: table, ref: "Table 1"}}
+      arithmetic_majority_percent: {value: 69.0, locator: {kind: table, ref: "Table 1"}}
+      arithmetic_debate_percent: {value: 81.8, locator: {kind: table, ref: "Table 1"}}
+      gsm_single_percent: {value: 77.0, locator: {kind: table, ref: "Table 1"}}
+      gsm_majority_percent: {value: 81.0, locator: {kind: table, ref: "Table 1"}}
+      gsm_debate_percent: {value: 85.0, locator: {kind: table, ref: "Table 1"}}
+      agents: {value: 3, locator: {kind: table, ref: "Table 1 (caption)"}}
+    x: {label: Method, unit: "", scale: linear}
+    y: {label: Accuracy, unit: "%", scale: linear}
+    setup:
+      metric: accuracy
+      metric_unit: percent
+      eval_set: arithmetic expressions; GSM8K (grade school math)
+      notes: All experiments use gpt-3.5-turbo-0301; Table 1 also reports a chess move-optimality score and standard errors.
+  - id: debate-factuality
+    name: Debate versus single agent (factuality tasks)
+    summary: Debate also raised factual accuracy on biographies and MMLU relative to a single agent.
+    stats:
+      biographies_single_percent: {value: 66.0, locator: {kind: table, ref: "Table 2"}}
+      biographies_debate_percent: {value: 73.8, locator: {kind: table, ref: "Table 2"}}
+      mmlu_single_percent: {value: 63.9, locator: {kind: table, ref: "Table 2"}}
+      mmlu_debate_percent: {value: 71.1, locator: {kind: table, ref: "Table 2"}}
+    x: {label: Method, unit: "", scale: linear}
+    y: {label: Accuracy, unit: "%", scale: linear}
+    setup:
+      metric: factual accuracy
+      metric_unit: percent
+      eval_set: computer-scientist biographies (introduced in the paper); MMLU
+caveats:
+  - text: The effects of more agents and more rounds are shown only in figures without numbers, so the atlas records the direction of the trend but no curve.
+    cites: [self]
+  - text: A later study across seven benchmarks finds that majority voting alone accounts for most of the gains attributed to multi-agent debate, and that earlier reported advantages of debate over voting may partly reflect error-prone answer extraction.
+    cites: [choi2025debatevote]
+explain:
+  layman: Several copies of a chatbot answer a question, read each other's answers, and revise their own over a few rounds. The final answers were more accurate than one copy answering alone, and more agents and more rounds helped.
+  expert: With {{debate-vs-voting.agents}} agents and two rounds, debate reached {{debate-vs-voting.arithmetic_debate_percent}}% on arithmetic versus {{debate-vs-voting.arithmetic_majority_percent}}% for majority voting and {{debate-vs-voting.arithmetic_single_percent}}% for a single agent, and {{debate-vs-voting.gsm_debate_percent}}% versus {{debate-vs-voting.gsm_majority_percent}}% on GSM8K. Scaling agents and rounds is reported as monotone in Figure 10 but not tabulated.

@@ -1,0 +1,41 @@
+# Anthropic launch post for Claude Opus 4 and Claude Sonnet 4; the appendix describes the "high compute"
+# SWE-bench Verified setting with parallel attempts and a learned selector. Page states "Published May 22, 2025".
+id: anthropic2025claude4
+title: Introducing Claude 4
+authors: [Anthropic]
+org: Anthropic
+date: 2025-05-22
+type: blog
+url: https://www.anthropic.com/news/claude-4
+accessed: 2026-11-28
+license: all-rights-reserved
+tier: catalog
+categories: [agents, test-time]
+claim_strength: observation
+vendor_reported: true
+quotes:
+  - text: 'For our "high compute" numbers we adopt additional complexity and parallel test-time compute'
+    locator: {kind: section, ref: "SWE-bench methodology (appendix)"}
+laws:
+  - id: swe-parallel
+    name: SWE-bench Verified with one attempt versus parallel attempts and selection
+    summary: Sampling several parallel agent attempts, discarding patches that break visible regression tests, and picking one with an internal scoring model raised both models' SWE-bench Verified scores.
+    stats:
+      opus_single_percent: {value: 72.5, locator: {kind: text, ref: "Claude 4"}}
+      opus_parallel_percent: {value: 79.4, locator: {kind: section, ref: "SWE-bench methodology (appendix)"}}
+      sonnet_single_percent: {value: 72.7, locator: {kind: text, ref: "Claude 4"}}
+      sonnet_parallel_percent: {value: 80.2, locator: {kind: section, ref: "SWE-bench methodology (appendix)"}}
+      problems: {value: 500, locator: {kind: section, ref: "SWE-bench methodology (appendix)"}}
+    x: {label: Parallel attempts per problem, unit: attempts, scale: log}
+    y: {label: SWE-bench Verified resolved, unit: "%", scale: linear}
+    setup:
+      metric: share of SWE-bench Verified problems resolved
+      metric_unit: percent
+      eval_set: SWE-bench Verified (full set of problems)
+      notes: The number of parallel attempts and the compute spent in the high-compute setting are not stated. Single-attempt scores are without extended thinking, using a bash tool and a file-editing tool.
+caveats:
+  - text: The number of parallel samples is not disclosed, so the gain cannot be converted into returns per unit of test-time compute; results are reported by the developer about its own models.
+    cites: [self]
+explain:
+  layman: Anthropic reported that letting its coding agent try a software fix several times in parallel and then choosing the best attempt solves noticeably more real programming issues than a single try.
+  expert: On SWE-bench Verified, parallel attempts with regression-test filtering and a learned selector moved Claude Opus 4 from {{swe-parallel.opus_single_percent}}% to {{swe-parallel.opus_parallel_percent}}% and Claude Sonnet 4 from {{swe-parallel.sonnet_single_percent}}% to {{swe-parallel.sonnet_parallel_percent}}%. This is a best-of-N style gain at an undisclosed N.

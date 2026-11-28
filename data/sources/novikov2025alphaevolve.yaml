@@ -1,0 +1,45 @@
+# AlphaEvolve white paper (Google DeepMind): an evolutionary coding agent driven by an ensemble of Gemini
+# models. No scaling law is fitted; the entry records the developer-reported deployment gains and the
+# ablation finding that stronger LLMs help. Verified against arXiv HTML v1
+# (https://arxiv.org/html/2506.13131v1); license CC BY-NC-ND 4.0, so exactly one short quote.
+id: novikov2025alphaevolve
+title: "AlphaEvolve: A coding agent for scientific and algorithmic discovery"
+authors: [Alexander Novikov, Ngân Vũ, Marvin Eisenberger, Emilien Dupont, Po-Sen Huang, Adam Zsolt Wagner, Sergey Shirobokov, Borislav Kozlovskii, Francisco J. R. Ruiz, Abbas Mehrabian, M. Pawan Kumar, Abigail See, Swarat Chaudhuri, George Holland, Alex Davies, Sebastian Nowozin, Pushmeet Kohli, Matej Balog]
+org: Google DeepMind
+date: 2025-06-16
+type: paper
+url: https://arxiv.org/abs/2506.13131
+arxiv_id: "2506.13131"
+arxiv_version: 1
+accessed: 2026-11-28
+license: CC-BY-NC-ND-4.0
+tier: catalog
+categories: [agents]
+claim_strength: observation
+vendor_reported: true
+quotes:
+  - text: "AlphaEvolve performs increasingly better as the underlying LLM improves"
+    locator: {kind: section, ref: "Sec. 2.3 (Creative generation)"}
+laws:
+  - id: deployment-gains
+    name: Developer-reported gains from AlphaEvolve-discovered code
+    summary: Heuristics and algorithms found by the agent recovered a fraction of fleet-wide compute, sped up a key kernel used to train Gemini, and improved a matrix-multiplication algorithm.
+    stats:
+      fleet_compute_recovered_percent: {value: 0.7, locator: {kind: section, ref: "Sec. 3.3.1 (Improving data center scheduling)"}, note: "Average share of Google's fleet-wide compute continuously recovered by a scheduling heuristic."}
+      kernel_speedup_percent: {value: 23, locator: {kind: section, ref: "Sec. 3.3.2 (Enhancing Gemini kernel engineering)"}, note: "Average kernel speedup over the expert-designed tiling heuristic."}
+      training_time_reduction_percent: {value: 1, locator: {kind: section, ref: "Sec. 3.3.2 (Enhancing Gemini kernel engineering)"}, note: "Corresponding reduction in Gemini's overall training time."}
+      complex_4x4_scalar_multiplications: {value: 48, locator: {kind: abstract}, note: "Scalar multiplications to multiply two 4x4 complex-valued matrices."}
+      years_since_strassen: {value: 56, locator: {kind: abstract}}
+    x: {label: Evolutionary search compute, unit: "", scale: log}
+    y: {label: Improvement over the previous best, unit: "%", scale: linear}
+    setup:
+      metric: deployment and benchmark improvements reported by the developer
+      metric_unit: percent; count
+      eval_set: Google data-centre scheduling, Gemini training kernels, tensor decomposition targets
+      notes: The ablations (Sec. 4) plot performance against increasing compute budget for variants without evolution, without context, without meta prompts, without full-file evolution and with a small base model only; the curves have no numbers in the text.
+caveats:
+  - text: The deployment gains are reported by the developer on internal infrastructure and cannot be independently checked; the compute-scaling ablations are shown only as figures.
+    cites: [self]
+explain:
+  layman: Google DeepMind's AlphaEvolve uses language models to propose code changes and keeps the best ones over many rounds. It found improvements to Google's own computing infrastructure and to some long-standing maths problems, and it does better when the underlying language model is stronger.
+  expert: The developer reports a scheduling heuristic that recovers on average {{deployment-gains.fleet_compute_recovered_percent}}% of fleet-wide compute, a {{deployment-gains.kernel_speedup_percent}}% kernel speedup worth a {{deployment-gains.training_time_reduction_percent}}% cut in Gemini training time, and a {{deployment-gains.complex_4x4_scalar_multiplications}}-multiplication algorithm for complex matrices. Ablations show gains growing with search compute and with a stronger model ensemble, but no fitted relation.

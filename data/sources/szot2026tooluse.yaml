@@ -1,0 +1,110 @@
+# SynthAPI (Apple): a controllable generator of tool-use environments and a data-composition-dependent
+# scaling law for supervised fine-tuning of tool-use agents (Eq. 4.2, coefficients in Table 3).
+# Published after the curator model's knowledge cutoff; verified only against the fetched arXiv HTML v1
+# (https://arxiv.org/html/2610.37648v1). YAML anchors reuse the shared axes and setup across model sizes.
+id: szot2026tooluse
+title: Scaling Laws for Tool-Use Agents via Controllable Environment Synthesis
+authors: [Andrew Szot, Samira Abnar, Omar Attia, Abbas Kazerouni, Michael Kirchhof, Cheng-Yu Hsieh, Raviteja Vemulapalli, Alexander Toshev]
+org: Apple
+date: 2026-10-27
+type: paper
+url: https://arxiv.org/abs/2610.37648
+arxiv_id: "2610.37648"
+arxiv_version: 1
+accessed: 2026-11-28
+license: arXiv-nonexclusive
+tier: featured
+categories: [agents]
+claim_strength: law
+quotes:
+  - text: "scaling tool and database diversity becomes more effective than increasing the number of tasks"
+    locator: {kind: abstract}
+laws:
+  - id: composition-9b
+    name: SynthAPI composition law (9B student)
+    summary: Normalized downstream score of a fine-tuned tool-use agent as a ceiling set by environment diversity times a saturating function of tasks per app.
+    form: synthapi_composition
+    params:
+      c_0: {value: -0.25, locator: {kind: table, ref: "Table 3"}}
+      c_A: {value: 0.236, locator: {kind: table, ref: "Table 3"}}
+      b_0: {value: -0.41, locator: {kind: table, ref: "Table 3"}}
+      b_T: {value: 0.495, locator: {kind: table, ref: "Table 3"}}
+      nu: {value: 1.46, locator: {kind: table, ref: "Table 3"}}
+    x: &tasks {label: Tasks per app, symbol: T, unit: tasks, scale: log, plot_range: [8, 1024]}
+    y: &score {label: Normalized diagnostic score, unit: fraction of attainable gain, scale: linear}
+    other_inputs: &diversity
+      X: {label: "Environment diversity X = apps x data profiles per task x data complexity (slider)", unit: "", scale: log, default: 1024}
+    setup: &setup
+      metric: normalized downstream score on the diagnostic set
+      metric_unit: per-benchmark gain over the zero-shot student divided by the best observed gain, averaged over benchmarks (0 to 1)
+      eval_set: AppWorld and SynthAPI-Holdout (diagnostic set)
+      param_def: unknown
+      compute_unit: FLOPs
+      flop_convention: "C = 6ML, L = supervision tokens"
+      notes: Students are Qwen models of four sizes fine-tuned on synthesized trajectories. The diversity slider default equals the product used by the paper's optimal recipe (64 apps, four data profiles per task, complexity setting four); the plot range spans the tasks-per-app sweep of Sec. 4.2 and is display only.
+    fit_method: &fit "Least squares (SciPy trust-region reflective) per model size on all runs except the top quarter of training FLOPs, which is held out for extrapolation (Sec. 4.3, App. C)"
+  - id: composition-4b
+    name: SynthAPI composition law (4B student)
+    summary: The same law fitted for the second-smallest student model.
+    form: synthapi_composition
+    params:
+      c_0: {value: -0.57, locator: {kind: table, ref: "Table 3"}}
+      c_A: {value: 0.247, locator: {kind: table, ref: "Table 3"}}
+      b_0: {value: -0.66, locator: {kind: table, ref: "Table 3"}}
+      b_T: {value: 0.401, locator: {kind: table, ref: "Table 3"}}
+      nu: {value: 1.67, locator: {kind: table, ref: "Table 3"}}
+    x: *tasks
+    y: *score
+    other_inputs: *diversity
+    setup: *setup
+    fit_method: *fit
+  - id: composition-27b
+    name: SynthAPI composition law (27B student)
+    summary: The same law fitted for the largest student model, whose fitted exponent is small.
+    form: synthapi_composition
+    params:
+      c_0: {value: 0.20, locator: {kind: table, ref: "Table 3"}}
+      c_A: {value: 0.392, locator: {kind: table, ref: "Table 3"}}
+      b_0: {value: -9.96, locator: {kind: table, ref: "Table 3"}}
+      b_T: {value: 1.475, locator: {kind: table, ref: "Table 3"}}
+      nu: {value: 0.05, locator: {kind: table, ref: "Table 3"}}
+    x: *tasks
+    y: *score
+    other_inputs: *diversity
+    setup: *setup
+    fit_method: *fit
+  - id: composition-2b
+    name: SynthAPI composition law (2B student)
+    summary: The same law fitted for the smallest student model, which the paper omits from later comparisons because of its much weaker performance.
+    form: synthapi_composition
+    params:
+      c_0: {value: -2.46, locator: {kind: table, ref: "Table 3"}}
+      c_A: {value: 0.181, locator: {kind: table, ref: "Table 3"}}
+      b_0: {value: 0.54, locator: {kind: table, ref: "Table 3"}}
+      b_T: {value: 0.595, locator: {kind: table, ref: "Table 3"}}
+      nu: {value: 20.00, locator: {kind: table, ref: "Table 3"}}
+    x: *tasks
+    y: *score
+    other_inputs: *diversity
+    setup: *setup
+    fit_method: *fit
+  - id: extrapolation
+    name: Held-out extrapolation error of the composition law
+    summary: Fitted below the top quarter of training compute, the composition-aware law predicts the held-out runs far better than a law in the number of tasks alone.
+    stats:
+      mae_composition: {value: 0.0285, locator: {kind: section, ref: "Sec. 4.3"}}
+      mae_quantity_only: {value: 0.1706, locator: {kind: section, ref: "Sec. 4.3"}}
+      extrapolation_flops_x: {value: 16, locator: {kind: section, ref: "Sec. 4.3"}}
+      trained_models: {value: 849, locator: {kind: abstract}}
+      synthesized_tasks: {value: 458752, locator: {kind: abstract}}
+    x: {label: Training compute, unit: FLOPs, scale: log}
+    y: *score
+    setup: *setup
+caveats:
+  - text: The law predicts a normalized score defined relative to the best run observed for each benchmark, so its ceiling is tied to this study's own population of runs rather than to absolute task success.
+    cites: [self]
+  - text: Fitted constants differ widely across model sizes (the exponent ranges from far above one to near zero), so the curve shape is size-specific and the per-size fits should not be interpolated.
+    cites: [self]
+explain:
+  layman: When training AI agents to use software tools on synthetic practice tasks, it pays more to invent more varied tools and data than to write ever more tasks for the same tools, and this trade-off can be predicted in advance.
+  expert: Eq. 4.2 multiplies a ceiling, a sigmoid in the base-two log of apps times data profiles times complexity, by a sigmoid in the base-two log of tasks per app raised to a fitted power. For the second-largest student, c_A = {{composition-9b.c_A}} and b_T = {{composition-9b.b_T}}. Holding out the top quarter of training FLOPs (up to {{extrapolation.extrapolation_flops_x}}x the largest fitted budget), the law reaches a mean absolute error of {{extrapolation.mae_composition}} versus {{extrapolation.mae_quantity_only}} for a task-count-only law.

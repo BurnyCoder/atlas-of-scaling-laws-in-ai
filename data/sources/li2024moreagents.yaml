@@ -1,0 +1,85 @@
+# "More Agents Is All You Need" (Tencent): sampling-and-voting (Agent Forest) with ensemble sizes up to 40.
+# Verified against arXiv HTML v2 (https://arxiv.org/html/2402.05120v2), the TMLR version.
+# Points: Table 2, "Single" = one query (ensemble size 1) and "Ours" = ensemble size 40 (caption).
+id: li2024moreagents
+title: More Agents Is All You Need
+authors: [Junyou Li, Qin Zhang, Yangbin Yu, Qiang Fu, Deheng Ye]
+org: Tencent
+date: 2024-02-03
+type: paper
+url: https://arxiv.org/abs/2402.05120
+arxiv_id: "2402.05120"
+arxiv_version: 2
+accessed: 2026-11-28
+license: arXiv-nonexclusive
+tier: featured
+categories: [agents, test-time]
+claim_strength: trend
+quotes:
+  - text: "the performance of large language models (LLMs) scales with the number of agents instantiated"
+    locator: {kind: abstract}
+laws:
+  - id: ensemble-40
+    name: Accuracy with one query versus the largest sampling-and-voting ensemble
+    summary: Accuracy of three models on five tasks with a single query and with majority voting over {{relative-gain.ensemble_size}} samples; every model and task improves, most on hard tasks for small models.
+    x: {label: Ensemble size (number of agents), unit: agents, scale: log}
+    y: {label: Accuracy, unit: fraction, scale: linear}
+    setup:
+      metric: accuracy (pass@1 for HumanEval)
+      metric_unit: fraction correct
+      eval_set: GSM8K, MATH, Chess state tracking, MMLU, HumanEval (test subsets, see App. A)
+      notes: Averaged over ten independent runs; Table 2 also prints standard errors. HumanEval answers are chosen by the highest cumulative BLEU similarity instead of exact-match voting.
+    points:
+      - {x: 1, y: 0.35, series: Llama2-13B GSM8K, label: single, provenance: table, locator: {kind: table, ref: "Table 2"}}
+      - {x: 40, y: 0.59, series: Llama2-13B GSM8K, label: ensemble, provenance: table, locator: {kind: table, ref: "Table 2"}}
+      - {x: 1, y: 0.03, series: Llama2-13B MATH, label: single, provenance: table, locator: {kind: table, ref: "Table 2"}}
+      - {x: 40, y: 0.09, series: Llama2-13B MATH, label: ensemble, provenance: table, locator: {kind: table, ref: "Table 2"}}
+      - {x: 1, y: 0.14, series: Llama2-13B Chess, label: single, provenance: table, locator: {kind: table, ref: "Table 2"}}
+      - {x: 40, y: 0.18, series: Llama2-13B Chess, label: ensemble, provenance: table, locator: {kind: table, ref: "Table 2"}}
+      - {x: 1, y: 0.42, series: Llama2-13B MMLU, label: single, provenance: table, locator: {kind: table, ref: "Table 2"}}
+      - {x: 40, y: 0.51, series: Llama2-13B MMLU, label: ensemble, provenance: table, locator: {kind: table, ref: "Table 2"}}
+      - {x: 1, y: 0.14, series: Llama2-13B HumanEval, label: single, provenance: table, locator: {kind: table, ref: "Table 2"}}
+      - {x: 40, y: 0.18, series: Llama2-13B HumanEval, label: ensemble, provenance: table, locator: {kind: table, ref: "Table 2"}}
+      - {x: 1, y: 0.54, series: Llama2-70B GSM8K, label: single, provenance: table, locator: {kind: table, ref: "Table 2"}}
+      - {x: 40, y: 0.74, series: Llama2-70B GSM8K, label: ensemble, provenance: table, locator: {kind: table, ref: "Table 2"}}
+      - {x: 1, y: 0.05, series: Llama2-70B MATH, label: single, provenance: table, locator: {kind: table, ref: "Table 2"}}
+      - {x: 40, y: 0.11, series: Llama2-70B MATH, label: ensemble, provenance: table, locator: {kind: table, ref: "Table 2"}}
+      - {x: 1, y: 0.12, series: Llama2-70B Chess, label: single, provenance: table, locator: {kind: table, ref: "Table 2"}}
+      - {x: 40, y: 0.13, series: Llama2-70B Chess, label: ensemble, provenance: table, locator: {kind: table, ref: "Table 2"}}
+      - {x: 1, y: 0.55, series: Llama2-70B MMLU, label: single, provenance: table, locator: {kind: table, ref: "Table 2"}}
+      - {x: 40, y: 0.60, series: Llama2-70B MMLU, label: ensemble, provenance: table, locator: {kind: table, ref: "Table 2"}}
+      - {x: 1, y: 0.24, series: Llama2-70B HumanEval, label: single, provenance: table, locator: {kind: table, ref: "Table 2"}}
+      - {x: 40, y: 0.33, series: Llama2-70B HumanEval, label: ensemble, provenance: table, locator: {kind: table, ref: "Table 2"}}
+      - {x: 1, y: 0.73, series: GPT-3.5-Turbo GSM8K, label: single, provenance: table, locator: {kind: table, ref: "Table 2"}}
+      - {x: 40, y: 0.85, series: GPT-3.5-Turbo GSM8K, label: ensemble, provenance: table, locator: {kind: table, ref: "Table 2"}}
+      - {x: 1, y: 0.29, series: GPT-3.5-Turbo MATH, label: single, provenance: table, locator: {kind: table, ref: "Table 2"}}
+      - {x: 40, y: 0.39, series: GPT-3.5-Turbo MATH, label: ensemble, provenance: table, locator: {kind: table, ref: "Table 2"}}
+      - {x: 1, y: 0.51, series: GPT-3.5-Turbo Chess, label: single, provenance: table, locator: {kind: table, ref: "Table 2"}}
+      - {x: 40, y: 0.55, series: GPT-3.5-Turbo Chess, label: ensemble, provenance: table, locator: {kind: table, ref: "Table 2"}}
+      - {x: 1, y: 0.59, series: GPT-3.5-Turbo MMLU, label: single, provenance: table, locator: {kind: table, ref: "Table 2"}}
+      - {x: 40, y: 0.70, series: GPT-3.5-Turbo MMLU, label: ensemble, provenance: table, locator: {kind: table, ref: "Table 2"}}
+      - {x: 1, y: 0.67, series: GPT-3.5-Turbo HumanEval, label: single, provenance: table, locator: {kind: table, ref: "Table 2"}}
+      - {x: 40, y: 0.73, series: GPT-3.5-Turbo HumanEval, label: ensemble, provenance: table, locator: {kind: table, ref: "Table 2"}}
+  - id: relative-gain
+    name: Relative gain from the ensemble grows with task difficulty
+    summary: The relative accuracy gain of the largest ensemble over a single query, computed from Table 2, is largest for the smallest model on the hardest task.
+    stats:
+      ensemble_size: {value: 40, locator: {kind: table, ref: "Table 2 (caption)"}}
+      llama13b_gsm8k_gain_percent: {value: 69, locator: {kind: table, ref: "Table 6"}}
+      llama13b_math_gain_percent: {value: 200, locator: {kind: table, ref: "Table 6"}}
+      gpt35_gsm8k_gain_percent: {value: 16, locator: {kind: table, ref: "Table 6"}}
+      gpt35_math_gain_percent: {value: 34, locator: {kind: table, ref: "Table 6"}}
+    x: {label: Task difficulty relative to the model, unit: "", scale: linear}
+    y: {label: Relative accuracy gain, unit: "%", scale: linear}
+    setup:
+      metric: relative gain (ensemble accuracy minus single accuracy) divided by single accuracy
+      metric_unit: percent
+      eval_set: GSM8K (easy) and MATH (hard)
+caveats:
+  - text: Only two ensemble sizes per model and task are tabulated; the intermediate sizes appear only in figures, so the shape of the curve between a single agent and the largest ensemble is not recoverable from the text.
+    cites: [self]
+  - text: The method spends proportionally more tokens as the ensemble grows; the comparison with a single query is not compute-matched.
+    cites: [self]
+explain:
+  layman: Asking the same AI model the same question many times and taking the most common answer makes it noticeably more accurate, and the trick helps most when the question is hard for the model.
+  expert: With majority voting over {{relative-gain.ensemble_size}} samples, accuracy rises for every model and task in Table 2. The relative gain is largest when the model is weak for the task, for example {{relative-gain.llama13b_math_gain_percent}}% for the smallest model on MATH versus {{relative-gain.gpt35_gsm8k_gain_percent}}% for the strongest model on GSM8K, so sampling-and-voting is a substitute for model scale that saturates as the base accuracy approaches the task ceiling.

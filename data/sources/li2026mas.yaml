@@ -1,0 +1,57 @@
+# Scaling behaviour of homogeneous multi-agent systems (Fudan): sequential iterative discussion (SIMAS)
+# with one base LLM, sweeping the number of agents. Published shortly before the curator model's knowledge
+# cutoff; verified against arXiv HTML v1 (https://arxiv.org/html/2606.00655v1).
+id: li2026mas
+title: Scaling Behavior of Single LLM-Driven Multi-Agent Systems
+authors: [Jialing Li, Zhouhong Gu, Yin Cai, Hongwei Feng]
+org: Fudan University
+date: 2026-05-30
+type: paper
+url: https://arxiv.org/abs/2606.00655
+arxiv_id: "2606.00655"
+arxiv_version: 1
+accessed: 2026-11-28
+license: arXiv-nonexclusive
+tier: catalog
+categories: [agents]
+claim_strength: observation
+quotes:
+  - text: "MAS performance does not scale monotonically with agent count"
+    locator: {kind: abstract}
+laws:
+  - id: inverted-u
+    name: Accuracy against number of agents (inverted U)
+    summary: Accuracy first rises and then falls as agents are added, both with context length held fixed by padding and under a different (debate) architecture.
+    x: {label: Number of agents, unit: agents, scale: linear}
+    y: {label: Accuracy, unit: "%", scale: linear}
+    setup:
+      metric: accuracy
+      metric_unit: percent
+      eval_set: MMLU subjects (Abstract Algebra, Philosophy)
+      notes: Only values stated in the text of Sec. 4.3 (Qwen2.5-72B, history padded to a fixed length) and Sec. 4.4 (Llama-3.1-70B in an AutoGen group-chat debate) are recorded; the full curves are in figures.
+    points:
+      - {x: 2, y: 60.78, series: Abstract Algebra (fixed context), provenance: text, locator: {kind: section, ref: "Sec. 4.3"}}
+      - {x: 4, y: 72.55, series: Abstract Algebra (fixed context), label: peak, provenance: text, locator: {kind: section, ref: "Sec. 4.3"}}
+      - {x: 8, y: 64.71, series: Abstract Algebra (fixed context), provenance: text, locator: {kind: section, ref: "Sec. 4.3"}}
+      - {x: 4, y: 75.00, series: Abstract Algebra (AutoGen), label: peak, provenance: text, locator: {kind: section, ref: "Sec. 4.4"}}
+      - {x: 5, y: 75.00, series: Abstract Algebra (AutoGen), label: peak, provenance: text, locator: {kind: section, ref: "Sec. 4.4"}}
+      - {x: 6, y: 50.00, series: Abstract Algebra (AutoGen), provenance: text, locator: {kind: section, ref: "Sec. 4.4"}}
+      - {x: 2, y: 94.12, series: Philosophy (AutoGen), provenance: text, locator: {kind: section, ref: "Sec. 4.4"}}
+      - {x: 8, y: 86.67, series: Philosophy (AutoGen), provenance: text, locator: {kind: section, ref: "Sec. 4.4"}}
+  - id: logical-reasoning-drop
+    name: Accuracy loss on logical reasoning as agents are added
+    summary: On logical-reasoning subjects, accuracy fell by {{logical-reasoning-drop.drop_percent}}% between one and eight agents for the larger Llama model.
+    stats:
+      drop_percent: {value: 27.45, locator: {kind: section, ref: "Sec. 4.2"}, note: "Llama-3.1-70B, from one to eight agents."}
+    x: {label: Number of agents, unit: agents, scale: linear}
+    y: {label: Accuracy, unit: "%", scale: linear}
+    setup:
+      metric: accuracy
+      metric_unit: percent
+      eval_set: MMLU Abstract Algebra and Formal Logic
+caveats:
+  - text: Values are stated in the text only for selected agent counts, without uncertainty; the paper notes that its sequential framework shows substantially higher variance than the debate variant.
+    cites: [self]
+explain:
+  layman: When copies of one AI model discuss a problem in turn, a few of them do better than one, but adding more makes things worse again, especially on logic problems, because the discussion gets cluttered.
+  expert: Accuracy follows an inverted U in agent count; with history padded to a fixed length, Abstract Algebra peaks at four agents, which rules out context length alone as the cause. Token cost grows quadratically with agents in this sequential design, and small models degrade monotonically.
