@@ -154,4 +154,144 @@ export const FORMS: Record<string, FormDef> = {
       return delta + gamma/(1 + Math.exp(-beta*(-alpha + Math.log(V))));
     },
   },
+  shifted_power_law: {
+    id: "shifted_power_law",
+    name: "Power law in a shifted input",
+    description: "The output is a constant times (input plus an offset) raised to an exponent. Kim et al. use it for the number of reasoning turns against the number of agents.",
+    inputs: ["n"],
+    params: ["k", "n_0", "a"],
+    output: "y",
+    latex: "k \\left(n + n_{0}\\right)^{a}",
+    exponents: {"a": "n"},
+    f: (v: Record<string, number>): number => {
+      const { n, k, n_0, a } = v;
+      return k*Math.pow(n + n_0, a);
+    },
+  },
+  linear_in_log: {
+    id: "linear_in_log",
+    name: "Linear in the natural logarithm",
+    description: "The output rises by a fixed amount each time the input is multiplied by e; a straight line on a log x-axis.",
+    inputs: ["c"],
+    params: ["a", "b"],
+    output: "S",
+    latex: "a + b \\log{\\left(c \\right)}",
+    exponents: {},
+    f: (v: Record<string, number>): number => {
+      const { c, a, b } = v;
+      return a + b*Math.log(c);
+    },
+  },
+  horizon_compounding: {
+    id: "horizon_compounding",
+    name: "Horizon length from compounding step accuracy",
+    description: "If every step succeeds independently with probability p and errors are never corrected, a task of H steps succeeds with probability p to the power H, so the number of steps that still succeeds with probability s is log(s) divided by log(p).",
+    inputs: ["p"],
+    params: ["s"],
+    output: "H",
+    latex: "\\frac{\\log{\\left(s \\right)}}{\\log{\\left(p \\right)}}",
+    exponents: {},
+    f: (v: Record<string, number>): number => {
+      const { p, s } = v;
+      return Math.log(s)/Math.log(p);
+    },
+  },
+  synthapi_composition: {
+    id: "synthapi_composition",
+    name: "Composition-dependent logistic law for synthetic tool-use data",
+    description: "Downstream score as a ceiling, a sigmoid in the base-two log of environment diversity X (apps times data profiles per task times data complexity), multiplied by a sigmoid in the base-two log of tasks per app T raised to a power.",
+    inputs: ["T", "X"],
+    params: ["c_0", "c_A", "b_0", "b_T", "nu"],
+    output: "P",
+    latex: "\\frac{\\left(1 + e^{- b_{0} - \\frac{b_{T} \\log{\\left(T \\right)}}{\\log{\\left(2 \\right)}}}\\right)^{- \\nu}}{1 + e^{- c_{0} - \\frac{c_{A} \\log{\\left(X \\right)}}{\\log{\\left(2 \\right)}}}}",
+    exponents: {},
+    f: (v: Record<string, number>): number => {
+      const { T, X, c_0, c_A, b_0, b_T, nu } = v;
+      return Math.pow(Math.exp(-b_0 - b_T*Math.log(T)/Math.log(2)) + 1, -nu)/(Math.exp(-c_0 - c_A*Math.log(X)/Math.log(2)) + 1);
+    },
+  },
+  kaplan_ns: {
+    id: "kaplan_ns",
+    name: "Kaplan joint loss in parameters and training steps",
+    description: "Loss as the sum of a power law in non-embedding parameters and a power law in the number of optimization steps (Kaplan et al. use the minimum number of steps S_min).",
+    inputs: ["N", "S"],
+    params: ["N_c", "S_c", "alpha_N", "alpha_S"],
+    output: "L",
+    latex: "\\left(\\frac{N_{c}}{N}\\right)^{\\alpha_{N}} + \\left(\\frac{S_{c}}{S}\\right)^{\\alpha_{S}}",
+    exponents: {"alpha_N": "N", "alpha_S": "S"},
+    f: (v: Record<string, number>): number => {
+      const { N, S, N_c, S_c, alpha_N, alpha_S } = v;
+      return Math.pow(N_c/N, alpha_N) + Math.pow(S_c/S, alpha_S);
+    },
+  },
+  farseer: {
+    id: "farseer",
+    name: "Farseer loss surface",
+    description: "Loss as a model-size-dependent floor plus a power law in training tokens whose coefficient and exponent both change with model size, each through a stretched exponential in parameters.",
+    inputs: ["N", "D"],
+    params: ["a1", "g1", "b1", "a2", "g2", "b2", "a3", "g3", "b3"],
+    output: "L",
+    latex: "e^{a_{1} N^{\\gamma_{1}} + b_{1}} + e^{a_{2} N^{\\gamma_{2}} + b_{2}} D^{- e^{a_{3} N^{\\gamma_{3}} + b_{3}}}",
+    exponents: {},
+    f: (v: Record<string, number>): number => {
+      const { N, D, a1, g1, b1, a2, g2, b2, a3, g3, b3 } = v;
+      return Math.exp(Math.pow(N, g1)*a1 + b1) + Math.pow(D, -Math.exp(Math.pow(N, g3)*a3 + b3))*Math.exp(Math.pow(N, g2)*a2 + b2);
+    },
+  },
+  changepoint_elo: {
+    id: "changepoint_elo",
+    name: "Change-point compute frontier (Elo)",
+    description: "Elo against perfect play as a flat plateau set by problem size, then a straight incline in log compute whose start shifts with problem size, capped at zero (perfect play). Used for AlphaZero on Hex board sizes.",
+    inputs: ["C", "S"],
+    params: ["m_plateau_S", "c_plateau", "m_incline_C", "m_incline_S", "c_incline"],
+    output: "elo",
+    latex: "\\min\\left(0, \\max\\left(m^{\\mathrm{plateau}}_{S} S + c^{\\mathrm{plateau}}, m^{\\mathrm{incline}}_{S} S + \\frac{m^{\\mathrm{incline}}_{C} \\log{\\left(C \\right)}}{\\log{\\left(10 \\right)}} + c^{\\mathrm{incline}}\\right)\\right)",
+    exponents: {},
+    f: (v: Record<string, number>): number => {
+      const { C, S, m_plateau_S, c_plateau, m_incline_C, m_incline_S, c_incline } = v;
+      return Math.min(0, Math.max(S*m_plateau_S + c_plateau, S*m_incline_S + c_incline + m_incline_C*Math.log(C)/Math.log(10)));
+    },
+  },
+  log_linear_tradeoff: {
+    id: "log_linear_tradeoff",
+    name: "Log-linear compute trade-off",
+    description: "The compute needed in one place (for example at test time) for a fixed performance level, as a straight line in log-log space against the compute spent in another place (for example in training), shifted by the target performance.",
+    inputs: ["C_train", "elo"],
+    params: ["a", "b", "c"],
+    output: "C_test",
+    latex: "10^{\\frac{a \\log{\\left(C_{\\mathrm{train}} \\right)}}{\\log{\\left(10 \\right)}} + b elo + c}",
+    exponents: {"a": "C_train"},
+    f: (v: Record<string, number>): number => {
+      const { C_train, elo, a, b, c } = v;
+      return Math.pow(10, a*Math.log(C_train)/Math.log(10) + b*elo + c);
+    },
+  },
+  neg_log_power_law: {
+    id: "neg_log_power_law",
+    name: "Power law in the negative log success rate",
+    description: "The negative log of the success rate with k attempts falls as a power of k, so success approaches one as attempts grow; the same curve as the exponentiated power law, written with positive constants.",
+    inputs: ["k"],
+    params: ["a", "b"],
+    output: "p",
+    latex: "e^{- a k^{- b}}",
+    exponents: {"b": "k"},
+    f: (v: Record<string, number>): number => {
+      const { k, a, b } = v;
+      return Math.exp(-a*Math.pow(k, -b));
+    },
+  },
+  log10_linear: {
+    id: "log10_linear",
+    name: "Straight line in base-ten log-log space",
+    description: "The base-ten log of the output is a linear function of the base-ten log of the input (slope a, intercept b), i.e. a power law written as a regression in log space.",
+    inputs: ["x"],
+    params: ["a", "b"],
+    output: "y",
+    latex: "10^{\\frac{a \\log{\\left(x \\right)}}{\\log{\\left(10 \\right)}} + b}",
+    exponents: {"a": "x"},
+    f: (v: Record<string, number>): number => {
+      const { x, a, b } = v;
+      return Math.pow(10, a*Math.log(x)/Math.log(10) + b);
+    },
+  },
 };

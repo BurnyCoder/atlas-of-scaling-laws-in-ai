@@ -1,0 +1,98 @@
+# Large Language Monkeys: coverage of repeated sampling against the number of samples.
+# Verified against arXiv HTML v3 (https://arxiv.org/html/2407.21787v3); license CC BY 4.0.
+# The exponentiated power law (Eq. 3) is fitted per curve in figures only; no constants are printed,
+# so the coverage numbers stated in the text are given as points and stats.
+id: brown2024monkeys
+title: "Large Language Monkeys: Scaling Inference Compute with Repeated Sampling"
+authors: [Bradley Brown, Jordan Juravsky, Ryan Ehrlich, Ronald Clark, Quoc V. Le, Christopher Ré, Azalia Mirhoseini]
+org: Stanford / Oxford / Google DeepMind
+date: 2024-07-31
+type: paper
+url: https://arxiv.org/abs/2407.21787
+arxiv_id: "2407.21787"
+arxiv_version: 3
+accessed: 2026-11-28
+license: CC-BY-4.0
+tier: featured
+categories: [test-time]
+claim_strength: law
+quotes:
+  - text: "the relationship between coverage and the number of samples is often log-linear and can be modelled with an exponentiated power law, suggesting the existence of inference-time scaling laws"
+    locator: {kind: abstract}
+  - text: "the fraction of issues solved with DeepSeek-Coder-V2-Instruct increases from 15.9% with one sample to 56% with 250 samples"
+    locator: {kind: abstract}
+  - text: "common methods for picking from a sample collection (majority voting and reward models) plateau beyond several hundred samples and fail to fully scale with the sample budget"
+    locator: {kind: abstract}
+laws:
+  - id: coverage
+    name: Coverage against number of samples (stated endpoints)
+    summary: Fraction of problems solved by at least one of k samples, at the smallest and largest sample budgets stated in the text for each task and model.
+    x: {label: Samples per problem (k), unit: samples, scale: log}
+    y: {label: Coverage (pass@k), unit: "%", scale: linear}
+    setup:
+      metric: coverage, the fraction of problems solved by any of k samples (pass@k)
+      metric_unit: percent of problems
+      eval_set: "SWE-bench Lite (Moatless Tools agent), CodeContests, MATH"
+      param_def: not-applicable
+      compute_unit: number of samples per problem
+      notes: Coverage assumes a perfect verifier; on SWE-bench Lite and CodeContests it is checked with the tasks' unit tests, on MATH against the reference answer.
+    points:
+      - {x: 1, y: 15.9, series: "SWE-bench Lite, DeepSeek-Coder-V2-Instruct", label: one sample, provenance: text, locator: {kind: abstract}}
+      - {x: 250, y: 56, series: "SWE-bench Lite, DeepSeek-Coder-V2-Instruct", label: "250 samples", provenance: text, locator: {kind: abstract}}
+      - {x: 1, y: 0.02, series: "CodeContests, Gemma-2B", label: pass@1, provenance: text, locator: {kind: section, ref: "Sec. 2.2"}}
+      - {x: 10000, y: 7.1, series: "CodeContests, Gemma-2B", label: pass@10k, provenance: text, locator: {kind: section, ref: "Sec. 2.2"}}
+      - {x: 1, y: 0.27, series: "MATH, Pythia-160M", label: pass@1, provenance: text, locator: {kind: section, ref: "Sec. 2.2"}}
+      - {x: 10000, y: 57, series: "MATH, Pythia-160M", label: pass@10k, provenance: text, locator: {kind: section, ref: "Sec. 2.2"}}
+      - {x: 100, y: 82.9, series: "MATH, Llama-3-8B-Instruct", label: "100 samples", provenance: text, locator: {kind: section, ref: "Sec. 1"}}
+      - {x: 10000, y: 98.44, series: "MATH, Llama-3-8B-Instruct", label: "10,000 samples", provenance: text, locator: {kind: section, ref: "Sec. 1"}}
+    stats:
+      swebench_one_sample_percent: {value: 15.9, locator: {kind: abstract}}
+      swebench_many_samples_percent: {value: 56, locator: {kind: abstract}}
+      swebench_many_samples_k: {value: 250, locator: {kind: abstract}}
+      swebench_single_sample_sota_percent: {value: 43, locator: {kind: abstract}, note: "Single-sample state of the art at the time (a mixture of GPT-4o and Claude 3.5 Sonnet)."}
+    notes: The paper fits the exponentiated power law of Eq. 3, coverage approximately exp(a k^b), to each curve with SciPy's curve_fit on log-spaced points, but prints the fitted a and b only in figures.
+  - id: verifier-plateau
+    name: Majority voting and reward models plateau (MATH)
+    summary: On MATH with a small instruct model, coverage keeps rising with more samples while the best answer-selection method barely moves over the same range.
+    stats:
+      coverage_100_samples_percent: {value: 82.9, locator: {kind: section, ref: "Sec. 1"}}
+      coverage_10000_samples_percent: {value: 98.44, locator: {kind: section, ref: "Sec. 1"}}
+      best_selection_100_samples_percent: {value: 40.50, locator: {kind: section, ref: "Sec. 1"}}
+      best_selection_10000_samples_percent: {value: 41.41, locator: {kind: section, ref: "Sec. 1"}}
+    x: {label: Samples per problem (k), unit: samples, scale: log}
+    y: {label: Success rate, unit: "%", scale: linear}
+    setup:
+      metric: success rate with majority vote or reward-model selection, versus coverage
+      metric_unit: percent of problems
+      eval_set: MATH (subset evaluated in the paper), Llama-3-8B-Instruct samples
+      compute_unit: number of samples per problem
+  - id: swebench-cost
+    name: Repeated sampling versus stronger single samples on SWE-bench Lite (Table 1)
+    summary: Several samples from a cheaper open model solve more issues than one sample from either frontier model, at a fraction of the total cost.
+    stats:
+      deepseek_attempts: {value: 5, locator: {kind: table, ref: "Table 1"}}
+      deepseek_solved_percent: {value: 29.62, locator: {kind: table, ref: "Table 1"}}
+      deepseek_total_cost_usd: {value: 10.8, locator: {kind: table, ref: "Table 1"}}
+      gpt4o_solved_percent: {value: 24.00, locator: {kind: table, ref: "Table 1"}}
+      gpt4o_total_cost_usd: {value: 39, locator: {kind: table, ref: "Table 1"}}
+      claude35_solved_percent: {value: 26.70, locator: {kind: table, ref: "Table 1"}}
+      claude35_total_cost_usd: {value: 51, locator: {kind: table, ref: "Table 1"}}
+    x: {label: Total API cost, unit: USD, scale: log}
+    y: {label: Issues solved, unit: "%", scale: linear}
+    setup:
+      metric: share of SWE-bench Lite issues resolved
+      metric_unit: percent
+      eval_set: SWE-bench Lite with the Moatless Tools agent framework
+      compute_unit: US dollars of API cost at the time
+caveats:
+  - text: Coverage is the success rate with a perfect verifier; without one, the paper finds that majority voting and reward models plateau, so coverage overstates what repeated sampling delivers on tasks without automatic checks.
+    cites: [self]
+  - text: A follow-up shows that per-problem success rates are themselves log-linear in the number of samples, and that the aggregate power law arises from a heavy-tailed distribution of single-sample success across problems.
+    cites: [schaeffer2025monkeys]
+  - text: The paper notes that some curves, such as a small instruct model on formal math proofs, do not follow the exponentiated power law closely.
+    cites: [self]
+  - text: Benchmark test suites can be flaky or have false negatives (the paper documents both on SWE-bench Lite and CodeContests), which affects measured coverage at large sample counts.
+    cites: [self]
+explain:
+  layman: If you let a language model try a problem many times and have a reliable way to check answers, the chance that at least one try is right keeps climbing as you add tries, over a very wide range. A weaker model with many tries can beat a stronger model with one.
+  expert: Coverage (pass@k) rises roughly log-linearly in k and is modelled as the exponential of a power law in k. On SWE-bench Lite an open coding model goes from {{coverage.swebench_one_sample_percent}}% with one sample to {{coverage.swebench_many_samples_percent}}% with {{coverage.swebench_many_samples_k}} samples, above the single-sample state of the art of {{coverage.swebench_single_sample_sota_percent}}%. On MATH, coverage reaches {{verifier-plateau.coverage_10000_samples_percent}}% while majority voting and reward-model selection stay near {{verifier-plateau.best_selection_10000_samples_percent}}%, so the gains require a verifier.

@@ -1,0 +1,43 @@
+# Google: Gemini 2.5 Flash preview launch post; a user-set thinking budget trades quality for cost.
+# Verified against https://developers.googleblog.com/en/start-building-with-gemini-25-flash/ (page as served on 2026-11-28).
+# The GPQA diamond / LiveCodeBench chart has labelled linear axes but is a dark-background image whose
+# points are joined by a line, which the blob-based digitizer cannot read; its values are not in the text.
+id: google2025flash
+title: Start building with Gemini 2.5 Flash
+authors: [Tulsee Doshi]
+org: Google
+date: 2025-04-17
+type: blog
+url: https://developers.googleblog.com/en/start-building-with-gemini-25-flash/
+accessed: 2026-11-28
+license: all-rights-reserved
+tier: catalog
+categories: [test-time]
+claim_strength: trend
+vendor_reported: true
+quotes:
+  - text: "the model does not use the full budget if the prompt does not require it"
+    locator: {kind: section, ref: "Fine-grained controls to manage thinking"}
+laws:
+  - id: thinking-budget
+    name: Gemini 2.5 Flash thinking budget
+    summary: Developers can cap the number of thinking tokens anywhere from zero up to a fixed maximum; the post's chart shows GPQA diamond and LiveCodeBench scores rising with the budget, with LiveCodeBench flat between the two largest budgets.
+    stats:
+      max_thinking_budget_tokens: {value: 24576, locator: {kind: section, ref: "Fine-grained controls to manage thinking"}}
+    x: {label: Thinking budget, unit: tokens, scale: linear}
+    y: {label: Benchmark score, unit: "%", scale: linear}
+    setup:
+      metric: GPQA diamond and LiveCodeBench scores at different thinking budgets (chart only)
+      metric_unit: percent
+      eval_set: GPQA diamond; LiveCodeBench
+      param_def: unknown
+      compute_unit: maximum thinking tokens (a cap, not the tokens actually used)
+      notes: The chart's values are not printed in the text, so only the budget range is recorded here.
+caveats:
+  - text: The budget is a cap rather than the tokens actually used, so the chart's x axis overstates the compute spent on easy prompts.
+    cites: [self]
+  - text: The scores are reported by the developer for a preview model, and the chart values are not stated in the text.
+    cites: [self]
+explain:
+  layman: Google let developers choose how long its fast model may think before answering, from not at all up to a fixed maximum. More thinking raised scores on a science quiz and a coding test, but costs more and takes longer.
+  expert: The thinking budget caps reasoning tokens between zero and {{thinking-budget.max_thinking_budget_tokens:,.0f}}; the model decides how much of the cap to use. The launch chart shows monotone gains on GPQA diamond and a plateau on LiveCodeBench at the largest budgets, but gives no numbers in the text.

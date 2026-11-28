@@ -1,0 +1,45 @@
+# Moonshot AI launch post for Kimi K2.5 and its Agent Swarm research preview (published after the
+# curator model's knowledge cutoff; verified only against the fetched page text).
+# The post itself prints no date; 2026-01-27 is the date listed for "Kimi K2.5" on Moonshot's research
+# index page (https://www.kimi.com/en/blog/). The URL redirects to https://www.kimi.com/en/blog/kimi-k2-5.
+# The benchmark table (including swarm-mode scores) is not in the page text, so it is not used.
+id: kimi2026k25
+title: "Kimi K2.5: Visual Agentic Intelligence"
+authors: [Kimi Team]
+org: Moonshot AI
+date: 2026-01-27
+type: blog
+url: https://www.kimi.com/blog/kimi-k2-5
+accessed: 2026-11-28
+license: all-rights-reserved
+tier: catalog
+categories: [agents]
+claim_strength: observation
+vendor_reported: true
+quotes:
+  - text: "Kimi K2.5 can self-direct an agent swarm with up to 100 sub-agents"
+    locator: {kind: text, ref: "Introduction"}
+laws:
+  - id: swarm-scale
+    name: Agent Swarm size and latency reduction
+    summary: The model is trained with parallel-agent reinforcement learning to spawn up to {{swarm-scale.max_subagents}} sub-agents and up to {{swarm-scale.max_tool_calls:,.0f}} tool calls, which the developer reports cuts execution time by up to {{swarm-scale.latency_reduction_x}}x versus a single agent.
+    stats:
+      max_subagents: {value: 100, locator: {kind: text, ref: "Introduction; 2. Agent Swarm"}}
+      max_tool_calls: {value: 1500, locator: {kind: text, ref: "Introduction"}, note: "Called 'coordinated steps' in the Agent Swarm section."}
+      latency_reduction_x: {value: 4.5, locator: {kind: text, ref: "Introduction; 2. Agent Swarm"}, note: "Up to; wall-clock time versus single-agent execution."}
+      runtime_reduction_percent: {value: 80, locator: {kind: text, ref: "2. Agent Swarm"}, note: "Reduction in end-to-end runtime in internal evaluations."}
+      critical_steps_reduction_low_x: {value: 3, locator: {kind: text, ref: "2. Agent Swarm"}, note: "Lower end of the reduction in minimum critical steps to reach target performance in wide search."}
+      critical_steps_reduction_high_x: {value: 4.5, locator: {kind: text, ref: "2. Agent Swarm"}}
+    x: {label: Number of sub-agents, unit: agents, scale: log}
+    y: {label: Execution time relative to a single agent, unit: x, scale: log}
+    setup:
+      metric: end-to-end execution time and critical steps (orchestrator steps plus the slowest sub-agent per stage)
+      metric_unit: multiple of single-agent execution
+      eval_set: internal evaluations and wide-search scenarios (not released)
+      notes: The post reports maxima and reductions only; the relation between swarm size and latency is shown in figures without numbers in the text.
+caveats:
+  - text: These are developer-reported maxima and best-case reductions on internal evaluations, without the underlying data or uncertainty; the gains are in latency, and the post's benchmark scores for swarm mode are not in the page text.
+    cites: [self]
+explain:
+  layman: Moonshot AI trained Kimi K2.5 to split a big task among many helper agents that work at the same time, which they say finishes some tasks several times faster than one agent working step by step.
+  expert: The orchestrator is trained with parallel-agent RL using rewards for spawning and finishing sub-agents, and is evaluated by critical steps rather than total steps, so parallelism only pays when it shortens the critical path. The developer reports up to {{swarm-scale.max_subagents}} sub-agents, a {{swarm-scale.critical_steps_reduction_low_x}}x to {{swarm-scale.critical_steps_reduction_high_x}}x reduction in critical steps in wide search, and an {{swarm-scale.runtime_reduction_percent}}% cut in end-to-end runtime.

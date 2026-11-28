@@ -1,0 +1,44 @@
+# OpenAI: GPT-5 launch post; thinking efficiency relative to o3 and extended reasoning (GPT-5 pro).
+# Verified against https://openai.com/index/introducing-gpt-5/ (page as served on 2026-11-28).
+id: openai2025gpt5
+title: Introducing GPT-5
+authors: [OpenAI]
+org: OpenAI
+date: 2025-08-07
+type: blog
+url: https://openai.com/index/introducing-gpt-5/
+accessed: 2026-11-28
+license: all-rights-reserved
+tier: catalog
+categories: [test-time]
+claim_strength: observation
+vendor_reported: true
+quotes:
+  - text: "GPT-5 gets more value out of less thinking time."
+    locator: {kind: section, ref: "Faster, more efficient thinking"}
+laws:
+  - id: thinking-efficiency
+    name: Output tokens needed relative to o3
+    summary: The new thinking model is reported to outperform o3 while emitting substantially fewer output tokens across capabilities, and a longer-reasoning variant sets a higher GPQA score.
+    stats:
+      fewer_output_tokens_low_percent: {value: 50, locator: {kind: section, ref: "Faster, more efficient thinking"}}
+      fewer_output_tokens_high_percent: {value: 80, locator: {kind: section, ref: "Faster, more efficient thinking"}}
+      pro_gpqa_percent: {value: 88.4, locator: {kind: section, ref: "Evaluations"}, note: "GPT-5 pro (extended reasoning), without tools."}
+      aime2025_no_tools_percent: {value: 94.6, locator: {kind: section, ref: "Evaluations"}}
+    x: {label: Output tokens, unit: tokens, scale: log}
+    y: {label: Benchmark score, unit: "%", scale: linear}
+    setup:
+      metric: benchmark scores and output tokens relative to o3
+      metric_unit: percent
+      eval_set: visual reasoning, agentic coding and graduate-level science evaluations (unspecified mix); GPQA; AIME 2025
+      param_def: unknown
+      compute_unit: output tokens
+      notes: All models evaluated at high reasoning effort; the token savings are stated as a range without per-benchmark values.
+caveats:
+  - text: The token savings are given only as a range across capabilities, so they cannot be attached to specific benchmarks or turned into a curve, and they are reported by the developer.
+    cites: [self]
+  - text: Fewer tokens at higher accuracy reflects a better model rather than a test-time scaling law; it shifts the curve rather than tracing it.
+    cites: [self]
+explain:
+  layman: OpenAI said its new model thinks more efficiently than the previous reasoning model, getting better answers while writing far fewer words of reasoning, and that a version allowed to reason longer scores higher still.
+  expert: GPT-5 with thinking is reported to beat o3 with {{thinking-efficiency.fewer_output_tokens_low_percent}} to {{thinking-efficiency.fewer_output_tokens_high_percent}}% fewer output tokens; GPT-5 pro, with extended reasoning, reaches {{thinking-efficiency.pro_gpqa_percent}}% on GPQA without tools.

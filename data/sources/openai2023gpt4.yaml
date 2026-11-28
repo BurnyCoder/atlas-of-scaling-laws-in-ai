@@ -1,0 +1,51 @@
+# GPT-4 Technical Report, Sec. 3 "Predictable Scaling": final loss and HumanEval pass rate of
+# GPT-4 predicted from much smaller runs. The plots have compute normalized to GPT-4 and no
+# fitted constants, so this is a catalog entry with stats from the text only.
+# Read from arXiv HTML v6 (https://arxiv.org/html/2303.08774v6). The report asks to be cited
+# as "OpenAI (2023)"; arXiv lists OpenAI first, followed by individual contributors.
+id: openai2023gpt4
+title: GPT-4 Technical Report
+authors: [OpenAI]
+org: OpenAI
+date: 2023-03-15
+type: tech-report
+url: https://arxiv.org/abs/2303.08774
+arxiv_id: "2303.08774"
+arxiv_version: 6
+accessed: 2026-11-28
+license: arXiv-nonexclusive
+tier: catalog
+categories: [pretraining]
+claim_strength: observation
+vendor_reported: true
+quotes:
+  - text: "The fitted scaling law predicted GPT-4's final loss with high accuracy"
+    locator: {kind: section, ref: "Sec. 3.1"}
+laws:
+  - id: predictable-scaling
+    name: GPT-4 loss and HumanEval predicted from smaller runs
+    summary: A power law with an irreducible term, fitted to smaller runs, predicted GPT-4's final loss on an internal code dataset; a power law in compute also predicted its mean log pass rate on a subset of HumanEval.
+    stats:
+      loss_fit_max_compute_ratio: {value: 10000, locator: {kind: section, ref: "Sec. 3.1"}, note: "Smaller models used for the loss fit had at most this many times less compute than GPT-4."}
+      humaneval_fit_max_compute_ratio: {value: 1000, locator: {kind: section, ref: "Sec. 3.2"}, note: "Smaller models used for the HumanEval prediction had at most this many times less compute."}
+      humaneval_hardest_excluded: {value: 15, locator: {kind: section, ref: "Sec. 3.2"}, note: "Number of hardest HumanEval problems left out before splitting the rest into difficulty buckets."}
+      humaneval_difficulty_buckets: {value: 6, locator: {kind: section, ref: "Sec. 3.2"}}
+    x: {label: Training compute (normalized so that GPT-4 is one), unit: fraction of GPT-4 compute, scale: log}
+    y: {label: Final loss on an internal code dataset, unit: unknown, scale: linear}
+    setup:
+      metric: final loss on a dataset derived from OpenAI's internal codebase (not in the training set); mean log pass rate on a subset of HumanEval
+      eval_set: internal code dataset; HumanEval subset (third-easiest difficulty bucket shown)
+      param_def: unknown
+      compute_unit: normalized so that GPT-4 is one
+      loss_kind: total
+      notes: "Loss law L(C) = aC^b + c; HumanEval law -E_P[log pass_rate(C)] = alpha * C^-k. No constants or absolute compute values are reported."
+caveats:
+  - text: No fitted constants, absolute compute or model sizes are reported, so the prediction cannot be reproduced or placed on a common compute axis.
+    cites: [self]
+  - text: The HumanEval prediction covers a subset of problems and models chosen so that every problem is solved at least once, and the report notes that performance on individual problems can worsen with scale.
+    cites: [self]
+  - text: The results are reported by the developer about its own model and were not independently reproduced.
+    cites: [self]
+explain:
+  layman: OpenAI predicted GPT-4's loss on a held-out code dataset shortly after its training run started, and its score on part of a coding benchmark before training finished, using only much smaller runs; both predictions matched the final model.
+  expert: "The loss fit used runs with at most {{predictable-scaling.loss_fit_max_compute_ratio:,.0f}} times less compute, and the HumanEval fit runs with at most {{predictable-scaling.humaneval_fit_max_compute_ratio:,.0f}} times less, after dropping the {{predictable-scaling.humaneval_hardest_excluded}} hardest problems and splitting the rest into {{predictable-scaling.humaneval_difficulty_buckets}} difficulty buckets. The report gives neither constants nor absolute compute."

@@ -1,0 +1,105 @@
+# DeepSeek LLM: scaling laws for hyperparameters and for model/data allocation, with model scale
+# measured as non-embedding FLOPs per token (M) instead of parameters.
+# Read from arXiv HTML v1 (https://arxiv.org/html/2401.02954v1). Authors copied from the arXiv
+# listing (the stray ":" entry of the arXiv metadata after "DeepSeek-AI" is dropped).
+id: deepseek2024llm
+title: "DeepSeek LLM: Scaling Open-Source Language Models with Longtermism"
+authors: ["DeepSeek-AI", "Xiao Bi", "Deli Chen", "Guanting Chen", "Shanhuang Chen", "Damai Dai", "Chengqi Deng", "Honghui Ding", "Kai Dong", "Qiushi Du", "Zhe Fu", "Huazuo Gao", "Kaige Gao", "Wenjun Gao", "Ruiqi Ge", "Kang Guan", "Daya Guo", "Jianzhong Guo", "Guangbo Hao", "Zhewen Hao", "Ying He", "Wenjie Hu", "Panpan Huang", "Erhang Li", "Guowei Li", "Jiashi Li", "Yao Li", "Y. K. Li", "Wenfeng Liang", "Fangyun Lin", "A. X. Liu", "Bo Liu", "Wen Liu", "Xiaodong Liu", "Xin Liu", "Yiyuan Liu", "Haoyu Lu", "Shanghao Lu", "Fuli Luo", "Shirong Ma", "Xiaotao Nie", "Tian Pei", "Yishi Piao", "Junjie Qiu", "Hui Qu", "Tongzheng Ren", "Zehui Ren", "Chong Ruan", "Zhangli Sha", "Zhihong Shao", "Junxiao Song", "Xuecheng Su", "Jingxiang Sun", "Yaofeng Sun", "Minghui Tang", "Bingxuan Wang", "Peiyi Wang", "Shiyu Wang", "Yaohui Wang", "Yongji Wang", "Tong Wu", "Y. Wu", "Xin Xie", "Zhenda Xie", "Ziwei Xie", "Yiliang Xiong", "Hanwei Xu", "R. X. Xu", "Yanhong Xu", "Dejian Yang", "Yuxiang You", "Shuiping Yu", "Xingkai Yu", "B. Zhang", "Haowei Zhang", "Lecong Zhang", "Liyue Zhang", "Mingchuan Zhang", "Minghua Zhang", "Wentao Zhang", "Yichao Zhang", "Chenggang Zhao", "Yao Zhao", "Shangyan Zhou", "Shunfeng Zhou", "Qihao Zhu", "Yuheng Zou"]
+org: DeepSeek-AI
+date: 2024-01-05
+type: tech-report
+url: https://arxiv.org/abs/2401.02954
+arxiv_id: "2401.02954"
+arxiv_version: 1
+accessed: 2026-11-28
+license: arXiv-nonexclusive
+tier: featured
+categories: [pretraining]
+claim_strength: law
+vendor_reported: true
+quotes:
+  - text: "as data quality improves, the model scaling exponent a gradually increases"
+    locator: {kind: section, ref: "Sec. 3.3"}
+laws:
+  - id: lr-opt
+    name: "Optimal learning rate against compute (Eq. 1)"
+    summary: Near-optimal peak learning rate falls slowly as the compute budget grows.
+    form: power_law_scale
+    params:
+      k: {value: 0.3118, locator: {kind: equation, ref: "Eq. 1"}}
+      a: {value: -0.1250, locator: {kind: equation, ref: "Eq. 1"}}
+    x: &hpc {label: Training compute, symbol: x, unit: FLOPs, scale: log, fit_range: [1.0e17, 2.0e19]}
+    y: {label: Optimal learning rate, unit: learning rate, scale: log}
+    setup: &hpsetup
+      metric: hyperparameters of models whose generalization error is within a small margin of the minimum at each budget
+      eval_set: validation set distributed like the training set
+      param_def: not-applicable
+      compute_unit: FLOPs
+      flop_convention: "C = MD, with M the non-embedding FLOPs per token (attention included, vocabulary excluded)"
+      notes: Fitted on a grid of batch sizes and learning rates with a multi-step learning-rate schedule; DeepSeek LLM 7B and 67B are shown as checks in Figure 3.
+    fit_method: Power-law fit to near-optimal hyperparameters (within the stated margin of minimum generalization error) over the compute range (Sec. 3.1, Figure 3)
+  - id: batch-opt
+    name: "Optimal batch size against compute (Eq. 1)"
+    summary: Near-optimal batch size grows with the compute budget.
+    form: power_law_scale
+    params:
+      k: {value: 0.2920, locator: {kind: equation, ref: "Eq. 1"}}
+      a: {value: 0.3271, locator: {kind: equation, ref: "Eq. 1"}}
+    x: *hpc
+    y: {label: Optimal batch size, unit: unit not stated in the text, scale: log}
+    setup: *hpsetup
+    fit_method: Power-law fit to near-optimal hyperparameters over the compute range (Sec. 3.1, Figure 3)
+  - id: m-opt
+    name: "Optimal model scale M against compute (Eq. 4)"
+    summary: Compute-optimal model scale, measured as non-embedding FLOPs per token, against the compute budget.
+    form: power_law_scale
+    params:
+      k: {value: 0.1715, locator: {kind: equation, ref: "Eq. 4 (M_base)"}}
+      a: {value: 0.5243, locator: {kind: equation, ref: "Eq. 4"}}
+    x: &alc {label: Training compute, symbol: x, unit: FLOPs, scale: log, fit_range: [1.0e17, 3.0e20]}
+    y: {label: Optimal non-embedding FLOPs per token M_opt, unit: FLOPs per token, scale: log}
+    setup: &alsetup
+      metric: compute-optimal allocation from IsoFLOP profiles of validation bits-per-byte
+      metric_unit: bits per byte
+      eval_set: independent validation set distributed like the training set
+      param_def: not-applicable
+      compute_unit: FLOPs
+      flop_convention: "C = MD, with M the non-embedding FLOPs per token (attention included, vocabulary excluded)"
+      loss_kind: total
+      notes: Model scale is M (non-embedding FLOPs per token), not a parameter count, so M_opt is not directly comparable with N_opt from laws that use C = 6ND. Eight compute budgets with about ten allocations each; hyperparameters for each budget set by Eq. 1.
+    fit_method: IsoFLOP profile approach (Chinchilla Approach 2) over the compute range (Sec. 3.2, Figure 4)
+  - id: d-opt
+    name: "Optimal training tokens against compute (Eq. 4)"
+    summary: Compute-optimal number of training tokens against the compute budget.
+    form: power_law_scale
+    params:
+      k: {value: 5.8316, locator: {kind: equation, ref: "Eq. 4 (D_base)"}}
+      a: {value: 0.4757, locator: {kind: equation, ref: "Eq. 4"}}
+    x: *alc
+    y: {label: Optimal training tokens D_opt, unit: tokens, scale: log}
+    setup: *alsetup
+    fit_method: IsoFLOP profile approach (Chinchilla Approach 2) over the compute range (Sec. 3.2, Figure 4)
+  - id: data-quality
+    name: Allocation exponents against data quality (Table 4)
+    summary: The model-scaling exponent rises and the data-scaling exponent falls as the training data gets cleaner.
+    stats:
+      a_early_data: {value: 0.450, locator: {kind: table, ref: "Table 4"}}
+      b_early_data: {value: 0.550, locator: {kind: table, ref: "Table 4"}}
+      a_current_data: {value: 0.524, locator: {kind: table, ref: "Table 4"}}
+      b_current_data: {value: 0.476, locator: {kind: table, ref: "Table 4"}}
+      a_openwebtext2: {value: 0.578, locator: {kind: table, ref: "Table 4"}}
+      b_openwebtext2: {value: 0.422, locator: {kind: table, ref: "Table 4"}}
+    x: {label: Training compute, unit: FLOPs, scale: log}
+    y: {label: Allocation exponent, unit: exponent, scale: linear}
+    setup: *alsetup
+    notes: Exponents a and b of M_opt and D_opt against compute for three training datasets; the paper attributes the trend to data quality.
+caveats:
+  - text: Model scale is non-embedding FLOPs per token rather than parameters, and compute is counted as that quantity times tokens, so the allocation exponents are not directly comparable with parameter-based laws; the paper argues the FLOPs-per-token measure is more accurate.
+    cites: [self, hoffmann2022]
+  - text: The link between allocation exponents and data quality rests on three datasets, and the paper offers its mechanism as speculation; a reproduction of the Kaplan and Chinchilla discrepancy instead attributes most of that gap to parameter and FLOP counting, warmup and optimizer tuning.
+    cites: [self, porian2024]
+  - text: The results are reported by the developer about its own models and were not independently reproduced.
+    cites: [self]
+explain:
+  layman: DeepSeek measured how the best learning rate, batch size, model size and amount of data change as the training budget grows, and used these rules to size its own models. Cleaner data shifted the best split of a budget towards bigger models.
+  expert: "Hyperparameters follow eta_opt ∝ C^{{lr-opt.a}} and B_opt ∝ C^{{batch-opt.a}}. With model scale M in non-embedding FLOPs per token and C = MD, M_opt ∝ C^{{m-opt.a}} and D_opt ∝ C^{{d-opt.a}}. The model exponent rises from {{data-quality.a_early_data}} on early data to {{data-quality.a_openwebtext2}} on OpenWebText2."

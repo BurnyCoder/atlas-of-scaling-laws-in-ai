@@ -35,6 +35,11 @@ _CHAR_MAP = {
 }
 _TRANSLATE = str.maketrans(_CHAR_MAP)
 
+# LaTeX multiplication operators that appear in math alttext, mapped to the plain-text forms the
+# number matcher understands. Only these operators are rewritten; other LaTeX is left as is.
+_LATEX_MAP = {"times": " x ", "cdot": " * ", "approx": " ~ ", "sim": " ~ "}
+_LATEX_OPS = re.compile(r"\\(times|cdot|approx|sim)(?![A-Za-z])")
+
 # A PDF line break inside a hyphenated word, e.g. "pre-\ntraining" -> "pretraining".
 _PDF_HYPHEN_BREAK = re.compile(r"(\w)-\n(\w)")
 
@@ -55,6 +60,8 @@ def normalize(text: str, pdf: bool = False) -> str:
     if pdf:
         text = _PDF_HYPHEN_BREAK.sub(r"\1\2", text)
     text = text.translate(_TRANSLATE)
+    # LaTeX operators in arXiv-HTML math alttext: "8.8\times 10^{13}" -> "8.8 x 10^{13}".
+    text = _LATEX_OPS.sub(lambda m: _LATEX_MAP[m.group(1)], text)
     # Collapse every run of whitespace (spaces, tabs, newlines) to one space.
     return re.sub(r"\s+", " ", text).strip()
 

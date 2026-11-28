@@ -1,0 +1,47 @@
+# Dynamic concurrency in coding agents (Nanjing University, CUFE, UIUC): Codex, Claude Code and Kimi Code
+# run with sub-agent concurrency enabled or disabled on long-horizon and bounded coding benchmarks.
+# Published after the curator model's knowledge cutoff; verified only against the fetched arXiv HTML v1
+# (https://arxiv.org/html/2610.10263v1); license CC BY 4.0.
+id: li2026subagents
+title: "When Sub-Agents Work in Parallel: The Promises and Pitfalls of Dynamic Concurrency in Long-Horizon Coding Tasks"
+authors: [Han Li, HanHaoNing Li, Ziqian Jiang, Yiling Lou]
+org: Nanjing University
+date: 2026-10-07
+type: paper
+url: https://arxiv.org/abs/2610.10263
+arxiv_id: "2610.10263"
+arxiv_version: 1
+accessed: 2026-11-28
+license: CC-BY-4.0
+tier: catalog
+categories: [agents]
+claim_strength: observation
+quotes:
+  - text: "Our results show that dynamic concurrency benefits most on long-horizon tasks, while bounded tasks often see little or negative improvement."
+    locator: {kind: abstract}
+  - text: "concurrency substantially increases resource consumption, with token usage reaching 1.41-3.31 times that of sequential execution."
+    locator: {kind: abstract}
+laws:
+  - id: concurrency-effect
+    name: Effect of enabling sub-agent concurrency in coding agents
+    summary: Enabling concurrent sub-agents multiplied token use and helped most on the longest-horizon benchmark, while it lowered pass rates for two of three agents on bounded SWE-bench Verified tasks.
+    stats:
+      token_ratio_low_x: {value: 1.41, locator: {kind: abstract}}
+      token_ratio_high_x: {value: 3.31, locator: {kind: abstract}}
+      loopsbench_max_task_gain_pp: {value: 14.3, locator: {kind: section, ref: "Sec. 4.1"}, note: "Largest task-pass gain on LoopsBench (Codex and Claude Code)."}
+      claude_code_swe_verified_drop_pp: {value: 24.0, locator: {kind: section, ref: "Sec. 4.1"}, note: "Claude Code task-pass change on SWE-bench Verified with concurrency."}
+      tasks: {value: 354, locator: {kind: abstract}}
+      executions: {value: 2124, locator: {kind: abstract}}
+    x: {label: Execution mode (sequential or concurrent), unit: "", scale: linear}
+    y: {label: Task pass rate, unit: "%", scale: linear}
+    setup:
+      metric: task pass rate (fully resolved tasks) and token usage
+      metric_unit: percentage points; multiple of sequential token usage
+      eval_set: RepoZero, NL2Repo, ProgramBench, LoopsBench (long-horizon); SWE-bench Verified (bounded)
+      notes: Pooled McNemar tests with Holm correction find significant overall declines for Claude Code and Kimi Code and a non-significant improvement for Codex (Sec. 4.1).
+caveats:
+  - text: The comparison toggles a product feature of closed agent harnesses, so the number of sub-agents spawned is chosen by each agent rather than controlled, and the study cannot separate the effect of parallelism from harness-specific behaviour.
+    cites: [self]
+explain:
+  layman: Letting coding assistants spin up parallel helper agents can help on very long programming projects, but it usually costs several times more tokens and can make results worse on ordinary bug fixes.
+  expert: Across {{concurrency-effect.tasks}} tasks and {{concurrency-effect.executions:,.0f}} runs, concurrency used {{concurrency-effect.token_ratio_low_x}}x to {{concurrency-effect.token_ratio_high_x}}x the tokens of sequential execution. Task pass rates rose by up to {{concurrency-effect.loopsbench_max_task_gain_pp}} points on the longest-horizon benchmark but fell by {{concurrency-effect.claude_code_swe_verified_drop_pp}} points for one agent on SWE-bench Verified.

@@ -1,0 +1,139 @@
+# Sardana et al. (MosaicML): inference-aware compute-optimal sizing, and Chinchilla-form fits on
+# runs with up to extreme tokens-per-parameter ratios.
+# Read from arXiv HTML v3 (https://arxiv.org/html/2401.00448v3).
+id: sardana2023
+title: "Beyond Chinchilla-Optimal: Accounting for Inference in Language Model Scaling Laws"
+authors: [Nikhil Sardana, Jacob Portes, Sasha Doubov, Jonathan Frankle]
+org: Databricks MosaicML
+date: 2023-12-31
+type: paper
+url: https://arxiv.org/abs/2401.00448
+arxiv_id: "2401.00448"
+arxiv_version: 3
+accessed: 2026-11-28
+license: arXiv-nonexclusive
+tier: featured
+categories: [pretraining]
+claim_strength: law
+quotes:
+  - text: "should train models smaller and longer than Chinchilla-optimal"
+    locator: {kind: abstract}
+laws:
+  - id: fit-le100
+    name: Chinchilla-form fit, runs up to a modest tokens-per-parameter ratio (Table 1)
+    summary: Parametric loss fitted only to runs with typical tokens-per-parameter ratios.
+    form: chinchilla
+    params:
+      E: {value: 0.17, locator: {kind: table, ref: "Table 1 (≤100 tok/param)"}}
+      A: {value: 7.199, locator: {kind: table, ref: "Table 1 (≤100 tok/param)"}}
+      B: {value: 25.97, locator: {kind: table, ref: "Table 1 (≤100 tok/param)"}}
+      alpha: {value: 0.08, locator: {kind: table, ref: "Table 1 (≤100 tok/param)"}}
+      beta: {value: 0.13, locator: {kind: table, ref: "Table 1 (≤100 tok/param)"}}
+    x: &n {label: Parameters, symbol: N, unit: parameters, scale: log, fit_range: [1.5e8, 6.0e9]}
+    y: &loss {label: Final training loss, unit: unknown, scale: linear}
+    other_inputs: &d
+      D: {label: Training tokens, unit: tokens, scale: log, plot_range: [1.0e9, 1.0e13], default: 1.0e11}
+    setup: &setup
+      metric: smoothed final training loss (average over the last ten batches)
+      eval_set: training distribution (general web text and code, single epoch)
+      param_def: unknown
+      compute_unit: FLOPs
+      flop_convention: "Training FLOPs ≈ 6ND; inference FLOPs ≈ 2N per token"
+      loss_kind: total
+      notes: MPT-style models trained for one epoch on token budgets from a small to an extreme multiple of their parameter count; not every size was trained at every ratio. Each fit uses only runs up to the stated tokens-per-parameter cap.
+    fit_method: &fit "Chinchilla Approach 3: Huber loss (delta 1e-3) on log loss with an LSE parameterization, minimized by L-BFGS from a grid of initialisations (Eq. 4)"
+  - id: fit-le250
+    name: Chinchilla-form fit, runs up to a higher tokens-per-parameter ratio (Table 1)
+    summary: The same fit after adding longer runs.
+    form: chinchilla
+    params:
+      E: {value: 0.98, locator: {kind: table, ref: "Table 1 (≤250 tok/param)"}}
+      A: {value: 14.23, locator: {kind: table, ref: "Table 1 (≤250 tok/param)"}}
+      B: {value: 39.54, locator: {kind: table, ref: "Table 1 (≤250 tok/param)"}}
+      alpha: {value: 0.13, locator: {kind: table, ref: "Table 1 (≤250 tok/param)"}}
+      beta: {value: 0.16, locator: {kind: table, ref: "Table 1 (≤250 tok/param)"}}
+    x: *n
+    y: *loss
+    other_inputs: *d
+    setup: *setup
+    fit_method: *fit
+  - id: fit-le500
+    name: Chinchilla-form fit, runs up to a still higher tokens-per-parameter ratio (Table 1)
+    summary: The same fit with longer runs again.
+    form: chinchilla
+    params:
+      E: {value: 0.95, locator: {kind: table, ref: "Table 1 (≤500 tok/param)"}}
+      A: {value: 17.07, locator: {kind: table, ref: "Table 1 (≤500 tok/param)"}}
+      B: {value: 35.80, locator: {kind: table, ref: "Table 1 (≤500 tok/param)"}}
+      alpha: {value: 0.13, locator: {kind: table, ref: "Table 1 (≤500 tok/param)"}}
+      beta: {value: 0.16, locator: {kind: table, ref: "Table 1 (≤500 tok/param)"}}
+    x: *n
+    y: *loss
+    other_inputs: *d
+    setup: *setup
+    fit_method: *fit
+  - id: fit-all
+    name: Chinchilla-form fit, all runs including extreme ratios (Table 1)
+    summary: The fit on all runs, including the longest training durations, which gives the flattest curves.
+    form: chinchilla
+    params:
+      E: {value: 1.45, locator: {kind: table, ref: "Table 1 (All Data)"}}
+      A: {value: 33.66, locator: {kind: table, ref: "Table 1 (All Data)"}}
+      B: {value: 138.9, locator: {kind: table, ref: "Table 1 (All Data)"}}
+      alpha: {value: 0.18, locator: {kind: table, ref: "Table 1 (All Data)"}}
+      beta: {value: 0.24, locator: {kind: table, ref: "Table 1 (All Data)"}}
+    x: *n
+    y: *loss
+    other_inputs: *d
+    setup: *setup
+    fit_method: *fit
+  - id: inference-savings
+    name: Compute saved by inference-aware sizing (Table 2)
+    summary: Reduction in total training plus inference FLOPs when a Chinchilla-style model is replaced by the compute-optimal model of equal loss, for growing inference demand.
+    x: {label: Inference demand, unit: tokens, scale: log}
+    y: {label: Total FLOP reduction, unit: "%", scale: linear}
+    setup:
+      metric: reduction in training plus inference FLOPs at equal pre-training loss
+      metric_unit: percent
+      param_def: unknown
+      compute_unit: FLOPs
+      flop_convention: "Training FLOPs ≈ 6ND; inference FLOPs ≈ 2N per token"
+      notes: Computed from the Chinchilla parametric loss of Hoffmann et al. with the authors' inference-aware objective (Sec. 2, App. B.1).
+    points:
+      - {x: 5.0e10, y: 9.1, label: Chinchilla-style model of 1B parameters, provenance: table, locator: {kind: table, ref: "Table 2"}}
+      - {x: 2.0e11, y: 2.6, label: Chinchilla-style model of 7B parameters, provenance: table, locator: {kind: table, ref: "Table 2"}}
+      - {x: 1.0e12, y: 8.5, label: Chinchilla-style model of 13B parameters, provenance: table, locator: {kind: table, ref: "Table 2"}}
+      - {x: 5.0e12, y: 16, label: Chinchilla-style model of 30B parameters, provenance: table, locator: {kind: table, ref: "Table 2"}}
+      - {x: 1.0e13, y: 12, label: Chinchilla-style model of 70B parameters, provenance: table, locator: {kind: table, ref: "Table 2"}}
+  - id: inference-aware-tokens
+    name: Training tokens, Chinchilla-style versus inference-aware (Table 2)
+    summary: At equal loss, the inference-aware model is trained on more tokens than the Chinchilla-style model at every level of inference demand.
+    x: {label: Inference demand, unit: tokens, scale: log}
+    y: {label: Training tokens, unit: tokens, scale: log}
+    setup:
+      metric: training tokens of the model reaching a given pre-training loss
+      param_def: unknown
+      compute_unit: FLOPs
+      notes: Same configurations as the savings table.
+    points:
+      - {x: 5.0e10, y: 2.74e10, series: Chinchilla-style, provenance: table, locator: {kind: table, ref: "Table 2"}}
+      - {x: 2.0e11, y: 2.76e11, series: Chinchilla-style, provenance: table, locator: {kind: table, ref: "Table 2"}}
+      - {x: 1.0e12, y: 5.77e11, series: Chinchilla-style, provenance: table, locator: {kind: table, ref: "Table 2"}}
+      - {x: 5.0e12, y: 1.56e12, series: Chinchilla-style, provenance: table, locator: {kind: table, ref: "Table 2"}}
+      - {x: 1.0e13, y: 4.26e12, series: Chinchilla-style, provenance: table, locator: {kind: table, ref: "Table 2"}}
+      - {x: 5.0e10, y: 4.68e10, series: Inference-aware compute-optimal, provenance: table, locator: {kind: table, ref: "Table 2"}}
+      - {x: 2.0e11, y: 3.67e11, series: Inference-aware compute-optimal, provenance: table, locator: {kind: table, ref: "Table 2"}}
+      - {x: 1.0e12, y: 9.67e11, series: Inference-aware compute-optimal, provenance: table, locator: {kind: table, ref: "Table 2"}}
+      - {x: 5.0e12, y: 3.27e12, series: Inference-aware compute-optimal, provenance: table, locator: {kind: table, ref: "Table 2"}}
+      - {x: 1.0e13, y: 7.92e12, series: Inference-aware compute-optimal, provenance: table, locator: {kind: table, ref: "Table 2"}}
+    notes: Parameter counts from the same table are omitted because the first compute-optimal entry is printed with a unit that looks inconsistent with the rest of its row.
+caveats:
+  - text: Fits restricted to typical tokens-per-parameter ratios predict larger gains from extra data than the fit that includes extreme ratios, so the Chinchilla form fitted at typical ratios overestimates the benefit of very long training.
+    cites: [self, hoffmann2022]
+  - text: The paper notes that the rounding of the original Chinchilla constants biases predictions, citing a replication.
+    cites: [self, besiroglu2024]
+  - text: Losses are smoothed final training losses on the authors' own data mixture, and the fitted constants differ strongly from Chinchilla's, so the curves describe this setup rather than a universal law.
+    cites: [self]
+explain:
+  layman: If a model will answer a very large number of requests, it pays to train a smaller model on much more data than the usual rule suggests, because a smaller model is cheaper to run. Models kept improving even when trained on far more data per parameter than usual.
+  expert: "As runs with more tokens per parameter are added to the fit, the Chinchilla-form exponents change from alpha {{fit-le100.alpha}} and beta {{fit-le100.beta}} to alpha {{fit-all.alpha}} and beta {{fit-all.beta}} with a higher floor E of {{fit-all.E}}, so fits at typical ratios overestimate the gains from extra data at extreme ratios."

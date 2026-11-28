@@ -1,0 +1,74 @@
+# Debate or Vote (UW-Madison): separates multi-agent debate into ensembling (majority vote) and
+# inter-agent communication; proves debate alone is a martingale over belief trajectories.
+# Verified against arXiv HTML v2 (https://arxiv.org/html/2508.17536v2); license CC BY 4.0.
+id: choi2025debatevote
+title: "Debate or Vote: Which Yields Better Decisions in Multi-Agent Large Language Models?"
+authors: [Hyeong Kyu Choi, Xiaojin Zhu, Sharon Li]
+org: University of Wisconsin-Madison
+date: 2025-08-24
+type: paper
+url: https://arxiv.org/abs/2508.17536
+arxiv_id: "2508.17536"
+arxiv_version: 2
+accessed: 2026-11-28
+license: CC-BY-4.0
+tier: featured
+categories: [agents, test-time]
+claim_strength: observation
+disputes:
+  - id: du2023debate
+    note: Runs the decentralized debate protocol of Du et al. against plain majority voting with the same agents and finds that voting alone accounts for most of the gain; it attributes earlier reports of debate beating voting partly to error-prone answer extraction.
+quotes:
+  - text: "we find that Majority Voting alone accounts for most of the performance gains typically attributed to MAD."
+    locator: {kind: abstract}
+  - text: "We prove that it induces a martingale over agents' belief trajectories, implying that debate alone does not improve expected correctness."
+    locator: {kind: abstract}
+  - text: "While prior works have reported consistent gains from MAD over majority voting [ 2 , 3 , 10 ] , we find these results may be partially driven by error-prone answer extraction"
+    locator: {kind: appendix, ref: "App. F (Proper Evaluation Matters)"}
+laws:
+  - id: debate-vs-vote
+    name: Majority voting versus multi-agent debate, averaged over seven benchmarks
+    summary: With five agents, majority voting matched or beat every debate variant on the seven-benchmark average for both models tested.
+    stats:
+      qwen7b_single: {value: 0.7205, locator: {kind: table, ref: "Table 1"}}
+      qwen7b_decentralized_mad_t2: {value: 0.7377, locator: {kind: table, ref: "Table 1"}}
+      qwen7b_majority_vote: {value: 0.7691, locator: {kind: table, ref: "Table 1"}}
+      llama8b_single: {value: 0.6203, locator: {kind: table, ref: "Table 1"}}
+      llama8b_sparse_mad_t2: {value: 0.6990, locator: {kind: table, ref: "Table 1"}, note: "Best debate variant for this model."}
+      llama8b_majority_vote: {value: 0.7242, locator: {kind: table, ref: "Table 1"}}
+      qwen32b_gsm8k_majority_vote: {value: 0.9433, locator: {kind: table, ref: "Table 3"}}
+      qwen32b_gsm8k_decentralized_mad_t2: {value: 0.9400, locator: {kind: table, ref: "Table 3"}}
+    x: {label: Method, unit: "", scale: linear}
+    y: {label: Average accuracy, unit: fraction, scale: linear}
+    setup:
+      metric: accuracy averaged over seven benchmarks
+      metric_unit: fraction correct
+      eval_set: Arithmetics, GSM8K, MMLU Professional Medicine, MMLU Formal Logic, HellaSwag, CommonsenseQA, HH-RLHF
+      notes: Qwen2.5-7B-Instruct and Llama3.1-8B-Instruct, five agents; debate variants run for two, three and five rounds. Table 3 repeats GSM8K and HellaSwag with Qwen2.5-32B-Instruct.
+  - id: debate-rounds
+    name: Mean agent accuracy across debate rounds (Qwen2.5-7B, decentralized debate)
+    summary: The mean accuracy of the five agents stays roughly flat or drifts down over five rounds of debate, as the martingale result predicts.
+    x: {label: Debate round, unit: rounds, scale: linear}
+    y: {label: Mean accuracy of the agents, unit: fraction, scale: linear}
+    setup:
+      metric: mean accuracy of individual agents before voting
+      metric_unit: fraction correct
+      eval_set: GSM8K and MMLU Formal Logic
+      notes: Raw values behind Figure 4 (Table 6, top row block, Qwen2.5-7B-Instruct, fully connected decentralized debate).
+    points:
+      - {x: 1, y: 0.7740, series: GSM8K, provenance: table, locator: {kind: table, ref: "Table 6"}}
+      - {x: 2, y: 0.7267, series: GSM8K, provenance: table, locator: {kind: table, ref: "Table 6"}}
+      - {x: 3, y: 0.7240, series: GSM8K, provenance: table, locator: {kind: table, ref: "Table 6"}}
+      - {x: 4, y: 0.7287, series: GSM8K, provenance: table, locator: {kind: table, ref: "Table 6"}}
+      - {x: 5, y: 0.7293, series: GSM8K, provenance: table, locator: {kind: table, ref: "Table 6"}}
+      - {x: 1, y: 0.4937, series: MMLU Formal Logic, provenance: table, locator: {kind: table, ref: "Table 6"}}
+      - {x: 2, y: 0.4492, series: MMLU Formal Logic, provenance: table, locator: {kind: table, ref: "Table 6"}}
+      - {x: 3, y: 0.4254, series: MMLU Formal Logic, provenance: table, locator: {kind: table, ref: "Table 6"}}
+      - {x: 4, y: 0.4159, series: MMLU Formal Logic, provenance: table, locator: {kind: table, ref: "Table 6"}}
+      - {x: 5, y: 0.4048, series: MMLU Formal Logic, provenance: table, locator: {kind: table, ref: "Table 6"}}
+caveats:
+  - text: The main experiments use small open models with five homogeneous agents and the simultaneous-talk protocol; other protocols and stronger heterogeneous agents are only partly covered.
+    cites: [self]
+explain:
+  layman: When several copies of a chatbot debate, most of the benefit comes simply from taking a vote among their answers; the back-and-forth discussion itself does not make them right more often on average.
+  expert: Averaged over seven benchmarks, majority voting scored {{debate-vs-vote.qwen7b_majority_vote}} versus {{debate-vs-vote.qwen7b_decentralized_mad_t2}} for the best decentralized debate and {{debate-vs-vote.qwen7b_single}} for a single agent with one model, and {{debate-vs-vote.llama8b_majority_vote}} versus {{debate-vs-vote.llama8b_sparse_mad_t2}} with the other. Modelling debate as Bayesian belief updates gives a martingale, so expected per-agent correctness does not rise with rounds; the per-round agent means in Table 6 are flat to declining.

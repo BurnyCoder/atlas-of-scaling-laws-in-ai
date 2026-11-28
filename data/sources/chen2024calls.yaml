@@ -1,0 +1,30 @@
+# Chen et al. (2024): performance of voting-based compound systems can first rise, then fall, with more LM calls.
+# Verified against arXiv HTML v2 (https://arxiv.org/html/2403.02419v2); arXiv non-exclusive license
+# (one quote of at most fifteen words). The title is the arXiv listing title; the v2 PDF/HTML carries a
+# revised title ("Are More LM Calls All You Need? Towards the Scaling Properties of Compound AI Systems").
+id: chen2024calls
+title: "Are More LLM Calls All You Need? Towards Scaling Laws of Compound Inference Systems"
+authors: [Lingjiao Chen, Jared Quincy Davis, Boris Hanin, Peter Bailis, Ion Stoica, Matei Zaharia, James Zou]
+org: Stanford / UC Berkeley / Princeton
+date: 2024-03-04
+type: paper
+url: https://arxiv.org/abs/2403.02419
+arxiv_id: "2403.02419"
+arxiv_version: 2
+accessed: 2026-11-28
+license: arXiv-nonexclusive
+tier: catalog
+categories: [test-time, limits]
+claim_strength: observation
+quotes:
+  - text: "the performance of both Vote and Filter-Vote can first increase but then decrease"
+    locator: {kind: abstract}
+laws: []
+caveats:
+  - text: The analytical model assumes a task is a mixture of easy and hard queries with fixed per-call accuracies; real tasks have a continuum of difficulties, which the model approximates.
+    cites: [self]
+  - text: The non-monotone effect concerns majority voting without a verifier; with a perfect verifier, coverage cannot decrease with more calls.
+    cites: [self, brown2024monkeys]
+explain:
+  layman: Asking a language model the same question many times and taking a majority vote does not always help. On tasks that mix easy and hard questions, more votes fix the easy ones but lock in wrong answers on the hard ones, so accuracy can rise and then fall.
+  expert: For Vote and Filter-Vote systems, accuracy as a function of the number of calls K can be non-monotone because more calls raise accuracy on easy queries and lower it on hard ones, so a task mixing both can peak at an intermediate K. The authors derive an analytical scaling model from the mix of query difficulties, estimate it from few samples, and use it to predict the accuracy-maximizing K, which matched the observed optimum on their bi-level difficulty datasets.

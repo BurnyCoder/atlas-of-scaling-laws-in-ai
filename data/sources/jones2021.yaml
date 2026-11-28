@@ -1,0 +1,97 @@
+# Jones (2021): AlphaZero on Hex; compute frontiers across board sizes and the train/test trade-off.
+# Verified against arXiv HTML v2 (https://arxiv.org/html/2104.03113v2); license CC BY 4.0.
+# The Fig. 9 fit is printed only inside the figure (train_test.svg), hence the manual notes.
+id: jones2021
+title: Scaling Scaling Laws with Board Games
+authors: [Andy L. Jones]
+org: Independent
+date: 2021-04-07
+type: paper
+url: https://arxiv.org/abs/2104.03113
+arxiv_id: "2104.03113"
+arxiv_version: 2
+accessed: 2026-11-28
+license: CC-BY-4.0
+tier: featured
+categories: [test-time, rl]
+claim_strength: law
+quotes:
+  - text: "the performance achievable with a fixed amount of compute degrades predictably as the game gets larger and harder"
+    locator: {kind: abstract}
+  - text: "we further show that the test-time and train-time compute available to an agent can be traded off while maintaining performance"
+    locator: {kind: abstract}
+  - text: "The slope of the incline is 500 Elo per order of magnitude increase in compute."
+    locator: {kind: section, ref: "Sec. IV-A 1"}
+laws:
+  - id: frontier
+    name: Compute frontier of AlphaZero on Hex (change-point model)
+    summary: Best Elo against perfect play reached for a given training compute, as a plateau that rises into a log-linear incline and is capped at perfect play, with every segment shifted by board size.
+    form: changepoint_elo
+    params:
+      m_plateau_S: {value: -270, locator: {kind: table, ref: "Table III (plateau, m_boardsize)"}}
+      c_plateau: {value: 570, locator: {kind: table, ref: "Table III (plateau, c)"}}
+      m_incline_C: {value: 510, locator: {kind: table, ref: "Table III (incline, m_flops)"}}
+      m_incline_S: {value: -430, locator: {kind: table, ref: "Table III (incline, m_boardsize)"}}
+      c_incline: {value: -4400, locator: {kind: table, ref: "Table III (incline, c)"}}
+    stats:
+      incline_elo_per_decade: {value: 500, locator: {kind: section, ref: "Sec. IV-A 1"}}
+      perfect_play_compute_growth_per_board_size_x: {value: 7, locator: {kind: section, ref: "Sec. IV-A 2"}}
+      takeoff_compute_growth_per_board_size_x: {value: 4, locator: {kind: section, ref: "Sec. IV-A 3"}}
+      random_to_perfect_elo_per_board_size: {value: 500, locator: {kind: section, ref: "Sec. IV-A 4"}}
+    x: {label: Training compute, symbol: C, unit: FLOPs, scale: log, plot_range: [1.0e10, 1.0e17]}
+    y: {label: Elo against perfect play, unit: Elo, scale: linear}
+    other_inputs:
+      S: {label: Board size (side length), unit: cells, scale: linear, fit_range: [3, 9], default: 9}
+    setup:
+      metric: Elo rating with perfect play (MoHex) fixed at zero
+      metric_unit: Elo
+      eval_set: Hex on board sizes three to nine, agents rated against each other and against MoHex
+      param_def: not-applicable
+      compute_unit: FLOPs (the paper labels the axis FLOPS-seconds)
+      flop_convention: "Training compute of each AlphaZero run; the log of compute is base ten (the incline slope m_flops matches the stated Elo per order of magnitude)"
+      notes: The frontier is the maximum Elo over all agent sizes at each compute level; the plot range is read from the axis of Fig. 6 and is display-only.
+    fit_method: "Change-point model (plateau, incline, clamp at zero) fitted with L-BFGS to the frontiers of all board sizes at once (Sec. III-E)"
+    notes: The fit is joint over board sizes; the paper also shows that fits on small boards predict the frontiers of larger boards.
+  - id: train-test
+    name: Train-time versus test-time compute at fixed Elo (9x9 Hex)
+    summary: The test-time tree-search compute needed for a given Elo falls as a power of the training compute, so each extra order of magnitude of training removes slightly more than an order of magnitude of test-time search.
+    form: log_linear_tradeoff
+    params:
+      a:
+        value: -1.2
+        locator: {kind: figure, ref: "Fig. 9 (fitted equation printed in the plot)"}
+        manual: {date: 2026-11-28, evidence_url: "https://arxiv.org/html/2104.03113v2/train_test.svg", note: "The figure prints log10(test) = -1.2 · log10(train) + 0.004 · elo + 29 as outlined glyphs, which the text extractor cannot read; checked by rendering the SVG."}
+      b:
+        value: 0.004
+        locator: {kind: figure, ref: "Fig. 9 (fitted equation printed in the plot)"}
+        manual: {date: 2026-11-28, evidence_url: "https://arxiv.org/html/2104.03113v2/train_test.svg", note: "Coefficient of elo in the equation printed at the top of Fig. 9 (rendered SVG)."}
+      c:
+        value: 29
+        locator: {kind: figure, ref: "Fig. 9 (fitted equation printed in the plot)"}
+        manual: {date: 2026-11-28, evidence_url: "https://arxiv.org/html/2104.03113v2/train_test.svg", note: "Intercept in the equation printed at the top of Fig. 9 (rendered SVG)."}
+    stats:
+      test_compute_cut_per_tenfold_train_x: {value: 15, locator: {kind: section, ref: "Sec. IV-C"}}
+    x: {label: Train-time compute, symbol: C_train, unit: FLOPs, scale: log, plot_range: [1.0e13, 3.0e16]}
+    y: {label: Test-time compute, unit: FLOPs, scale: log}
+    other_inputs:
+      elo: {label: Target Elo against perfect play, unit: Elo, scale: linear, plot_range: [-1500, -250], default: -1000}
+    setup:
+      metric: test-time tree-search compute needed to reach a target Elo
+      metric_unit: FLOPs (the paper labels the axis FLOPS-seconds)
+      eval_set: Hex on a nine-by-nine board; snapshots evaluated with tree sizes from one to many nodes
+      param_def: not-applicable
+      compute_unit: FLOPs
+      flop_convention: Train-time compute of the snapshot and test-time compute of the tree search, both base-ten logs in the fit
+      notes: The target Elo levels drawn in Fig. 9 range from the lowest to the highest labelled contour; the train-compute plot range is read from the figure axis and is display-only.
+    fit_method: "Linear fit in log-compute to the minimum train-test compute pairs reaching each Elo level (dotted lines in Fig. 9)"
+    notes: The trade-off holds down to a floor where the tree search is a single node; below that floor more training cannot remove further test-time compute.
+caveats:
+  - text: All results come from one game (Hex) and one algorithm (AlphaZero); the author notes the regularities could be specific to Hex and its simple rules.
+    cites: [self]
+  - text: Elo is measured relative to a perfect player, which exists only because small Hex boards are solved; language-model benchmarks have no such anchor.
+    cites: [self]
+  - text: The train-test trade-off is fitted on a single board size and its constants appear only in the figure, not in the text.
+    cites: [self]
+explain:
+  layman: An AlphaZero agent learning the board game Hex gets better in a predictable way as it is given more training compute, and bigger boards simply shift the curve. The agent can also make up for less training by searching more moves at play time, and the exchange rate between the two is steady.
+  expert: Elo against perfect play follows a change-point model whose incline rises by {{frontier.m_incline_C}} Elo per decade of training FLOPs, with plateau and incline both shifted per unit of board size. On the nine-by-nine board, the minimum test-time compute for a fixed Elo scales as training compute to the power {{train-test.a}}, so each extra decade of training removes about a {{train-test.test_compute_cut_per_tenfold_train_x}}-fold factor of tree search.

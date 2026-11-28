@@ -1,0 +1,86 @@
+# AlphaCode (Li et al., 2022): competition-level code generation; solve rate grows log-linearly with samples.
+# Verified against arXiv HTML v1 (https://arxiv.org/html/2203.07814v1); license CC BY 4.0.
+id: li2022alphacode
+title: Competition-Level Code Generation with AlphaCode
+authors: [Yujia Li, David Choi, Junyoung Chung, Nate Kushman, Julian Schrittwieser, Rémi Leblond, Tom Eccles, James Keeling, Felix Gimeno, Agustin Dal Lago, Thomas Hubert, Peter Choy, Cyprien de Masson d'Autume, Igor Babuschkin, Xinyun Chen, Po-Sen Huang, Johannes Welbl, Sven Gowal, Alexey Cherepanov, James Molloy, Daniel J. Mankowitz, Esme Sutherland Robson, Pushmeet Kohli, Nando de Freitas, Koray Kavukcuoglu, Oriol Vinyals]
+org: DeepMind
+date: 2022-02-08
+type: paper
+url: https://arxiv.org/abs/2203.07814
+arxiv_id: "2203.07814"
+arxiv_version: 1
+accessed: 2026-11-28
+license: CC-BY-4.0
+tier: featured
+categories: [test-time]
+claim_strength: trend
+quotes:
+  - text: "The solve rate scales approximately log-linearly with the number of samples"
+    locator: {kind: caption, ref: "Figure 6"}
+  - text: "The better, larger-parameter models have higher scaling slopes in this log-linear plot."
+    locator: {kind: caption, ref: "Figure 6"}
+  - text: "as we increase the amount of compute we use for sampling the optimal model size increases"
+    locator: {kind: caption, ref: "Figure 7"}
+laws:
+  - id: solve-rate-samples
+    name: CodeContests solve rate (10 submissions) against number of samples (Table 5)
+    summary: Share of competitive-programming problems solved with at most ten submissions chosen from k samples, for two model sizes and the larger model with clustering, on the validation and test sets.
+    x: {label: Samples per problem (k), unit: samples, scale: log}
+    y: {label: Solve rate (10@k), unit: "%", scale: linear}
+    setup:
+      metric: "10@k solve rate: share of problems solved when at most ten of k samples are submitted after filtering"
+      metric_unit: percent of problems
+      eval_set: CodeContests validation and test sets
+      param_def: total
+      compute_unit: samples per problem
+      notes: Samples are filtered on the example tests and, for the clustering variant, grouped by behaviour on generated inputs before choosing submissions.
+    points:
+      - {x: 1.0e3, y: 16.9, series: "9B, validation", label: 10@1k, provenance: table, locator: {kind: table, ref: "Table 5"}}
+      - {x: 1.0e4, y: 22.6, series: "9B, validation", label: 10@10k, provenance: table, locator: {kind: table, ref: "Table 5"}}
+      - {x: 1.0e5, y: 27.1, series: "9B, validation", label: 10@100k, provenance: table, locator: {kind: table, ref: "Table 5"}}
+      - {x: 1.0e6, y: 30.1, series: "9B, validation", label: 10@1M, provenance: table, locator: {kind: table, ref: "Table 5"}}
+      - {x: 1.0e3, y: 16.9, series: "41B, validation", label: 10@1k, provenance: table, locator: {kind: table, ref: "Table 5"}}
+      - {x: 1.0e4, y: 23.9, series: "41B, validation", label: 10@10k, provenance: table, locator: {kind: table, ref: "Table 5"}}
+      - {x: 1.0e5, y: 28.2, series: "41B, validation", label: 10@100k, provenance: table, locator: {kind: table, ref: "Table 5"}}
+      - {x: 1.0e6, y: 31.8, series: "41B, validation", label: 10@1M, provenance: table, locator: {kind: table, ref: "Table 5"}}
+      - {x: 1.0e3, y: 21.0, series: "41B + clustering, validation", label: 10@1k, provenance: table, locator: {kind: table, ref: "Table 5"}}
+      - {x: 1.0e4, y: 26.2, series: "41B + clustering, validation", label: 10@10k, provenance: table, locator: {kind: table, ref: "Table 5"}}
+      - {x: 1.0e5, y: 31.8, series: "41B + clustering, validation", label: 10@100k, provenance: table, locator: {kind: table, ref: "Table 5"}}
+      - {x: 1.0e6, y: 34.2, series: "41B + clustering, validation", label: 10@1M, provenance: table, locator: {kind: table, ref: "Table 5"}}
+      - {x: 1.0e3, y: 14.3, series: "9B, test", label: 10@1k, provenance: table, locator: {kind: table, ref: "Table 5"}}
+      - {x: 1.0e4, y: 21.5, series: "9B, test", label: 10@10k, provenance: table, locator: {kind: table, ref: "Table 5"}}
+      - {x: 1.0e5, y: 25.8, series: "9B, test", label: 10@100k, provenance: table, locator: {kind: table, ref: "Table 5"}}
+      - {x: 1.0e3, y: 15.6, series: "41B, test", label: 10@1k, provenance: table, locator: {kind: table, ref: "Table 5"}}
+      - {x: 1.0e4, y: 23.2, series: "41B, test", label: 10@10k, provenance: table, locator: {kind: table, ref: "Table 5"}}
+      - {x: 1.0e5, y: 27.7, series: "41B, test", label: 10@100k, provenance: table, locator: {kind: table, ref: "Table 5"}}
+      - {x: 1.0e3, y: 16.4, series: "41B + clustering, test", label: 10@1k, provenance: table, locator: {kind: table, ref: "Table 5"}}
+      - {x: 1.0e4, y: 25.4, series: "41B + clustering, test", label: 10@10k, provenance: table, locator: {kind: table, ref: "Table 5"}}
+      - {x: 1.0e5, y: 29.6, series: "41B + clustering, test", label: 10@100k, provenance: table, locator: {kind: table, ref: "Table 5"}}
+    stats:
+      best_validation_percent: {value: 34.2, locator: {kind: table, ref: "Table 5"}}
+      best_test_percent: {value: 29.6, locator: {kind: table, ref: "Table 5"}}
+    notes: The paper describes the 10@k curve as roughly log-linear in k with a slight downward bend at the largest sample budgets.
+  - id: codeforces
+    name: Simulated Codeforces contests
+    summary: Average ranking and estimated rating of the full system on recent contests with many human participants.
+    stats:
+      average_rank_top_percent: {value: 54.3, locator: {kind: abstract}}
+      estimated_rating: {value: 1238, locator: {kind: section, ref: "Sec. 1"}}
+      contests: {value: 10, locator: {kind: caption, ref: "Figure 1"}}
+    x: {label: Contest, unit: "", scale: linear}
+    y: {label: Ranking among participants, unit: "% (top)", scale: linear}
+    setup:
+      metric: ranking among human participants and estimated Codeforces rating
+      metric_unit: percent from the top; rating points
+      eval_set: recent Codeforces contests with more than five thousand participants each
+      compute_unit: not applicable
+caveats:
+  - text: The log-linear trend holds over the sampled range only; the 10@k curve already bends down at the largest budgets, so extrapolating to more samples overstates gains.
+    cites: [self]
+  - text: Sample counts per problem are very large, so the compute behind the best solve rates is far larger than for a single sample; the paper reports compute curves only as figures.
+    cites: [self]
+  - text: Later work finds the same log-linear coverage pattern for repeated sampling across many models and tasks and models it as an exponentiated power law.
+    cites: [brown2024monkeys]
+explain:
+  layman: DeepMind's AlphaCode generates huge numbers of candidate programs for each contest problem, filters them, and submits the ten most promising. The share of problems solved keeps rising by a similar amount every time the number of candidates is multiplied by the same factor.
+  expert: "With clustering, the larger model's 10@k validation solve rate reaches {{solve-rate-samples.best_validation_percent}}% at the largest sample budget and the test solve rate {{solve-rate-samples.best_test_percent}}%, rising roughly linearly in log k with larger models having steeper slopes. In simulated contests the system ranked in the top {{codeforces.average_rank_top_percent}}% on average, an estimated rating of {{codeforces.estimated_rating}}."

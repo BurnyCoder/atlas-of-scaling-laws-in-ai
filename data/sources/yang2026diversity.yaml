@@ -1,0 +1,71 @@
+# Agent scaling via diversity: information-theoretic account of why homogeneous multi-agent systems saturate
+# and why heterogeneous agents help. Published after the curator model's knowledge cutoff; verified only
+# against the fetched arXiv HTML v1 (https://arxiv.org/html/2602.03794v1).
+# Table 1 is printed two datasets per row; the GSM8K columns are the first block of each row.
+id: yang2026diversity
+title: Understanding Agent Scaling in LLM-Based Multi-Agent Systems via Diversity
+authors: [Yingxuan Yang, Chengrui Qu, Muning Wen, Laixi Shi, Ying Wen, Weinan Zhang, Adam Wierman, Shangding Gu]
+org: Shanghai Jiao Tong University
+date: 2026-02-03
+type: paper
+url: https://arxiv.org/abs/2602.03794
+arxiv_id: "2602.03794"
+arxiv_version: 1
+accessed: 2026-11-28
+license: arXiv-nonexclusive
+tier: featured
+categories: [agents]
+claim_strength: observation
+quotes:
+  - text: "2 diverse agents can match or exceed the performance of 16 homogeneous agents"
+    locator: {kind: abstract}
+laws:
+  - id: gsm8k-vote
+    name: GSM8K accuracy against number of voting agents, homogeneous versus heterogeneous personas
+    summary: With majority voting on GSM8K, accuracy fluctuates rather than rising steadily as homogeneous agents are added, while heterogeneous personas score higher at every agent count.
+    x: {label: Number of agents, unit: agents, scale: log}
+    y: {label: GSM8K accuracy, unit: "%", scale: linear}
+    setup:
+      metric: accuracy after majority vote
+      metric_unit: percent
+      eval_set: GSM8K
+      notes: Table 1 (persona diversity); agents drawn from a pool of Qwen-2.5-7B, Llama-3.1-8B and Mistral-7B; compute matched by the total number of agent calls. The single-agent accuracy in the same table is far lower, so the curve starts well above it.
+    points:
+      - {x: 2, y: 86.5, series: homogeneous, provenance: table, locator: {kind: table, ref: "Table 1"}}
+      - {x: 4, y: 84.9, series: homogeneous, provenance: table, locator: {kind: table, ref: "Table 1"}}
+      - {x: 8, y: 90.5, series: homogeneous, provenance: table, locator: {kind: table, ref: "Table 1"}}
+      - {x: 12, y: 86.5, series: homogeneous, provenance: table, locator: {kind: table, ref: "Table 1"}}
+      - {x: 16, y: 89.7, series: homogeneous, provenance: table, locator: {kind: table, ref: "Table 1"}}
+      - {x: 2, y: 87.3, series: heterogeneous personas, provenance: table, locator: {kind: table, ref: "Table 1"}}
+      - {x: 4, y: 88.1, series: heterogeneous personas, provenance: table, locator: {kind: table, ref: "Table 1"}}
+      - {x: 8, y: 93.7, series: heterogeneous personas, provenance: table, locator: {kind: table, ref: "Table 1"}}
+      - {x: 12, y: 90.5, series: heterogeneous personas, provenance: table, locator: {kind: table, ref: "Table 1"}}
+      - {x: 16, y: 92.1, series: heterogeneous personas, provenance: table, locator: {kind: table, ref: "Table 1"}}
+  - id: diversity-efficiency
+    name: Agents needed to match sixteen homogeneous agents
+    summary: Averaged over seven benchmarks, full diversity (different models and personas) with {{diversity-efficiency.l4_agents_to_match}} agents matched the accuracy of {{diversity-efficiency.l1_agents}} homogeneous agents, for both voting and debate.
+    stats:
+      l1_agents: {value: 16, locator: {kind: table, ref: "Table 2"}}
+      l4_agents_to_match: {value: 2, locator: {kind: table, ref: "Table 2"}}
+      agent_reduction_x: {value: 8, locator: {kind: section, ref: "Sec. 5.3"}}
+      vote_l1_accuracy: {value: 65.34, locator: {kind: table, ref: "Table 2"}}
+      vote_l4_accuracy_at_match: {value: 67.71, locator: {kind: table, ref: "Table 2"}}
+      vote_l4_peak_accuracy: {value: 76.86, locator: {kind: table, ref: "Table 2"}}
+      debate_l1_accuracy: {value: 65.48, locator: {kind: table, ref: "Table 2"}}
+      debate_l4_accuracy_at_match: {value: 67.90, locator: {kind: table, ref: "Table 2"}}
+      debate_l4_peak_accuracy: {value: 77.43, locator: {kind: table, ref: "Table 2"}}
+    x: {label: Number of agents, unit: agents, scale: log}
+    y: {label: Average accuracy, unit: "%", scale: linear}
+    setup:
+      metric: accuracy averaged over seven benchmarks
+      metric_unit: percent
+      eval_set: GSM8K, ARC, Formal Logic, TruthfulQA, HellaSwag, WinoGrande, Professional Medicine
+      notes: Diversity layers L1 (none), L2 (personas), L3 (models), L4 (models and personas); agent counts tested are two to sixteen.
+caveats:
+  - text: Homogeneous accuracy is not monotone in the number of agents in the tabulated results, and single runs are reported without uncertainty, so differences of a few points between neighbouring agent counts may be noise.
+    cites: [self]
+  - text: An earlier study with a different protocol reports steady gains from adding homogeneous voting agents up to much larger ensembles; this paper attributes saturation to correlated outputs among homogeneous agents.
+    cites: [li2024moreagents]
+explain:
+  layman: Adding more copies of the same AI agent quickly stops helping because they tend to make the same mistakes; a small team of genuinely different agents can beat a much larger team of identical ones.
+  expert: The paper lower-bounds recoverable information by a fast-then-slow function of the number of effective channels, which grows slowly for correlated homogeneous agents. Empirically, full diversity with {{diversity-efficiency.l4_agents_to_match}} agents reached {{diversity-efficiency.vote_l4_accuracy_at_match}}% (voting) versus {{diversity-efficiency.vote_l1_accuracy}}% for {{diversity-efficiency.l1_agents}} homogeneous agents, an {{diversity-efficiency.agent_reduction_x}}x reduction in agents.

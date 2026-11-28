@@ -1,0 +1,32 @@
+# Gemini 2.5 technical report: thinking and thinking-budget scaling (Figures 3 and 4, no numbers in the text).
+# Verified against arXiv HTML v6 (https://arxiv.org/html/2507.06261v6); license CC BY 4.0.
+# The author list has thousands of names; the first three are listed, followed by "others" (BibTeX "and others").
+id: gemini2025report
+title: "Gemini 2.5: Pushing the Frontier with Advanced Reasoning, Multimodality, Long Context, and Next Generation Agentic Capabilities"
+authors: [Gheorghe Comanici, Eric Bieber, Mike Schaekermann, others]
+org: Google
+date: 2025-07-07
+type: tech-report
+url: https://arxiv.org/abs/2507.06261
+arxiv_id: "2507.06261"
+arxiv_version: 6
+accessed: 2026-11-28
+license: CC-BY-4.0
+tier: catalog
+categories: [test-time]
+claim_strength: trend
+vendor_reported: true
+quotes:
+  - text: "increasing this budget allows the model to scale its performance and achieve significantly higher accuracy"
+    locator: {kind: section, ref: "Sec. 2.5 Thinking"}
+  - text: "We also provide the ability to set a Thinking budget, constraining the model to respond within a desired number of tokens."
+    locator: {kind: section, ref: "Sec. 2.5 Thinking"}
+laws: []
+caveats:
+  - text: The thinking-budget results appear only in a figure; the text gives no accuracies or token counts, so the size of the gains cannot be checked from the report's text.
+    cites: [self]
+  - text: The results are reported by the developer about its own models.
+    cites: [self]
+explain:
+  layman: Google's report on its Gemini models says that letting a model think for more tokens before answering raises its scores on math, coding and science tests, and that users can cap this thinking to save cost.
+  expert: The report varies the thinking budget, the cap on internal reasoning tokens, and shows accuracy rising on AIME 2025, LiveCodeBench and GPQA diamond (Figure 4), without numbers in the text; see the Gemini 2.5 Flash launch post for the budget range.

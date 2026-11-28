@@ -1,0 +1,48 @@
+# Shukor et al. (Apple): scaling laws in model size, tokens and domain weights, used to choose data
+# mixtures for language, multimodal and vision pretraining.
+# Read from arXiv HTML v2 (https://arxiv.org/html/2507.09404v2); CC BY 4.0.
+id: shukor2025
+title: Scaling Laws for Optimal Data Mixtures
+authors: [Mustafa Shukor, Louis Bethune, Dan Busbridge, David Grangier, Enrico Fini, Alaaeldin El-Nouby, Pierre Ablin]
+org: Apple
+date: 2025-07-12
+type: paper
+url: https://arxiv.org/abs/2507.09404
+arxiv_id: "2507.09404"
+arxiv_version: 2
+accessed: 2026-11-28
+license: CC-BY-4.0
+tier: catalog
+categories: [pretraining, modalities]
+claim_strength: law
+quotes:
+  - text: "Our approach accurately predicts the loss of a model of size N trained with D tokens and a specific domain weight vector"
+    locator: {kind: abstract}
+  - text: "their parameters can be accurately estimated using a few small-scale training runs, and used to estimate the performance at larger scales and unseen domain weights"
+    locator: {kind: abstract}
+laws:
+  - id: mixture-law-error
+    name: Extrapolation error of the additive and joint mixture laws (Table 2)
+    summary: Mean relative error of the predicted loss on held-out larger runs for selected target domains, with the additive and the joint law.
+    stats:
+      c4_val_mre_additive_percent: {value: 0.31, locator: {kind: table, ref: "Table 2 (Language, C4, Val)"}}
+      c4_val_mre_joint_percent: {value: 0.34, locator: {kind: table, ref: "Table 2 (Language, C4, Val)"}}
+      wikipedia_val_mre_additive_percent: {value: 4.45, locator: {kind: table, ref: "Table 2 (Language, Wikipedia, Val)"}}
+      wikipedia_val_mre_joint_percent: {value: 2.09, locator: {kind: table, ref: "Table 2 (Language, Wikipedia, Val)"}}
+      vision_synthetic_val_mre_additive_percent: {value: 6.19, locator: {kind: table, ref: "Table 2 (Vision, Synthetic, Val)"}}
+      vision_synthetic_val_mre_joint_percent: {value: 5.94, locator: {kind: table, ref: "Table 2 (Vision, Synthetic, Val)"}}
+      runs_needed_min: {value: 10, locator: {kind: section, ref: "Sec. 6"}, note: "Lower end of the number of runs needed to fit the laws."}
+      runs_needed_max: {value: 20, locator: {kind: section, ref: "Sec. 6"}}
+    x: {label: Model size, unit: parameters, scale: log}
+    y: {label: Mean relative error of predicted loss, unit: "%", scale: linear}
+    setup:
+      metric: mean relative error (MRE) of the predicted loss per target domain
+      eval_set: larger evaluation runs for language, native multimodal and vision pretraining
+      param_def: unknown
+      notes: The laws extend a Chinchilla-style loss in model size N and tokens D with dependence on the domain weight vector h. The additive law implies the same optimal mixture at every scale, while the joint law lets the mixture interact with the size and data terms (Sec. 2.2, Sec. 5). Val columns refer to the larger evaluation runs listed in Table 1.
+caveats:
+  - text: Errors vary considerably across target domains, and for some domains the extrapolation error is several times the in-sample error.
+    cites: [self]
+explain:
+  layman: Pretraining data mixes text from many sources, and the share of each source matters. This paper fits formulas that predict a model's loss from its size, its training data size and the mixture shares, then uses them to pick the best mixture without trial and error.
+  expert: "On held-out larger runs the mean relative error is usually below a few percent, for example {{mixture-law-error.c4_val_mre_joint_percent}}% on C4 with the joint law, but rises to {{mixture-law-error.wikipedia_val_mre_additive_percent}}% on Wikipedia with the additive law and {{mixture-law-error.vision_synthetic_val_mre_joint_percent}}% on synthetic vision data."

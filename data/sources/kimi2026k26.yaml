@@ -1,0 +1,44 @@
+# Moonshot AI launch post for Kimi K2.6 (published after the curator model's knowledge cutoff;
+# verified only against the fetched page text). The post prints no date; 2026-04-20 is the date listed
+# for "Kimi K2.6" on Moonshot's research index page (https://www.kimi.com/en/blog/).
+# The URL redirects to https://www.kimi.com/en/blog/kimi-k2-6. Benchmark-table scores are not in the
+# page text, so none are used.
+id: kimi2026k26
+title: "Kimi K2.6: Advancing Open-Source Coding"
+authors: [Kimi Team]
+org: Moonshot AI
+date: 2026-04-20
+type: blog
+url: https://kimi.com/blog/kimi-k2-6
+accessed: 2026-11-28
+license: all-rights-reserved
+tier: catalog
+categories: [agents]
+claim_strength: observation
+vendor_reported: true
+quotes:
+  - text: "The architecture scales horizontally to 300 sub-agents executing across 4,000 coordinated steps simultaneously"
+    locator: {kind: section, ref: "Agent Swarms, Elevated"}
+laws:
+  - id: swarm-scale
+    name: Maximum Agent Swarm size, Kimi K2.6 versus Kimi K2.5
+    summary: The developer reports that the swarm grew from {{swarm-scale.k25_subagents}} to {{swarm-scale.k26_subagents}} sub-agents and from {{swarm-scale.k25_steps:,.0f}} to {{swarm-scale.k26_steps:,.0f}} coordinated steps between the two releases.
+    stats:
+      k26_subagents: {value: 300, locator: {kind: section, ref: "Agent Swarms, Elevated"}}
+      k26_steps: {value: 4000, locator: {kind: section, ref: "Agent Swarms, Elevated"}}
+      k25_subagents: {value: 100, locator: {kind: section, ref: "Agent Swarms, Elevated"}}
+      k25_steps: {value: 1500, locator: {kind: section, ref: "Agent Swarms, Elevated"}}
+      autonomous_run_days: {value: 5, locator: {kind: section, ref: "Proactive Agents"}, note: "An internal agent backed by the model operated autonomously for this many days on infrastructure operations."}
+    x: {label: Model release, unit: "", scale: linear}
+    y: {label: Maximum sub-agents per swarm, unit: agents, scale: log}
+    setup:
+      metric: maximum number of sub-agents and coordinated steps in one swarm run
+      metric_unit: agents; steps
+      eval_set: not applicable (capacity claim)
+      notes: Capacity limits, not measured performance; the post gives no scores for swarm mode in its text.
+caveats:
+  - text: These are developer-stated capacity limits, not measurements of how performance changes with the number of sub-agents.
+    cites: [self]
+explain:
+  layman: Moonshot AI says its newer model can coordinate many more helper agents in one run than the previous version, but it gives no numbers showing how much better the results get.
+  expert: The post states a maximum of {{swarm-scale.k26_subagents}} sub-agents and {{swarm-scale.k26_steps:,.0f}} coordinated steps, up from {{swarm-scale.k25_subagents}} and {{swarm-scale.k25_steps:,.0f}} for Kimi K2.5. No performance-versus-swarm-size data are given in the text, so this entry records capacity only.

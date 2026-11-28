@@ -1,0 +1,48 @@
+# CodeMonkeys (Stanford, Oxford): scales serial (iterations per trajectory) and parallel (trajectories per
+# issue) test-time compute for SWE-bench, then selects among candidates.
+# Verified against arXiv HTML v2 (https://arxiv.org/html/2501.14723v2); license CC BY 4.0.
+id: ehrlich2025codemonkeys
+title: "CodeMonkeys: Scaling Test-Time Compute for Software Engineering"
+authors: [Ryan Ehrlich, Bradley Brown, Jordan Juravsky, Ronald Clark, Christopher Ré, Azalia Mirhoseini]
+org: Stanford University
+date: 2025-01-24
+type: paper
+url: https://arxiv.org/abs/2501.14723
+arxiv_id: "2501.14723"
+arxiv_version: 2
+accessed: 2026-11-28
+license: CC-BY-4.0
+tier: catalog
+categories: [agents, test-time]
+claim_strength: trend
+quotes:
+  - text: "Overall, CodeMonkeys resolves 57.4% of issues from SWE-bench Verified using a budget of approximately 2300 USD."
+    locator: {kind: abstract}
+  - text: "Interestingly, we find that different ways of allocating an inference budget between serial and parallel scaling often lead to similar coverage values."
+    locator: {kind: section, ref: "Sec. 1 (Introduction)"}
+laws:
+  - id: coverage-and-selection
+    name: Coverage and selected score on SWE-bench Verified
+    summary: Sampling many multi-turn edit-and-test trajectories per issue solves a large share of issues with at least one candidate (coverage), and test-based voting plus model selection recovers part of that coverage as the final score.
+    stats:
+      coverage_percent: {value: 69.8, locator: {kind: section, ref: "Sec. 1 (Introduction)"}, note: "Share of issues solved by any candidate (oracle selection)."}
+      score_percent: {value: 57.4, locator: {kind: abstract}}
+      total_cost_usd: {value: 2291.90, locator: {kind: table, ref: "Table 1"}, note: "The abstract rounds this to about 2300 USD."}
+      barrel_coverage_percent: {value: 80.8, locator: {kind: section, ref: "Sec. 1 (Introduction)"}, note: "Ensemble pool that adds the top leaderboard submissions."}
+      barrel_score_percent: {value: 66.2, locator: {kind: abstract}}
+      best_member_percent: {value: 62.8, locator: {kind: section, ref: "Sec. 1 (Introduction)"}, note: "Best single submission in the ensemble."}
+      state_machines_per_issue: {value: 10, locator: {kind: table, ref: "Table 4"}, note: "Parallel trajectories per instance in the final configuration."}
+      max_iterations: {value: 8, locator: {kind: table, ref: "Table 4"}, note: "Serial iterations per trajectory."}
+    x: {label: Test-time compute (parallel trajectories times serial iterations), unit: "", scale: log}
+    y: {label: SWE-bench Verified, unit: "%", scale: linear}
+    setup:
+      metric: coverage (any candidate correct) and final score (selected candidate correct)
+      metric_unit: percent of issues
+      eval_set: SWE-bench Verified
+      notes: Claude 3.5 Sonnet generates and selects; a locally run Qwen2.5-Coder-32B-Instruct scans files for relevance. The coverage sweep over serial and parallel compute is shown only in Figure 5.
+caveats:
+  - text: The gap between coverage and the selected score shows that selection, not generation, limits the final result; the sweep over compute allocations is reported only as a figure.
+    cites: [self]
+explain:
+  layman: An AI system fixed more real software bugs by trying many fixes per bug, each with its own self-written test, and then voting on the best one; at least one attempt was right far more often than the final pick.
+  expert: CodeMonkeys reaches {{coverage-and-selection.coverage_percent}}% coverage and a {{coverage-and-selection.score_percent}}% selected score for about {{coverage-and-selection.total_cost_usd:,.0f}} USD. Serial and parallel allocations of the same budget give similar coverage, and selecting over a pooled ensemble with {{coverage-and-selection.barrel_coverage_percent}}% coverage yields {{coverage-and-selection.barrel_score_percent}}%, above its best member ({{coverage-and-selection.best_member_percent}}%).

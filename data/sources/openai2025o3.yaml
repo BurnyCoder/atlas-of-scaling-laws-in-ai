@@ -1,0 +1,49 @@
+# OpenAI: o3 and o4-mini launch post; AIME 2025 accuracy against estimated inference cost (chart only).
+# Verified against https://openai.com/index/introducing-o3-and-o4-mini/ (page as served on 2026-11-28).
+# The cost-performance chart (o3-o4_AIME2025.png) has labelled axes (log cost, linear accuracy) but its
+# markers are joined by lines of the same colour, which the blob-based digitizer cannot separate, and no
+# values are printed in the text; it is therefore described, not digitized.
+id: openai2025o3
+title: Introducing OpenAI o3 and o4-mini
+authors: [OpenAI]
+org: OpenAI
+date: 2025-04-16
+type: blog
+url: https://openai.com/index/introducing-o3-and-o4-mini/
+accessed: 2026-11-28
+license: all-rights-reserved
+tier: catalog
+categories: [test-time, rl]
+claim_strength: trend
+vendor_reported: true
+quotes:
+  - text: "we've validated that if we let it think longer, its performance keeps climbing"
+    locator: {kind: section, ref: "Continuing to scale reinforcement learning"}
+laws:
+  - id: aime-tools
+    name: AIME 2025 with a Python interpreter, single sample versus consensus
+    summary: With tool access, single-sample accuracy on AIME 2025 is already near the ceiling and consensus over several samples reaches it, for both new models.
+    stats:
+      o3_python_pass1_percent: {value: 98.4, locator: {kind: text, ref: "What's changed"}}
+      o4mini_python_pass1_percent: {value: 99.5, locator: {kind: text, ref: "What's changed"}}
+      consensus_percent: {value: 100, locator: {kind: text, ref: "What's changed"}, note: "Consensus over eight samples, for both models."}
+      consensus_samples: {value: 8, locator: {kind: text, ref: "What's changed"}}
+    x: {label: Samples per problem, unit: samples, scale: log}
+    y: {label: AIME 2025 accuracy, unit: "%", scale: linear}
+    setup:
+      metric: AIME 2025 accuracy with a Python interpreter (pass@1 and consensus)
+      metric_unit: percent
+      eval_set: AIME 2025
+      param_def: unknown
+      compute_unit: samples per problem
+      notes: The post warns that these tool-assisted results should not be compared with results of models without tool access.
+caveats:
+  - text: The cost-performance chart on AIME 2025 has a logarithmic cost axis and only three effort settings per model; no values are given in the text.
+    cites: [self, ord2025logx]
+  - text: The post reports pushing an additional order of magnitude in both RL training compute and inference-time reasoning, but gives neither absolute compute nor the resulting curve.
+    cites: [self]
+  - text: The page now notes that these models are deprecated; the results are reported by the developer, and the ARC Prize page records that OpenAI confirmed the released o3 is not the preview version ARC Prize tested in December 2024.
+    cites: [self, arc2024o3]
+explain:
+  layman: OpenAI said its o3 model keeps improving the longer it is allowed to think, and that at low, medium and high thinking settings it scores higher on a math exam than its predecessor at any given cost.
+  expert: The launch chart plots AIME 2025 accuracy against estimated inference cost on a log axis for three reasoning-effort settings, with o3's frontier strictly above o1's. Text numbers are limited to tool-assisted AIME 2025, where o3 reaches {{aime-tools.o3_python_pass1_percent}}% pass@1 and consensus reaches {{aime-tools.consensus_percent}}%.

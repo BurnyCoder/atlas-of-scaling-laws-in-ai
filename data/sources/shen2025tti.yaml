@@ -1,0 +1,58 @@
+# Test-Time Interaction (CMU and collaborators): scaling the number of interaction steps of a web agent
+# as a test-time scaling axis, then training with a horizon curriculum (TTI).
+# Verified against arXiv HTML v2 (https://arxiv.org/html/2506.07976v2); license CC BY 4.0.
+id: shen2025tti
+title: "Thinking vs. Doing: Agents that Reason by Scaling Test-Time Interaction"
+authors: [Junhong Shen, Hao Bai, Lunjun Zhang, Yifei Zhou, Amrith Setlur, Shengbang Tong, Diego Caples, Nan Jiang, Tong Zhang, Ameet Talwalkar, Aviral Kumar]
+org: Carnegie Mellon University
+date: 2025-06-09
+type: paper
+url: https://arxiv.org/abs/2506.07976
+arxiv_id: "2506.07976"
+arxiv_version: 2
+accessed: 2026-11-28
+license: CC-BY-4.0
+tier: catalog
+categories: [agents, test-time]
+claim_strength: observation
+quotes:
+  - text: "we propose to scale test-time interaction , an untapped dimension of test-time scaling that increases the agent's interaction horizon"
+    locator: {kind: abstract}
+  - text: "Our results establish interaction scaling as a powerful, complementary axis to scaling per-step compute"
+    locator: {kind: abstract}
+laws:
+  - id: interaction-vs-thinking
+    name: Prompted interaction scaling versus per-step compute (WebArena subset)
+    summary: Prompting a web agent to check again after it declares completion raised task success more than spending similar extra compute on longer per-step thinking or best-of-n.
+    stats:
+      baseline_sr_percent: {value: 23.81, locator: {kind: table, ref: "Table 6"}}
+      check_again_sr_percent: {value: 26.14, locator: {kind: table, ref: "Table 6"}}
+      budget_forcing_sr_percent: {value: 24.81, locator: {kind: table, ref: "Table 6"}}
+      best_of_n_sr_percent: {value: 25.03, locator: {kind: table, ref: "Table 6"}}
+    x: {label: Inference-time strategy, unit: "", scale: linear}
+    y: {label: Task success rate, unit: "%", scale: linear}
+    setup:
+      metric: task success rate
+      metric_unit: percent
+      eval_set: WebArena subset (randomly subsampled test tasks), averaged over three runs
+      notes: Gemma 3 12B prompting-based agent; each strategy applied once.
+  - id: tti-horizon
+    name: Horizon curriculum versus fixed horizons (WebVoyager)
+    summary: Training with a curriculum that lengthens the allowed interaction horizon beat training with a fixed short or long horizon; the longest fixed horizon did worst.
+    stats:
+      tti_sr_percent: {value: 64.8, locator: {kind: table, ref: "Table 3"}}
+      fixed_h10_sr_percent: {value: 59.1, locator: {kind: table, ref: "Table 3"}}
+      fixed_h30_sr_percent: {value: 45.2, locator: {kind: table, ref: "Table 3"}}
+    x: {label: Training horizon schedule, unit: "", scale: linear}
+    y: {label: WebVoyager task success rate, unit: "%", scale: linear}
+    setup:
+      metric: task success rate
+      metric_unit: percent
+      eval_set: WebVoyager
+      notes: Gemma 3 12B trained with online RL (filtered behaviour cloning) on synthetic tasks.
+caveats:
+  - text: The interaction-scaling comparison uses a small subsample of WebArena tasks and a single base model; effect sizes of a few points are close to run-to-run variation.
+    cites: [self]
+explain:
+  layman: For AI agents that browse the web, letting them take more actions, such as double-checking before they finish, can help more than letting them think longer before each action.
+  expert: On a WebArena subset, a check-again prompt raised success from {{interaction-vs-thinking.baseline_sr_percent}}% to {{interaction-vs-thinking.check_again_sr_percent}}%, versus {{interaction-vs-thinking.budget_forcing_sr_percent}}% for budget forcing and {{interaction-vs-thinking.best_of_n_sr_percent}}% for best-of-n. With RL, a lengthening horizon curriculum reached {{tti-horizon.tti_sr_percent}}% on WebVoyager, above fixed horizons ({{tti-horizon.fixed_h10_sr_percent}}% short, {{tti-horizon.fixed_h30_sr_percent}}% long).

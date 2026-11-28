@@ -1,0 +1,47 @@
+# MacNet (Tsinghua): agents arranged on directed acyclic graphs, scaled up to over a thousand agents.
+# Verified against arXiv HTML v3 (https://arxiv.org/html/2406.07155v3).
+# Eq. (6) gives a logistic curve in log |V| (the form `logistic_log` in data/forms.yaml), but the paper
+# reports no fitted constants, so the law is stored as stats only and the curve is not drawn.
+id: qian2024macnet
+title: Scaling Large Language Model-based Multi-Agent Collaboration
+authors: [Chen Qian, Zihao Xie, YiFei Wang, Wei Liu, Kunlun Zhu, Hanchen Xia, Yufan Dang, Zhuoyun Du, Weize Chen, Cheng Yang, Zhiyuan Liu, Maosong Sun]
+org: Tsinghua University
+date: 2024-06-11
+type: paper
+url: https://arxiv.org/abs/2406.07155
+arxiv_id: "2406.07155"
+arxiv_version: 3
+accessed: 2026-11-28
+license: arXiv-nonexclusive
+tier: catalog
+categories: [agents]
+claim_strength: trend
+quotes:
+  - text: "the overall performance follows a logistic growth pattern as agents scale"
+    locator: {kind: abstract}
+laws:
+  - id: collaborative-scaling
+    name: Collaborative scaling law (logistic in the log of the number of agents)
+    summary: Artifact quality rises slowly, then quickly, then saturates as the number of agent nodes grows; the paper describes this with a logistic function of the log node count whose constants are specific to each topology and are not reported.
+    stats:
+      majority_voting_gain_percent: {value: 0.9, locator: {kind: section, ref: "Sec. 3.3 (Trend Perspective)"}, note: "Gain of majority-voting baselines when scaled with an equal number of LLM calls."}
+      profile_ablation_drop_percent: {value: 3.67, locator: {kind: section, ref: "Sec. 3.1"}, note: "Average drop across topologies when agent profiles are removed."}
+      chain_quality: {value: 0.6078, locator: {kind: table, ref: "Table 1"}, note: "MacNet-Chain average quality over all tasks."}
+      random_quality: {value: 0.6522, locator: {kind: table, ref: "Table 1"}, note: "MacNet-Random (irregular topology), best average quality."}
+      cot_quality: {value: 0.5757, locator: {kind: table, ref: "Table 1"}, note: "Single-agent chain-of-thought baseline, average quality."}
+    x: {label: Number of agent nodes, unit: agents, scale: log}
+    y: {label: Average artifact quality, unit: fraction, scale: linear}
+    setup:
+      metric: average quality over MMLU, HumanEval, SRDD and CommonGen
+      metric_unit: task-specific scores averaged to a fraction
+      eval_set: MMLU, HumanEval, SRDD, CommonGen
+      notes: The scaling experiment grows the node count exponentially from a single agent to a mesh with over a thousand agents (edges); Figure 7 shows the curves without fitted constants. Table 1 uses the default topology of about four nodes with GPT-3.5.
+    notes: Eq. 6 is the logistic form in log |V| with four topology-specific constants (gamma, beta, alpha, delta), the same shape as the atlas form logistic_log; the constants are not reported, so the atlas does not draw the curve.
+caveats:
+  - text: No fitted constants, uncertainties or goodness of fit are reported for the logistic form, so the claimed law is a qualitative description of the scaling figure.
+    cites: [self]
+  - text: A later controlled study across six agentic benchmarks finds that agent count alone is not a significant predictor and that architecture-task alignment, rather than the number of agents, determines whether multi-agent systems help.
+    cites: [kim2025agentsystems]
+explain:
+  layman: The authors connected many AI agents in networks, each improving the previous agent's answer, and found that quality first rises slowly, then quickly, then levels off as the network grows, much like an S-curve.
+  expert: Quality is modelled as a logistic function of log |V| (Eq. 6), but the topology-specific constants are not given. Irregular topologies did best ({{collaborative-scaling.random_quality}} average quality versus {{collaborative-scaling.chain_quality}} for a chain and {{collaborative-scaling.cot_quality}} for single-agent chain of thought), while compute-matched majority voting gained only {{collaborative-scaling.majority_voting_gain_percent}}%.

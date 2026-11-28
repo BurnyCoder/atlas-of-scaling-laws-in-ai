@@ -1,0 +1,62 @@
+# ARC Prize: o3 (preview) on ARC-AGI-1 at two test-time compute levels, with retail cost per task.
+# Verified against https://arcprize.org/blog/oai-o3-pub-breakthrough (page as served on 2026-11-28).
+# The cost columns were repriced after publication (notes dated 2025-03-24 and 2025-12-10 on the page).
+id: arc2024o3
+title: OpenAI o3 Breakthrough High Score on ARC-AGI-Pub
+authors: [François Chollet]
+org: ARC Prize Foundation
+date: 2024-12-20
+type: blog
+url: https://arcprize.org/blog/oai-o3-pub-breakthrough
+accessed: 2026-11-28
+license: all-rights-reserved
+tier: featured
+categories: [test-time]
+claim_strength: observation
+quotes:
+  - text: "performance on novel tasks does improve with increased compute (at least up to this level.)"
+    locator: {kind: text, ref: "Results discussion"}
+laws:
+  - id: score-vs-cost
+    name: o3 (preview) ARC-AGI-1 score against retail cost per task
+    summary: Score of the tested o3 configuration at a high-efficiency setting with few samples and a low-efficiency setting with many samples, on the semi-private and public evaluation sets.
+    x: {label: Retail cost per task (as repriced on the page), unit: USD, scale: log}
+    y: {label: ARC-AGI-1 score, unit: "%", scale: linear}
+    setup:
+      metric: share of ARC-AGI-1 tasks solved
+      metric_unit: percent
+      eval_set: ARC-AGI-1 Semi-Private Eval and Public Eval
+      param_def: unknown
+      compute_unit: US dollars of retail cost per task, computed by ARC Prize from token counts and a later o3-pro price
+      notes: The high-efficiency setting used few samples per task and the low-efficiency setting many; the compute levels were chosen at OpenAI's direction.
+    points:
+      - {x: 26, y: 75.7, series: Semi-Private Eval, label: high efficiency, provenance: table, locator: {kind: table, ref: "Results table"}}
+      - {x: 4560, y: 87.5, series: Semi-Private Eval, label: low efficiency, provenance: table, locator: {kind: table, ref: "Results table"}}
+      - {x: 167, y: 82.8, series: Public Eval, label: high efficiency, provenance: table, locator: {kind: table, ref: "Results table"}}
+      - {x: 1900, y: 91.5, series: Public Eval, label: low efficiency, provenance: table, locator: {kind: table, ref: "Results table"}}
+    stats:
+      semi_private_high_percent: {value: 75.7, locator: {kind: table, ref: "Results table"}}
+      semi_private_low_percent: {value: 87.5, locator: {kind: table, ref: "Results table"}}
+      samples_high: {value: 6, locator: {kind: table, ref: "Results table"}}
+      samples_low: {value: 1024, locator: {kind: table, ref: "Results table"}}
+      compute_ratio_x: {value: 172, locator: {kind: text}, note: "Compute of the low-efficiency configuration relative to the high-efficiency one."}
+      tokens_semi_private_high: {value: 33.5e6, locator: {kind: table, ref: "Results table"}}
+      tokens_semi_private_low: {value: 5.7e9, locator: {kind: table, ref: "Results table"}}
+      minutes_per_task_high: {value: 1.3, locator: {kind: table, ref: "Results table"}}
+      minutes_per_task_low: {value: 13.8, locator: {kind: table, ref: "Results table"}}
+      price_usd_per_million_tokens: {value: 80, locator: {kind: text, ref: "Table note dated 12/10/2025"}}
+      public_training_share_percent: {value: 75, locator: {kind: text, ref: "Note on tuned"}, note: "Share of the ARC-AGI-1 Public Training set the tested o3 was trained on, as shared by OpenAI."}
+caveats:
+  - text: The cost columns were repriced twice after publication, first to o1-pro pricing and later to o3-pro pricing, so the costs on the page today differ from those shown at launch and are estimates rather than billed amounts.
+    cites: [self]
+  - text: In the current table the public-set high-efficiency cost is not equal to its token count times the stated per-token price, unlike the other three rows, so that cost may not have been repriced.
+    cites: [self]
+  - text: The tested system was a preview trained on most of the ARC-AGI-1 public training set; the page notes that the later released o3 is a different version.
+    cites: [self]
+  - text: Only two compute levels were tested, so the shape of the score-compute curve between and beyond them is unknown.
+    cites: [self]
+  - text: Charts of score against log cost can make large cost increases look like steady gains; the critique of unlabelled log-x charts applies to reading these two points as a trend.
+    cites: [ord2025logx]
+explain:
+  layman: The ARC Prize team tested an early version of OpenAI's o3 on its abstract-puzzle benchmark. With a modest budget it solved most of the hidden tasks; spending vastly more per task raised the score further, at a far higher price per puzzle.
+  expert: On the semi-private set, {{score-vs-cost.samples_high}} samples per task scored {{score-vs-cost.semi_private_high_percent}}% and {{score-vs-cost.samples_low:,.0f}} samples scored {{score-vs-cost.semi_private_low_percent}}%, for about {{score-vs-cost.compute_ratio_x}}-fold more compute. Retail costs are ARC Prize estimates applied after the fact with the later o3-pro price of {{score-vs-cost.price_usd_per_million_tokens}} USD per M tokens.

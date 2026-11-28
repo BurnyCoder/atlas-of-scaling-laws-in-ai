@@ -1,0 +1,169 @@
+# Hestness et al. (Baidu): power-law learning curves across machine translation, language
+# modelling, image classification and speech recognition.
+# Read from arXiv HTML v1 (https://arxiv.org/html/1712.00409v1). Table 1 (App. A) lists one
+# data-size exponent per domain and model; each row is a `proportional` law here. The fitted
+# scale constants appear only in figure legends, so only exponents are recorded.
+id: hestness2017
+title: Deep Learning Scaling is Predictable, Empirically
+authors: [Joel Hestness, Sharan Narang, Newsha Ardalani, Gregory Diamos, Heewoo Jun, Hassan Kianinejad, Md. Mostofa Ali Patwary, Yang Yang, Yanqi Zhou]
+org: Baidu Research
+date: 2017-12-01
+type: paper
+url: https://arxiv.org/abs/1712.00409
+arxiv_id: "1712.00409"
+arxiv_version: 1
+accessed: 2026-11-28
+license: arXiv-nonexclusive
+tier: featured
+categories: [pretraining, modalities]
+claim_strength: law
+quotes:
+  - text: "model improvements only shift the error but do not appear to affect the power-law exponent"
+    locator: {kind: abstract}
+laws:
+  - id: nmt-lstm
+    name: Machine translation, LSTM encoder-decoder (token error)
+    summary: Per-token classification error of the best model at each training-set size, as a power of the training-set size.
+    form: proportional
+    params:
+      a: {value: -0.128, locator: {kind: table, ref: "Table 1"}}
+    x: &data {label: Training set size, symbol: x, unit: relative to the smallest shard, scale: log, plot_range: [1, 1000]}
+    y: &err {label: Generalization error (relative), unit: relative to reference, scale: log}
+    other_inputs: &xref
+      x_ref: {label: Reference training set size, unit: relative to the smallest shard, scale: log, default: 1}
+    setup:
+      metric: per-token classification error
+      eval_set: WMT newstest development sets (German to English)
+      tokenizer: byte-pair encoding (shared word-piece vocabulary)
+      param_def: not-applicable
+      notes: The exponent describes the composite learning curve of the best-fit model at each shard size. Shards span two to three orders of magnitude of the full training set; the plotted range is display-only.
+    fit_method: &fit "Power law fitted to the composite learning curve (best model per training shard), with model size grown with data (Sec. 3)"
+  - id: word-lm-lstm
+    name: Word language model, LSTM (cross-entropy)
+    summary: Validation cross-entropy of the best LSTM word model at each training-set size.
+    form: proportional
+    params:
+      a: {value: -0.066, locator: {kind: table, ref: "Table 1"}}
+    x: *data
+    y: *err
+    other_inputs: *xref
+    setup: &lm
+      metric: per-predicted-word average cross-entropy
+      eval_set: Billion Word benchmark (held-out)
+      param_def: not-applicable
+      notes: Shards range from a small fraction of the Billion Word dataset upward; the plotted range is display-only.
+    fit_method: *fit
+  - id: word-lm-rhn
+    name: Word language model, recurrent highway network (cross-entropy)
+    summary: The same learning curve with recurrent highway networks.
+    form: proportional
+    params:
+      a: {value: -0.070, locator: {kind: table, ref: "Table 1"}}
+    x: *data
+    y: *err
+    other_inputs: *xref
+    setup: *lm
+    fit_method: *fit
+  - id: char-lm-rhn
+    name: Character language model, recurrent highway network (cross-entropy)
+    summary: Validation cross-entropy of character-level models at each training-set size.
+    form: proportional
+    params:
+      a: {value: -0.094, locator: {kind: table, ref: "Table 1"}}
+    x: *data
+    y: *err
+    other_inputs: *xref
+    setup:
+      metric: per-character cross-entropy
+      eval_set: Billion Word benchmark (held-out)
+      param_def: not-applicable
+    fit_method: *fit
+  - id: image-resnet-top1
+    name: ImageNet classification, ResNet (top-1 error)
+    summary: Classification error (top-1) of the best ResNet at each training-set size.
+    form: proportional
+    params:
+      a: {value: -0.309, locator: {kind: table, ref: "Table 1"}}
+    x: *data
+    y: *err
+    other_inputs: *xref
+    setup:
+      metric: top-1 classification error
+      eval_set: ImageNet validation set
+      param_def: not-applicable
+    fit_method: *fit
+  - id: image-resnet-top5
+    name: ImageNet classification, ResNet (top-5 error)
+    summary: Classification error (top-5) of the same image models, which falls faster than the top-1 error.
+    form: proportional
+    params:
+      a: {value: -0.488, locator: {kind: section, ref: "Sec. 4.3"}}
+    x: *data
+    y: *err
+    other_inputs: *xref
+    setup:
+      metric: top-5 classification error
+      eval_set: ImageNet validation set
+      param_def: not-applicable
+    fit_method: *fit
+    notes: Stated in the text of Sec. 4.3 but not listed in Table 1.
+  - id: image-resnet-xent
+    name: ImageNet classification, ResNet (cross-entropy)
+    summary: Validation cross-entropy of the same image models, which falls with a steeper exponent than the error rate.
+    form: proportional
+    params:
+      a: {value: -0.350, locator: {kind: table, ref: "Table 1"}}
+    x: *data
+    y: *err
+    other_inputs: *xref
+    setup:
+      metric: cross-entropy
+      eval_set: ImageNet validation set
+      param_def: not-applicable
+    fit_method: *fit
+  - id: speech-ds2
+    name: Speech recognition, Deep Speech 2 (character error rate)
+    summary: Character error rate of the best Deep Speech 2 model at each training-set size.
+    form: proportional
+    params:
+      a: {value: -0.299, locator: {kind: table, ref: "Table 1"}}
+    x: *data
+    y: *err
+    other_inputs: *xref
+    setup: &speech
+      metric: character error rate (CER)
+      param_def: not-applicable
+    fit_method: *fit
+  - id: speech-attention
+    name: Speech recognition, attention model (character error rate)
+    summary: Character error rate of the attention-based speech model at each training-set size.
+    form: proportional
+    params:
+      a: {value: -0.296, locator: {kind: table, ref: "Table 1"}}
+    x: *data
+    y: *err
+    other_inputs: *xref
+    setup: *speech
+    fit_method: *fit
+  - id: model-size-growth
+    name: Model size needed to fit the data
+    summary: The best-fitting word and character models grow sublinearly with training-set size; the reported exponent of model size in data is about this value.
+    stats:
+      beta_p_language_models: {value: 0.7, locator: {kind: section, ref: "Sec. 4.2"}, note: "Approximate exponent of best-model size in training-set size for word and character language models."}
+      beta_g_low: {value: -0.07, locator: {kind: section, ref: "Sec. 1"}, note: "Lower magnitude of the range of data exponents observed in real applications."}
+      beta_g_high: {value: -0.35, locator: {kind: section, ref: "Sec. 1"}, note: "Upper magnitude of the range."}
+    x: {label: Training set size, unit: samples, scale: log}
+    y: {label: Parameters of the best-fitting model, unit: parameters, scale: log}
+    setup:
+      metric: number of parameters of the model with the best validation error at each shard size
+      param_def: total
+caveats:
+  - text: Only the exponents are tabulated; the scale constants and absolute training-set sizes appear in figure legends and axes, so the curves here are relative and cannot be compared in absolute error across domains.
+    cites: [self]
+  - text: Exponents of different metrics on the same models differ (top-1 error, top-5 error and cross-entropy on ImageNet), and the paper cautions that metrics with different ranges cannot be compared directly by their exponents.
+    cites: [self]
+  - text: Each exponent comes from one model family per domain with shards spanning two to three orders of magnitude, and the paper notes that learning curves leave the power-law region at very small and very large data sizes.
+    cites: [self]
+explain:
+  layman: Across translation, language modelling, image recognition and speech recognition, error falls as a power of the amount of training data. Better models lower the curve but barely change its slope, which differs from domain to domain.
+  expert: "Data exponents range from {{word-lm-lstm.a}} for word language models to {{image-resnet-xent.a}} for ImageNet cross-entropy, against theoretical predictions of minus one half or minus one. The best model size grows roughly as data to the power {{model-size-growth.beta_p_language_models}} for language models, so models must grow sublinearly with data to stay on the frontier."

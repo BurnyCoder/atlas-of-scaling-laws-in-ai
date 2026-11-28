@@ -1,0 +1,66 @@
+# When to use subagents (Nanjing University, SJTU): delegate only at "bridge edges" of a trajectory's
+# dependency graph (SAIGE); ablation over the maximum number of agents and recursion depth.
+# Published after the curator model's knowledge cutoff; verified only against the fetched arXiv HTML v3
+# (https://arxiv.org/html/2609.19759v3); license CC BY 4.0.
+id: yuan2026subagents
+title: When to Use Subagents
+authors: [Yishuo Yuan, Yibo Wu, Yihan Zhang, Minyuan Sun, Shenliang Li, Xinkai Ma, Yifan Li, Jiaheng Liu]
+org: Nanjing University
+date: 2026-09-17
+type: paper
+url: https://arxiv.org/abs/2609.19759
+arxiv_id: "2609.19759"
+arxiv_version: 3
+accessed: 2026-11-28
+license: CC-BY-4.0
+tier: featured
+categories: [agents]
+claim_strength: observation
+quotes:
+  - text: "subagents tend to benefit sparse bridge-edge structures, whereas tightly coupled trajectories are often better handled by a single agent"
+    locator: {kind: abstract}
+  - text: "We further observe that scaling the agent pool or recursion depth does not reliably help"
+    locator: {kind: abstract}
+laws:
+  - id: agent-budget
+    name: Score against maximum number of agents (SAIGE, recursion depth one)
+    summary: Raising the cap on the number of agents helps up to a moderate cap and then hurts on both benchmarks, while token use keeps rising.
+    x: {label: Maximum number of agents, unit: agents, scale: linear}
+    y: {label: Benchmark total score, unit: points, scale: linear}
+    setup:
+      metric: benchmark total score
+      metric_unit: points (benchmark-specific)
+      eval_set: AgentIF-OneDay; Deep Research Bench II
+      notes: DeepSeek-V4-Pro on the Codex CLI harness; maximum recursion depth one. A cap of one agent is the single-agent baseline of Table 1, as the paper states.
+    points:
+      - {x: 1, y: 53.57, series: AgentIF-OneDay, label: single-agent baseline, provenance: table, locator: {kind: table, ref: "Table 1"}}
+      - {x: 2, y: 62.46, series: AgentIF-OneDay, provenance: table, locator: {kind: table, ref: "Table 4"}}
+      - {x: 3, y: 69.27, series: AgentIF-OneDay, provenance: table, locator: {kind: table, ref: "Table 4"}}
+      - {x: 4, y: 71.80, series: AgentIF-OneDay, label: peak, provenance: table, locator: {kind: table, ref: "Table 4"}}
+      - {x: 5, y: 67.32, series: AgentIF-OneDay, provenance: table, locator: {kind: table, ref: "Table 4"}}
+      - {x: 6, y: 64.02, series: AgentIF-OneDay, provenance: table, locator: {kind: table, ref: "Table 4"}}
+      - {x: 1, y: 51.49, series: Deep Research Bench II, label: single-agent baseline, provenance: table, locator: {kind: table, ref: "Table 1"}}
+      - {x: 2, y: 51.18, series: Deep Research Bench II, provenance: table, locator: {kind: table, ref: "Table 3"}}
+      - {x: 3, y: 54.95, series: Deep Research Bench II, provenance: table, locator: {kind: table, ref: "Table 3"}}
+      - {x: 4, y: 55.23, series: Deep Research Bench II, label: peak, provenance: table, locator: {kind: table, ref: "Table 3"}}
+      - {x: 5, y: 52.94, series: Deep Research Bench II, provenance: table, locator: {kind: table, ref: "Table 3"}}
+      - {x: 6, y: 53.74, series: Deep Research Bench II, provenance: table, locator: {kind: table, ref: "Table 3"}}
+  - id: bridge-edges
+    name: Structure of AgentIF-OneDay tasks
+    summary: The average number of bridge edges per AgentIF-OneDay task is close to the cap at which the score peaks.
+    stats:
+      mean_bridge_edges: {value: 2.82, locator: {kind: section, ref: "Sec. 5.4"}}
+      single_agent_terminal_bench: {value: 76.71, locator: {kind: table, ref: "Table 1"}, note: "Single-agent resolution rate on Terminal Bench 2.1, above every multi-agent method in Table 1."}
+      saige_terminal_bench: {value: 75.50, locator: {kind: table, ref: "Table 1"}}
+    x: {label: Maximum number of agents, unit: agents, scale: linear}
+    y: {label: Benchmark total score, unit: points, scale: linear}
+    setup:
+      metric: bridge edges per task; resolution rate
+      metric_unit: count; percent
+      eval_set: AgentIF-OneDay; Terminal Bench 2.1
+caveats:
+  - text: Each configuration is a single run per benchmark with no reported uncertainty, so the differences between neighbouring agent caps may partly be noise.
+    cites: [self]
+explain:
+  layman: Splitting a task among helper agents only pays off when the task really breaks into independent pieces; for tightly connected tasks, one agent does better, and simply allowing more helpers does not help.
+  expert: With delegation limited to predicted bridge edges, AgentIF-OneDay rises from the single-agent baseline to a peak at a cap of four agents and declines beyond it; tasks average {{bridge-edges.mean_bridge_edges}} bridge edges. On Terminal Bench the single agent ({{bridge-edges.single_agent_terminal_bench}}) beat SAIGE ({{bridge-edges.saige_terminal_bench}}) and all other multi-agent baselines.
