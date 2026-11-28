@@ -94,8 +94,16 @@ def _build_form(form_id: str, spec: dict[str, Any]) -> Form:
 
 
 def load_forms(path: Path) -> dict[str, Form]:
-    """Load and parse data/forms.yaml into Form objects keyed by id."""
-    raw = load_yaml(path)
+    """Load data/forms.yaml plus any data/forms.d/*.yaml next to it into Form objects keyed by id.
+
+    Extra files let curation batches add forms without editing a shared file; ids must be unique.
+    """
+    raw = dict(load_yaml(path))
+    for extra in sorted((path.parent / "forms.d").glob("*.yaml")):
+        for form_id, spec in (load_yaml(extra) or {}).items():
+            if form_id in raw:
+                raise ValueError(f"{extra.name}: form id '{form_id}' already defined")
+            raw[form_id] = spec
     return {form_id: _build_form(form_id, spec) for form_id, spec in raw.items()}
 
 

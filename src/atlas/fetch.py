@@ -103,7 +103,6 @@ class Fetcher:
         self.cache_dir = Path(cache_dir or os.environ.get("ATLAS_CACHE_DIR", "cache"))
         self.user_agent = user_agent or os.environ.get("ATLAS_USER_AGENT", DEFAULT_UA)
         self.arxiv_delay = float(arxiv_delay if arxiv_delay is not None else os.environ.get("ATLAS_ARXIV_DELAY_S", 3))
-        self._last_arxiv = 0.0
         self.client = httpx.Client(
             headers={"User-Agent": self.user_agent}, follow_redirects=True, timeout=httpx.Timeout(45.0)
         )
@@ -124,13 +123,36 @@ class Fetcher:
         return fetched
 
     # ------------------------------------------------------------------ HTTP
+    def _arxiv_throttle(self) -> None:
+        """Wait so that all processes sharing the cache make at most one arXiv request per delay.
+
+        Several curation processes may run at once, so the last-request time lives in a file guarded
+        by an exclusive lock file (os.O_EXCL creation is atomic on Windows and POSIX).
+        """
+        self.cache_dir.mkdir(parents=True, exist_ok=True)
+        lock, stamp = self.cache_dir / ".arxiv.lock", self.cache_dir / ".arxiv.last"
+        while True:
+            try:
+                fd = os.open(lock, os.O_CREAT | os.O_EXCL | os.O_WRONLY)
+                break
+            except FileExistsError:
+                if time.time() - lock.stat().st_mtime > 60:  # stale lock from a crashed process
+                    lock.unlink(missing_ok=True)
+                time.sleep(0.2)
+        try:
+            last = float(stamp.read_text()) if stamp.exists() else 0.0
+            wait = self.arxiv_delay - (time.time() - last)
+            if wait > 0:
+                time.sleep(wait)
+            stamp.write_text(str(time.time()))
+        finally:
+            os.close(fd)
+            lock.unlink(missing_ok=True)
+
     def _http_get(self, url: str) -> httpx.Response | None:
         """GET with arXiv throttling; returns None on network errors (logged)."""
         if urlparse(url).netloc.endswith("arxiv.org"):
-            wait = self.arxiv_delay - (time.monotonic() - self._last_arxiv)
-            if wait > 0:
-                time.sleep(wait)
-            self._last_arxiv = time.monotonic()
+            self._arxiv_throttle()
         try:
             response = self.client.get(url)
             log.info("GET %s -> %s (%d bytes)", url, response.status_code, len(response.content))

@@ -6,6 +6,7 @@ Global context: this is the one wrapper that wires the pipeline phases together.
            verdict. CI runs `build --strict` offline.
 * verify:  fetch sources and write verdicts to results/verification.json (network).
 * digitize: re-read figure points from calibration files (downloads the image, checks sha256).
+* grep:    print snippets around regex matches in a source's text (curation aid).
 * meta:    print arXiv metadata for an id (title, authors, v1 date, latest version, license),
            as an aid when curating a new source.
 * derive:  the pre-registered reproductions (A1 METR, A2 Epoch), see atlas.derive.
@@ -66,9 +67,36 @@ def cmd_verify(args: argparse.Namespace) -> int:
         log.info("%-28s %3d items, %d fail %s", src.id, len(new), len(fails), fails if fails else "")
         for p in meta_problems:
             log.warning("metadata: %s", p)
+    if args.no_save:
+        log.info("verification (not saved): %d failing items, %d metadata problems", n_fail, len(problems))
+        return 1 if (n_fail or problems) else 0
     save_verdicts(VERDICTS, verdicts, problems)
     log.info("verification: %d failing items, %d metadata problems -> %s", n_fail, len(problems), VERDICTS.relative_to(ROOT))
     return 1 if (n_fail or problems) else 0
+
+
+def cmd_grep(args: argparse.Namespace) -> int:
+    """Print normalized snippets around regex matches in a source's text (curation aid)."""
+    import re
+
+    from atlas.fetch import Fetcher
+    from atlas.textnorm import normalize
+
+    fetcher = Fetcher()
+    target = args.target
+    doc = fetcher.page(target) if target.startswith("http") else fetcher.arxiv(target, args.version)
+    text = normalize(doc.text, pdf=doc.is_pdf)
+    extra = normalize(doc.extra_text) if doc.extra_text else ""
+    print(f"# {doc.method} {doc.status} {doc.final_url} chars={len(text)} license_hint={doc.license_hint or '-'}")
+    for pattern in args.patterns:
+        for label, body in (("text", text), ("scripts", extra)):
+            hits = list(re.finditer(pattern, body))
+            if not hits:
+                continue
+            print(f"\n## /{pattern}/ in {label}: {len(hits)} hits")
+            for m in hits[: args.max]:
+                print("...", body[max(0, m.start() - args.context) : m.end() + args.context], "...\n")
+    return 0
 
 
 def cmd_meta(args: argparse.Namespace) -> int:
@@ -104,7 +132,15 @@ def main(argv: list[str] | None = None) -> int:
     p.set_defaults(func=cmd_build)
     p = sub.add_parser("verify", help="fetch sources and verify quotes, constants and metadata")
     p.add_argument("--source", nargs="*", help="only these source ids")
+    p.add_argument("--no-save", action="store_true", help="report without writing results/verification.json")
     p.set_defaults(func=cmd_verify)
+    p = sub.add_parser("grep", help="print snippets around regex matches in a source text (curation aid)")
+    p.add_argument("target", help="arXiv id (e.g. 2203.15556) or URL")
+    p.add_argument("patterns", nargs="+", help="Python regular expressions")
+    p.add_argument("--version", type=int, default=None, help="arXiv version to read (default: latest)")
+    p.add_argument("--context", type=int, default=240, help="characters of context on each side")
+    p.add_argument("--max", type=int, default=6, help="maximum hits per pattern")
+    p.set_defaults(func=cmd_grep)
     p = sub.add_parser("meta", help="print arXiv metadata for an id")
     p.add_argument("arxiv_id")
     p.add_argument("--refresh", action="store_true")
