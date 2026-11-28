@@ -1,0 +1,40 @@
+# OpenAI Sora technical report (blog): qualitative sample-quality comparison across training compute.
+# Verified against https://openai.com/index/video-generation-models-as-world-simulators/ (fetched page text
+# and embedded page data, which carries the video captions).
+id: openai2024sora
+title: Video generation models as world simulators
+authors: [Tim Brooks, Bill Peebles, Connor Holmes, Will DePue, Yufei Guo, Li Jing, David Schnurr, Joe Taylor, Troy Luhman, Eric Luhman, Clarence Ng, Ricky Wang, Aditya Ramesh]
+org: OpenAI
+date: 2024-02-15
+type: blog
+url: https://openai.com/index/video-generation-models-as-world-simulators/
+accessed: 2026-11-28
+license: all-rights-reserved
+tier: catalog
+categories: [modalities]
+claim_strength: observation
+vendor_reported: true
+quotes:
+  - text: "Sample quality improves markedly as training compute increases."
+    locator: {kind: text, ref: "Scaling transformers for video generation"}
+laws:
+  - id: compute-comparison
+    name: Video samples at three training-compute levels
+    summary: Side-by-side videos generated with fixed seeds and inputs from checkpoints at a base compute level and at two larger multiples of it.
+    stats:
+      compute_multiple_mid: {value: 4, locator: {kind: caption, ref: "Video grid captions"}, note: "Caption of the middle video, relative to base compute."}
+      compute_multiple_high: {value: 32, locator: {kind: caption, ref: "Video grid captions"}, note: "Caption of the last video, relative to base compute."}
+    x: {label: Training compute (relative to base), unit: multiple of base compute, scale: log}
+    y: {label: Sample quality (qualitative), unit: "", scale: linear}
+    setup:
+      metric: qualitative visual sample quality (no numeric metric)
+      compute_unit: relative to an unstated base compute
+      notes: Only videos are shown; no loss, metric or absolute compute is reported.
+caveats:
+  - text: The evidence is a qualitative video comparison chosen by the developer, with no metric, absolute compute or fitted law, so it shows a direction rather than a rate.
+    cites: [self]
+  - text: A separate study of text-to-image diffusion transformers reports fitted compute laws for loss and FID.
+    cites: [liang2024dit]
+explain:
+  layman: OpenAI showed videos from its Sora model at different amounts of training compute, and the videos look much better with more compute. It reported no numbers beyond the compute multiples.
+  expert: Sora is a diffusion transformer over spacetime patches of video latents. The post compares samples with fixed seeds at base compute and at {{compute-comparison.compute_multiple_mid}} and {{compute-comparison.compute_multiple_high}} times that compute, as qualitative evidence that diffusion transformers scale for video.

@@ -1,0 +1,7 @@
+# Names containing digits used in prose by the `effmod` batch (efficiency and modalities).
+# Names only; never a bare number.
+- "C4"
+- "Flickr30K"
+- "WIT-400M"
+- "LAION-400M"
+- "LAION-2B"

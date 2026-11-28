@@ -1,0 +1,46 @@
+# Liu et al. (Moonshot AI): Muon optimizer compared with AdamW in a compute-optimal scaling sweep.
+# Verified against arXiv HTML v1 (https://arxiv.org/html/2502.16982v1); license CC BY-NC-ND 4.0 (one short quote).
+# Table 3 fits LM loss = k * C^a for each optimizer; the unit of C is not stated in the text.
+id: liu2025muon
+title: Muon is Scalable for LLM Training
+authors: [Jingyuan Liu, Jianlin Su, Xingcheng Yao, Zhejun Jiang, Guokun Lai, Yulun Du, Yidao Qin, Weixin Xu, Enzhe Lu, Junjie Yan, Yanru Chen, Huabin Zheng, Yibo Liu, Shaowei Liu, Bohong Yin, Weiran He, Han Zhu, Yuzhi Wang, Jianzhou Wang, Mengnan Dong, Zheng Zhang, Yongsheng Kang, Hao Zhang, Xinran Xu, Yutao Zhang, Yuxin Wu, Xinyu Zhou, Zhilin Yang]
+org: Moonshot AI
+date: 2025-02-24
+type: paper
+url: https://arxiv.org/abs/2502.16982
+arxiv_id: "2502.16982"
+arxiv_version: 1
+accessed: 2026-11-28
+license: CC-BY-NC-ND-4.0
+tier: catalog
+categories: [efficiency]
+claim_strength: observation
+vendor_reported: true
+quotes:
+  - text: "Muon only requires about 52% training FLOPs to match the performance of AdamW"
+    locator: {kind: section, ref: "Sec. 3.2"}
+laws:
+  - id: muon-vs-adamw
+    name: Loss against compute for Muon and AdamW (Table 3)
+    summary: Power-law fits of language-modelling loss against training compute for the two optimizers on the same compute-optimal model series.
+    stats:
+      k_muon: {value: 2.506, locator: {kind: table, ref: "Table 3"}}
+      a_muon: {value: -0.052, locator: {kind: table, ref: "Table 3"}}
+      k_adamw: {value: 2.608, locator: {kind: table, ref: "Table 3"}}
+      a_adamw: {value: -0.054, locator: {kind: table, ref: "Table 3"}}
+      flops_fraction_percent: {value: 52, locator: {kind: section, ref: "Sec. 3.2"}, note: "Share of AdamW's training FLOPs that Muon needs for the same loss."}
+    x: {label: Training compute, unit: unknown (not stated), scale: log}
+    y: {label: LM loss at sequence length 8K, unit: cross-entropy, scale: log}
+    setup:
+      metric: language-modelling loss (sequence length 8K)
+      param_def: non-embedding
+      compute_unit: unknown (not stated with Table 3)
+      notes: Dense Llama-architecture models from a few hundred million to above a billion non-embedding parameters (Table 2), with AdamW hyperparameters grid-searched and reused for Muon after matching update RMS.
+caveats:
+  - text: The comparison covers five small dense models and one data mixture, and the developer reports results about its own optimizer recipe; the advantage at frontier scale is not shown by the sweep itself.
+    cites: [self]
+  - text: The fitted exponents of the two optimizers differ only slightly, so the compute saving is mostly a constant factor over the fitted range and its extrapolation depends on that small difference.
+    cites: [self]
+explain:
+  layman: Muon is a training method that updates whole weight matrices in a more balanced way than the standard Adam method. In the developer's tests it reached the same quality with about half the training compute.
+  expert: Fitted loss-compute curves are {{muon-vs-adamw.k_muon}} C^{{muon-vs-adamw.a_muon}} for Muon and {{muon-vs-adamw.k_adamw}} C^{{muon-vs-adamw.a_adamw}} for AdamW, implying Muon needs about {{muon-vs-adamw.flops_fraction_percent}}% of AdamW's compute for equal loss under compute-optimal training. Hyperparameters were tuned for AdamW and transferred to Muon by matching the update RMS.

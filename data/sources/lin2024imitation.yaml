@@ -1,0 +1,47 @@
+# Lin et al.: data scaling laws for imitation-learning robot manipulation policies.
+# Verified against arXiv HTML v4 (https://arxiv.org/html/2410.18647v4); license CC BY 4.0.
+# Sec. 4.2 fits Y = beta X^alpha to the optimality gap against numbers of environments and objects;
+# the fitted exponents appear only in Figure 5, so this is a catalog entry.
+id: lin2024imitation
+title: Data Scaling Laws in Imitation Learning for Robotic Manipulation
+authors: [Fanqi Lin, Yingdong Hu, Pingyue Sheng, Chuan Wen, Jiacheng You, Yang Gao]
+org: Tsinghua University / Shanghai Qi Zhi Institute
+date: 2024-10-24
+type: paper
+url: https://arxiv.org/abs/2410.18647
+arxiv_id: "2410.18647"
+arxiv_version: 4
+accessed: 2026-11-28
+license: CC-BY-4.0
+tier: catalog
+categories: [modalities]
+claim_strength: law
+quotes:
+  - text: "the generalization performance of the policy follows a roughly power-law relationship with the number of environments and objects"
+    locator: {kind: abstract}
+  - text: "The diversity of environments and objects is far more important than the absolute number of demonstrations"
+    locator: {kind: abstract}
+laws:
+  - id: study-scale
+    name: Scale of the data-collection study
+    summary: Demonstrations collected and real-robot evaluation rollouts behind the power-law fits, and the recommended collection recipe.
+    stats:
+      demonstrations_over: {value: 40000, locator: {kind: abstract}}
+      rollouts_over: {value: 15000, locator: {kind: abstract}}
+      recipe_environments: {value: 32, locator: {kind: section, ref: "Sec. 1"}, note: "Example recipe: this many environments, each with one object."}
+      recipe_demos_per_environment: {value: 50, locator: {kind: section, ref: "Sec. 1"}}
+      success_rate_percent: {value: 90, locator: {kind: section, ref: "Sec. 1"}, note: "Approximate success in new environments and objects with the efficient collection strategy."}
+    x: {label: Number of training environments or objects, unit: count, scale: log}
+    y: {label: Optimality gap (one minus normalized score), unit: fraction, scale: log}
+    setup:
+      metric: optimality gap, one minus the normalized score of real-robot rollouts
+      eval_set: unseen environments and objects of the same category (real-world rollouts)
+      notes: Power law Y = beta X^alpha fitted by linear regression on log-log axes; the paper argues a floor term is not justified with so few points. Exponents are shown in Figure 5.
+caveats:
+  - text: Each fit uses only a handful of data points per task and a two-parameter power law without a floor, as the paper itself notes, so the exponents are rough.
+    cites: [self]
+  - text: Results cover single-task policies for a few manipulation tasks; generalization across tasks is not tested.
+    cites: [self]
+explain:
+  layman: Robot arms trained by imitating human demonstrations generalize to new rooms and new objects better when the demonstrations come from many different rooms and objects. Collecting more demonstrations of the same setup helps little once there are enough.
+  expert: The optimality gap falls roughly as a power of the number of training environments, objects, or environment-object pairs, while demonstrations per environment saturate quickly. From over {{study-scale.demonstrations_over:,.0f}} demonstrations and {{study-scale.rollouts_over:,.0f}} rollouts, the authors derive a recipe of {{study-scale.recipe_environments}} environments with {{study-scale.recipe_demos_per_environment}} demonstrations each.

@@ -1,0 +1,109 @@
+# Yu et al. (ETH Zurich): cross-model scaling laws of global data-driven weather models on ERA5.
+# Verified against arXiv HTML v2 (https://arxiv.org/html/2602.22962v2); license CC BY 4.0.
+# Table 1 reports the data-scaling exponent beta of L(D) = alpha D^-beta per model; alpha is not tabulated,
+# so curves use the exponent-only decay form. Sec. 3.1 states a range for the non-Aurora models whose
+# lower end (0.30) is below the smallest Table 1 value (0.34, SFNO); both are recorded (see caveats).
+id: yu2026weather
+title: Scaling Laws of Global Weather Models
+authors: [Yuejiang Yu, Langwen Huang, Alexandru Calotoiu, Torsten Hoefler]
+org: ETH Zurich
+date: 2026-02-26
+type: paper
+url: https://arxiv.org/abs/2602.22962
+arxiv_id: "2602.22962"
+arxiv_version: 2
+accessed: 2026-11-28
+license: CC-BY-4.0
+tier: featured
+categories: [modalities]
+claim_strength: law
+quotes:
+  - text: "Aurora exhibits the strongest data-scaling behavior: increasing the training dataset by 10x reduces validation loss by up to 3.2x."
+    locator: {kind: abstract}
+  - text: "Our compute-optimal analysis indicates that, under fixed compute budgets, allocating resources to more total training data yields greater performance gains than increasing model size."
+    locator: {kind: abstract}
+laws:
+  - id: aurora
+    name: "Aurora: validation loss against training data"
+    summary: Data-scaling exponent of the Aurora (Swin Transformer) weather model, the steepest of the models compared.
+    form: proportional_decay
+    params:
+      b: {value: 0.51, locator: {kind: table, ref: "Table 1, Aurora"}}
+    x: &d {label: Training data processed, symbol: x, unit: TB, scale: log, plot_range: [1, 100]}
+    y: &loss {label: Validation loss (relative to reference data), unit: relative to reference, scale: log}
+    other_inputs: &ref
+      x_ref: {label: Reference training data, unit: TB, scale: log, default: 15}
+    setup: &setup
+      metric: unified validation loss across forecast variables (normalized across models, Sec. 2.3)
+      metric_unit: normalized loss
+      eval_set: ERA5 reanalysis validation period
+      param_def: total
+      compute_unit: FLOPs
+      notes: D is the cumulative training data processed (samples seen, plotted in terabytes), not the size of a fixed dataset. The prefactor alpha is not tabulated, so only the slope is drawn; the plotted range is display-only.
+    fit_method: &fit "Linear regression on log-log axes of validation loss against data processed, per model configuration (Sec. 1, Sec. 3.1)"
+  - id: aifs
+    name: "AIFS: validation loss against training data"
+    summary: Data-scaling exponent of the AIFS (graph transformer) weather model.
+    form: proportional_decay
+    params:
+      b: {value: 0.46, locator: {kind: table, ref: "Table 1, AIFS"}}
+    x: *d
+    y: *loss
+    other_inputs: *ref
+    setup: *setup
+    fit_method: *fit
+  - id: pangu
+    name: "Pangu: validation loss against training data"
+    summary: Data-scaling exponent of the Pangu (Swin Transformer) weather model.
+    form: proportional_decay
+    params:
+      b: {value: 0.43, locator: {kind: table, ref: "Table 1, Pangu"}}
+    x: *d
+    y: *loss
+    other_inputs: *ref
+    setup: *setup
+    fit_method: *fit
+  - id: graphcast
+    name: "GraphCast: validation loss against training data"
+    summary: Data-scaling exponent of the GraphCast (graph neural network) weather model, which is the most parameter-efficient but scales less steeply with data.
+    form: proportional_decay
+    params:
+      b: {value: 0.36, locator: {kind: table, ref: "Table 1, GraphCast"}}
+    x: *d
+    y: *loss
+    other_inputs: *ref
+    setup: *setup
+    fit_method: *fit
+  - id: sfno
+    name: "SFNO: validation loss against training data"
+    summary: Data-scaling exponent of the spherical Fourier neural operator, the smallest in Table 1.
+    form: proportional_decay
+    params:
+      b: {value: 0.34, locator: {kind: table, ref: "Table 1, SFNO"}}
+    x: *d
+    y: *loss
+    other_inputs: *ref
+    setup: *setup
+    fit_method: *fit
+  - id: text-statements
+    name: Exponents and gains stated in the text
+    summary: The data-scaling exponents and the loss reduction as stated in the abstract and Sec. 3.1, including the range given for the models other than Aurora.
+    stats:
+      beta_others_range_low: {value: 0.30, locator: {kind: section, ref: "Sec. 3.1"}, note: "Lower end of the range stated for the non-Aurora models; Table 1's smallest value is higher."}
+      beta_others_range_high: {value: 0.46, locator: {kind: section, ref: "Sec. 3.1"}}
+      beta_aurora_text: {value: 0.51, locator: {kind: section, ref: "Sec. 3.1"}}
+      data_multiplier: {value: 10, locator: {kind: abstract}}
+      loss_reduction_factor: {value: 3.2, locator: {kind: abstract}, note: "Up to this factor for Aurora when data grows by the stated multiplier."}
+    x: {label: Training data processed, unit: TB, scale: log}
+    y: {label: Validation loss, unit: normalized loss, scale: log}
+    setup: *setup
+caveats:
+  - text: Sec. 3.1 gives the exponents of the models other than Aurora as a range whose lower end ({{text-statements.beta_others_range_low}}) is below every value in Table 1 (smallest {{sfno.b}}, for SFNO). The text notes that exponents vary with model size, so the range may include configurations not summarized in Table 1; the table values are the ones drawn here.
+    cites: [self]
+  - text: D counts data processed during training rather than distinct samples, so these exponents describe training progress on a fixed reanalysis archive and mix data scaling with optimization progress.
+    cites: [self]
+  - text: Only the exponents are tabulated, so the curves show relative loss and cannot rank models by absolute loss; the paper notes that the ranking by loss changes with the amount of data.
+    cites: [self]
+explain:
+  layman: Weather-forecasting neural networks also get better predictably as they are trained on more data. How fast they improve depends on the architecture, and for a fixed budget the paper recommends spending it on more data rather than bigger models.
+  expert: Validation loss follows L proportional to D^-beta with beta = {{aurora.b}} for Aurora, {{aifs.b}} for AIFS, {{pangu.b}} for Pangu, {{graphcast.b}} for GraphCast and {{sfno.b}} for SFNO. For Aurora, multiplying data by {{text-statements.data_multiplier}} cuts loss by up to {{text-statements.loss_reduction_factor}} times, consistent with its exponent.

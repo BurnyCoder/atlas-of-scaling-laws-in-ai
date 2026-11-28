@@ -1,0 +1,68 @@
+# Baniodeh et al. (Waymo): scaling laws of joint motion forecasting and planning transformers.
+# Verified against arXiv HTML v2 (https://arxiv.org/html/2506.08228v2).
+# Sec. 4: N_opt proportional to C^0.63 and D_opt proportional to C^0.44 (D counted in training examples).
+id: baniodeh2025
+title: Scaling Laws of Motion Forecasting and Planning -- Technical Report
+authors: [Mustafa Baniodeh, Kratarth Goel, Scott Ettinger, Carlos Fuertes, Ari Seff, Tim Shen, Cole Gulino, Chenjie Yang, Ghassen Jerfel, Dokook Choe, Rui Wang, Benjamin Charrow, Vinutha Kallem, Sergio Casas, Rami Al-Rfou, Benjamin Sapp, Dragomir Anguelov]
+org: Waymo
+date: 2025-06-09
+type: tech-report
+url: https://arxiv.org/abs/2506.08228
+arxiv_id: "2506.08228"
+arxiv_version: 2
+accessed: 2026-11-28
+license: arXiv-nonexclusive
+tier: featured
+categories: [modalities]
+claim_strength: law
+vendor_reported: true
+quotes:
+  - text: "model performance improves as a power-law function of the total compute budget"
+    locator: {kind: abstract}
+laws:
+  - id: n-opt
+    name: Compute-optimal model size
+    summary: Growth exponent of the compute-optimal number of parameters of encoder-decoder motion-forecasting transformers, from isoFLOP analysis.
+    form: proportional
+    params:
+      a: {value: 0.63, locator: {kind: section, ref: "Sec. 4"}}
+    x: &c {label: Training compute, symbol: x, unit: FLOPs, scale: log, plot_range: [1.0e18, 1.0e23]}
+    y: {label: Compute-optimal parameters (relative), unit: relative to reference, scale: log}
+    other_inputs: &ref
+      x_ref: {label: Reference compute, unit: FLOPs, scale: log, default: 1.0e20}
+    setup: &setup
+      metric: compute-optimal allocation from isoFLOP minima of training cross-entropy
+      eval_set: internal driving logs (training distribution)
+      param_def: unknown
+      compute_unit: FLOPs
+      notes: Data are counted in training examples (scenes) rather than tokens, because the number of tokens per example is fixed. The plotted compute range is display-only.
+    fit_method: &fit "IsoFLOP analysis following Hoffmann et al. (Sec. 4.1)"
+  - id: d-opt
+    name: Compute-optimal number of training examples
+    summary: Growth exponent of the compute-optimal number of training examples.
+    form: proportional
+    params:
+      a: {value: 0.44, locator: {kind: section, ref: "Sec. 4"}}
+    x: *c
+    y: {label: Compute-optimal training examples (relative), unit: relative to reference, scale: log}
+    other_inputs: *ref
+    setup: *setup
+    fit_method: *fit
+  - id: comparisons
+    name: Comparisons stated in the text
+    summary: Relative growth of model size versus data, the size of the driving dataset, and the comparison with compute-optimal language models.
+    stats:
+      model_vs_data_growth: {value: 1.5, locator: {kind: section, ref: "Sec. 4"}, note: "Optimal model size grows about this many times as fast as the number of training examples."}
+      llm_size_ratio: {value: 50, locator: {kind: section, ref: "Sec. 1"}, note: "At equal training compute, an optimal language model is about this many times larger."}
+      dataset_thousand_hours: {value: 500, locator: {kind: abstract}, note: "Approximate size of the driving dataset in thousands of hours."}
+    x: {label: Training compute, unit: FLOPs, scale: log}
+    y: {label: Compute-optimal parameters, unit: parameters, scale: log}
+    setup: *setup
+caveats:
+  - text: The two printed allocation exponents sum to more than one, whereas a compute budget proportional to parameters times examples implies a sum of one, so they are presumably separate fits with some error; with data counted in examples rather than tokens the exponents should not be compared directly with language-model exponents.
+    cites: [self, hoffmann2022]
+  - text: The driving dataset and models are the developer's own, so the results cannot be reproduced independently.
+    cites: [self]
+explain:
+  layman: Self-driving models that predict how cars and pedestrians will move improve predictably with more training compute, like language models. At the same budget, though, the best driving model is much smaller than the best language model, and it should grow faster than its data.
+  expert: IsoFLOP analysis gives N_opt proportional to C^{{n-opt.a}} and D_opt proportional to C^{{d-opt.a}} (D in training examples), so model size should grow about {{comparisons.model_vs_data_growth}} times as fast as data. At equal compute an optimal language model is about {{comparisons.llm_size_ratio}} times larger, which the authors attribute at least in part to driving data needing more examples to cover less common driving modes.

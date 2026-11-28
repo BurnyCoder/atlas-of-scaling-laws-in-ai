@@ -1,0 +1,97 @@
+# Liang et al.: compute-optimal scaling laws for diffusion transformers (text-to-image, rectified flow).
+# Verified against arXiv HTML v2 (https://arxiv.org/html/2410.08184v2); license CC BY-NC-ND 4.0 (one short quote).
+# Eqs. (7)-(10): N_opt, D_opt, loss and FID as power laws in training compute C = 6ND.
+id: liang2024dit
+title: Scaling Laws For Diffusion Transformers
+authors: [Zhengyang Liang, Hao He, Ceyuan Yang, Bo Dai]
+org: Shanghai AI Laboratory / CUHK / HKU
+date: 2024-10-10
+type: paper
+url: https://arxiv.org/abs/2410.08184
+arxiv_id: "2410.08184"
+arxiv_version: 2
+accessed: 2026-11-28
+license: CC-BY-NC-ND-4.0
+tier: featured
+categories: [modalities]
+claim_strength: law
+quotes:
+  - text: "experiments across a broad range of compute budgets, from 1e17 to 6e18 FLOPs"
+    locator: {kind: abstract}
+laws:
+  - id: n-opt
+    name: Compute-optimal parameters (Eq. 7)
+    summary: Compute-optimal number of diffusion-transformer parameters as a power law in training compute.
+    form: power_law_scale
+    params:
+      k: {value: 0.0009, locator: {kind: equation, ref: "Eq. (7)"}}
+      a: {value: 0.5681, locator: {kind: equation, ref: "Eq. (7)"}}
+    x: &c {label: Training compute, symbol: x, unit: FLOPs, scale: log, fit_range: [1.0e17, 6.0e18]}
+    y: {label: Compute-optimal parameters, unit: parameters, scale: log}
+    setup: &setup
+      metric: compute-optimal allocation from parabola fits to isoFLOP profiles of training loss
+      eval_set: image-text pairs sampled from Laion-Aesthetic (training distribution)
+      param_def: unknown
+      compute_unit: FLOPs
+      flop_convention: "C = 6ND, with D the number of training tokens"
+      notes: Rectified-flow text-to-image transformers with in-context conditioning. The fit range is the compute range stated in the abstract; the paper validates the laws with one model at a larger budget.
+    fit_method: &fit "Parabola fit per isoFLOP budget, then power law through the minima (Sec. 3.3)"
+  - id: d-opt
+    name: Compute-optimal training tokens (Eq. 8)
+    summary: Compute-optimal number of training tokens as a power law in compute; model size grows slightly faster than data.
+    form: power_law_scale
+    params:
+      k: {value: 186.8535, locator: {kind: equation, ref: "Eq. (8)"}}
+      a: {value: 0.4319, locator: {kind: equation, ref: "Eq. (8)"}}
+    x: *c
+    y: {label: Compute-optimal training tokens, unit: tokens, scale: log}
+    setup: *setup
+    fit_method: *fit
+  - id: loss
+    name: Training loss of compute-optimal models (Eq. 9)
+    summary: Training loss of compute-optimal diffusion transformers as a power law in compute.
+    form: power_law_scale
+    params:
+      k: {value: 2.3943, locator: {kind: equation, ref: "Eq. (9)"}}
+      a: {value: -0.0273, locator: {kind: equation, ref: "Eq. (9)"}}
+    x: *c
+    y: {label: Training loss, unit: rectified-flow (v-prediction) loss, scale: log}
+    setup:
+      <<: *setup
+      metric: training loss of compute-optimal models
+      loss_kind: total
+    fit_method: *fit
+  - id: fid
+    name: FID of compute-optimal models (Eq. 10)
+    summary: Image-generation FID of compute-optimal models as a power law in training compute.
+    form: power_law_scale
+    params:
+      k:
+        value: 2.2566e6
+        locator: {kind: equation, ref: "Eq. (10)"}
+        note: "Printed in times-ten-to-the notation."
+        manual: {date: 2026-11-28, evidence_url: "https://arxiv.org/html/2410.08184v2", note: "Eq. (10) prints the prefactor as LaTeX 2.2566\\times 10^{6}; the number matcher does not parse LaTeX \\times, so it was checked by hand."}
+      a: {value: -0.234, locator: {kind: equation, ref: "Eq. (10)"}}
+    x: *c
+    y: {label: FID, unit: FID, scale: log}
+    setup:
+      <<: *setup
+      metric: Frechet Inception Distance of generated images
+    fit_method: *fit
+  - id: validation
+    name: Validation at a larger budget
+    summary: The compute-optimal model size computed for a budget above the fitted range, trained to test the predicted loss.
+    stats:
+      validation_budget_flops: {value: 1.5e21, locator: {kind: section, ref: "Sec. 3.3"}}
+      validation_params_million: {value: 958.3, locator: {kind: section, ref: "Sec. 3.3"}}
+    x: {label: Training compute, unit: FLOPs, scale: log}
+    y: {label: Training loss, unit: rectified-flow loss, scale: log}
+    setup: *setup
+caveats:
+  - text: The fitted compute range spans less than two orders of magnitude, so exponents are sensitive to the fit and the validation at a larger budget is a single run.
+    cites: [self]
+  - text: The main fits use one diffusion formulation, one conditioning scheme and one dataset, so the constants are specific to that setting.
+    cites: [self]
+explain:
+  layman: Image generators built from transformers follow the same kind of predictable rule as language models. Given a compute budget, the paper predicts how big the model should be, how much data it should see, and how good its images will be.
+  expert: The compute-optimal allocation grows parameters as C^{{n-opt.a}} and tokens as C^{{d-opt.a}}, so model size grows slightly faster than data. Loss falls only as C^{{loss.a}}, while FID falls much faster as C^{{fid.a}}.

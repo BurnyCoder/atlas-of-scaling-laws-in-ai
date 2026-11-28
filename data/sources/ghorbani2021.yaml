@@ -1,0 +1,41 @@
+# Ghorbani et al. (Google Research): scaling laws for encoder-decoder neural machine translation.
+# Verified against arXiv HTML v1 (https://arxiv.org/html/2109.07740v1).
+# Eq. (2): L(N_e, N_d) = alpha (N_e_bar / N_e)^p_e (N_d_bar / N_d)^p_d + L_inf, with constants specific to
+# each test set and shown only in figures, so this is a catalog entry.
+id: ghorbani2021
+title: Scaling Laws for Neural Machine Translation
+authors: [Behrooz Ghorbani, Orhan Firat, Markus Freitag, Ankur Bapna, Maxim Krikun, Xavier Garcia, Ciprian Chelba, Colin Cherry]
+org: Google Research
+date: 2021-09-16
+type: paper
+url: https://arxiv.org/abs/2109.07740
+arxiv_id: "2109.07740"
+arxiv_version: 1
+accessed: 2026-11-28
+license: arXiv-nonexclusive
+tier: catalog
+categories: [modalities]
+claim_strength: law
+quotes:
+  - text: "the total number of parameters alone is not sufficient for such purposes"
+    locator: {kind: abstract}
+laws:
+  - id: model-range
+    name: Range of encoder-decoder models studied
+    summary: Smallest and largest models used to fit the bivariate encoder-decoder law.
+    stats:
+      smallest_non_embedding_params: {value: 9.2e7, locator: {kind: appendix, ref: "Model details (Tables 1-3)"}}
+      largest_params_over: {value: 3.0e9, locator: {kind: appendix, ref: "Model details (Tables 1-3)"}, note: "Stated as more than this many parameters."}
+    x: {label: Non-embedding parameters, unit: parameters, scale: log}
+    y: {label: Test cross-entropy, unit: cross-entropy per token, scale: linear}
+    setup:
+      metric: per-token test cross-entropy of translation models
+      eval_set: web-domain and other test sets for English to German and German to English, trained on an in-house web-crawled corpus
+      param_def: non-embedding
+      notes: The law multiplies separate power laws in encoder and decoder size around a baseline encoder-decoder model and adds an irreducible loss; the fitted exponents are test-set specific and shown in figures.
+caveats:
+  - text: The scaling exponents differ between encoder and decoder and between test sets, and the paper reports that composition bias of the training and test data (machine-generated or human-translated rather than natural text) strongly changes the scaling behaviour; on some test sets BLEU stops improving while loss keeps falling.
+    cites: [self]
+explain:
+  layman: For translation models with separate reading and writing halves, the paper shows that growing each half helps at a different rate, so the total model size alone does not predict quality.
+  expert: Loss is modelled as alpha (N_e_bar/N_e)^p_e (N_d_bar/N_d)^p_d + L_inf, a product of encoder and decoder power laws around a baseline model, with separate exponents p_e and p_d. The fits cover models from about {{model-range.smallest_non_embedding_params}} non-embedding parameters upward, and the paper derives an optimal split of capacity between encoder and decoder.

@@ -1,0 +1,98 @@
+# Cuervo and Marxer: scaling of speech language models (HuBERT-token LMs) compared with text LMs.
+# Verified against arXiv HTML v2 (https://arxiv.org/html/2404.00685v2).
+# Table 5 gives Chinchilla-form constants (Eq. 4) and data-constrained decay constants (Eq. 7).
+id: cuervo2024
+title: Scaling Properties of Speech Language Models
+authors: [Santiago Cuervo, Ricard Marxer]
+org: Aix-Marseille Université / Université de Toulon
+date: 2024-03-31
+type: paper
+url: https://arxiv.org/abs/2404.00685
+arxiv_id: "2404.00685"
+arxiv_version: 2
+accessed: 2026-11-28
+license: arXiv-nonexclusive
+tier: featured
+categories: [modalities]
+claim_strength: law
+quotes:
+  - text: "the linguistic performance of SLMs scales up to three orders of magnitude more slowly"
+    locator: {kind: abstract}
+laws:
+  - id: speech
+    name: Speech language models, HuBERT tokens (Eq. 4)
+    summary: Test loss of speech language models trained on discrete HuBERT units, as an irreducible loss plus power laws in parameters and tokens.
+    form: chinchilla
+    params:
+      E: {value: 1.73, locator: {kind: table, ref: "Table 5, Speech"}}
+      A: {value: 13.9, locator: {kind: table, ref: "Table 5, Speech"}}
+      B: {value: 39.8, locator: {kind: table, ref: "Table 5, Speech"}}
+      alpha: {value: 0.25, locator: {kind: table, ref: "Table 5, Speech"}}
+      beta: {value: 0.24, locator: {kind: table, ref: "Table 5, Speech"}}
+    x: &n {label: Parameters, symbol: N, unit: parameters, scale: log, fit_range: [2.0e7, 8.23e8]}
+    y: &loss {label: Test loss, unit: cross-entropy per speech token, scale: linear}
+    other_inputs: &d
+      D: {label: Training tokens (speech units), unit: tokens, scale: log, default: 1.0e10}
+    setup: &setup
+      metric: average test loss (Eq. 2)
+      metric_unit: cross-entropy per token (unit not stated)
+      eval_set: test split of the speech training mixture
+      tokenizer: HuBERT discrete units
+      param_def: unknown
+      compute_unit: FLOPs
+      flop_convention: "C approx 6ND (Hoffmann et al.)"
+      loss_kind: total
+      notes: Model sizes span the Table 1 configurations; single-epoch runs are used for these constants. Losses are per speech token and not comparable with text losses.
+    fit_method: &fit "Huber loss (delta = 0.03) with L-BFGS, following Hoffmann et al. and Muennighoff et al. (Sec. 3.1)"
+  - id: speech-unigram
+    name: Speech language models, unigram-compressed tokens (Eq. 4)
+    summary: The same fit after compressing HuBERT units with unigram tokenization, which lowers the loss scale and the exponents.
+    form: chinchilla
+    params:
+      E: {value: 1.42, locator: {kind: table, ref: "Table 5, Speech (Unigram)"}}
+      A: {value: 3.85, locator: {kind: table, ref: "Table 5, Speech (Unigram)"}}
+      B: {value: 8.90, locator: {kind: table, ref: "Table 5, Speech (Unigram)"}}
+      alpha: {value: 0.15, locator: {kind: table, ref: "Table 5, Speech (Unigram)"}}
+      beta: {value: 0.16, locator: {kind: table, ref: "Table 5, Speech (Unigram)"}}
+    x: *n
+    y: *loss
+    other_inputs: *d
+    setup:
+      <<: *setup
+      tokenizer: HuBERT units compressed with unigram tokenization
+    fit_method: *fit
+  - id: repetition-decay
+    name: Decay constants for repeated data and excess parameters (Eq. 7)
+    summary: Data-constrained decay constants for speech, larger than for text, with repeated tokens decaying faster than excess parameters.
+    stats:
+      R_N_star: {value: 31.0, locator: {kind: table, ref: "Table 5, Speech"}}
+      R_D_star: {value: 25.0, locator: {kind: table, ref: "Table 5, Speech"}}
+    x: {label: Data repetitions, unit: repetitions, scale: linear}
+    y: *loss
+    setup: *setup
+  - id: downstream-exponents
+    name: Downstream performance exponents against compute (Table 4)
+    summary: Power-law exponents of downstream syntactic and semantic scores against compute, for text and speech language models.
+    stats:
+      gamma_blimp_text: {value: 0.066, locator: {kind: table, ref: "Table 4"}}
+      gamma_blimp_speech: {value: 0.021, locator: {kind: table, ref: "Table 4"}}
+      gamma_tcloze_text: {value: 0.039, locator: {kind: table, ref: "Table 4"}}
+      gamma_tcloze_speech: {value: 0.025, locator: {kind: table, ref: "Table 4"}}
+      gamma_scloze_text: {value: 0.046, locator: {kind: table, ref: "Table 4"}}
+      gamma_scloze_speech: {value: 0.017, locator: {kind: table, ref: "Table 4"}}
+      blimp_ratio: {value: 3.14, locator: {kind: section, ref: "Sec. 4.3.1"}, note: "Ratio of text to speech exponents for BLIMP; read in the paper as orders of magnitude of extra compute."}
+    x: {label: Training compute, unit: FLOPs, scale: log}
+    y: {label: Downstream score, unit: accuracy, scale: linear}
+    setup:
+      metric: sBLIMP, spoken Topic Cloze and spoken Story Cloze accuracy (text versions for LLMs)
+      compute_unit: FLOPs
+caveats:
+  - text: The speech constants are fitted on small models; the projected compute needed to match text models is a long extrapolation.
+    cites: [self]
+  - text: Interpreting the ratio of exponents as orders of magnitude of extra compute assumes both power laws keep holding over that span.
+    cites: [self]
+  - text: The text comparison uses the constants of the data-constrained text law, fitted on a different corpus and tokenizer.
+    cites: [muennighoff2023]
+explain:
+  layman: Language models trained directly on speech, without any text, also improve predictably with scale, but far more slowly than text models. At current rates they would need vastly more compute to understand language as well as text models do.
+  expert: The single-epoch fit gives alpha = {{speech.alpha}} and beta = {{speech.beta}}, both near equal so parameters and data should grow together. Downstream syntactic accuracy grows with compute with exponent {{downstream-exponents.gamma_blimp_speech}} for speech versus {{downstream-exponents.gamma_blimp_text}} for text, a ratio of {{downstream-exponents.blimp_ratio}}. Unlike text, excess parameters decay more slowly than repeated tokens (R_N* = {{repetition-decay.R_N_star}}, R_D* = {{repetition-decay.R_D_star}}).

@@ -1,0 +1,102 @@
+# Functional forms added by the `effmod` curation batch (efficiency and modalities chapters).
+# Same fields as data/forms.yaml. Each expression is written as in the cited paper's equation.
+
+data_constrained_loss:
+  name: Data-constrained Chinchilla loss (Muennighoff et al.)
+  description: A Chinchilla-style loss in which repeated tokens and excess parameters are worth less than fresh ones. Each repetition adds value that decays exponentially, so effective data saturates at a multiple of the unique data set by the decay constant. Unique parameters are tied to unique tokens by a fixed ratio.
+  inputs: [U_D, R_D, R_N]
+  params: [A, B, E, alpha, beta, R_N_star, R_D_star, k]
+  output: L
+  expr: "A/(k*U_D + R_N_star*k*U_D*(1 - exp(-R_N/R_N_star)))**alpha + B/(U_D + R_D_star*U_D*(1 - exp(-R_D/R_D_star)))**beta + E"
+  exponents: {beta: U_D}
+  latex_names: {U_D: "U_{D}", R_D: "R_{D}", R_N: "R_{N}", R_N_star: "R_{N}^{*}", R_D_star: "R_{D}^{*}"}
+  example:
+    inputs: {U_D: 1.0e11, R_D: 3.0, R_N: 0.0}
+    params: {A: 521.0, B: 1488.0, E: 1.87, alpha: 0.35, beta: 0.35, R_N_star: 5.3, R_D_star: 15.4, k: 0.051}
+
+transfer_effective_data:
+  name: Effective data transferred by pre-training (Hernandez et al.)
+  description: The extra fine-tuning data that pre-training is worth, as a product of power laws in the fine-tuning dataset size and the model size. A smaller data exponent means the pre-training and target distributions are closer.
+  inputs: [D_F, N]
+  params: [k, alpha, beta]
+  output: D_T
+  expr: "k*D_F**alpha*N**beta"
+  exponents: {alpha: D_F, beta: N}
+  latex_names: {D_F: "D_{F}"}
+  example:
+    inputs: {D_F: 3.0e5, N: 4.0e7}
+    params: {k: 1.9e4, alpha: 0.18, beta: 0.38}
+
+routing_bilinear_saturating:
+  name: Routed-model loss, bilinear in log parameters and saturated log experts (Clark et al.)
+  description: The base-ten log of the loss is linear in the log of dense parameters, linear in the log of a saturating transform of the expert count, and has an interaction term between them, so adding experts helps less as the base model grows. The transform makes the expert benefit level off at a maximum expert count.
+  inputs: [N, E]
+  params: [a, b, c, d, E_start, E_max]
+  output: L
+  expr: "10**(a*log(N)/log(10) + b*log(((E - 1 + (E_start**(-1) - E_max**(-1))**(-1))**(-1) + E_max**(-1))**(-1))/log(10) + c*(log(N)/log(10))*(log(((E - 1 + (E_start**(-1) - E_max**(-1))**(-1))**(-1) + E_max**(-1))**(-1))/log(10)) + d)"
+  latex_names: {E_start: 'E_{\mathrm{start}}', E_max: 'E_{\max}'}
+  example:
+    inputs: {N: 1.3e9, E: 64.0}
+    params: {a: -0.082, b: -0.108, c: 0.009, d: 1.104, E_start: 1.847, E_max: 314.478}
+
+moe_granularity_loss:
+  name: Fine-grained mixture-of-experts loss (Krajewski et al.)
+  description: A Chinchilla-style loss for mixture-of-experts models at a fixed expansion rate, in which the parameter term shrinks as experts are split into more, smaller experts (higher granularity), down to a floor set by a granularity-independent constant.
+  inputs: [N, D, G]
+  params: [a, alpha, b, beta, g, gamma, c]
+  output: L
+  expr: "c + (g/G**gamma + a)/N**alpha + b/D**beta"
+  exponents: {alpha: N, beta: D, gamma: G}
+  example:
+    inputs: {N: 1.0e9, D: 2.894e10, G: 16.0}
+    params: {a: 18.1, alpha: 0.115, b: 30.8, beta: 0.147, g: 2.1, gamma: 0.58, c: 0.47}
+
+joint_moe_loss:
+  name: Joint dense and mixture-of-experts loss (Ludziejewski et al.)
+  description: A Chinchilla-style loss whose parameter and data terms each carry a prefactor and an exponent that depend on the log of a saturating transform of the expert count (the same transform as Clark et al.); one expert recovers a dense model. Exponents are negative as printed, so each term is a constant times a resource raised to a negative power.
+  inputs: [N, D, E]
+  params: [a, alpha, delta, gamma, b, beta, omega, zeta, E_start, E_max, c]
+  output: L
+  expr: "a*(((E - 1 + (E_start**(-1) - E_max**(-1))**(-1))**(-1) + E_max**(-1))**(-1))**delta*N**(alpha + gamma*log(((E - 1 + (E_start**(-1) - E_max**(-1))**(-1))**(-1) + E_max**(-1))**(-1))) + b*(((E - 1 + (E_start**(-1) - E_max**(-1))**(-1))**(-1) + E_max**(-1))**(-1))**omega*D**(beta + zeta*log(((E - 1 + (E_start**(-1) - E_max**(-1))**(-1))**(-1) + E_max**(-1))**(-1))) + c"
+  latex_names: {E_start: 'E_{\mathrm{start}}', E_max: 'E_{\max}'}
+  example:
+    inputs: {N: 1.0e9, D: 2.0e10, E: 1.0}
+    params: {a: 35.91, alpha: -0.1889, delta: -0.2285, gamma: 0.0098, b: 35.98, beta: -0.1775, omega: 0.5529, zeta: -0.0259, E_start: 2.0732, E_max: 290.4521, c: 1.3637}
+
+chinchilla_outer_exponent:
+  name: Chinchilla loss with an outer exponent (Busbridge et al., Eq. 1)
+  description: An irreducible loss plus the sum of a parameter power law and a data power law, with the sum raised to an extra exponent; the exponent equal to one recovers the Chinchilla form.
+  inputs: [N, D]
+  params: [E, A, B, alpha, beta, gamma]
+  output: L
+  expr: "E + (A/N**alpha + B/D**beta)**gamma"
+  exponents: {alpha: N, beta: D}
+  example:
+    inputs: {N: 1.0e9, D: 2.0e10}
+    params: {E: 1.220, A: 3355.0, B: 18186.0, alpha: 0.408, beta: 0.431, gamma: 0.452}
+
+distillation_student_loss:
+  name: Distilled student loss (Busbridge et al., Eq. 8)
+  description: "The student's loss equals the teacher's loss plus a term for how well the student can mimic the teacher: a power law in student size and distillation tokens, scaled down for better teachers, and switched by a broken power law in the ratio of teacher loss to the loss the student would reach without a teacher (the capacity gap). That supervised loss uses the Chinchilla form with an outer exponent."
+  inputs: [L_T, N_S, D_S]
+  params: [E, A, B, alpha, beta, gamma, A_d, B_d, alpha_d, beta_d, gamma_d, c_0, c_1, d_1, f_1]
+  output: L_S
+  expr: "L_T + L_T**(-c_0)*(1 + (L_T/((E + (A/N_S**alpha + B/D_S**beta)**gamma)*d_1))**(f_1**(-1)))**(-c_1*f_1)*(A_d/N_S**alpha_d + B_d/D_S**beta_d)**gamma_d"
+  exponents: {alpha_d: N_S, beta_d: D_S}
+  latex_names: {L_T: "L_{T}", N_S: "N_{S}", D_S: "D_{S}", A_d: "A'", B_d: "B'", alpha_d: "\\alpha'", beta_d: "\\beta'", gamma_d: "\\gamma'", c_0: "c_{0}", c_1: "c_{1}", d_1: "d_{1}", f_1: "f_{1}"}
+  example:
+    inputs: {L_T: 2.2, N_S: 1.0e9, D_S: 2.0e10}
+    params: {E: 1.220, A: 3355.0, B: 18186.0, alpha: 0.408, beta: 0.431, gamma: 0.452, A_d: 2243.0, B_d: 24181.0, alpha_d: 0.321, beta_d: 0.637, gamma_d: 0.764, c_0: 2.549, c_1: 522.6, d_1: 1.315, f_1: 0.090}
+
+proportional_decay:
+  name: Decreasing power law, exponent only
+  description: Only the decay exponent b is reported, for a law written as a constant times the input to the power minus b; the curve is shown relative to its value at a reference input.
+  inputs: [x, x_ref]
+  params: [b]
+  output: y
+  expr: "(x/x_ref)**(-b)"
+  exponents: {b: x}
+  latex_names: {x_ref: 'x_{\mathrm{ref}}'}
+  example:
+    inputs: {x: 30.0, x_ref: 15.0}
+    params: {b: 0.51}

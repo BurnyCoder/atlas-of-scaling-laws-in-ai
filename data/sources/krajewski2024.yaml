@@ -1,0 +1,117 @@
+# Krajewski et al.: scaling laws for fine-grained mixture of experts (granularity G).
+# Verified against arXiv HTML v1 (https://arxiv.org/html/2402.07871v1).
+# Eq. (9): L(N, D, G) = c + (g / G^gamma + a) / N^alpha + b / D^beta, fitted with E = 64 fixed.
+id: krajewski2024
+title: Scaling Laws for Fine-Grained Mixture of Experts
+authors: [Jakub Krajewski, Jan Ludziejewski, Kamil Adamczewski, Maciej Pióro, Michał Krutul, Szymon Antoniak, Kamil Ciebiera, Krystian Król, Tomasz Odrzygóźdź, Piotr Sankowski, Marek Cygan, Sebastian Jaszczur]
+org: University of Warsaw / IDEAS NCBR
+date: 2024-02-12
+type: paper
+url: https://arxiv.org/abs/2402.07871
+arxiv_id: "2402.07871"
+arxiv_version: 1
+accessed: 2026-11-28
+license: arXiv-nonexclusive
+tier: featured
+categories: [efficiency]
+claim_strength: law
+disputes:
+  - id: clark2022
+    note: Finds mixture-of-experts models more efficient than dense models at every scale studied once training tokens are matched to compute, contrary to the earlier conclusion that routing helps only below a cutoff model size.
+quotes:
+  - text: "the efficiency gap between dense and MoE models widens as we scale up"
+    locator: {kind: abstract}
+laws:
+  - id: moe-granularity
+    name: Fine-grained mixture-of-experts loss (Eq. 9)
+    summary: Final loss of mixture-of-experts models as a function of active parameters, training tokens and granularity, at a fixed expansion rate.
+    form: moe_granularity_loss
+    params:
+      a: {value: 18.1, locator: {kind: table, ref: "Table 1, MoE"}}
+      alpha: {value: 0.115, locator: {kind: table, ref: "Table 1, MoE"}}
+      b: {value: 30.8, locator: {kind: table, ref: "Table 1, MoE"}}
+      beta: {value: 0.147, locator: {kind: table, ref: "Table 1, MoE"}}
+      g: {value: 2.1, locator: {kind: table, ref: "Table 1, MoE"}}
+      gamma: {value: 0.58, locator: {kind: table, ref: "Table 1, MoE"}}
+      c: {value: 0.47, locator: {kind: table, ref: "Table 1, MoE"}}
+    x: {label: Active parameters, symbol: N, unit: parameters, scale: log, plot_range: [1.0e8, 1.0e10]}
+    y: &loss {label: Final loss, unit: cross-entropy, scale: linear}
+    other_inputs:
+      D: {label: Training tokens, unit: tokens, scale: log, fit_range: [1.6e10, 1.3e11], default: 1.3e11}
+      G: {label: Granularity (feed-forward width over expert width), unit: "", scale: log, fit_range: [1, 16], default: 8}
+    setup: &setup
+      metric: final loss
+      metric_unit: cross-entropy (unit not stated)
+      eval_set: C4
+      tokenizer: GPT-2
+      param_def: active
+      compute_unit: FLOPs
+      flop_convention: "Training FLOPs including the router cost of granularity (Sec. 6.1, App. E)"
+      loss_kind: total
+      notes: The expansion rate is held fixed in all fits, at the value recommended by Clark et al. The paper writes models as E x N_act and states that the compute-optimal N refers to active parameters. The training runs cover the token and granularity ranges shown; the paper gives the sizes of its runs as total parameters, so the x range here is display-only.
+    fit_method: &fit "Huber loss (delta = 0.1) minimized with BFGS, weight decay 5e-4 on the coefficients (Sec. 5.4)"
+  - id: dense
+    name: Dense Transformer baseline (Eq. 1)
+    summary: The Chinchilla form fitted to the dense models of the same study, sharing the irreducible term with the mixture-of-experts fit.
+    form: chinchilla
+    params:
+      E: {value: 0.47, locator: {kind: table, ref: "Table 1, Dense (c)"}}
+      A: {value: 16.3, locator: {kind: table, ref: "Table 1, Dense (a)"}}
+      B: {value: 26.7, locator: {kind: table, ref: "Table 1, Dense (b)"}}
+      alpha: {value: 0.126, locator: {kind: table, ref: "Table 1, Dense"}}
+      beta: {value: 0.127, locator: {kind: table, ref: "Table 1, Dense"}}
+    x: {label: Parameters, symbol: N, unit: parameters, scale: log, plot_range: [1.0e8, 1.0e10]}
+    y: *loss
+    other_inputs:
+      D: {label: Training tokens, unit: tokens, scale: log, fit_range: [1.6e10, 1.3e11], default: 1.3e11}
+    setup:
+      <<: *setup
+      param_def: unknown
+    fit_method: *fit
+  - id: fit-quality
+    name: Fit quality
+    summary: Error of the joint fit on the training runs and on held-out lowest-perplexity runs.
+    stats:
+      rmse_fit: {value: 0.015, locator: {kind: section, ref: "Sec. 5.4"}}
+      rmse_validation: {value: 0.019, locator: {kind: section, ref: "Sec. 5.4"}, note: "Fit excluding the lowest-perplexity models, evaluated on them."}
+    x: {label: Active parameters, unit: parameters, scale: log}
+    y: *loss
+    setup: *setup
+  - id: optimal-tokens
+    name: Compute-optimal training tokens (Table 2)
+    summary: Projected compute-optimal number of training tokens for mixture-of-experts models at each training budget.
+    x: &flops {label: Training compute, unit: FLOPs, scale: log}
+    y: {label: Compute-optimal training tokens, unit: tokens, scale: log}
+    setup: *setup
+    points:
+      - {x: 2.95e18, y: 4.37e9, label: "64 x 100M, G = 8", series: projected, provenance: table, locator: {kind: table, ref: "Table 2"}}
+      - {x: 1.93e20, y: 2.894e10, label: "64 x 1B, G = 16", series: projected, provenance: table, locator: {kind: table, ref: "Table 2"}}
+      - {x: 1.41e21, y: 7.29e10, label: "64 x 3B, G = 16", series: projected, provenance: table, locator: {kind: table, ref: "Table 2"}, manual: {date: 2026-11-28, evidence_url: "https://arxiv.org/html/2402.07871v1", note: "Table 2 prints the token count with a padded trailing zero before the B suffix, which the number matcher does not accept; checked by hand against Table 2."}}
+      - {x: 6.46e21, y: 1.376e11, label: "64 x 7B, G = 32", series: projected, provenance: table, locator: {kind: table, ref: "Table 2"}, manual: {date: 2026-11-28, evidence_url: "https://arxiv.org/html/2402.07871v1", note: "Table 2 prints the token count with a padded trailing zero before the B suffix, which the number matcher does not accept; checked by hand against Table 2."}}
+      - {x: 4.16e23, y: 9.4107e11, label: "64 x 70B, G = 32", series: projected, provenance: table, locator: {kind: table, ref: "Table 2"}}
+      - {x: 5.69e24, y: 2.96e12, label: "64 x 300B, G = 64", series: projected, provenance: table, locator: {kind: table, ref: "Table 2"}}
+      - {x: 4.97e25, y: 7.94e12, label: "64 x 1T, G = 64", series: projected, provenance: table, locator: {kind: table, ref: "Table 2"}}
+  - id: optimal-loss
+    name: Predicted loss of compute-optimal configurations (Table 2)
+    summary: Loss predicted by the fitted law for the compute-optimal configuration at each budget.
+    x: *flops
+    y: *loss
+    setup: *setup
+    points:
+      - {x: 2.95e18, y: 3.133, label: "64 x 100M", series: projected, provenance: table, locator: {kind: table, ref: "Table 2"}}
+      - {x: 1.93e20, y: 2.491, label: "64 x 1B", series: projected, provenance: table, locator: {kind: table, ref: "Table 2"}}
+      - {x: 1.41e21, y: 2.245, label: "64 x 3B", series: projected, provenance: table, locator: {kind: table, ref: "Table 2"}}
+      - {x: 6.46e21, y: 2.076, label: "64 x 7B", series: projected, provenance: table, locator: {kind: table, ref: "Table 2"}}
+      - {x: 4.16e23, y: 1.694, label: "64 x 70B", series: projected, provenance: table, locator: {kind: table, ref: "Table 2"}}
+      - {x: 5.69e24, y: 1.503, label: "64 x 300B", series: projected, provenance: table, locator: {kind: table, ref: "Table 2"}}
+      - {x: 4.97e25, y: 1.367, label: "64 x 1T", series: projected, provenance: table, locator: {kind: table, ref: "Table 2"}}
+caveats:
+  - text: All fits use a single expansion rate, so the law does not say how loss changes with the number of experts at fixed granularity; a follow-up joint law from the same group addresses this.
+    cites: [self, ludziejewski2025]
+  - text: The compute-optimal configurations in Table 2 are projections of the fitted law far beyond the trained model and token ranges, not trained models.
+    cites: [self]
+  - text: The conclusion that mixture-of-experts models are always more efficient than dense models contradicts the earlier finding that routing stops helping beyond a cutoff size; the paper attributes the difference to training each configuration for a compute-matched number of tokens instead of a fixed one.
+    cites: [self, clark2022]
+explain:
+  layman: Splitting each expert of a mixture-of-experts model into several smaller experts, while keeping the compute per word the same, makes the model learn more efficiently. With this tuned, the paper finds mixture-of-experts models beat ordinary dense models at every budget it considers, and the advantage grows with scale.
+  expert: Granularity enters only the parameter term, (g G^-gamma + a) N^-alpha, with gamma = {{moe-granularity.gamma}} and alpha = {{moe-granularity.alpha}} against the dense alpha of {{dense.alpha}}; the token exponent rises from {{dense.beta}} for dense models to {{moe-granularity.beta}}. In the compute-optimal projections, the optimal granularity grows with the budget.

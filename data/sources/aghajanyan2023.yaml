@@ -1,0 +1,145 @@
+# Aghajanyan et al. (Meta AI): uni-modal and mixed-modal scaling laws for generative token models.
+# Verified against arXiv HTML v1 (https://arxiv.org/html/2301.03728v1); license CC BY 4.0.
+# Table 1: Chinchilla-form constants (Eq. 2) fitted separately for each of seven modalities.
+id: aghajanyan2023
+title: Scaling Laws for Generative Mixed-Modal Language Models
+authors: [Armen Aghajanyan, Lili Yu, Alexis Conneau, Wei-Ning Hsu, Karen Hambardzumyan, Susan Zhang, Stephen Roller, Naman Goyal, Omer Levy, Luke Zettlemoyer]
+org: Meta AI (FAIR)
+date: 2023-01-10
+type: paper
+url: https://arxiv.org/abs/2301.03728
+arxiv_id: "2301.03728"
+arxiv_version: 1
+accessed: 2026-11-28
+license: CC-BY-4.0
+tier: featured
+categories: [modalities]
+claim_strength: law
+quotes:
+  - text: "we conducted over 250 experiments using seven different modalities and model sizes ranging from 8 million to 30 billion, trained on 5-100 billion tokens"
+    locator: {kind: abstract}
+  - text: "We report new mixed-modal scaling laws that unify the contributions of individual modalities and the interactions between them."
+    locator: {kind: abstract}
+laws:
+  - id: text
+    name: "Text (Table 1)"
+    summary: Uni-modal Chinchilla fit for text tokens.
+    form: chinchilla
+    params:
+      E: {value: 2.42, locator: {kind: table, ref: "Table 1, Text"}}
+      A: {value: 492.51, locator: {kind: table, ref: "Table 1, Text"}}
+      B: {value: 1987.40, locator: {kind: table, ref: "Table 1, Text"}}
+      alpha: {value: 0.18, locator: {kind: table, ref: "Table 1, Text"}}
+      beta: {value: 0.22, locator: {kind: table, ref: "Table 1, Text"}}
+    x: &n {label: Parameters, symbol: N, unit: parameters, scale: log, fit_range: [8.0e6, 3.0e10]}
+    y: &loss {label: Loss, unit: cross-entropy per token, scale: linear}
+    other_inputs: &d
+      D: {label: Training tokens, unit: tokens, scale: log, fit_range: [5.0e9, 1.0e11], default: 1.0e11}
+    setup: &setup
+      metric: loss on held-out data of each modality
+      metric_unit: cross-entropy per token (unit not stated)
+      eval_set: held-out split of each uni-modal dataset
+      tokenizer: modality-specific (BPE for text and code, VQ-VAE image tokens, HuBERT speech tokens)
+      param_def: unknown
+      compute_unit: FLOPs
+      loss_kind: total
+      notes: Fit ranges are the model and token ranges stated in the abstract. Losses are per token of each modality's own tokenizer, so constants are not comparable across modalities.
+    fit_method: &fit "Huber loss minimized with L-BFGS from a grid of initialisations as in Hoffmann et al., with a larger Huber parameter (Sec. 5.1)"
+  - id: code
+    name: "Code (Table 1)"
+    summary: Uni-modal Chinchilla fit for source code, with a very low irreducible loss and steep exponents.
+    form: chinchilla
+    params:
+      E: {value: 0.16, locator: {kind: table, ref: "Table 1, Code"}}
+      A: {value: 611.91, locator: {kind: table, ref: "Table 1, Code"}}
+      B: {value: 4484.08, locator: {kind: table, ref: "Table 1, Code"}}
+      alpha: {value: 0.37, locator: {kind: table, ref: "Table 1, Code"}}
+      beta: {value: 0.32, locator: {kind: table, ref: "Table 1, Code"}}
+    x: *n
+    y: *loss
+    other_inputs: *d
+    setup: *setup
+    fit_method: *fit
+  - id: image
+    name: "Image (Table 1)"
+    summary: Uni-modal Chinchilla fit for image tokens, with the shallowest exponents of all modalities.
+    form: chinchilla
+    params:
+      E: {value: 2.84, locator: {kind: table, ref: "Table 1, Image"}}
+      A: {value: 340.96, locator: {kind: table, ref: "Table 1, Image"}}
+      B: {value: 875.30, locator: {kind: table, ref: "Table 1, Image"}}
+      alpha: {value: 0.13, locator: {kind: table, ref: "Table 1, Image"}}
+      beta: {value: 0.13, locator: {kind: table, ref: "Table 1, Image"}}
+    x: *n
+    y: *loss
+    other_inputs: *d
+    setup: *setup
+    fit_method: *fit
+  - id: image-text
+    name: "Image-Text (Table 1)"
+    summary: Fit for interleaved image and text tokens treated as one modality.
+    form: chinchilla
+    params:
+      E: {value: 2.47, locator: {kind: table, ref: "Table 1, Image-Text"}}
+      A: {value: 320.51, locator: {kind: table, ref: "Table 1, Image-Text"}}
+      B: {value: 658.31, locator: {kind: table, ref: "Table 1, Image-Text"}}
+      alpha: {value: 0.12, locator: {kind: table, ref: "Table 1, Image-Text"}}
+      beta: {value: 0.11, locator: {kind: table, ref: "Table 1, Image-Text"}}
+    x: *n
+    y: *loss
+    other_inputs: *d
+    setup: *setup
+    fit_method: *fit
+  - id: speech
+    name: "Speech (Table 1)"
+    summary: Uni-modal Chinchilla fit for speech tokens.
+    form: chinchilla
+    params:
+      E: {value: 3.02, locator: {kind: table, ref: "Table 1, Speech"}}
+      A: {value: 154.45, locator: {kind: table, ref: "Table 1, Speech"}}
+      B: {value: 205.10, locator: {kind: table, ref: "Table 1, Speech"}}
+      alpha: {value: 0.31, locator: {kind: table, ref: "Table 1, Speech"}}
+      beta: {value: 0.24, locator: {kind: table, ref: "Table 1, Speech"}}
+    x: *n
+    y: *loss
+    other_inputs: *d
+    setup: *setup
+    fit_method: *fit
+  - id: speech-text
+    name: "Speech-Text (Table 1)"
+    summary: Fit for interleaved speech and text tokens treated as one modality.
+    form: chinchilla
+    params:
+      E: {value: 2.69, locator: {kind: table, ref: "Table 1, Speech-Text"}}
+      A: {value: 180.68, locator: {kind: table, ref: "Table 1, Speech-Text"}}
+      B: {value: 234.13, locator: {kind: table, ref: "Table 1, Speech-Text"}}
+      alpha: {value: 0.32, locator: {kind: table, ref: "Table 1, Speech-Text"}}
+      beta: {value: 0.24, locator: {kind: table, ref: "Table 1, Speech-Text"}}
+    x: *n
+    y: *loss
+    other_inputs: *d
+    setup: *setup
+    fit_method: *fit
+  - id: molecules
+    name: "Molecules (Table 1)"
+    summary: Uni-modal Chinchilla fit for molecule strings.
+    form: chinchilla
+    params:
+      E: {value: 2.39, locator: {kind: table, ref: "Table 1, Molecules"}}
+      A: {value: 158.19, locator: {kind: table, ref: "Table 1, Molecules"}}
+      B: {value: 189.36, locator: {kind: table, ref: "Table 1, Molecules"}}
+      alpha: {value: 0.37, locator: {kind: table, ref: "Table 1, Molecules"}}
+      beta: {value: 0.26, locator: {kind: table, ref: "Table 1, Molecules"}}
+    x: *n
+    y: *loss
+    other_inputs: *d
+    setup: *setup
+    fit_method: *fit
+caveats:
+  - text: Each modality uses its own tokenizer and dataset, so irreducible losses and prefactors are not comparable across modalities; only the exponents carry over loosely.
+    cites: [self]
+  - text: The text constants differ from Chinchilla's; the paper attributes this to a different dataset.
+    cites: [self, hoffmann2022]
+explain:
+  layman: The same kind of scaling law that describes text models also fits models of code, images, speech and molecules, but each kind of data improves at its own rate. Code and molecules gain the most from scale, images the least.
+  expert: Exponents range from alpha = {{image-text.alpha}} for interleaved image-text to {{code.alpha}} for code and {{molecules.alpha}} for molecules, with text at {{text.alpha}} and {{text.beta}}. The paper then adds an interaction term for pairs of modalities to model synergy and competition, which is not drawn here.
