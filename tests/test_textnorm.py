@@ -47,6 +47,13 @@ def test_number_present_scientific_notation_variants():
     assert not number_present(8.8e13, normalize("N_c = 8.8 x 10^12"))
 
 
+def test_number_present_latex_alttext_scientific_notation():
+    # arXiv HTML renders math as LaTeX alttext, e.g. "N_{c}\sim 8.8\times 10^{13}" or "2\cdot 10^{8}".
+    assert number_present(8.8e13, normalize(r"N_{\mathrm{c}}\sim 8.8\times 10^{13}\penalty"))
+    assert number_present(2e8, normalize(r"B_{*}\sim 2\cdot 10^{8}\text{ tokens}"))
+    assert number_present(1.6e7, normalize(r"C_{{\rm c}}=1.6\times 10^{7} PF-days"))
+
+
 def test_number_present_scale_words_and_suffixes():
     text = normalize("400 Million 1.92e+19 8.0 Billion; 67 Billion 5.76e+23 1.5 Trillion; Chinchilla 70B")
     assert number_present(4e8, text)
