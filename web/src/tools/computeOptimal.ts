@@ -14,9 +14,14 @@ import { slotColor, token } from "../theme";
 import { h } from "../ui/dom";
 import { dataTable } from "../ui/parts";
 
-/** All Chinchilla-form laws in the atlas, with their source. */
+/**
+ * Chinchilla-form loss fits for text language-model pretraining (the pretraining chapter). Fits for
+ * other modalities use other tokenizers, so their tokens per parameter are not comparable here.
+ */
 function chinchillaLaws(atlas: Atlas): { source: SourceOut; law: Law }[] {
-  return atlas.sources.flatMap((source) => source.laws.filter((law) => law.form === "chinchilla").map((law) => ({ source, law })));
+  return atlas.sources
+    .filter((source) => source.categories[0] === "pretraining")
+    .flatMap((source) => source.laws.filter((law) => law.form === "chinchilla").map((law) => ({ source, law })));
 }
 
 export function computeOptimalTool(atlas: Atlas): HTMLElement {
@@ -85,7 +90,7 @@ export function computeOptimalTool(atlas: Atlas): HTMLElement {
   return h(
     "div",
     {},
-    h("p", {}, "For a loss L = E + A/N^α + B/D^β and a budget C = 6ND, the loss-minimizing split has a closed form (Hoffmann et al. 2022, Eq. 4). Each line applies it to one published set of constants. Markers are allocations tabulated directly in a source."),
+    h("p", {}, "For a loss L = E + A/N^α + B/D^β and a budget C = 6ND, the loss-minimizing split has a closed form (Hoffmann et al. 2022, Eq. 4). Each line applies it to one published set of constants for text language-model pretraining; fits for other modalities use other tokenizers and are not comparable here. Markers are allocations tabulated directly in a source."),
     h("label", { class: "slider" }, h("span", {}, "Training budget"), input, out),
     chart,
     h("p", { class: "small muted" }, "The optimal split depends strongly on the fitted exponents. Fits that agree inside their data can disagree by a large factor once extrapolated, and the original Chinchilla parametric fit is disputed (see Disagreements)."),
