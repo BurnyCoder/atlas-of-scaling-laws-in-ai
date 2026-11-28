@@ -1,0 +1,4 @@
+# Normalize line endings so generated files and sha256 checks are identical on Windows and CI.
+* text=auto eol=lf
+*.png binary
+*.pdf binary

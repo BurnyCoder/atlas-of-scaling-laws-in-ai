@@ -1,0 +1,44 @@
+[project]
+name = "atlas"
+version = "0.1.0"
+description = "Data pipeline for the Atlas of Scaling Laws in AI: schema, source verification, derived analyses and export for the website"
+readme = "README.md"
+authors = [
+    { name = "Libor \"Burny\" Burian" }
+]
+license = "MIT"
+requires-python = ">=3.13"
+dependencies = [
+    "beautifulsoup4>=4.15.0",
+    "httpx>=0.29.0",
+    "lxml>=6.2.0",
+    "numpy>=2.5.5",
+    "pdfplumber>=0.11.11",
+    "pillow>=13.0.0",
+    "pydantic>=2.14.4",
+    "pypdfium2>=5.15.2",
+    "python-dotenv>=1.2.4",
+    "pyyaml>=6.0.4",
+    "rapidfuzz>=3.14.6",
+    "scipy>=1.18.1",
+    "sympy>=1.14.0",
+]
+
+[project.scripts]
+atlas = "atlas.cli:main"
+
+[build-system]
+requires = ["uv_build>=0.13.6,<0.14.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "playwright>=1.65.2",
+    "pytest>=9.2.0",
+]
+
+[tool.pytest.ini_options]
+# pytest config reference: https://docs.pytest.org/en/stable/reference/customize.html
+testpaths = ["tests"]
+addopts = "-q"
+markers = ["network: tests that fetch from the internet (deselect with -m \"not network\")"]

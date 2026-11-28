@@ -1,0 +1,20 @@
+# Citation metadata, format spec: https://citation-file-format.github.io/
+cff-version: 1.2.0
+message: "If you use this atlas, please cite it as below, and cite the original sources of any law you use."
+title: "Atlas of Scaling Laws in AI"
+type: dataset
+authors:
+  - family-names: Burian
+    given-names: Libor
+    alias: Burny
+repository-code: "https://github.com/BurnyCoder/atlas-of-scaling-laws-in-ai"
+url: "https://burnycoder.github.io/atlas-of-scaling-laws-in-ai/"
+license: CC-BY-4.0
+version: 0.1.0
+date-released: 2026-11-28
+keywords:
+  - scaling laws
+  - test-time compute
+  - reinforcement learning
+  - multi-agent systems
+  - meta-research
