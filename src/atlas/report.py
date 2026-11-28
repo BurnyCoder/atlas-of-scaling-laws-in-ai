@@ -83,6 +83,25 @@ def block_a2_verdict() -> str:
     return f"**{rep['verdict'].capitalize()}.** Refit ×{rep['our_growth']:.2f}/year vs published ×{pub['growth_per_year']}/year (90% CI {pub['ci90'][0]}–{pub['ci90'][1]}). {rep['note']}\n"
 
 
+def block_a3_findings() -> str:
+    r = _json("a3_consistency.json")
+    if not r:
+        return "_Not run yet: `uv run atlas derive consistency`._\n"
+    c = r["checks"]
+    rows = [
+        ["Chinchilla a = β/(α+β), printed (rounded) constants", f"{c['hoffmann_printed_a_from_constants']:.4f}", f"Table 2 prints {c['hoffmann_table2_a_approach3']}"],
+        ["Chinchilla a = β/(α+β), unrounded constants", f"{c['hoffmann_unrounded_a_from_constants']:.4f}", f"printed next to them: {c['besiroglu_printed_a_unrounded']}"],
+        ["Replication a = β/(α+β)", f"{c['besiroglu_replication_a_from_constants']:.4f}", f"printed: {c['besiroglu_printed_a_replication']}"],
+        ["Tokens per parameter at Chinchilla budget: printed constants", f"{c['hoffmann_printed_tokens_per_param_at_chinchilla_budget']:.1f}", "replication paper: approximately 70"],
+        ["Tokens per parameter at Chinchilla budget: unrounded constants", f"{c['hoffmann_unrounded_tokens_per_param_at_chinchilla_budget']:.1f}", "replication paper: approximately 70"],
+        ["Tokens per parameter at Chinchilla budget: replication fit", f"{c['besiroglu_replication_tokens_per_param_at_chinchilla_budget']:.1f}", "replication paper: around 20"],
+        ["ScaleRL asymptote spread across fit windows", f"{c['scalerl_asymptote_spread_across_windows']:.3f}", f"stated margin ±{c['scalerl_stated_error_margin']}"],
+        ["o1 highest digitized test-time point (%)", f"{c['o1_highest_test_time_point_percent']:.2f}", f"text: {c['o1_reported_pass1_percent']}"],
+    ]
+    rows += [[f"Chinchilla Table 3, 6ND / C for the {label} row", f"{ratio:.3f}", "paper's FLOP count vs 6ND: 0.99-1.10 (Table A4)"] for label, ratio in c["chinchilla_table3_6nd_over_c"].items()]
+    return _table(["Check", "Computed", "Stated in the source"], rows)
+
+
 def _counts() -> dict:
     atlas = load_all()
     verdicts = load_verdicts(RESULTS / "verification.json")
@@ -159,6 +178,7 @@ GENERATORS: dict[str, Callable[[], str]] = {
     "a1-verdict": block_a1_verdict,
     "a2-results": block_a2_results,
     "a2-verdict": block_a2_verdict,
+    "a3-findings": block_a3_findings,
     "atlas-counts": block_atlas_counts,
     "chapter-counts": block_chapter_counts,
     "verification-statuses": block_verification_statuses,

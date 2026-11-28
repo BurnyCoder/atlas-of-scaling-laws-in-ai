@@ -239,10 +239,67 @@ def run_epoch() -> dict[str, Any]:
     }
 
 
+# ---------------------------------------------------------------------------------------------
+# A3: internal consistency of extracted constants (values reported in the A3 write-up)
+# ---------------------------------------------------------------------------------------------
+
+
+def chinchilla_optimum(p: dict[str, float], compute: float) -> tuple[float, float]:
+    """Compute-optimal (N, D) of L = E + A/N^alpha + B/D^beta under C = 6ND (Hoffmann et al. Eq. 4)."""
+    g = (p["alpha"] * p["A"] / (p["beta"] * p["B"])) ** (1 / (p["alpha"] + p["beta"]))
+    a, b = p["beta"] / (p["alpha"] + p["beta"]), p["alpha"] / (p["alpha"] + p["beta"])
+    return g * (compute / 6) ** a, (compute / 6) ** b / g
+
+
+def run_consistency() -> dict[str, Any]:
+    """Recompute derived quantities from the curated constants; tests/test_consistency.py asserts them."""
+    from atlas.load import load_all
+
+    laws = {(s.id, law.id): law for s in load_all().sources for law in s.laws}
+
+    def val(src: str, law: str, name: str) -> float:
+        item = laws[(src, law)]
+        return (item.params.get(name) or item.stats[name]).value
+
+    def consts(src: str, law: str) -> dict[str, float]:
+        return {k: val(src, law, k) for k in ("E", "A", "B", "alpha", "beta")}
+
+    chinchilla_c = 5.76e23  # Chinchilla's training budget (Table 3, 67B row)
+    out: dict[str, Any] = {"analysis": "A3", "checks": {}}
+    checks = out["checks"]
+    for label, (src, law) in {
+        "hoffmann_printed": ("hoffmann2022", "parametric-loss"),
+        "hoffmann_unrounded": ("besiroglu2024", "hoffmann-unrounded"),
+        "besiroglu_replication": ("besiroglu2024", "replication-fit"),
+    }.items():
+        c = consts(src, law)
+        n, d = chinchilla_optimum(c, chinchilla_c)
+        checks[f"{label}_a_from_constants"] = c["beta"] / (c["alpha"] + c["beta"])
+        checks[f"{label}_tokens_per_param_at_chinchilla_budget"] = d / n
+    checks["hoffmann_table2_a_approach3"] = val("hoffmann2022", "approach3-a", "a")
+    checks["besiroglu_printed_a_unrounded"] = val("besiroglu2024", "hoffmann-unrounded", "a_printed")
+    checks["besiroglu_printed_a_replication"] = val("besiroglu2024", "replication-fit", "a_printed")
+    params = laws[("hoffmann2022", "approach1-params")].points
+    tokens = laws[("hoffmann2022", "approach1-tokens")].points
+    checks["chinchilla_table3_6nd_over_c"] = {p.label: 6 * p.y * t.y / p.x for p, t in zip(params, tokens)}
+    sens = laws[("khatri2025scalerl", "fit-window-sensitivity")].stats
+    asymptotes = [sens[k].value for k in sens if k.startswith("A_window")]
+    checks["scalerl_asymptote_spread_across_windows"] = max(asymptotes) - min(asymptotes)
+    checks["scalerl_stated_error_margin"] = sens["A_error_margin"].value
+    from atlas.datasets import EXTRACTORS
+
+    o1 = laws[("openai2024o1", "test-time")]
+    pts = EXTRACTORS[o1.dataset.extractor](ROOT / o1.dataset.file, dict(o1.dataset.options))
+    checks["o1_highest_test_time_point_percent"] = max(p.y for p in pts)
+    checks["o1_reported_pass1_percent"] = val("openai2024o1", "aime-sampling", "pass1_percent")
+    out["reproduction"] = {"verdict": "computed", "note": "Values recomputed from curated constants; see tests/test_consistency.py for the assertions."}
+    return out
+
+
 def run(analysis: str) -> int:
-    """Run A1, A2 or both and write results/*.json; returns a process exit code."""
+    """Run A1, A2, A3 or all and write results/*.json; returns a process exit code."""
     RESULTS.mkdir(exist_ok=True)
-    jobs = {"metr": ("a1_metr.json", run_metr), "epoch": ("a2_epoch.json", run_epoch)}
+    jobs = {"metr": ("a1_metr.json", run_metr), "epoch": ("a2_epoch.json", run_epoch), "consistency": ("a3_consistency.json", run_consistency)}
     for key in jobs if analysis == "all" else [analysis]:
         filename, fn = jobs[key]
         result = fn()

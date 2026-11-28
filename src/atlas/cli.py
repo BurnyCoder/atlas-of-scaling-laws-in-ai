@@ -158,7 +158,7 @@ def main(argv: list[str] | None = None) -> int:
     p = sub.add_parser("report", help="regenerate numeric blocks in README.md and reports/")
     p.set_defaults(func=cmd_report)
     p = sub.add_parser("derive", help="run a pre-registered reproduction")
-    p.add_argument("analysis", choices=["metr", "epoch", "all"])
+    p.add_argument("analysis", choices=["metr", "epoch", "consistency", "all"])
     p.set_defaults(func=cmd_derive)
     args = parser.parse_args(argv)
     log_path = setup_logging(args.command, ROOT / "logs", verbose=args.verbose)
