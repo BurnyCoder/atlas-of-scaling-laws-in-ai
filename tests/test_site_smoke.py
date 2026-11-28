@@ -9,6 +9,7 @@ Playwright docs: https://playwright.dev/python/docs/api/class-page
 from __future__ import annotations
 
 import json
+from html import escape
 
 import pytest
 
@@ -67,4 +68,4 @@ def test_static_source_pages_exist():
     atlas = json.loads((DIST / "data" / "atlas.json").read_text(encoding="utf-8"))
     for s in atlas["sources"]:
         html = (DIST / "s" / s["id"] / "index.html").read_text(encoding="utf-8")
-        assert '<meta name="citation_title"' in html and s["quotes"][0]["text"][:20].replace("&", "&amp;") in html
+        assert '<meta name="citation_title"' in html and escape(s["quotes"][0]["text"][:20]) in html
