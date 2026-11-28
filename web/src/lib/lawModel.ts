@@ -1,17 +1,28 @@
 // Pure computations behind every law chart (no DOM, unit-tested in tests/lawModel.test.ts).
 // Global context: a law stores a functional form (generated evaluator in src/generated/forms.ts) plus
 // constants from its source. To draw it we sample the form over an x range, split the samples into
-// the fitted range (solid) and extrapolation (dashed), and evaluate derived quantities such as the
-// compute-optimal allocation of a Chinchilla-type loss.
+// the fitted range (solid), extrapolation (dashed) or "fitted range not stated" (dotted, when the
+// source gives no range), and evaluate derived quantities such as the compute-optimal allocation of
+// a Chinchilla-type loss.
 
 import { FORMS } from "../generated/forms";
 import type { Axis, Law } from "../generated/types";
 
+/** Where a stretch of curve lies relative to the data it was fitted on. */
+export type SegmentKind = "fitted" | "extrapolated" | "unstated";
+
 export interface Segment {
   x: number[];
   y: number[];
-  inFit: boolean; // true inside the source's fitted range, false for extrapolation
+  kind: SegmentKind; // "unstated": the source gives no fitted range, so no part may be drawn as fitted
 }
+
+/** Line style and wording for each segment kind, shared by every chart (review C2). */
+export const SEGMENT_STYLE: Record<SegmentKind, { dash: "solid" | "dash" | "dot"; opacity: number; label: string }> = {
+  fitted: { dash: "solid", opacity: 1, label: "inside fitted range" },
+  extrapolated: { dash: "dash", opacity: 0.75, label: "extrapolation" },
+  unstated: { dash: "dot", opacity: 0.9, label: "fitted range not stated" },
+};
 
 /** Constants of a law as plain numbers. */
 export function paramValues(law: Law): Record<string, number> {
@@ -59,24 +70,35 @@ export function evaluate(law: Law, x: number, inputs: Record<string, number>): n
   return form.f({ ...paramValues(law), ...inputs, [law.x.symbol]: x });
 }
 
-/** Sample the law's curve over [lo, hi] and split it into fitted and extrapolated segments. */
-export function curveSegments(law: Law, lo: number, hi: number, inputs: Record<string, number>, n = 240): Segment[] {
-  const xs = grid(lo, hi, n, law.x.scale);
-  const fr = law.x.fit_range;
+/**
+ * Split sampled points into runs of equal kind. The boundary point is repeated so the solid,
+ * dashed and dotted parts touch. Non-finite y values are skipped.
+ */
+export function splitByKind(xs: number[], ys: number[], kinds: SegmentKind[]): Segment[] {
   const segments: Segment[] = [];
-  for (const x of xs) {
-    const y = evaluate(law, x, inputs);
-    if (!Number.isFinite(y)) continue;
-    const inFit = fr ? x >= fr[0] && x <= fr[1] : true;
+  xs.forEach((x, i) => {
+    const y = ys[i], kind = kinds[i];
+    if (!Number.isFinite(y)) return;
     const last = segments[segments.length - 1];
-    if (!last || last.inFit !== inFit) {
-      // Start a new segment; repeat the boundary point so solid and dashed parts touch.
-      segments.push(last ? { x: [last.x[last.x.length - 1]], y: [last.y[last.y.length - 1]], inFit } : { x: [], y: [], inFit });
+    if (!last || last.kind !== kind) {
+      segments.push(last ? { x: [last.x[last.x.length - 1]], y: [last.y[last.y.length - 1]], kind } : { x: [], y: [], kind });
     }
     segments[segments.length - 1].x.push(x);
     segments[segments.length - 1].y.push(y);
-  }
+  });
   return segments;
+}
+
+/** Kind of a value relative to a fitted range: no range means "unstated", never "fitted" (review C2). */
+export function rangeKind(value: number, range: [number, number] | null | undefined): SegmentKind {
+  if (!range) return "unstated";
+  return value >= range[0] && value <= range[1] ? "fitted" : "extrapolated";
+}
+
+/** Sample the law's curve over [lo, hi] and split it into fitted, extrapolated or unstated segments. */
+export function curveSegments(law: Law, lo: number, hi: number, inputs: Record<string, number>, n = 240): Segment[] {
+  const xs = grid(lo, hi, n, law.x.scale);
+  return splitByKind(xs, xs.map((x) => evaluate(law, x, inputs)), xs.map((x) => rangeKind(x, law.x.fit_range)));
 }
 
 /** Orders of magnitude by which `value` lies outside a fitted range (0 if inside). */
@@ -106,4 +128,15 @@ export function chinchillaOptimum(p: Record<string, number>, C: number): Allocat
   const N = G * (C / 6) ** a;
   const D = (C / 6) ** b / G;
   return { N, D, tokensPerParam: D / N, loss: E + A / N ** alpha + B / D ** beta };
+}
+
+/**
+ * Kind of a compute-optimal allocation relative to the data a Chinchilla-form fit was made on
+ * (review M1): extrapolated if the optimal N or D lies outside a stated fitted range, fitted only if
+ * both ranges are stated and contain it, otherwise unstated.
+ */
+export function allocationKind(law: Law, alloc: Allocation): SegmentKind {
+  const kinds = [rangeKind(alloc.N, law.x.fit_range), rangeKind(alloc.D, law.other_inputs.D?.fit_range)];
+  if (kinds.includes("extrapolated")) return "extrapolated";
+  return kinds.every((k) => k === "fitted") ? "fitted" : "unstated";
 }

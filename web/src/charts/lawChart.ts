@@ -1,6 +1,7 @@
 // Law card: interactive chart plus everything needed to audit it.
 // Global context: this is the "law explorer" of the atlas. For one law it draws
-//   * the curve evaluated from the source's constants (solid inside the fitted range, dashed outside),
+//   * the curve evaluated from the source's constants (solid inside the fitted range, dashed outside,
+//     dotted everywhere when the source states no fitted range),
 //   * the source's points with provenance-specific markers and error bars,
 //   * sliders for the form's other inputs, with a warning when a slider leaves the fitted range,
 // and lists the equation (generated LaTeX), each constant with its locator and verification badge,
@@ -12,7 +13,7 @@ import { lawIndex, sourceSlot } from "../data";
 import { FORMS } from "../generated/forms";
 import type { Axis, Law, Point, SourceOut } from "../generated/types";
 import { fmt } from "../lib/format";
-import { curveSegments, decadesOutside, defaultInputs, plotRange } from "../lib/lawModel";
+import { curveSegments, decadesOutside, defaultInputs, plotRange, SEGMENT_STYLE } from "../lib/lawModel";
 import { baseLayout, draw, PROVENANCE_STYLE } from "../lib/plot";
 import { slotColor, token } from "../theme";
 import { escapeHtml, h } from "../ui/dom";
@@ -31,22 +32,31 @@ function groupPoints(points: Point[]): Map<string, Point[]> {
 }
 
 /** Plotly traces for a law at the given slider values. */
-export function lawTraces(law: Law, inputs: Record<string, number>, color: string, opts: { showFit?: boolean; name?: string } = {}): Data[] {
+export function lawTraces(law: Law, inputs: Record<string, number>, color: string, opts: { showFit?: boolean; name?: string; symbol?: string } = {}): Data[] {
   const traces: Data[] = [];
   const range = plotRange(law);
   if (law.form && law.x.symbol && range) {
+    let marked = false;
     for (const seg of curveSegments(law, range[0], range[1], inputs)) {
+      const style = SEGMENT_STYLE[seg.kind];
+      const base = opts.name ?? "Fitted law";
+      // With several curves on one chart, a marker at the end of each curve's legend segment gives a
+      // second cue besides colour (review m27); sizes are zero except at the last point.
+      const markEnd = opts.symbol !== undefined && seg.kind !== "extrapolated" && !marked;
+      if (markEnd) marked = true;
       traces.push({
         type: "scatter",
-        mode: "lines",
+        mode: markEnd ? "lines+markers" : "lines",
+        ...(markEnd ? { marker: { symbol: opts.symbol, color, size: seg.x.map((_, k) => (k === seg.x.length - 1 ? 9 : 0)), line: { color: token("--surface"), width: 1 } } } : {}),
         x: seg.x,
         y: seg.y,
-        name: seg.inFit ? (opts.name ?? "Fitted law") : `${opts.name ? opts.name + " · " : ""}extrapolation`,
+        // The fitted stretch carries the plain name; the others say what they are.
+        name: seg.kind === "fitted" ? base : `${opts.name ? opts.name + " · " : ""}${style.label}`,
         legendgroup: opts.name ?? "law",
-        showlegend: seg.inFit || !law.x.fit_range ? true : false,
-        line: { color, width: 2, dash: seg.inFit ? "solid" : "dash" },
-        opacity: seg.inFit ? 1 : 0.75,
-        hovertemplate: `${escapeHtml(law.x.label)} %{x:.3~s}<br><b>%{y:.4~g}</b> ${escapeHtml(law.y.unit)}<br>${seg.inFit ? "inside fitted range" : "extrapolation"}<extra>${escapeHtml(opts.name ?? "")}</extra>`,
+        showlegend: seg.kind !== "extrapolated",
+        line: { color, width: 2, dash: style.dash },
+        opacity: style.opacity,
+        hovertemplate: `${escapeHtml(law.x.label)} %{x:.3~s}<br><b>%{y:.4~g}</b> ${escapeHtml(law.y.unit)}<br>${style.label}<extra>${escapeHtml(opts.name ?? "")}</extra>`,
       });
     }
   }
@@ -122,7 +132,7 @@ function summaryText(law: Law): string {
     const form = FORMS[law.form];
     parts.push(`Curve: ${form.name.toLowerCase()} evaluated with the source's constants.`);
     if (law.x.fit_range) parts.push(`Solid where the law was fitted (${fmtX(law.x, law.x.fit_range[0])} to ${fmtX(law.x, law.x.fit_range[1])} ${law.x.unit}), dashed where it is extrapolated.`);
-    else parts.push("The source does not state the fitted range for this axis, so the whole curve is drawn solid; treat its ends with caution.");
+    else parts.push("The source does not state the fitted range for this axis, so the whole curve is dotted: no part of it is marked as inside the data.");
   }
   if (law.points.length) {
     const provs = [...new Set(law.points.map((p) => PROVENANCE_STYLE[p.provenance].label.toLowerCase()))];
@@ -134,7 +144,7 @@ function summaryText(law: Law): string {
 function howToRead(law: Law): HTMLElement {
   const items = [
     law.x.scale === "log" || law.y.scale === "log" ? "Log axes: each gridline step multiplies the value; a power law is a straight line." : null,
-    law.form ? "Solid line: the law inside the range it was fitted on. Dashed line: extrapolation beyond the data." : null,
+    law.form ? "Solid line: the law inside the range it was fitted on. Dashed line: extrapolation beyond the data. Dotted line: the source does not state the range it was fitted on." : null,
     law.points.length ? "Marker shape shows where a number comes from: filled circle = table or dataset, diamond = text, hollow = digitized from a figure." : null,
     law.points.some((p) => p.y_err || p.x_err) ? "Error bars: confidence intervals from the source, or the reading uncertainty of a digitized point." : null,
     "Hover a point or the line for its value and its exact location in the source.",
@@ -217,7 +227,7 @@ function curveRows(law: Law, inputs: Record<string, number>): (string | number)[
   const range = plotRange(law);
   if (!range || !law.form) return [];
   const segs = curveSegments(law, range[0], range[1], inputs, 13);
-  return segs.flatMap((s) => s.x.map((x, i) => [fmtX(law.x, x), fmt(s.y[i], 5), s.inFit ? "fitted range" : "extrapolation"]));
+  return segs.flatMap((s) => s.x.map((x, i) => [fmtX(law.x, x), fmt(s.y[i], 5), SEGMENT_STYLE[s.kind].label]));
 }
 
 /** Query parameters of the hash route ("#/source/x?law=y&y.D=1e12"). */

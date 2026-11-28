@@ -57,3 +57,19 @@ export function loadResult<T>(name: string): Promise<T | null> {
 export function trendAt(line: FitLine, t: number): number {
   return line.y_0 * 2 ** ((t - line.t_0) / line.T_d);
 }
+
+/** results/r1_review.json: error rate of the adversarial review's random sample (review M7). */
+export interface ReviewShare {
+  sources: string[];
+  count: number;
+  share: number;
+  ci95: [number, number];
+}
+
+export interface ReviewResult {
+  review: string;
+  population: number;
+  sample_size: number;
+  critical_or_major: ReviewShare;
+  any_severity: ReviewShare;
+}

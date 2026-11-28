@@ -75,6 +75,9 @@ function statChips(ref: Ref): HTMLElement {
   );
 }
 
+/** Marker shapes at the end of each overlaid curve, in fixed order like the palette. */
+const END_SYMBOLS = ["circle", "square", "diamond", "triangle-up", "triangle-down", "cross", "x", "star"];
+
 export function overviewTile(atlas: Atlas, item: OverviewItem): HTMLElement {
   const refs = resolve(atlas, item.laws);
   const drawn = refs.filter((r) => drawable(r.law));
@@ -93,7 +96,7 @@ export function overviewTile(atlas: Atlas, item: OverviewItem): HTMLElement {
 
   const redraw = () => {
     if (!base) return;
-    const traces: Data[] = drawn.slice(0, MAX_SERIES).flatMap((r, i) => lawTraces(r.law, inputs, colorOf(i), multi ? { name: shortName(r.law) } : {}));
+    const traces: Data[] = drawn.slice(0, MAX_SERIES).flatMap((r, i) => lawTraces(r.law, inputs, colorOf(i), multi ? { name: shortName(r.law), symbol: END_SYMBOLS[i % END_SYMBOLS.length] } : {}));
     // Shade the fitted range only when every curve shares it; otherwise each curve's dashing shows it.
     const sameFit = drawn.every((r) => JSON.stringify(r.law.x.fit_range) === JSON.stringify(base.x.fit_range));
     const layoutLaw = sameFit ? base : { ...base, x: { ...base.x, fit_range: null } };
@@ -108,9 +111,14 @@ export function overviewTile(atlas: Atlas, item: OverviewItem): HTMLElement {
     layout.height = 320 + (showLegend ? 20 * rows : 0);
     if (showLegend) layout.annotations = []; // the "fitted range" label would sit under the legend
     void draw(chart, traces, layout);
-    const outside = Object.entries(base.other_inputs).map(([k, a]) => [a, decadesOutside(inputs[k], a.fit_range)] as const).filter(([, d]) => d > 0.01);
+    // Check every drawn law's own fitted ranges, not just the first law's (review m27).
+    const outside = drawn
+      .flatMap((r) => Object.entries(r.law.other_inputs).map(([k, a]) => [r.law, a, decadesOutside(inputs[k], a.fit_range)] as const))
+      .filter(([, , d]) => d > 0.01);
     warning.hidden = !outside.length;
-    warning.textContent = outside.map(([a, d]) => `${a.label} is ${d.toFixed(1)} orders of magnitude beyond the fitted range: extrapolation.`).join(" ");
+    warning.textContent = outside
+      .map(([law, a, d]) => `${multi ? shortName(law) + ": " : ""}${a.label} is ${d.toFixed(1)} orders of magnitude beyond the fitted range: extrapolation.`)
+      .join(" ");
   };
 
   const toggle = (axisKey: "x" | "y") => {
@@ -153,7 +161,7 @@ export function overviewTile(atlas: Atlas, item: OverviewItem): HTMLElement {
       "div",
       { class: "badges" },
       badge(first.source.claim_strength),
-      ver.total ? h("span", { class: `badge ${ver.pass === ver.total ? "ok" : "warn"}`, title: "Quotes, constants and table values checked against the source text" }, `${ver.pass}/${ver.total} verified`) : null,
+      ver.total ? h("span", { class: `badge ${ver.pass === ver.total ? "ok" : "warn"}`, title: "Quotes, constants and table values found in the source text. Their meaning (symbol, unit, axis, sign) is not machine-checked." }, `${ver.pass}/${ver.total} found in source`) : null,
       sources.some((s) => s.vendor_reported) ? h("span", { class: "badge warn", title: "Reported by the developer about its own system" }, "vendor-reported") : null,
       sources.some((s) => s.disputes.length || atlas.sources.some((o) => o.disputes.some((d) => d.id === s.id))) ? h("a", { class: "badge warn", href: "#/disagreements" }, "disputed") : null,
     ),
@@ -183,7 +191,8 @@ export function overviewTile(atlas: Atlas, item: OverviewItem): HTMLElement {
       h("p", {}, h("strong", {}, "In plain language. "), first.source.explain.layman),
       h("p", {}, h("strong", {}, "For experts. "), first.source.explain.expert),
       first.source.quotes[0] ? quoteCard(first.source, first.source.quotes[0], 0) : null,
-      first.source.caveats[0] ? h("p", { class: "small" }, h("strong", {}, "Caveat. "), first.source.caveats[0].text) : null,
+      // One caveat per source on the tile, so an overlay never hides the caveats of its later sources (review m27).
+      sources.map((s) => (s.caveats[0] ? h("p", { class: "small" }, h("strong", {}, sources.length > 1 ? `Caveat (${byline(s)}). ` : "Caveat. "), s.caveats[0].text) : null)),
     ),
     h("p", { class: "small" }, sources.map((s, i) => [i ? " · " : "", h("a", { href: `#/source/${s.id}?law=${refs.find((r) => r.source.id === s.id)?.law.id ?? ""}` }, `Open ${byline(s)} in the explorer →`)])),
   );

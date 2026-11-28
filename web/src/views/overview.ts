@@ -18,7 +18,7 @@ function legend(): HTMLElement {
     "solid: the law inside the range it was fitted on · ",
     h("span", { class: "line-key", style: "border-color:var(--ink-2);border-top-style:dashed" }),
     "dashed: extrapolation · ● number from a table or released dataset · ◆ number from the text · ○ read from a figure (approximate) · shaded band: fitted range. ",
-    "Sliders change the inputs a law depends on besides the x axis; the tile warns when a slider leaves the data. Every constant and quote links to where it is stated, and the badge shows how many were verified against the source.",
+    "Sliders change the inputs a law depends on besides the x axis; the tile warns when a slider leaves the data. Every constant and quote links to where it is stated, and the badge shows how many were found in the source text.",
   );
 }
 

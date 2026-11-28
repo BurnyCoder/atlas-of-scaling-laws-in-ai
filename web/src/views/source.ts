@@ -99,7 +99,7 @@ export function sourceView(atlas: Atlas, id: string, focusLaw?: string): HTMLEle
       badge(source.claim_strength, undefined, "law: fitted functional form · trend: measured trend · observation: quantitative finding"),
       badge(source.tier),
       badge(source.license, undefined, source.license_note || "License of the source text; quotes follow the atlas quote policy"),
-      ver.total ? h("span", { class: `badge ${ver.pass === ver.total ? "ok" : "warn"}`, title: "Quotes, constants and tabulated points checked against the source text" }, `${ver.pass}/${ver.total} items verified`) : null,
+      ver.total ? h("span", { class: `badge ${ver.pass === ver.total ? "ok" : "warn"}`, title: "Quotes, constants and tabulated points found in the source text. Their meaning (symbol, unit, axis, sign) is not machine-checked." }, `${ver.pass}/${ver.total} items found in source`) : null,
       source.vendor_reported ? h("span", { class: "badge warn", title: "Claims made by the developer about its own system, not independently reproduced" }, "vendor-reported") : null,
       source.post_cutoff ? h("span", { class: "badge warn", title: "Published after the curator model's knowledge cutoff (June 2026); verified by fetching the source only" }, "post-cutoff: fetch-verified") : null,
     ),

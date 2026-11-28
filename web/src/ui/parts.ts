@@ -28,10 +28,10 @@ export function locatorLink(source: SourceOut, loc: Locator): HTMLElement {
 }
 
 const VERDICT_TEXT: Record<string, [string, string]> = {
-  verbatim: ["ok", "verified verbatim"],
-  near: ["near", "verified (near-verbatim)"],
-  found: ["ok", "found in source"],
-  weak: ["warn", "found, weak context"],
+  verbatim: ["ok", "quote found verbatim"],
+  near: ["near", "quote found (near-verbatim)"],
+  found: ["ok", "found in source text"],
+  weak: ["warn", "found in source text, weak context"],
   manual: ["manual", "checked manually"],
   fail: ["fail", "verification failed"],
   missing: ["missing", "not yet verified"],
