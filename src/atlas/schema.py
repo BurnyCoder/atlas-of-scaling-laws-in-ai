@@ -237,9 +237,10 @@ class Source(_Strict):
 class VerdictOut(_Strict):
     """Verification state of one checked item, as shown by the site's badges."""
 
-    status: Literal["verbatim", "near", "found", "manual", "fail", "missing"]
+    status: Literal["verbatim", "near", "found", "weak", "manual", "fail", "missing"]
     method: str = ""
     verified_at: str = ""
+    context: str = Field("", description="Source text around a small whole number (evidence for weak matches).")
 
 
 class SourceOut(Source):

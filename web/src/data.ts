@@ -35,7 +35,7 @@ export function sourceSlot(atlas: Atlas, source: SourceOut): number {
 /** Verification summary of a source: how many checked items pass. */
 export function verificationSummary(source: SourceOut): { pass: number; total: number } {
   const statuses = Object.values(source.verification).map((v) => v.status);
-  const pass = statuses.filter((s) => ["verbatim", "near", "found", "manual"].includes(s)).length;
+  const pass = statuses.filter((s) => ["verbatim", "near", "found", "weak", "manual"].includes(s)).length;
   return { pass, total: statuses.length };
 }
 

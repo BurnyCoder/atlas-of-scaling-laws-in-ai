@@ -31,6 +31,7 @@ const VERDICT_TEXT: Record<string, [string, string]> = {
   verbatim: ["ok", "verified verbatim"],
   near: ["near", "verified (near-verbatim)"],
   found: ["ok", "found in source"],
+  weak: ["warn", "found, weak context"],
   manual: ["manual", "checked manually"],
   fail: ["fail", "verification failed"],
   missing: ["missing", "not yet verified"],
@@ -39,7 +40,10 @@ const VERDICT_TEXT: Record<string, [string, string]> = {
 /** Verification badge for one checked item. */
 export function verdictBadge(v: VerdictOut | undefined): HTMLElement {
   const [cls, text] = VERDICT_TEXT[v?.status ?? "missing"];
-  const title = v?.verified_at ? `${text} on ${v.verified_at.slice(0, 10)} via ${v.method}` : text;
+  const when = v?.verified_at ? ` on ${v.verified_at.slice(0, 10)} via ${v.method}` : "";
+  // For small whole numbers the verifier stores the source text around the best match as evidence.
+  const title = `${text}${when}${v?.context ? `
+Source context: …${v.context}…` : ""}`;
   return h("span", { class: `badge ${cls}`, title }, text);
 }
 

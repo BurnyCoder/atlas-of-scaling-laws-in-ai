@@ -164,9 +164,10 @@ See [docs/architecture.md](docs/architecture.md) for the module map, and [docs/a
 <!-- BEGIN atlas:verification-statuses -->
 | Verdict | Items |
 |---|---|
-| found | 1344 |
+| found | 1330 |
 | manual | 18 |
 | verbatim | 225 |
+| weak | 14 |
 <!-- END atlas:verification-statuses -->
 - **Reproducibility.** The external datasets are committed byte-for-byte with sha256 ([data/external/README.md](data/external/README.md)), bootstraps are seeded, and one command regenerates every number in this README (`uv run atlas report`).
 
