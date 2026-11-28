@@ -1,23 +1,64 @@
 # Progress
 
-## 2026-11-28 — protocol committed
+## 2026-11-28, afternoon: content complete, overview page live
 
 **Done**
-- Planning: three web surveys turned up 135 candidate sources ([data/candidates.csv](../data/candidates.csv)), and a design review red-teamed the plan ([plan.md](plan.md)).
-- Scaffold: uv Python package `src/atlas`, Vite + TypeScript site `web/`, licenses (MIT code, CC BY 4.0 data), `CITATION.cff`. Public repo: https://github.com/BurnyCoder/atlas-of-scaling-laws-in-ai
-- Protocol: [preregistration.md](preregistration.md) and the analysis matrix [planned-runs.md](planned-runs.md), committed before any extraction or refit.
+- **Protocol:** [preregistration.md](preregistration.md) and [planned-runs.md](planned-runs.md), committed before any extraction.
+- **Pipeline:**
+  - schema and curation policy
+  - sympy forms codegen
+  - fetch fallback chain and verification of quotes, constants, tabulated values and arXiv metadata
+  - digitizer
+  - export, static pages, figures, paper build and Hugging Face export
+- **Content:** six parallel curation batches. Every candidate from the seed search was curated and verified against its source, with zero failing items; values that could not be verified were left out of the entries. The counts are generated:
 
-**Now:** core pipeline (schema, forms codegen, fetch, verify, export), test-driven, with four seed entries.
+<!-- BEGIN atlas:atlas-counts -->
+| Quantity | Count |
+|---|---|
+| Sources | 135 |
+| Featured sources (full explorers) | 59 |
+| Laws and measurements | 297 |
+| Fitted constants and reported statistics | 1160 |
+| Verbatim quotes | 225 |
+| Functional forms (sympy) | 32 |
+| Checked items passing verification | 1587 / 1587 |
+<!-- END atlas:atlas-counts -->
 
-**Not done yet**
-- core pipeline
-- seed entries and site skeleton
-- literature reviews
-- eight content batches
-- tools and analyses A1–A4
-- QA and adversarial review
-- README, docs, paper, HF dataset
+- **Analyses:**
+  - A1 reproduces METR's doubling time from its data.
+  - A2 reproduces Epoch's compute growth within the published interval.
+  - A3 found inconsistencies inside published sources:
+    - Chinchilla's printed Approach 3 interval
+    - the Table 3 row against 6ND
+    - rounding-sensitive tokens per parameter
+    - four of Aghajanyan et al.'s implausible absolute fits
+  - See [experiments/](experiments/).
+- **Website:**
+  - atlas map
+  - overview page (all key laws as interactive tiles)
+  - chapters and source pages with law explorers
+  - five tools
+  - disagreements, sources table, methodology, glossary
+  - deployed via GitHub Pages; the browser smoke test covers every route
+- **Reviews:** [literature-review.md](literature-review.md) and [state-of-the-art-review.md](state-of-the-art-review.md).
 
-**Share of plan done:** about 10% (2 of 10 phases). **Estimated remaining:** about one working day of agent time.
+**Order change against the plan:** the literature reviews were written after curation rather than before it. The curation agents fact-checked every candidate as they extracted it, which was the purpose of the planned standalone check.
 
-**Results so far:** none. No extraction or analysis has run yet.
+**Now:** the README and docs pull request.
+
+**Remaining:**
+- cross-batch caveats and disputes suggested by the batch agents
+- the small-number evidence rule
+- the adversarial (NeurIPS-style) review and its fixes
+- paper.pdf and summary.md
+- the Hugging Face dataset and collection
+- the final fact-check and compliance check
+
+**Share done:** about 75%. **Estimated remaining:** two to three hours of agent time.
+
+**Positive results:** two pre-registered reproductions succeeded. Every curated item passes verification.
+
+**Negative results and caveats:**
+- Several published constant sets are internally inconsistent or implausible (A3).
+- Many test-time and agent results are vendor-reported and figure-only.
+- METR's doubling time depends strongly on the fit window.

@@ -11,7 +11,9 @@ import { h } from "./dom";
 
 /** Axis title with its unit, unless the label already contains it. */
 export function axisTitle(axis: Axis): string {
-  return axis.unit && !axis.label.includes(axis.unit) ? `${axis.label} (${axis.unit})` : axis.label;
+  // Skip the unit when the label already states it, including "(relative)" vs "relative to reference".
+  const redundant = axis.label.includes(axis.unit) || (axis.unit.startsWith("relative") && axis.label.includes("relative"));
+  return axis.unit && !redundant ? `${axis.label} (${axis.unit})` : axis.label;
 }
 
 /** Format an x value for display (decimal years become month and year). */
