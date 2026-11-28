@@ -28,24 +28,24 @@ laws:
     summary: Compute-optimal model scale (non-embedding FLOPs per token) of dense models as a power law in training compute.
     form: power_law_scale
     params:
-      k: {value: 0.0655, locator: {kind: figure, ref: "Figure 4 (a), Dense"}}
-      a: {value: 0.5422, locator: {kind: figure, ref: "Figure 4 (a), Dense"}}
-    x: &c {label: Training compute, symbol: x, unit: FLOPs, scale: log, plot_range: [1.0e18, 1.0e23]}
-    y: &m {label: Compute-optimal model scale, unit: non-embedding FLOPs per token, scale: log}
+      k: {value: 0.0655, locator: {kind: table, ref: "Table 1, Dense"}}
+      a: {value: 0.5422, locator: {kind: table, ref: "Table 1, Dense"}}
+    x: &c {label: "Compute C = M x D (Eq. 2)", symbol: x, unit: FLOPs, scale: log, fit_range: [3.0e17, 3.0e20]}
+    y: &m {label: Compute-optimal model scale, unit: non-embedding FLOPs per token (single forward pass), scale: log}
     setup: &setup
       metric: compute-optimal allocation from isoFLOP minima of final training loss
       param_def: not-applicable
       compute_unit: FLOPs
-      flop_convention: "Model scale M is non-embedding FLOPs per token in a forward pass (Sec. 2.1); dense and MoE models trained on identical data"
-      notes: The relations are printed in the table above Figure 4; the paper does not state the compute range of the fits in the text, so the plotted range is display-only.
-    fit_method: &fit "Power-law fit through isoFLOP optima (Sec. 2.3, Figure 4)"
+      flop_convention: "C = M x D (Eq. 2), where M is non-embedding FLOPs per token in a single forward pass (Sec. 2.1); the appendix separately estimates training FLOPs as about three forward passes. Dense and MoE models trained on identical data."
+      notes: The allocation laws are derived from the loss trajectories of the hyperparameter-scaling experiments (Sec. 2.3), whose compute range is stated in Sec. 2.2 and recorded as the fit range; the paper does not state a separate range for the allocation fits. The MoE fits use one configuration, with a fixed activation ratio and granularity (Sec. 2.3).
+    fit_method: &fit "Power-law fit through the minimum-loss (M, D) at each compute budget (Sec. 2.3, Table 1, Figure 4)"
   - id: dense-data
     name: Compute-optimal training tokens, dense
     summary: Compute-optimal number of training tokens of dense models as a power law in training compute.
     form: power_law_scale
     params:
-      k: {value: 15.2582, locator: {kind: figure, ref: "Figure 4 (b), Dense"}}
-      a: {value: 0.4578, locator: {kind: figure, ref: "Figure 4 (b), Dense"}}
+      k: {value: 15.2582, locator: {kind: table, ref: "Table 1, Dense"}}
+      a: {value: 0.4578, locator: {kind: table, ref: "Table 1, Dense"}}
     x: *c
     y: &d {label: Compute-optimal training tokens, unit: tokens, scale: log}
     setup: *setup
@@ -55,8 +55,8 @@ laws:
     summary: The same allocation rule for mixture-of-experts models, which favour smaller model scale for the same budget.
     form: power_law_scale
     params:
-      k: {value: 0.1915, locator: {kind: figure, ref: "Figure 4 (a), MoE"}}
-      a: {value: 0.5095, locator: {kind: figure, ref: "Figure 4 (a), MoE"}}
+      k: {value: 0.1915, locator: {kind: table, ref: "Table 1, MoE"}}
+      a: {value: 0.5095, locator: {kind: table, ref: "Table 1, MoE"}}
     x: *c
     y: *m
     setup: *setup
@@ -66,8 +66,8 @@ laws:
     summary: The same allocation rule for mixture-of-experts models, which favour more training tokens for the same budget.
     form: power_law_scale
     params:
-      k: {value: 5.2232, locator: {kind: figure, ref: "Figure 4 (b), MoE"}}
-      a: {value: 0.4905, locator: {kind: figure, ref: "Figure 4 (b), MoE"}}
+      k: {value: 5.2232, locator: {kind: table, ref: "Table 1, MoE"}}
+      a: {value: 0.4905, locator: {kind: table, ref: "Table 1, MoE"}}
     x: *c
     y: *d
     setup: *setup
@@ -99,7 +99,8 @@ laws:
     summary: A mixture-of-experts model chosen with the law, trained on the same data as a dense model, and the leverage predicted for it.
     stats:
       predicted_el_over: {value: 7, locator: {kind: section, ref: "Sec. 1"}, note: "Predicted leverage exceeds this value at the stated configuration and budget."}
-      activation_ratio_percent: {value: 3.1, locator: {kind: section, ref: "Sec. 1"}}
+      activation_ratio_percent: {value: 3.1, locator: {kind: section, ref: "Sec. 1"}, note: "Activation ratio of the configuration for which the law predicts the leverage (Sec. 1, Sec. 4.2.2)."}
+      trained_activation_ratio_percent: {value: 3.4, locator: {kind: section, ref: "Sec. 5"}, note: "Activation ratio stated for the trained Ling-mini-beta."}
       granularity: {value: 12, locator: {kind: section, ref: "Sec. 1"}}
       active_params_billion: {value: 0.85, locator: {kind: abstract}}
       total_params_billion: {value: 17.5, locator: {kind: section, ref: "Sec. 1"}}
@@ -112,12 +113,14 @@ laws:
 caveats:
   - text: Table 2 prints the compute coefficient d as negative while the text calls it a positive constant. With the activation transform below one for sparse models, a negative d in the printed form is what makes the leverage grow with compute, so the table sign is consistent with the stated behaviour and the text appears to describe the effect rather than the sign.
     cites: [self]
-  - text: The paper writes log without a base in Eq. 13, so the tabulated constants cannot be turned into leverage values without assuming one; the atlas therefore does not draw this curve.
+  - text: The paper writes log without a base in Eq. 13, so the tabulated constants cannot be turned into leverage values without assuming one; the atlas therefore does not draw this curve. At the configuration and budget of the Sec. 1 prediction, base-ten logs give a leverage somewhat below the stated value and natural logs give implausibly large values, so the printed constants do not reproduce the headline prediction under either base (atlas check).
     cites: [self]
   - text: Granularity is defined so that each expert is half the size of an expert at the same granularity in the fine-grained mixture-of-experts law, so granularity values are not directly comparable between the two papers.
     cites: [self, krajewski2024]
-  - text: The validation compares one mixture-of-experts model with one dense model, both by the authors' team, on their own data.
+  - text: The validation compares one mixture-of-experts model with one dense model, both by the authors' team, on their own data. The leverage prediction is stated for an activation ratio of {{ling-mini-beta.activation_ratio_percent}}%, while the trained Ling-mini-beta is described with {{ling-mini-beta.trained_activation_ratio_percent}}%.
+    cites: [self]
+  - text: "Eq. 2 defines compute as C = M x D with M counted for a single forward pass, and the Table 1 constants satisfy M_opt x D_opt close to C, so C on the allocation axes follows that definition; the appendix instead estimates training FLOPs as about three forward passes. Atlas inference: C here is then about a third of training FLOPs, so compute budgets from this paper are not directly comparable with training-FLOP budgets elsewhere, and the paper does not say which convention its other quoted budgets use."
     cites: [self]
 explain:
   layman: The paper measures how many times less training compute a mixture-of-experts model needs than an ordinary model to reach the same quality. That saving grows when fewer experts are active per word, when experts are a well-chosen size, and when the training budget is larger.
-  expert: Efficiency leverage is modelled as a power of the saturating activation ratio, with an exponent linear in log compute and quadratic in log granularity (a = {{efficiency-leverage.a}}, d = {{efficiency-leverage.d}}, gamma = {{efficiency-leverage.gamma}}, beta = {{efficiency-leverage.beta}}). For allocation, mixture-of-experts models put more of the budget into data, with a token exponent of {{moe-data.a}} against {{dense-data.a}} for dense models. The authors report that a pilot model predicted to exceed a leverage of {{ling-mini-beta.predicted_el_over}} matched a dense model with a much larger compute budget.
+  expert: Efficiency leverage is modelled as a power of the saturating activation ratio, with an exponent linear in log compute and quadratic in log granularity (a = {{efficiency-leverage.a}}, d = {{efficiency-leverage.d}}, gamma = {{efficiency-leverage.gamma}}, beta = {{efficiency-leverage.beta}}). For allocation, the compute-optimal mixture-of-experts model has a smaller model scale and more training tokens than the dense one at the same budget, and its token exponent is {{moe-data.a}} against {{dense-data.a}} for dense models. The authors report that a pilot model predicted to exceed a leverage of {{ling-mini-beta.predicted_el_over}} matched a dense model with a much larger compute budget.

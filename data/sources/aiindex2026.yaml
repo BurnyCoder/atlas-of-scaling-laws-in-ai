@@ -23,7 +23,7 @@ quotes:
 laws:
   - id: headline-takeaways
     name: Headline capability figures from the report's top takeaways
-    summary: Figures from the first top takeaway on the landing page about who builds frontier models and how fast benchmark and agent scores rose.
+    summary: Figures from the landing page's top takeaways (the first and the fourth) about who builds frontier models and how fast benchmark and agent scores rose.
     stats:
       industry_share_notable_frontier_models_percent:
         value: 90
@@ -51,8 +51,8 @@ laws:
 caveats:
   - text: These are headline summaries from the landing page; the definitions, model sets and dates behind each figure are in the full report.
     cites: [self]
-  - text: The report's counts of notable models draw on Epoch AI's database, which is plotted separately in the atlas.
-    cites: [epoch2026models]
+  - text: The report's counts of notable models draw on Epoch AI's curated dataset of notable models (Sec. 1.1 of the report PDF), which is plotted separately in the atlas.
+    cites: [self, epoch2026models]
 explain:
   layman: Stanford's yearly AI Index report summarises the state of AI. Its 2026 edition says capability is still accelerating, with a key coding benchmark nearly saturated within a single year and large gains for computer-use agents.
   expert: The landing page reports that industry produced over {{headline-takeaways.industry_share_notable_frontier_models_percent}}% of notable frontier models in 2025, that SWE-bench Verified scores rose from {{headline-takeaways.swebench_verified_start_percent}}% to near saturation in a year, and that OSWorld agent success rose from {{headline-takeaways.osworld_start_percent}}% to about {{headline-takeaways.osworld_end_percent}}%.

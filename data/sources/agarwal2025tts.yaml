@@ -24,23 +24,25 @@ laws:
     name: Test-time strategies across open models
     summary: No single strategy wins everywhere; the best strategy's accuracy rises with budget for each model type, while beam search scales inversely for short-horizon and non-reasoning models.
     stats:
-      smallest_model_params: {value: 7.0e9, locator: {kind: abstract}}
-      largest_model_params: {value: 235.0e9, locator: {kind: abstract}}
+      smallest_model_params: {value: 7.0e9, locator: {kind: abstract}, note: "As stated in the abstract; the model list in Sec. 2.2 names no model of this size (atlas observation)."}
+      largest_model_params: {value: 235.0e9, locator: {kind: abstract}, note: "As stated in the abstract; the model list in Sec. 2.2 also includes DeepSeek-R1 and DeepSeek-Chat, whose sizes the paper does not give there (atlas observation)."}
       beam_size_drop_threshold: {value: 2, locator: {kind: section, ref: "Sec. 3.1"}, note: "For short-horizon reasoning models, accuracy drops sharply once the beam size exceeds this value."}
     x: {label: Test-time budget, unit: tokens, scale: log}
     y: {label: Accuracy, unit: "%", scale: linear}
     setup:
       metric: accuracy on reasoning benchmarks, with total and sequential token counts as compute
       metric_unit: percent
-      eval_set: four reasoning datasets including GPQA
+      eval_set: GPQA Diamond, AIME 2024, AIME 2025-I and AIME 2025-II (Table 3)
       param_def: total
       compute_unit: total generated tokens and sequential tokens
       notes: Eight open models spanning the stated parameter range, grouped into short-horizon reasoning, long-horizon reasoning and non-reasoning models.
 caveats:
-  - text: Results are for open models and a fixed set of strategies; the recipe for choosing a strategy is derived from the same benchmarks it is evaluated on.
+  - text: Results are for open models and a fixed set of strategies; by the atlas's reading, the recipe for choosing a strategy is derived from the same benchmarks on which it is reported, with no held-out benchmark.
     cites: [self]
   - text: The inverse scaling of beam search echoes reports that more deliberation can hurt, so more test-time compute is not always better for every strategy.
     cites: [self]
+  - text: The parameter range stated in the abstract does not obviously match the models the paper lists, which name no model at the smallest stated size and include DeepSeek-R1 and DeepSeek-Chat without giving their sizes.
+    cites: [self]
 explain:
   layman: Researchers compared common ways of letting language models spend extra effort at answer time across many open models. No method won everywhere, beam search often got worse with more effort, but picking the best method for each budget always improved with more compute.
-  expert: Across open models from {{strategies.smallest_model_params}} to {{strategies.largest_model_params}} parameters, the envelope over strategies is monotone in budget for each model type, but individual strategies need not be; beam search degrades once the beam exceeds {{strategies.beam_size_drop_threshold}} for short-horizon models. The authors give a recipe conditioned on difficulty, model type and budget.
+  expert: Across eight open models, stated as spanning {{strategies.smallest_model_params}} to {{strategies.largest_model_params}} parameters, the envelope over strategies is monotone in budget for each model type, but individual strategies need not be; beam search degrades once the beam exceeds {{strategies.beam_size_drop_threshold}} for short-horizon models. The authors give a recipe conditioned on difficulty, model type and budget.

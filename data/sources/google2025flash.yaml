@@ -29,10 +29,10 @@ laws:
     setup:
       metric: GPQA diamond and LiveCodeBench scores at different thinking budgets (chart only)
       metric_unit: percent
-      eval_set: GPQA diamond; LiveCodeBench
+      eval_set: GPQA diamond; LiveCodeBench v5 (as labelled in the chart)
       param_def: unknown
       compute_unit: maximum thinking tokens (a cap, not the tokens actually used)
-      notes: The chart's values are not printed in the text, so only the budget range is recorded here.
+      notes: "The chart plots budgets of 0K, 8K, 16K and 24K on a linear axis; its values are not printed in the text, so only the budget range is recorded here."
 caveats:
   - text: The budget is a cap rather than the tokens actually used, so the chart's x axis overstates the compute spent on easy prompts.
     cites: [self]

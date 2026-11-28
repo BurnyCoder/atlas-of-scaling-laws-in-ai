@@ -35,19 +35,19 @@ laws:
       r_squared: {value: 0.998, locator: {kind: table, ref: "Table 1"}}
       tokens_per_param_min: {value: 5, locator: {kind: table, ref: "Table 1"}, note: "Lower end of the compute-optimal tokens-per-parameter range over the FLOP grid."}
       tokens_per_param_max: {value: 2617, locator: {kind: table, ref: "Table 1"}}
-    x: &compute {label: Training compute, symbol: x, unit: FLOPs, scale: log, plot_range: [1.0e16, 1.0e20]}
+    x: &compute {label: Training compute, symbol: x, unit: FLOPs, scale: log, fit_range: [1.25e16, 2.56e19]}
     y: &nstar {label: Compute-optimal model size (relative), unit: relative to reference, scale: log}
     other_inputs: &xref
       x_ref: {label: Reference compute, unit: FLOPs, scale: log, default: 1.0e18}
-    setup: &setup
-      metric: compute-optimal model size N* at each FLOP budget, estimated from IsoFLOP curves of validation loss
+    setup: &setup_repro
+      metric: compute-optimal model size N* at each FLOP budget, estimated from IsoFLOP curves of smoothed training loss
       metric_unit: parameters (relative)
-      eval_set: held-out split of the training dataset
+      eval_set: training data (smoothed training loss; no validation loss was recorded for these runs)
       param_def: non-embedding
       compute_unit: FLOPs
-      flop_convention: "FLOPs(N, D) ≈ 6ND"
+      flop_convention: "FLOPs(N, D) ≈ 6ND, with N excluding the output head as in Kaplan et al."
       loss_kind: total
-      notes: N counts all linear layers including the output head and excluding embeddings (no weight tying). For the Kaplan reproduction rows only, the head is also excluded, as in Kaplan et al. Evaluations fall on a FLOP grid that doubles from its smallest budget (Sec. 2.2); the plotted range is display-only.
+      notes: For this reproduction N counts all linear layers except the output head, and excludes embeddings, as in Kaplan et al. (Sec. 3.1). Because these alternative definitions of N have no validation-loss samples, the IsoFLOP curves use the smoothed training loss (Sec. 2.3, App. D); the paper reports that the smoothed training loss matches the validation loss roughly to its sampling error where both exist. The fitted range is the evaluation FLOP grid of Sec. 2.2, which doubles from its smallest to its largest budget.
     fit_method: &fit "Noise-and-interpolate estimate of N* per FLOP budget (Akima interpolation of IsoFLOP curves), then a power-law fit; 95% bootstrap confidence intervals (Sec. 2.3, App. D)"
   - id: kaplan-repro-rw
     name: "Step 1: reproducing Kaplan et al. (RefinedWeb)"
@@ -62,7 +62,7 @@ laws:
     x: *compute
     y: *nstar
     other_inputs: *xref
-    setup: *setup
+    setup: *setup_repro
     fit_method: *fit
   - id: head-flops-owt2
     name: "Step 2: counting last-layer FLOPs (OpenWebText2)"
@@ -77,7 +77,15 @@ laws:
     x: *compute
     y: *nstar
     other_inputs: *xref
-    setup: *setup
+    setup: &setup
+      metric: compute-optimal model size N* at each FLOP budget, estimated from IsoFLOP curves of validation loss
+      metric_unit: parameters (relative)
+      eval_set: held-out split of the training dataset
+      param_def: non-embedding
+      compute_unit: FLOPs
+      flop_convention: "FLOPs(N, D) ≈ 6ND"
+      loss_kind: total
+      notes: N counts all linear layers including the output head and excluding embeddings (no weight tying). The fitted range is the evaluation FLOP grid of Sec. 2.2, which doubles from its smallest to its largest budget.
     fit_method: *fit
   - id: head-flops-rw
     name: "Step 2: counting last-layer FLOPs (RefinedWeb)"
@@ -197,7 +205,15 @@ laws:
     x: *compute
     y: *nstar
     other_inputs: *xref
-    setup: *setup
+    setup:
+      metric: compute-optimal model size N* at each FLOP budget, estimated from IsoFLOP curves
+      metric_unit: parameters (relative)
+      eval_set: not stated for this row (the paper does not say whether validation or smoothed training loss was used)
+      param_def: non-embedding
+      compute_unit: FLOPs
+      flop_convention: "FLOPs(N, D) ≈ 6ND, with N excluding the output head as in Kaplan et al."
+      loss_kind: total
+      notes: The tuned hyperparameters of Step 5 are combined with the long warmup and with the head left out of N and of the FLOP count, as in Kaplan et al. (App. H). The fitted range is the evaluation FLOP grid of Sec. 2.2.
     fit_method: *fit
 caveats:
   - text: The experiments use models far smaller than Chinchilla and a compute budget close to Kaplan et al.'s, so the agreement with the Chinchilla exponent is shown at small scale; the authors list computational scale as their main limitation.

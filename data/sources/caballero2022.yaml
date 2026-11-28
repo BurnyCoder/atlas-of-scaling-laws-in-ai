@@ -29,7 +29,7 @@ laws:
       vision_bnsl_best_percent: {value: 69.44, locator: {kind: table, ref: "Table 2"}}
       vision_m4_best_percent: {value: 13.89, locator: {kind: table, ref: "Table 2"}}
       language_bnsl_best_percent: {value: 75, locator: {kind: table, ref: "Table 2"}}
-      addition_min_dataset_size: {value: 720, locator: {kind: section, ref: "Sec. 6"}, note: "Smallest training-set size that must be included to extrapolate the four-digit addition break."}
+      addition_min_dataset_size: {value: 720, locator: {kind: section, ref: "Sec. 6"}, note: "Four-digit addition was extrapolated accurately only when the fit included some runs with at least this training-set size, well past the break (Sec. 6)."}
     x: {label: Functional form, unit: "", scale: linear}
     y: {label: Share of tasks best extrapolated, unit: "%", scale: linear}
     setup:
@@ -39,8 +39,8 @@ laws:
       param_def: not-applicable
       notes: Extrapolation is to larger points than those fitted; competing-form numbers were obtained from the benchmark's authors.
 caveats:
-  - text: The authors show that a sharp break, as in four-digit addition, can be extrapolated only once training runs close to the break are included in the fit, which limits how far ahead any fitted form can predict such transitions.
+  - text: The authors show that a sharp break, as in four-digit addition, could be extrapolated only once the fit included training runs well beyond the break; even in a noiseless simulation, runs up to the break itself were needed. Points from before a sharp break therefore cannot predict it, and a sharp break beyond the largest fitted point cannot currently be extrapolated.
     cites: [self]
 explain:
-  layman: Real scaling curves are often not straight lines on log-log plots; they bend, plateau or even turn around. This paper proposes a flexible curve made of several straight segments joined smoothly, and shows it extrapolates better than earlier formulas on many tasks, while also showing that sudden jumps remain unpredictable until they start.
+  layman: Real scaling curves are often not straight lines on log-log plots; they bend, plateau or even turn around. This paper proposes a flexible curve made of several straight segments joined smoothly, and shows it extrapolates better than earlier formulas on many tasks, while also showing that a sudden change of slope cannot be extrapolated until the fit includes runs from around or past it.
   expert: A BNSL is y = a + b x^-c_zero times a product over breaks of smooth transitions, each with a location, a sharpness and a change of slope (Eq. 1). On the vision benchmark it is the best extrapolator for {{best-form-share.vision_bnsl_best_percent}}% of tasks and on language for {{best-form-share.language_bnsl_best_percent}}%. Sharp breaks with small sharpness parameters mark the limit of predictability.

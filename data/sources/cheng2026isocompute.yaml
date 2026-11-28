@@ -24,8 +24,8 @@ quotes:
     locator: {kind: abstract}
 laws: []
 caveats:
-  - text: The allocation rules come from monotonic fits to record-breaking points on the compute frontier rather than from a closed-form law with published constants, so they cannot be drawn as a curve here.
+  - text: The allocation rules come from monotonic (sigmoid) fits to record-breaking points on the compute frontier; the fitted constants are shown only in figures and not printed in the text, so they cannot be drawn as a curve here.
     cites: [self]
 explain:
   layman: When a language model is trained with reinforcement learning, the training budget can be spent on trying each problem many times, on more problems per step, or on more steps. This paper finds that the best number of attempts per problem grows with the budget and then levels off.
-  expert: Sampling compute is factored as problems per batch times rollouts per problem times update steps. On the compute-optimal frontier, the optimal number of parallel rollouts per problem rises with budget and saturates; under a fixed batch size the optimum shifts from more problems at low budgets to more rollouts at high budgets, while the number of problems per batch matters mainly for stability.
+  expert: Sampling compute is factored as problems per batch times rollouts per problem times update steps. On the compute-optimal frontier, the optimal number of parallel rollouts per problem rises with budget and saturates; on easy problems under a fixed total batch size the optimum shifts from more problems per batch towards more rollouts per problem as the number of sequential update steps grows, while on hard problems this trend is less consistent; the number of problems per batch matters mainly for stability.

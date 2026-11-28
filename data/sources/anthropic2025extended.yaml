@@ -21,7 +21,7 @@ quotes:
 laws:
   - id: serial-aime
     name: AIME 2024 accuracy against thinking tokens (serial test-time compute)
-    summary: Accuracy on AIME 2024 rises roughly linearly in the log of the thinking tokens actually used, and the model uses far fewer tokens than its budget at large budgets.
+    summary: Accuracy on AIME 2024 rises roughly linearly in the log of thinking tokens. The post's text speaks of the tokens the model is allowed (its budget), while the chart's axis plots the average tokens actually used, which fall far short of the budget at large budgets.
     stats:
       tokens_used_smallest_budget:
         value: 2183
@@ -39,7 +39,7 @@ laws:
       eval_set: AIME 2024
       param_def: unknown
       compute_unit: thinking tokens per problem, including the tokens that summarize the final answer
-      notes: The chart plots six thinking budgets against the average tokens actually used; accuracy values are not printed.
+      notes: "The caption describes performance 'according to how many thinking tokens it's allowed per problem', but the chart (subtitle 'vs. actual thinking token usage', x axis 'Tokens used per problem (log scale)') plots average tokens used; each of the six points is labelled with its budget (2k to 64k) and its average usage. Accuracy values are not printed."
   - id: parallel-gpqa
     name: GPQA with parallel samples and a learned scoring model
     summary: Selecting among many independent thinking samples with a learned scoring model raises GPQA accuracy beyond the plateau of majority voting.

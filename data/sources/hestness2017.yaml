@@ -150,20 +150,29 @@ laws:
     summary: The best-fitting word and character models grow sublinearly with training-set size; the reported exponent of model size in data is about this value.
     stats:
       beta_p_language_models: {value: 0.7, locator: {kind: section, ref: "Sec. 4.2"}, note: "Approximate exponent of best-model size in training-set size for word and character language models."}
-      beta_g_low: {value: -0.07, locator: {kind: section, ref: "Sec. 1"}, note: "Lower magnitude of the range of data exponents observed in real applications."}
-      beta_g_high: {value: -0.35, locator: {kind: section, ref: "Sec. 1"}, note: "Upper magnitude of the range."}
     x: {label: Training set size, unit: samples, scale: log}
     y: {label: Parameters of the best-fitting model, unit: parameters, scale: log}
     setup:
       metric: number of parameters of the model with the best validation error at each shard size
       param_def: total
+  - id: data-exponent-range
+    name: Range of data exponents across applications
+    summary: The paper's summary range of generalization-error exponents in training-set size across the real applications it studied.
+    stats:
+      beta_g_low: {value: -0.07, locator: {kind: section, ref: "Sec. 1"}, note: "Smaller-magnitude end of the range within which the data exponent 'usually settles'."}
+      beta_g_high: {value: -0.35, locator: {kind: section, ref: "Sec. 1"}, note: "Larger-magnitude end of the range."}
+    x: {label: Training set size, unit: samples, scale: log}
+    y: {label: Generalization error, unit: metric-dependent, scale: log}
+    setup:
+      metric: power-law exponent of generalization error (or loss) in training-set size
+      param_def: not-applicable
 caveats:
   - text: Only the exponents are tabulated; the scale constants and absolute training-set sizes appear in figure legends and axes, so the curves here are relative and cannot be compared in absolute error across domains.
     cites: [self]
   - text: Exponents of different metrics on the same models differ (top-1 error, top-5 error and cross-entropy on ImageNet), and the paper cautions that metrics with different ranges cannot be compared directly by their exponents.
     cites: [self]
-  - text: Each exponent comes from one model family per domain with shards spanning two to three orders of magnitude, and the paper notes that learning curves leave the power-law region at very small and very large data sizes.
+  - text: Each exponent comes from one model family per domain with shards spanning two to three orders of magnitude. The paper sketches a small-data region below the power-law region and an irreducible-error region above it, and states that the real applications studied had not yet reached the irreducible-error region.
     cites: [self]
 explain:
   layman: Across translation, language modelling, image recognition and speech recognition, error falls as a power of the amount of training data. Better models lower the curve but barely change its slope, which differs from domain to domain.
-  expert: "Data exponents range from {{word-lm-lstm.a}} for word language models to {{image-resnet-xent.a}} for ImageNet cross-entropy, against theoretical predictions of minus one half or minus one. The best model size grows roughly as data to the power {{model-size-growth.beta_p_language_models}} for language models, so models must grow sublinearly with data to stay on the frontier."
+  expert: "Data exponents in Table 1 range from {{word-lm-lstm.a}} for word language models to {{image-resnet-xent.a}} for ImageNet cross-entropy, and the text adds {{image-resnet-top5.a}} for ImageNet top-5 error, against theoretical predictions of minus one half or minus one. The best model size grows roughly as data to the power {{model-size-growth.beta_p_language_models}} for language models, so models must grow sublinearly with data to stay on the frontier."

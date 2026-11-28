@@ -32,7 +32,7 @@ laws:
       metric: share of SWE-bench Verified problems resolved
       metric_unit: percent
       eval_set: SWE-bench Verified (full set of problems)
-      notes: The number of parallel attempts and the compute spent in the high-compute setting are not stated. Single-attempt scores are without extended thinking, using a bash tool and a file-editing tool.
+      notes: The number of parallel attempts and the compute spent in the high-compute setting are not stated. Single-attempt scores are pass@1 averaged over ten trials, without test-time compute, using a bash tool and a file-editing tool.
 caveats:
   - text: The number of parallel samples is not disclosed, so the gain cannot be converted into returns per unit of test-time compute; results are reported by the developer about its own models.
     cites: [self]

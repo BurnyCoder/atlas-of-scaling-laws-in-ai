@@ -26,7 +26,7 @@ laws:
     stats:
       min_model_params_billion: {value: 1, locator: {kind: section, ref: "Sec. 1"}}
       max_model_params_billion: {value: 16, locator: {kind: section, ref: "Sec. 1"}}
-      max_finetuning_examples_million: {value: 20, locator: {kind: section, ref: "Sec. 1"}}
+      max_finetuning_examples_million: {value: 20, locator: {kind: section, ref: "Sec. 1"}, note: "As stated in Sec. 1; the scaling-settings table lists one English-Chinese full fine-tuning setting above this."}
     x: {label: Fine-tuning examples, unit: examples, scale: log}
     y: {label: Test perplexity on the downstream task, unit: perplexity, scale: log}
     setup:

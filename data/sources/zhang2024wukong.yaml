@@ -1,6 +1,8 @@
 # Zhang et al. (Meta): Wukong, a stacked-factorization-machine recommender that keeps scaling with compute.
 # Verified against arXiv HTML v4 (https://arxiv.org/html/2403.02545v4).
-# The scaling relation is shown only in figures (no printed constants), so this is a catalog entry.
+# Sec. 7.2 prints an empirical fit y = -100 + 99.56 x^0.00071 of quality against compute complexity; it is
+# recorded as stats, not drawn, because with the printed positive exponent the curve rises with compute
+# while Table 5's relative LogLoss falls (see caveats).
 id: zhang2024wukong
 title: "Wukong: Towards a Scaling Law for Large-Scale Recommendation"
 authors: [Buyun Zhang, Liang Luo, Yuxin Chen, Jade Nie, Xi Liu, Daifeng Guo, Yanli Zhao, Shen Li, Yuchen Hao, Yantao Yao, Guna Lakshminarayanan, Ellie Dingqiao Wen, Jongsoo Park, Maxim Naumov, Wenlin Chen]
@@ -26,18 +28,34 @@ laws:
     stats:
       max_gflop_per_example_beyond: {value: 100, locator: {kind: abstract}, note: "The scaling relation is reported to extend beyond this compute per example."}
     x: {label: Model complexity, unit: GFLOP per example, scale: log}
-    y: {label: Model quality on the internal dataset, unit: unknown, scale: linear}
-    setup:
-      metric: recommendation quality on an internal large-scale dataset (AUC and LogLoss on the public datasets)
+    y: &rl {label: Relative LogLoss vs DLRM baseline, unit: "%", scale: linear}
+    setup: &setup
+      metric: relative LogLoss, the LogLoss change relative to a fixed DLRM baseline on the last window of online training (Sec. 7.1.2); AUC and LogLoss on the public datasets
+      metric_unit: percent relative to the DLRM baseline (negative is better in Table 5)
       eval_set: the developer's internal dataset; six public datasets for quality comparisons
       param_def: total
-      compute_unit: GFLOP per example
-      notes: The scaling relation is plotted against model complexity in figures without printed constants.
+      compute_unit: GFLOP per example (training compute per example)
+      notes: The sparse embedding tables are fixed in size across the scaling runs (Sec. 7.1.2).
+  - id: quality-compute-fit
+    name: Empirical quality-compute fit (Sec. 7.2)
+    summary: The printed empirical relation between relative LogLoss and per-example compute, y = c + k x^a, and the stated gain per quadrupling of compute.
+    stats:
+      c: {value: -100, locator: {kind: section, ref: "Sec. 7.2"}, note: "Offset of the printed fit."}
+      k: {value: 99.56, locator: {kind: section, ref: "Sec. 7.2"}, note: "Coefficient of the printed fit."}
+      a: {value: 0.00071, locator: {kind: section, ref: "Sec. 7.2"}, note: "Exponent as printed (positive); see caveats on its sign."}
+      improvement_per_quadrupling_percent: {value: 0.1, locator: {kind: section, ref: "Sec. 7.2"}, note: "Approximate LogLoss improvement for every quadrupling of complexity, as stated."}
+    x: {label: Model complexity, unit: GFLOP per example, scale: log, fit_range: [0.53, 108]}
+    y: *rl
+    setup:
+      <<: *setup
+      notes: The fit range is the span of the Wukong runs in Table 5. The relation is recorded as stats and not drawn because the printed exponent is positive while relative LogLoss falls with compute in Table 5 (see caveats).
 caveats:
-  - text: The scaling evidence comes from the developer's internal dataset and spans a limited complexity range; no fitted constants are published.
+  - text: The scaling evidence comes from the developer's internal dataset and spans a limited complexity range.
+    cites: [self]
+  - text: "Atlas inference: with the printed positive exponent the Sec. 7.2 fit rises with compute, whereas the Wukong rows of Table 5 show relative LogLoss falling as compute grows; the same constants with a negative exponent reproduce those rows closely, so the printed exponent has probably lost its minus sign. The stated gain per quadrupling has the same size under either sign."
     cites: [self]
   - text: A concurrent generative-recommender study from the same company reports a power law in training compute over a wider range.
     cites: [zhai2024hstu]
 explain:
   layman: Recommendation models have usually stopped improving when made bigger. Wukong, a design built from stacked layers that model feature interactions, keeps improving as it is given more compute per example.
-  expert: Built from stacked factorization-machine blocks scaled taller and wider, Wukong keeps a scaling relation between quality and per-example compute up to beyond {{complexity-range.max_gflop_per_example_beyond}} GFLOP per example, where prior recommendation architectures saturate.
+  expert: Built from stacked factorization-machine blocks scaled taller and wider, Wukong keeps a scaling relation between quality and per-example compute up to beyond {{complexity-range.max_gflop_per_example_beyond}} GFLOP per example, where prior recommendation architectures plateau. The paper fits relative LogLoss as y = {{quality-compute-fit.c}} + {{quality-compute-fit.k}} x^a with a printed exponent a = {{quality-compute-fit.a}}, which it summarizes as about {{quality-compute-fit.improvement_per_quadrupling_percent}}% better LogLoss for every quadrupling of compute.

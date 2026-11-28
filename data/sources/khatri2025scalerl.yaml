@@ -41,8 +41,8 @@ laws:
       eval_set: held-out prompts from the Polaris math dataset (in-distribution)
       param_def: not-applicable
       compute_unit: GPU-hours
-      notes: Table 1 reports C_mid, B and A only; the starting reward R0 is not reported, so the curve's lower end is set by a slider.
-    fit_method: &fit "Grid search over A and C_mid with B fitted for each candidate; fits begin after the first low-compute phase unless noted (Sec. 2, App. A.5)"
+      notes: Table 1 reports C_mid, B and A only; the starting reward R0 is not reported, so the curve's lower end is set by a slider. Fits begin after an initial low-compute phase (Sec. 2.1) and, for the Section 5 runs of Table 1, end at half of each run's target budget, beyond which the curve is extrapolated (Sec. 5). The text states the end of the fitted window only for the dense batch-size-2048 run and the Scout run; for the other runs it is shown only in the figures, so no fitted range is recorded.
+    fit_method: &fit "Grid search over A and C_mid with B fitted for each candidate; fits begin after an initial low-compute phase unless noted (Sec. 2.1, App. A.5) and end at half the target budget (Sec. 5)"
   - id: scalerl-32k
     name: ScaleRL with longer generations (32k context)
     summary: The same recipe with a longer generation budget, which lowers early efficiency but raises the asymptote.
@@ -64,7 +64,7 @@ laws:
       C_mid: {value: 4242, locator: {kind: table, ref: "Table 1"}}
       B: {value: 1.65, locator: {kind: table, ref: "Table 1"}}
       A: {value: 0.710, locator: {kind: table, ref: "Table 1"}}
-    x: *compute
+    x: {label: RL training compute, symbol: C, unit: GPU-hours, scale: log, fit_range: [1500, 16000], plot_range: [200, 200000]}
     y: *passrate
     other_inputs: *r0
     setup: *setup
@@ -123,13 +123,13 @@ laws:
     fit_method: *fit
   - id: scalerl-bs2048
     name: ScaleRL with a larger batch
-    summary: Variant with a larger batch size, slower at first but with a higher asymptote.
+    summary: Variant with a larger batch size, slower at first but with a higher asymptote; this is the long dense-model run whose fit is extrapolated to the end of training.
     form: sigmoid_saturating
     params:
       C_mid: {value: 10909, locator: {kind: table, ref: "Table 1"}}
       B: {value: 1.70, locator: {kind: table, ref: "Table 1"}}
       A: {value: 0.645, locator: {kind: table, ref: "Table 1"}}
-    x: *compute
+    x: {label: RL training compute, symbol: C, unit: GPU-hours, scale: log, fit_range: [1500, 50000], plot_range: [200, 200000]}
     y: *passrate
     other_inputs: *r0
     setup: *setup
@@ -156,9 +156,15 @@ laws:
       B: {value: 1.09, locator: {kind: table, ref: "Table 1"}}
       A: {value: 0.615, locator: {kind: table, ref: "Table 1"}}
     x: *compute
-    y: {label: Mean pass rate on held-out code prompts, unit: fraction, scale: linear}
+    y: {label: Mean pass rate on the code validation set, unit: fraction, scale: linear}
     other_inputs: *r0
-    setup: *setup
+    setup:
+      metric: mean pass rate on the code validation set of the joint math and code run
+      metric_unit: fraction of correct generations
+      eval_set: code validation set (composition not described; code training prompts come from the Deepcoder dataset, App. A.3)
+      param_def: not-applicable
+      compute_unit: GPU-hours
+      notes: Table 1 reports C_mid, B and A only; the starting reward R0 is not reported. The end of the fitted window is shown only in the figure.
     fit_method: *fit
   - id: fit-window-sensitivity
     name: Sensitivity of the fitted asymptote to the fit window
@@ -183,8 +189,10 @@ caveats:
     cites: [self]
   - text: Pass rates are measured on held-out prompts from the training distribution, not on independent benchmarks, so the asymptote describes in-distribution performance.
     cites: [self]
-  - text: The asymptote is estimated by extrapolation; different fit windows move it by about the reported error margin, which is comparable to the differences between several recipe variants.
+  - text: The asymptote is estimated by extrapolation; the authors report that refitting over different compute windows keeps the parameters within the reported error margin.
+    cites: [self]
+  - text: "Atlas inference, not stated by the authors: that error margin is comparable to the differences in asymptote between several of the recipe variants in Table 1, such as the generations-per-prompt variants."
     cites: [self]
 explain:
-  layman: Training a language model with reinforcement learning improves it quickly at first, then more slowly, and eventually levels off. This paper shows the leveling-off follows an S-shaped curve that can be predicted from a small fraction of the full run, and that some choices raise the ceiling while others only change how fast it is reached.
+  layman: Training a language model with reinforcement learning improves it quickly at first, then more slowly, and eventually levels off. This paper shows the leveling-off follows an S-shaped curve that can be predicted from the first part of a run, and that some choices raise the ceiling while others only change how fast it is reached.
   expert: Reward is modelled as a sigmoid in compute with asymptote A, efficiency exponent B and midpoint C_mid. For the reference recipe, A = {{scalerl.A}}, B = {{scalerl.B}} and C_mid = {{scalerl.C_mid}} GPU-hours. Longer generations and larger batches raise A (to {{scalerl-32k.A}} and {{scalerl-bs2048.A}}) at the cost of a larger C_mid. The stated error margin on A is {{fit-window-sensitivity.A_error_margin}}.

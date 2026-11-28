@@ -32,7 +32,7 @@ laws:
         manual: {date: 2026-11-28, evidence_url: "https://arxiv.org/html/2102.01293v1", note: "Table 1 row 'Text => Python' prints k as 1.9e4; the number matcher only recognises e-notation for magnitudes of at least 1e5, so this value is checked by hand."}
       alpha: {value: 0.18, locator: {kind: table, ref: "Table 1"}}
       beta: {value: 0.38, locator: {kind: table, ref: "Table 1"}}
-    x: &df {label: Fine-tuning dataset size, symbol: D_F, unit: characters, scale: log, plot_range: [1.0e4, 1.0e8]}
+    x: &df {label: Fine-tuning dataset size, symbol: D_F, unit: characters, scale: log, plot_range: [3.0e4, 3.0e7]}
     y: &dt {label: Effective data transferred, unit: characters, scale: log}
     other_inputs: &n
       N: {label: Non-embedding parameters, unit: parameters, scale: log, default: 4.0e7}
@@ -41,7 +41,7 @@ laws:
       metric_unit: characters of Python
       eval_set: held-out Python code from public GitHub repositories
       param_def: non-embedding
-      notes: Valid only in the low-data regime, defined in the paper as at most a tenth of the data needed to reach almost all of the infinite-data performance. The plotted x range is display-only.
+      notes: Valid only in the low-data regime, defined in the paper as at most a tenth of the data needed to reach almost all of the infinite-data performance. The paper reports a good fit over three orders of magnitude of fine-tuning data without stating the endpoints, so the plotted x range is display-only, covering three decades that include the Figure 1 example and keep the effective data well above the fine-tuning data at the default model size, as the low-data regime requires (atlas choice). At the Figure 1 example configuration, the Table 1 constants give a multiplier about half the approximate value in that caption (atlas computation).
     fit_method: &fit "Fit in the low-data regime of D_T = k D_F^alpha N^beta (Eq. 1.1); details in App. C"
   - id: mix-to-python
     name: "Transfer from a text and non-Python code mixture to Python"

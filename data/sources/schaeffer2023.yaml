@@ -17,7 +17,7 @@ categories: [limits]
 claim_strength: observation
 disputes:
   - id: wei2022
-    note: Argues that the emergent abilities catalogued there arise from the choice of nonlinear or discontinuous metrics on fixed model outputs, and that continuous metrics or better statistics reveal smooth, predictable improvement.
+    note: Argues that previously claimed emergent abilities, including those catalogued there, may be a mirage created by the choice of nonlinear or discontinuous metrics on fixed model outputs, and that continuous metrics or better statistics reveal smooth, predictable improvement.
 quotes:
   - text: "emergent abilities appear due the researcher's choice of metric rather than due to fundamental changes"
     locator: {kind: abstract}
@@ -27,7 +27,7 @@ laws:
     summary: Apparent emergence concentrates in a handful of metrics rather than in particular tasks or model families.
     stats:
       metrics_with_emergence_max: {value: 5, locator: {kind: caption, ref: "Figure 5"}}
-      bigbench_metrics_total: {value: 39, locator: {kind: caption, ref: "Figure 5"}}
+      bigbench_metrics_total: {value: 39, locator: {kind: caption, ref: "Figure 5"}, note: "The text calls these the preferred metrics in BIG-Bench."}
       preferred_metrics_with_emergence: {value: 4, locator: {kind: caption, ref: "Figure 5"}}
       share_under_two_metrics_percent: {value: 92, locator: {kind: caption, ref: "Figure 5"}, note: "Lower bound ('>92%') under Multiple Choice Grade or Exact String Match."}
     x: {label: Metric, unit: "", scale: linear}
@@ -37,7 +37,7 @@ laws:
       eval_set: BIG-Bench
       param_def: not-applicable
 caveats:
-  - text: The argument shows that metric choice can create or remove apparent emergence for fixed outputs; it does not show that no capability can ever change sharply with scale, and the meta-analysis covers BIG-Bench and one model family's arithmetic.
+  - text: The argument shows that metric choice can create or remove apparent emergence for fixed outputs; the authors stress that it does not claim large language models cannot display emergent abilities. The direct tests cover one model family's arithmetic (InstructGPT and GPT-3), and the meta-analysis covers BIG-Bench.
     cites: [self]
 explain:
   layman: This paper argues that many abilities said to appear suddenly in large language models only look sudden because of how they are scored. Marking an answer only fully right or fully wrong hides steady underlying progress that shows up when partial credit is given.

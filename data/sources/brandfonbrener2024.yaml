@@ -30,10 +30,10 @@ laws:
       eval_set: several pretraining datasets (from code-only to code-free) and downstream test sets
       param_def: unknown
       compute_unit: FLOPs
-      notes: Models trained on different datasets are paired by training compute for train-to-train prediction; train-to-test pairs the train and test loss of one model.
+      notes: Train-to-train relates the train losses of two models trained on different datasets, paired by training compute; train-to-test relates the train loss and a downstream test loss of one model; test-to-test relates the test losses of two models trained on different datasets, paired by model and dataset size (abstract, Sec. 1).
 caveats:
   - text: The relations are fitted per pair of datasets, and the paper finds them more accurate than independent scaling laws only in some settings.
     cites: [self]
 explain:
   layman: Knowing how a model's loss falls on one dataset lets you predict how it falls on another, through a simple curve, so scaling results can be carried over between datasets.
-  expert: "Losses on two distributions follow a shifted power law when models are paired by compute (train-to-train) or evaluated on two sets (train-to-test, test-to-test), with predictions holding at {{loss-to-loss.extrapolation_factor}} times the largest fitted FLOP budget."
+  expert: "Shifted power laws relate the train losses of two models trained on different datasets and paired by compute (train-to-train), the train loss and a downstream test loss of a single model (train-to-test), and the test losses of two models trained on different datasets, paired by model and dataset size (test-to-test). Predictions hold at {{loss-to-loss.extrapolation_factor}} times the largest FLOP budget used for fitting."

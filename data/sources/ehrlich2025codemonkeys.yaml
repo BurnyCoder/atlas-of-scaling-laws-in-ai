@@ -43,8 +43,8 @@ laws:
 caveats:
   - text: Coverage under repeated sampling grows roughly log-linearly in the number of samples, the effect this system exploits.
     cites: [brown2024monkeys]
-  - text: The gap between coverage and the selected score shows that selection, not generation, limits the final result; the sweep over compute allocations is reported only as a figure.
+  - text: The selection method closes only about half of the gap between random selection and coverage (less for the ensemble), and the paper notes that better selection alone could raise scores substantially; the sweep over compute allocations is reported only as a figure.
     cites: [self]
 explain:
   layman: An AI system fixed more real software bugs by trying many fixes per bug, each with its own self-written test, and then voting on the best one; at least one attempt was right far more often than the final pick.
-  expert: CodeMonkeys reaches {{coverage-and-selection.coverage_percent}}% coverage and a {{coverage-and-selection.score_percent}}% selected score for about {{coverage-and-selection.total_cost_usd:,.0f}} USD. Serial and parallel allocations of the same budget give similar coverage, and selecting over a pooled ensemble with {{coverage-and-selection.barrel_coverage_percent}}% coverage yields {{coverage-and-selection.barrel_score_percent}}%, above its best member ({{coverage-and-selection.best_member_percent}}%).
+  expert: CodeMonkeys reaches {{coverage-and-selection.coverage_percent}}% coverage and a {{coverage-and-selection.score_percent}}% selected score for about {{coverage-and-selection.total_cost_usd:,.0f}} USD. Serial and parallel allocations of the same budget often give similar coverage, and selecting over a pooled ensemble with {{coverage-and-selection.barrel_coverage_percent}}% coverage yields {{coverage-and-selection.barrel_score_percent}}%, above its best member ({{coverage-and-selection.best_member_percent}}%).

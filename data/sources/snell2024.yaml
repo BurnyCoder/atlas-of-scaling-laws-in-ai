@@ -23,10 +23,10 @@ quotes:
 laws:
   - id: compute-optimal
     name: Compute-optimal test-time scaling versus best-of-N and a larger model (MATH)
-    summary: Allocating test-time compute per prompt according to estimated difficulty matches best-of-N with several times fewer generations, and on easier problems beats a much larger model at matched FLOPs.
+    summary: Choosing the test-time strategy's settings per prompt according to its difficulty nearly matches or beats best-of-N with several times fewer generations, and on easier problems beats a much larger model at matched FLOPs.
     stats:
-      efficiency_gain_vs_best_of_n_x: {value: 4, locator: {kind: abstract}, note: "Stated as more than four times compared to a best-of-N baseline."}
-      compute_optimal_generations: {value: 16, locator: {kind: section, ref: "Sec. 5.3, Fig. 4 caption"}, note: "Example from the low-budget regime: compute-optimal search with this many generations nearly matches PRM best-of-N run with best_of_n_generations."}
+      efficiency_gain_vs_best_of_n_x: {value: 4, locator: {kind: abstract}, note: "The abstract says more than 4x compared to a best-of-N baseline; the body says up to 4x (Figs. 4 and 8) and the conclusion a factor of 2-4x."}
+      compute_optimal_generations: {value: 16, locator: {kind: section, ref: "Sec. 5.3, Fig. 4 caption"}, note: "Example from the low-budget regime, with oracle or predicted difficulty: compute-optimal search with this many generations can nearly outperform PRM best-of-N run with best_of_n_generations."}
       best_of_n_generations: {value: 64, locator: {kind: section, ref: "Sec. 5.3, Fig. 4 caption"}}
       larger_model_factor_x: {value: 14, locator: {kind: abstract}, note: "Parameter multiple of the larger pretrained model used in the FLOPs-matched comparison."}
     x: {label: Test-time generation budget, unit: generations, scale: log}
@@ -40,7 +40,7 @@ laws:
       flop_convention: "Pretraining FLOPs X = 6 N D_pretrain and inference FLOPs Y = 2 N D_inference (Sec. 7)"
       notes: "PaLM 2-S* revision and process-reward-model search policies; the FLOPs-matched comparison depends on the ratio R of inference to pretraining tokens."
 caveats:
-  - text: On the hardest questions extra test-time compute helps very little and more pretraining is the better use of compute, so test-time and pretraining compute are not interchangeable.
+  - text: On the hardest questions extra test-time compute helps very little and more pretraining is the better use of compute, so current test-time methods may not be one-for-one exchangeable with pretraining compute.
     cites: [self]
   - text: The gains depend on estimating question difficulty; with predicted rather than oracle difficulty some of the benefit at higher budgets disappears.
     cites: [self]
@@ -48,4 +48,4 @@ caveats:
     cites: [self]
 explain:
   layman: Letting a model spend extra effort at answer time works best when the effort is matched to how hard the question is. Done this way, a smaller model with extra thinking can beat a much bigger model on easy and medium questions, but not on the hardest ones.
-  expert: A difficulty-adaptive policy choosing between sequential revisions and verifier-guided search improves test-time efficiency by more than {{compute-optimal.efficiency_gain_vs_best_of_n_x}}-fold over best-of-N (for example {{compute-optimal.compute_optimal_generations}} versus {{compute-optimal.best_of_n_generations}} generations). In a FLOPs-matched comparison against a model with {{compute-optimal.larger_model_factor_x}}-fold more parameters, test-time compute wins on easy and intermediate questions and when inference load is low relative to pretraining.
+  expert: A difficulty-adaptive compute-optimal policy picks, per prompt, the hyperparameters of one test-time mechanism (the search algorithm and its settings when searching against a process reward model, or the ratio of sequential revisions to parallel samples for the revision model). The abstract reports more than {{compute-optimal.efficiency_gain_vs_best_of_n_x}}-fold better efficiency than best-of-N; the body reports up to that factor, for example compute-optimal search with {{compute-optimal.compute_optimal_generations}} generations nearly matching best-of-N with {{compute-optimal.best_of_n_generations}}. In a FLOPs-matched comparison against a model with {{compute-optimal.larger_model_factor_x}}-fold more parameters, test-time compute wins on easy and intermediate questions and when inference load is low relative to pretraining.

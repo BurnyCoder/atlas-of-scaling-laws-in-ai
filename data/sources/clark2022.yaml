@@ -37,14 +37,14 @@ laws:
     other_inputs: &e
       E: {label: Number of experts, unit: experts, scale: log, fit_range: [1, 512], default: 64}
     setup: &setup
-      metric: converged validation negative log-likelihood
+      metric: final validation negative log-likelihood after a fixed token budget, treated by the paper as the converged value (Sec. 2, App. F)
       metric_unit: negative log-likelihood per token
       eval_set: validation split matching the training distribution (MassiveText-style corpus of Rae et al.)
       param_def: unknown
       compute_unit: FLOPs per token (inference cost F)
       loss_kind: total
-      notes: N is the parameter count of the dense model each routed model is built from (Table 4 lists the sizes, from tens of millions to above a billion), so routed models with the same N have the same per-token compute. Experts vary over powers of two up to the largest count in the sweep.
-    fit_method: &fit "Least squares on base-ten log loss over the sweep of routed and dense models (Sec. 4, Eq. 1)"
+      notes: N is the parameter count of the dense model each routed model is built from (Table 4 lists the sizes, from tens of millions to above a billion), so routed models with the same N have the same per-token compute. Experts vary over powers of two up to the largest count in the sweep. Every model is trained on the same number of tokens, and the paper states that the numerical values hold only at that token count (Sec. 5).
+    fit_method: &fit "Best of repeated L-BFGS-B solutions of Eq. 1 on base-ten log loss over the sweep of routed and dense models; fit quality reported as leave-one-out RMSLE (Sec. 4, Table 1)"
   - id: rl-r
     name: "Routed models with reinforcement-learned routing (Eq. 1)"
     summary: The same law for routing learned with a policy-gradient router.
@@ -91,8 +91,8 @@ laws:
 caveats:
   - text: Only one routed layer type and one training corpus are studied, and the largest base models are small by current standards; the predicted size beyond which routing stops helping is an extrapolation.
     cites: [self]
-  - text: Losses are for models trained to convergence on a fixed token budget rather than compute-optimally, so the law describes per-token inference cost and parameters, not the training-compute trade-off studied by later fine-grained mixture-of-experts laws.
-    cites: [krajewski2024]
+  - text: Losses are final losses after the same fixed token budget for every model, which the paper treats as converged while showing that even its smallest models had not saturated; the law therefore describes per-token inference cost and parameters at that budget, not the training-compute trade-off studied by later fine-grained mixture-of-experts laws.
+    cites: [self, krajewski2024]
 explain:
   layman: A mixture-of-experts model keeps many copies of part of the network and sends each word to only one of them, so it gains parameters without costing more per word. Adding experts helps, but the benefit shrinks as the base model gets bigger.
   expert: The base-ten log loss is bilinear in log N and log of a saturating expert count. For S-BASE, a = {{s-base.a}}, b = {{s-base.b}} and the positive interaction c = {{s-base.c}} makes the expert slope b + c log N shrink with model size; the transform saturates near E_max = {{s-base.E_max}} experts. The dense sweep alone gives alpha_N = {{dense.alpha}}, close to Kaplan et al.

@@ -100,10 +100,10 @@ laws:
 caveats:
   - text: Sec. 3.1 gives the exponents of the models other than Aurora as a range whose lower end ({{text-statements.beta_others_range_low}}) is below every value in Table 1 (smallest {{sfno.b}}, for SFNO). The text notes that exponents vary with model size, so the range may include configurations not summarized in Table 1; the table values are the ones drawn here.
     cites: [self]
-  - text: D counts data processed during training rather than distinct samples, so these exponents describe training progress on a fixed reanalysis archive and mix data scaling with optimization progress.
+  - text: D counts data processed during training rather than distinct samples, so the paper notes that it corresponds to training progress; atlas inference, these exponents therefore mix data scaling with optimization progress on one reanalysis archive.
     cites: [self]
   - text: Only the exponents are tabulated, so the curves show relative loss and cannot rank models by absolute loss; the paper notes that the ranking by loss changes with the amount of data.
     cites: [self]
 explain:
-  layman: Weather-forecasting neural networks also get better predictably as they are trained on more data. How fast they improve depends on the architecture, and for a fixed budget the paper recommends spending it on more data rather than bigger models.
-  expert: Validation loss follows L proportional to D^-beta with beta = {{aurora.b}} for Aurora, {{aifs.b}} for AIFS, {{pangu.b}} for Pangu, {{graphcast.b}} for GraphCast and {{sfno.b}} for SFNO. For Aurora, multiplying data by {{text-statements.data_multiplier}} cuts loss by up to {{text-statements.loss_reduction_factor}} times, consistent with its exponent.
+  layman: Weather-forecasting neural networks also get better predictably as they are trained on more data. How fast they improve depends on the architecture, and for a fixed compute budget the paper recommends training smaller models for longer rather than making them bigger.
+  expert: Validation loss follows L proportional to D^-beta with beta = {{aurora.b}} for Aurora, {{aifs.b}} for AIFS, {{pangu.b}} for Pangu, {{graphcast.b}} for GraphCast and {{sfno.b}} for SFNO. For Aurora, multiplying data by {{text-statements.data_multiplier}} cuts loss by up to {{text-statements.loss_reduction_factor}} times, consistent with its exponent (atlas check).

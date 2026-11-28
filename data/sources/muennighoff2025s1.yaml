@@ -77,9 +77,9 @@ laws:
 caveats:
   - text: The paper reports that forcing longer thinking eventually flattens out, and suppressing the end-of-thinking delimiter too often leads to repetitive loops rather than continued reasoning.
     cites: [self]
-  - text: AIME 2024 has very few problems, so a single problem moves accuracy by several percentage points; differences such as those in Table 4 are within that granularity.
+  - text: AIME 2024 has very few problems, so a single problem moves accuracy by several percentage points (atlas inference from the benchmark size the paper states); the Table 4 gain on AIME 2024 from appending Wait amounts to a single problem.
     cites: [self]
-  - text: The reasoning traces are distilled from a stronger proprietary model, so the result shows how cheaply test-time scaling behaviour can be imitated rather than how it arises.
+  - text: The reasoning traces and answers are distilled from Gemini Thinking Experimental, a proprietary API model. As an atlas inference, not a claim of the paper, the result therefore shows how cheaply test-time scaling behaviour can be transferred by distillation rather than how it first arises.
     cites: [self]
 explain:
   layman: Researchers fine-tuned an open model on a small set of worked solutions and then forced it to keep thinking by appending the word Wait whenever it tried to stop. Longer forced thinking improved its math-competition score, up to a point.

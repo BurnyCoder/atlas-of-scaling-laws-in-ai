@@ -28,17 +28,17 @@ laws:
     form: proportional
     params:
       a: {value: -0.11, locator: {kind: section, ref: "Sec. 4.1"}}
-    x: &c {label: Total training compute, symbol: x, unit: GMAC, scale: log, plot_range: [1.0e9, 1.0e12]}
+    x: &c {label: Total training compute, symbol: x, unit: GMAC, scale: log, plot_range: [1.0e10, 1.0e13]}
     y: &err {label: Error (relative to reference compute), unit: relative to reference, scale: log}
     other_inputs: &ref
-      x_ref: {label: Reference compute, unit: GMAC, scale: log, default: 1.0e10}
+      x_ref: {label: Reference compute, unit: GMAC, scale: log, default: 1.0e11}
     setup: &setup
       metric: zero-shot top-1 error on ImageNet
       metric_unit: error rate
       eval_set: ImageNet validation
       param_def: not-applicable
       compute_unit: GMAC (total training compute)
-      notes: Power law fitted to the best model in each compute bin (Pareto frontier); prefactors are not printed. The plotted compute range is display-only.
+      notes: Power law fitted to the best model in each compute bin (Pareto frontier); prefactors are not printed. The plotted compute range is display-only; it covers the per-sample compute of the Table 25 architectures times the samples seen by the trained models (atlas computation), since the text does not state the range.
     fit_method: &fit "Power law E = beta C^alpha fitted on the Pareto frontier of binned total compute (Sec. 4, Figure 1)"
   - id: imagenet-clip
     name: "OpenAI CLIP (WIT-400M): zero-shot ImageNet error against compute"

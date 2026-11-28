@@ -23,7 +23,7 @@ quotes:
 laws:
   - id: post-training-tradeoff
     name: Pre-training versus post-training compute after reasoning models
-    summary: Epoch AI's estimates of how reasoning-style post-training changed the compute split and the pre-training needed for a given performance.
+    summary: Estimates by the post's authors (Epoch AI researchers, writing in a personal capacity) of how reasoning-style post-training changed the compute split and the pre-training needed for a given performance.
     stats:
       pretraining_to_posttraining_ratio_before:
         value: 100
@@ -32,11 +32,11 @@ laws:
       pretraining_reduction_x:
         value: 10
         locator: {kind: text, ref: "GPT-5 used less training compute than GPT-4.5 because OpenAI focused on scaling post-training"}
-        note: Written as roughly this factor of pre-training compute saved at equal performance.
+        note: Written as roughly this factor of pre-training compute saved at equal performance; a footnote calls it a rough estimate from limited data whose size depends on the benchmark.
       gpt45_pretraining_cost_usd:
         value: 2.0e8
         locator: {kind: text, ref: "GPT-5 used less training compute than GPT-4.5 because OpenAI focused on scaling post-training"}
-        note: Written as around this amount, Epoch AI's illustrative figure for GPT-4.5.
+        note: Written as around this amount; the authors' illustrative figure for GPT-4.5 (a footnote expects GPT-4.5's actual training cost to be somewhat below Grok 4's).
       gpt45_posttraining_cost_usd:
         value: 2.0e6
         locator: {kind: text, ref: "GPT-5 used less training compute than GPT-4.5 because OpenAI focused on scaling post-training"}
@@ -50,12 +50,12 @@ laws:
       metric: training compute and cost of the final training run, split into pre-training and post-training
       metric_unit: ratio and US dollars
       compute_unit: unknown
-      notes: Estimates and argument by Epoch AI researchers about OpenAI models whose training compute is not disclosed; "training compute" means the final training run only.
+      notes: Estimates and argument by Epoch AI researchers (the post states they are not necessarily Epoch AI's views) about OpenAI models whose training compute is not disclosed; "training compute" means the final training run only.
 caveats:
   - text: Gradient Updates posts are opinionated or informal takes that represent their authors' views; the compute figures for OpenAI's models are estimates, not disclosures.
     cites: [self]
-  - text: The authors themselves judge that the new post-training methods were not yet mature enough to apply at GPT-4.5's compute scale, so the substitution estimate need not hold for larger models.
+  - text: The authors themselves judge that the new post-training methods were likely not yet mature enough to apply at GPT-4.5's compute scale; the atlas infers that the substitution estimate need not hold for larger models (atlas inference).
     cites: [self]
 explain:
-  layman: OpenAI's GPT-5 was likely trained with less computing power than GPT-4.5 because new reasoning-focused training after pre-training gave more improvement per unit of compute. Epoch AI expects OpenAI's next flagship model to be trained on more compute than GPT-4.5 once post-training can be scaled productively.
+  layman: The authors argue that OpenAI's GPT-5 was likely trained with less computing power than GPT-4.5 because new reasoning-focused training after pre-training gave more improvement per unit of compute. The authors, Epoch AI researchers writing in a personal capacity, expect OpenAI's next flagship model to be trained on more compute than GPT-4.5 once post-training can be scaled productively.
   expert: Until reasoning models, LLMs used about {{post-training-tradeoff.pretraining_to_posttraining_ratio_before}}x more pre-training than post-training compute. The authors argue that reasoning-style post-training lets a model match a larger one with about {{post-training-tradeoff.pretraining_reduction_x}}x less pre-training, which made a smaller, heavily post-trained GPT-5 the better trade-off under time and experimental-compute constraints.

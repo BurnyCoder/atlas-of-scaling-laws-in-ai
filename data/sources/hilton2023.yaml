@@ -33,10 +33,10 @@ laws:
         locator: {kind: appendix, ref: "App. E.1 table, CoinRun easy", anchor: "#A5"}
         manual: {date: 2026-11-28, evidence_url: "https://arxiv.org/html/2301.13442v2#A5", note: "Appendix E.1 table, row 'CoinRun, easy', column N_c, printed as 2.53 x 10^-2 in LaTeX notation that the number matcher does not parse."}
       E_c: {value: 2.49, locator: {kind: appendix, ref: "App. E.1 table, CoinRun easy"}, note: "Derived via Lemma 1; printed as 2.49 x 10^0."}
-    x: &procgen_n {label: Model parameters (scaled part of the network), symbol: N, unit: parameters, scale: log, plot_range: [1.9e4, 4.0e7]}
+    x: &procgen_n {label: Model parameters (scaled part of the network), symbol: N, unit: parameters, scale: log, fit_range: [19408, 9936896], plot_range: [1.9e4, 4.0e7]}
     y: &intrinsic {label: Intrinsic performance, unit: parameters x interactions, scale: log}
     other_inputs: &procgen_e
-      E: {label: Environment interactions, unit: interactions, scale: log, default: 2.0e8}
+      E: {label: Environment interactions, unit: interactions, scale: log, fit_range: [3.0e6, 2.0e8], default: 2.0e8}
     setup: &procgen_setup
       metric: intrinsic performance (minimum training compute, over model sizes in the family, needed to reach the same mean episode return)
       metric_unit: parameters x environment interactions
@@ -44,7 +44,7 @@ laws:
       param_def: non-embedding
       compute_unit: parameters x interactions (converted to FLOPs with the per-environment FLOPs per param-interaction of App. D)
       flop_convention: "Add-multiply counts as 2 FLOPs, backward pass as twice the forward pass; rollout and optimization FLOPs included (App. D)"
-      notes: Only the part of the network being scaled is counted as parameters (App. D). The law is fitted after excluding an initial transient period of training (Sec. 4.3).
+      notes: Only the part of the network being scaled is counted as parameters (App. D). The law is fitted after excluding an initial transient period of training (Sec. 4.3, App. A), so the fitted span of interactions runs from the end of that period to the end of training. The fitted model-size range is computed from the size range stated in Sec. 3.1 and the parameter count of App. D; the width-multiplier list in App. D implies a larger largest model, so the upper end of the range is uncertain.
     fit_method: &fit "Black-box optimization of the power law for intrinsic performance (App. A); beta and E_c follow from alpha_N, alpha_E and N_c via Lemma 1"
     notes: The model is stated to be valid only between the minimum and maximum intrinsic performance reached in the experiments (App. E).
   - id: starpilot-easy
@@ -84,10 +84,10 @@ laws:
         value: 1.04e6
         locator: {kind: appendix, ref: "App. E.3 table, fit to I^-beta", anchor: "#A5"}
         manual: {date: 2026-11-28, evidence_url: "https://arxiv.org/html/2301.13442v2#A5", note: "Appendix E.3 first table, row 'I^-beta', column E_c, printed as 1.04 x 10^6 in LaTeX notation."}
-    x: {label: Model parameters (LSTM), symbol: N, unit: parameters, scale: log, plot_range: [512, 1.3e8]}
+    x: {label: Model parameters (LSTM), symbol: N, unit: parameters, scale: log, fit_range: [512, 134217728], plot_range: [512, 1.4e8]}
     y: *intrinsic
     other_inputs:
-      E: {label: Environment interactions, unit: interactions, scale: log, default: 1.36e10}
+      E: {label: Environment interactions, unit: interactions, scale: log, fit_range: [2.0e9, 8.26e10], default: 1.36e10}
     setup:
       metric: intrinsic performance computed from TrueSkill
       metric_unit: parameters x environment interactions
@@ -95,7 +95,7 @@ laws:
       param_def: non-embedding
       compute_unit: parameters x interactions (App. D)
       flop_convention: "Add-multiply counts as 2 FLOPs; embedding layer ignored (App. D)"
-      notes: The paper also fits three TrueSkill-based variants; the plain intrinsic-performance fit is shown here.
+      notes: The paper also fits three TrueSkill-based variants; the plain intrinsic-performance fit is shown here. The fitted model-size range is computed from the LSTM sizes of Sec. 3.2 and the parameter count of App. D; the fitted span of interactions starts after the excluded early period (App. A) and ends at the longest run (Sec. 3.2).
     fit_method: *fit
   - id: mnist-h1
     name: Intrinsic performance, MNIST toy environment (horizon one)
@@ -113,10 +113,10 @@ laws:
         value: 9430
         locator: {kind: appendix, ref: "App. E.4 table, horizon 1", anchor: "#A5"}
         manual: {date: 2026-11-28, evidence_url: "https://arxiv.org/html/2301.13442v2#A5", note: "Appendix E.4 table, row 'Horizon 1', column E_c, printed as 9.43 x 10^3 in LaTeX notation."}
-    x: {label: Model parameters (policy network), symbol: N, unit: parameters, scale: log, plot_range: [6.0e4, 1.3e8]}
+    x: {label: Model parameters (policy network), symbol: N, unit: parameters, scale: log, fit_range: [61700, 31590400], plot_range: [6.0e4, 1.3e8]}
     y: *intrinsic
     other_inputs:
-      E: {label: Environment interactions, unit: interactions, scale: log, default: 3.3e7}
+      E: {label: Environment interactions, unit: interactions, scale: log, fit_range: [4194304, 33554432], default: 3.3e7}
     setup:
       metric: intrinsic performance computed from the failure rate
       metric_unit: parameters x environment interactions
@@ -124,7 +124,7 @@ laws:
       param_def: non-embedding
       compute_unit: parameters x interactions (App. D)
       flop_convention: "Add-multiply counts as 2 FLOPs; policy network only (App. D)"
-      notes: Constants are for the late period of training (Sec. 4.3, App. E.4), in which learning curves come closest to the compute-efficient frontier.
+      notes: Constants are for the late period of training (Sec. 4.3, App. E.4), in which learning curves come closest to the compute-efficient frontier; that period is the fitted span of interactions. The fitted model-size range is computed from the size range stated in Sec. 3.3 and the parameter count of App. D; the width-multiplier list in App. D implies a larger largest model, so the upper end of the range is uncertain.
     fit_method: *fit
   - id: optimal-size-exponents
     name: Exponent of compute-optimal model size, per environment

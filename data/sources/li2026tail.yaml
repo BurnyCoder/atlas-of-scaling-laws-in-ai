@@ -29,11 +29,11 @@ laws:
       slg_n: {value: 500, locator: {kind: section, ref: "Sec. 5.2"}}
       slg_score: {value: 338.1, locator: {kind: section, ref: "Sec. 5.2"}}
     x: {label: Samples (N), unit: samples, scale: log}
-    y: {label: Reward score, unit: reward-model units, scale: linear}
+    y: {label: Total reward (sum over problems of the best reward), unit: reward-model units, scale: linear}
     setup:
-      metric: reward-model score of the selected answer (as reported in Sec. 5.2)
+      metric: "Total reward: the sum over test problems of the highest outcome-reward-model score among each problem's candidates (Sec. 5.1), from Skywork-Reward-V2-Llama-3.1-8B"
       metric_unit: reward-model units
-      eval_set: AIME 2024 with a Qwen 7B model
+      eval_set: AIME 2024 with Qwen2.5-7B-Instruct
       param_def: total
       compute_unit: number of samples
       notes: The reward tail is assumed approximately Gaussian, which the appendix checks empirically.
@@ -42,4 +42,4 @@ caveats:
     cites: [self]
 explain:
   layman: When a model writes many answers and a scoring model picks the best, how good the winner is depends on the rare best answers. Estimating how often such rare high-scoring answers occur lets one predict the payoff of more samples, and spend samples more cleverly.
-  expert: Modelling the upper tail of the reward distribution predicts the expected maximum reward of best-of-N without exhaustive sampling. The resulting Scaling-Law Guided search has vanishing regret against an oracle and, on AIME 2024, reached a score of {{slg-vs-bon.slg_score}} with {{slg-vs-bon.slg_n}} samples versus {{slg-vs-bon.bon_peak_score}} for best-of-N with {{slg-vs-bon.bon_peak_n:,.0f}}.
+  expert: Modelling the upper tail of the reward distribution predicts the expected maximum reward of best-of-N without exhaustive sampling. The resulting Scaling-Law Guided search has vanishing regret against an oracle and, on AIME 2024, reached a total reward of {{slg-vs-bon.slg_score}} with {{slg-vs-bon.slg_n}} samples versus {{slg-vs-bon.bon_peak_score}} for best-of-N with {{slg-vs-bon.bon_peak_n:,.0f}}.

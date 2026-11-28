@@ -59,7 +59,7 @@ laws:
     fit_method: *fit
   - id: image-32x32-n
     name: "Image modeling, 32x32 pixels: loss against model size"
-    summary: The same fit for the highest pixel-level resolution studied, whose exponent is the smallest of the image models.
+    summary: The same fit for the highest pixel-level resolution studied, whose exponent is the smallest of the pixel-level image models (tied with one of the VQ-encoded image fits).
     form: power_law_offset
     params:
       L_inf: {value: 2.20, locator: {kind: table, ref: "Table 1, Image 32x32, L(N)"}}
@@ -102,7 +102,7 @@ laws:
     name: Compute-optimal model size against compute, per modality
     summary: Exponent a of the compute-optimal model size N_opt proportional to compute to the power a, which the paper finds nearly universal across domains.
     stats:
-      a_language: {value: 0.73, locator: {kind: table, ref: "Table 1, Language, N_opt(C)"}}
+      a_language: {value: 0.73, locator: {kind: table, ref: "Table 1, Language, N_opt(C)"}, note: "Table 1 takes the language relation from Kaplan et al. (2020)."}
       a_image_8x8: {value: 0.64, locator: {kind: table, ref: "Table 1, Image 8x8, N_opt(C)"}}
       a_image_16x16: {value: 0.75, locator: {kind: table, ref: "Table 1, Image 16x16, N_opt(C)"}}
       a_image_32x32: {value: 0.65, locator: {kind: table, ref: "Table 1, Image 32x32, N_opt(C)"}}

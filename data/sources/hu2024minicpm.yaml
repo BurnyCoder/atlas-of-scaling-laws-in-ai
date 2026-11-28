@@ -31,10 +31,10 @@ laws:
     stats:
       alpha: {value: 0.29, locator: {kind: section, ref: "Sec. 4.5 (average over corpora)"}, note: "Parameter exponent of L(N, D) = C_N N^-alpha + C_D D^-beta + L_0."}
       beta: {value: 0.23, locator: {kind: section, ref: "Sec. 4.5 (average over corpora)"}}
-      K_squared: {value: 0.01, locator: {kind: section, ref: "Sec. 4.5 (average over corpora)"}, note: "Printed to one significant digit."}
+      K_squared: {value: 0.01, locator: {kind: section, ref: "Sec. 4.5 (average over corpora)"}, note: "Printed to one significant digit. The text does not state the units of N and D; the value only gives ratios of the reported order if N and D are in billions (see caveats)."}
       tokens_per_param_avg: {value: 192, locator: {kind: section, ref: "Sec. 4.5"}}
       tokens_per_param_chinchilla_cited: {value: 20, locator: {kind: section, ref: "Sec. 4.5"}, note: "The Chinchilla ratio as quoted by the paper for comparison."}
-    x: {label: Training compute, symbol: x, unit: FLOPs, scale: log, plot_range: [1.0e18, 1.0e22]}
+    x: {label: Training compute, symbol: x, unit: FLOPs, scale: log, fit_range: [9.6e16, 1.44e21]}
     y: {label: Compute-optimal parameters per token (relative), unit: relative to reference, scale: log}
     other_inputs:
       x_ref: {label: Reference compute, unit: FLOPs, scale: log, default: 1.0e20}
@@ -42,15 +42,17 @@ laws:
       metric: final loss per byte on five held-out evaluation datasets, fitted with a Chinchilla-form law
       metric_unit: loss per byte
       eval_set: five held-out evaluation datasets
-      param_def: unknown
+      param_def: non-embedding
       compute_unit: FLOPs
       flop_convention: "C = 6ND"
       loss_kind: total
-      notes: Models of six sizes, each decayed from stable-stage checkpoints at six data budgets proportional to model size, using the WSD schedule. Losses are averaged per byte so that different tokenizers could be compared. The plotted compute range is display-only.
+      notes: Models of six sizes, each decayed from stable-stage checkpoints at six data budgets proportional to model size, using the WSD schedule (Sec. 4.5). Losses are averaged per byte so that different tokenizers could be compared. N is non-embedding parameters according to Table 8, whose caption says it lists the models of the scaling curve, although its sizes do not all match the range stated in Sec. 4.5. The fitted compute range is atlas arithmetic, the paper's compute convention evaluated at the smallest model with its smallest data budget and at the largest model with its largest data budget stated in Sec. 4.5.
     fit_method: "scipy curve_fit of L(N, D) = C_N N^-alpha + C_D D^-beta + L_0 per evaluation corpus; exponents averaged over corpora (Sec. 4.5, Figures 10 and 17)"
     notes: The ratio law follows from the fitted loss law with compute counted as six FLOPs per parameter per token. Because the parameter exponent exceeds the data exponent, eta is negative and the parameter-to-token ratio falls slowly with compute.
 caveats:
   - text: The exponents are averages over evaluation corpora, the per-corpus constants are printed only inside figures, and the ratio prefactor is printed to one significant digit, so the absolute ratio cannot be recomputed precisely from the text.
+    cites: [self]
+  - text: The text does not state the units of N and D in the fit. With raw parameter and token counts, the printed prefactor and exponent imply data-to-model ratios more than an order of magnitude above the paper's stated average over the study's compute range and far outside its data budgets; with N and D in the unit that Table 8 uses for model size (marked B), they give ratios of the same order as that average (atlas arithmetic, an inference about units). The plotted curve is relative, so its slope does not depend on this choice, but the prefactor does. Either way, the stated average ratio is above the largest data budget per parameter in the grid of Sec. 4.5, so it extrapolates the fitted loss law beyond the measured data budgets (atlas inference).
     cites: [self]
   - text: The paper attributes the much higher data-to-model ratio than Chinchilla's to Chinchilla's older training configuration, and the models studied are small.
     cites: [self, hoffmann2022]

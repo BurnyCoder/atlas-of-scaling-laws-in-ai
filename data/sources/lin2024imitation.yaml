@@ -31,12 +31,12 @@ laws:
       recipe_environments: {value: 32, locator: {kind: section, ref: "Sec. 1"}, note: "Example recipe: this many environments, each with one object."}
       recipe_demos_per_environment: {value: 50, locator: {kind: section, ref: "Sec. 1"}}
       success_rate_percent: {value: 90, locator: {kind: section, ref: "Sec. 1"}, note: "Approximate success in new environments and objects with the efficient collection strategy."}
-    x: {label: Number of training environments or objects, unit: count, scale: log}
+    x: {label: Number of training environments or objects, unit: count, scale: log, fit_range: [1, 32]}
     y: {label: Optimality gap (one minus normalized score), unit: fraction, scale: log}
     setup:
       metric: optimality gap, one minus the normalized score of real-robot rollouts
       eval_set: unseen environments and objects of the same category (real-world rollouts)
-      notes: Power law Y = beta X^alpha fitted by linear regression on log-log axes; the paper argues a floor term is not justified with so few points. Exponents are shown in Figure 5.
+      notes: Power law Y = beta X^alpha, a straight line on log-log axes, fitted to power-of-two numbers of environments or objects up to the pool size recorded on the x axis (Sec. 4); the paper argues a floor term is not justified with so few points. Exponents are shown in Figure 5.
 caveats:
   - text: Each fit uses only a handful of data points per task and a two-parameter power law without a floor, as the paper itself notes, so the exponents are rough.
     cites: [self]

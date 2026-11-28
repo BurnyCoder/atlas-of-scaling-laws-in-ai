@@ -53,6 +53,7 @@ laws:
       metric_unit: environment steps
       eval_set: OpenAI Gym tasks (SAC agent)
       param_def: not-applicable
+      notes: The batch-size and learning-rate rules are fitted on four UTD values and tested by extrapolating to one lower and one higher value (Figure 6 caption).
   - id: frontier-extrapolation
     name: Error of Pareto-frontier extrapolation (Table 5)
     summary: Relative error when the fitted data-compute frontier is extrapolated to larger compute or to larger data.
@@ -66,7 +67,9 @@ laws:
       metric_unit: percent
       param_def: not-applicable
 caveats:
-  - text: The fits are for continuous-control benchmarks with networks far smaller than language models, and the per-environment coefficients are fixed to medians rather than fitted, so the transfer of these exponents to large models is untested.
+  - text: The study treats model size as a constant and lists the trade-off with model size as an open question; the per-environment data coefficients are fixed to medians rather than fitted.
+    cites: [self]
+  - text: "Atlas inference, not stated by the authors: the fits come from continuous-control benchmarks with networks far smaller than language models, so the transfer of these exponents to large models is untested."
     cites: [self]
 explain:
   layman: Off-policy reinforcement learning has a reputation for being erratic, but this paper finds that, once a few hyperparameters are set by simple rules, the data and compute needed to reach a given score trade off along a predictable curve that can be extrapolated from small runs.

@@ -44,9 +44,9 @@ laws:
     name: DeepSeek-R1 AIME 2024 accuracy with more samples
     summary: The final DeepSeek-R1 model solves more AIME problems when several independent reasoning chains are sampled.
     stats:
-      r1_pass1_percent: {value: 79.8, locator: {kind: appendix, ref: "Supplementary (limitations of long reasoning)"}}
-      r1_pass64_percent: {value: 90.0, locator: {kind: appendix, ref: "Supplementary (limitations of long reasoning)"}}
-      r1_majority_vote_percent: {value: 86.7, locator: {kind: appendix, ref: "Supplementary (limitations of long reasoning)"}}
+      r1_pass1_percent: {value: 79.8, locator: {kind: appendix, ref: "Supplementary E.4 (An Analysis on CoT Length)"}}
+      r1_pass64_percent: {value: 90.0, locator: {kind: appendix, ref: "Supplementary E.4 (An Analysis on CoT Length)"}}
+      r1_majority_vote_percent: {value: 86.7, locator: {kind: appendix, ref: "Supplementary E.4 (An Analysis on CoT Length)"}}
     x: {label: Samples per problem, unit: samples, scale: log}
     y: {label: AIME 2024 accuracy, unit: "%", scale: linear}
     setup:
@@ -57,7 +57,7 @@ laws:
 caveats:
   - text: An earlier version of the paper reported a lower final pass@1 for R1-Zero from a shorter run; the values here are from the latest version, whose run raised the maximum response length partway through training.
     cites: [self]
-  - text: The results are reported by the developer about its own model; the training curve is only published as a figure, and compute per step is not stated in FLOPs.
+  - text: The results are reported by the developer about its own model; the training curve is only published as a figure, and training compute is given only as GPU hours and rental cost (Supplementary, "Training Cost"), not in FLOPs.
     cites: [self]
 explain:
   layman: DeepSeek showed that a large language model can learn to reason through long chains of thought using reinforcement learning alone, with only a reward for correct answers. Over a long run of training updates its score on a hard math competition rose from poor to roughly the level of the best reasoning models of the time.

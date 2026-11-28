@@ -37,9 +37,9 @@ laws:
       param_def: unknown
       compute_unit: FLOPs
       flop_convention: "Training 6ND and inference 2Nk (Eqs. 1-2); Table 1 fixes the training budget at 2.56e19 FLOPs and the inference budget at 2e9 FLOPs"
-      notes: Optimal model sizes in Table 1 range from tens of millions to under a billion parameters.
+      notes: "Optimal model sizes in Table 1 range from 37M to 901M parameters; the checkpoint grid spans 5M to 901M parameters and training FLOPs from 1.25e16 to 2.56e19 (App. C.1), partly from Porian et al. (2024)."
 caveats:
-  - text: The experiments use small models and FLOP budgets far below frontier scale, so the size of the shift towards overtraining at frontier budgets is an extrapolation.
+  - text: The experiments use models and training budgets far below frontier scale, so, by the atlas's reading, the size of the shift towards overtraining at frontier budgets is an extrapolation.
     cites: [self]
   - text: Both T-squared approaches somewhat overestimate the performance of the new overtrained checkpoints they extrapolate to.
     cites: [self]

@@ -132,7 +132,7 @@ laws:
       metric_unit: fraction
       eval_set: held-out mathematics problems (the paper's holdout benchmark)
       param_def: total
-      notes: Table 5 reports an average with its standard deviation and standard error but does not say what is averaged over.
+      notes: Table 5 reports an average with its standard deviation and standard error but does not say what is averaged over; the standard errors are consistent with the repeated runs per configuration stated in Sec. 3 (atlas inference).
     points:
       - {x: 0.5, y: 0.9419, series: Qwen2.5 base, label: 0.5B, provenance: table, locator: {kind: table, ref: "Table 5"}}
       - {x: 1.5, y: 0.9129, series: Qwen2.5 base, label: 1.5B, provenance: table, locator: {kind: table, ref: "Table 5"}}
@@ -153,7 +153,7 @@ caveats:
     cites: [self]
   - text: All results are on mathematical reasoning with one RL algorithm (GRPO) and binary correctness rewards, and the test loss is one minus the pass rate on a single holdout set.
     cites: [self]
-  - text: The saturation scale differs between fitting protocols and model families, so the location of the plateau is uncertain even though every fit reports a high R squared.
+  - text: Atlas inference, not stated by the authors, from Table 6 - the saturation scale differs between fitting protocols and model families, so the location of the plateau is uncertain even though every fit reports a high R squared.
     cites: [self]
 explain:
   layman: When language models are trained with reinforcement learning on math problems, their error falls steadily as more compute or more training problems are used, and bigger models improve faster. But the advantage of size levels off, so beyond a certain size each extra parameter buys less extra learning speed.

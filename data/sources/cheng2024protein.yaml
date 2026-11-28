@@ -41,11 +41,11 @@ laws:
       param_def: non-embedding
       compute_unit: FLOPs
       flop_convention: "C = 6ND, N forward-activated non-embedding parameters, D training tokens"
-      notes: IsoFLOP profiles at several compute budgets spanning the fit range (Sec. 3.1).
+      notes: IsoFLOP profiles at several compute budgets spanning the fit range (Sec. 3.1); configurations needing more than a stated maximum of tokens, or too few training steps, were excluded.
     fit_method: &fit "IsoFLOP profiling with smoothed loss; power law through the per-budget optima (Sec. 3.1)"
   - id: clm-d-opt
     name: Compute-optimal training tokens, causal LM objective
-    summary: Compute-optimal number of training tokens for the causal objective, growing almost as fast as model size.
+    summary: Compute-optimal number of training tokens for the causal objective, growing more slowly than model size.
     form: power_law_scale
     params:
       k: {value: 123, locator: {kind: table, ref: "Table 2, CLM (B)"}, note: "Printed in scientific notation.", manual: *manual}
@@ -107,8 +107,8 @@ laws:
 caveats:
   - text: Causal and masked losses measure different prediction tasks, so their loss curves are not directly comparable; only the allocation exponents can be compared.
     cites: [self]
-  - text: The compute-optimal allocation for the masked objective puts far more of the budget into model size than language-model laws do, so applying text-derived allocation rules to protein models would misallocate compute.
+  - text: The compute-optimal allocation for the masked objective puts far more of the budget into model size than language-model laws do; atlas inference, applying text-derived allocation rules to protein models would therefore misallocate compute.
     cites: [self, hoffmann2022]
 explain:
   layman: Protein language models read amino-acid sequences the way text models read words. This paper works out how to split a training budget between model size and data for the two common training styles, and finds that the masked style wants much bigger models and relatively little data.
-  expert: With the standard compute approximation proportional to parameters times tokens, the causal objective scales parameters as C^{{clm-n-opt.a}} and tokens as C^{{clm-d-opt.a}}, close to equal scaling, while the masked objective scales parameters as C^{{mlm-n-opt.a}} and tokens only as C^{{mlm-d-opt.a}}. Minimal loss falls with compute exponents {{clm-loss.a}} (causal) and {{mlm-loss.a}} (masked).
+  expert: With the standard compute approximation proportional to parameters times tokens, the causal objective scales parameters as C^{{clm-n-opt.a}} and tokens as C^{{clm-d-opt.a}}, so model size grows faster than data, while the masked objective scales parameters as C^{{mlm-n-opt.a}} and tokens only as C^{{mlm-d-opt.a}}. Minimal loss falls with compute exponents {{clm-loss.a}} (causal) and {{mlm-loss.a}} (masked).

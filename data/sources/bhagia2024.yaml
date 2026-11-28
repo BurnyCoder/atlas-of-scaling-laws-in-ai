@@ -37,8 +37,8 @@ laws:
     setup:
       metric: accuracy on multiple-choice tasks in ranked-classification format, predicted through an intermediate task loss
       eval_set: multiple-choice benchmarks (e.g. MMLU)
-      param_def: unknown
-      notes: Step one fits task loss as a function of model size N and tokens D; step two fits accuracy as a sigmoid-shaped function of that loss. The targets are overtrained, i.e. trained on far more tokens than compute-optimal.
+      param_def: non-embedding
+      notes: Step one fits task loss as a function of model size N (non-embedding parameters of the ladder models, Sec. 2.1) and tokens D; step two fits accuracy as a sigmoid-shaped function of that loss. The targets are overtrained, i.e. trained on far more tokens than compute-optimal.
 caveats:
   - text: Accuracy is predicted well only for some tasks; tasks with noisy checkpoint-to-checkpoint metrics have larger errors, so the method's reliability varies by benchmark.
     cites: [self]

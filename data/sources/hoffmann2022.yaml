@@ -66,7 +66,7 @@ laws:
     other_inputs:
       x_ref: {label: Reference compute, unit: FLOPs, scale: log, default: 5.76e23}
     setup: {metric: compute-optimal number of parameters, param_def: total, compute_unit: FLOPs, flop_convention: "C = 6ND"}
-    fit_method: "Parabola per isoFLOP slice, then power law through the minima"
+    fit_method: "Parabola per isoFLOP slice, then power law through the minima; 10th-90th percentile bootstrap interval in parentheses (Table 2)"
   - id: approach3-a
     name: "Approach 3: N_opt ∝ C^a (parametric loss)"
     summary: Growth exponent implied by the parametric loss fit, equal to beta over alpha plus beta.
@@ -78,7 +78,7 @@ laws:
     other_inputs:
       x_ref: {label: Reference compute, unit: FLOPs, scale: log, default: 5.76e23}
     setup: {metric: compute-optimal number of parameters, param_def: total, compute_unit: FLOPs, flop_convention: "C = 6ND"}
-    fit_method: "Closed-form frontier of the fitted parametric loss (Eq. 4)"
+    fit_method: "Closed-form frontier of the fitted parametric loss (Eq. 4); 10th-90th percentile bootstrap interval in parentheses (Table 2)"
   - id: approach1-params
     name: Compute-optimal parameters per FLOP budget (Approach 1, Table 3)
     summary: Projected compute-optimal model size for each training budget.
@@ -124,7 +124,7 @@ caveats:
     cites: [besiroglu2024]
   - text: The paper does not state the unit of the loss, and the loss is measured on the training distribution, so absolute values are not comparable with losses on other datasets or tokenizers.
     cites: [self]
-  - text: Rounding matters for the derived allocation; with the printed constants the implied tokens per parameter at the Chinchilla budget differ substantially from those implied by the unrounded constants.
+  - text: Rounding matters. The replication shows that the rounded constants printed in the body of the paper bias the law's predictions and fit the data worse than the unrounded values in the TeX source; with the printed constants, the implied tokens per parameter at the Chinchilla budget also differ substantially from those of the unrounded constants (atlas arithmetic).
     cites: [besiroglu2024]
 explain:
   layman: For a fixed training budget, the best model comes from growing the model and its training data together, roughly doubling the data whenever the model doubles. Before this paper, the largest models were trained on too little text for their size.

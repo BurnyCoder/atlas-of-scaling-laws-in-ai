@@ -47,28 +47,53 @@ laws:
       notes: Qwen2.5-7B-Instruct and Llama3.1-8B-Instruct, five agents; debate variants run for two, three and five rounds. Table 3 repeats GSM8K and HellaSwag with Qwen2.5-32B-Instruct.
   - id: debate-rounds
     name: Mean agent accuracy across debate rounds (Qwen2.5-7B, decentralized debate)
-    summary: The mean accuracy of the five agents stays roughly flat or drifts down over five rounds of debate, as the martingale result predicts.
+    summary: The authors describe the mean accuracy of the five agents over five debate rounds as essentially flat, consistent with the martingale result. In the atlas's reading of Table 6, most of the seven benchmarks change little, while Formal Logic and GSM8K decline over the first rounds.
     x: {label: Debate round, unit: rounds, scale: linear}
     y: {label: Mean accuracy of the agents, unit: fraction, scale: linear}
     setup:
       metric: mean accuracy of individual agents before voting
       metric_unit: fraction correct
-      eval_set: GSM8K and MMLU Formal Logic
-      notes: Raw values behind Figure 4 (Table 6, top row block, Qwen2.5-7B-Instruct, fully connected decentralized debate).
+      eval_set: Arithmetics, GSM8K, MMLU Professional Medicine, MMLU Formal Logic, HellaSwag, CommonsenseQA, HH-RLHF
+      notes: Raw values behind Figure 4 (Table 6, top row block, Qwen2.5-7B-Instruct, fully connected decentralized debate), all seven benchmarks. The bottom block of Table 6 (Llama3.1-8B-Instruct) is not plotted.
     points:
+      - {x: 1, y: 0.5400, series: Arithmetics, provenance: table, locator: {kind: table, ref: "Table 6"}}
+      - {x: 2, y: 0.4880, series: Arithmetics, provenance: table, locator: {kind: table, ref: "Table 6"}}
+      - {x: 3, y: 0.4880, series: Arithmetics, provenance: table, locator: {kind: table, ref: "Table 6"}}
+      - {x: 4, y: 0.4860, series: Arithmetics, provenance: table, locator: {kind: table, ref: "Table 6"}}
+      - {x: 5, y: 0.4940, series: Arithmetics, provenance: table, locator: {kind: table, ref: "Table 6"}}
       - {x: 1, y: 0.7740, series: GSM8K, provenance: table, locator: {kind: table, ref: "Table 6"}}
       - {x: 2, y: 0.7267, series: GSM8K, provenance: table, locator: {kind: table, ref: "Table 6"}}
       - {x: 3, y: 0.7240, series: GSM8K, provenance: table, locator: {kind: table, ref: "Table 6"}}
       - {x: 4, y: 0.7287, series: GSM8K, provenance: table, locator: {kind: table, ref: "Table 6"}}
       - {x: 5, y: 0.7293, series: GSM8K, provenance: table, locator: {kind: table, ref: "Table 6"}}
+      - {x: 1, y: 0.8022, series: MMLU Professional Medicine, provenance: table, locator: {kind: table, ref: "Table 6"}}
+      - {x: 2, y: 0.8015, series: MMLU Professional Medicine, provenance: table, locator: {kind: table, ref: "Table 6"}}
+      - {x: 3, y: 0.8029, series: MMLU Professional Medicine, provenance: table, locator: {kind: table, ref: "Table 6"}}
+      - {x: 4, y: 0.8015, series: MMLU Professional Medicine, provenance: table, locator: {kind: table, ref: "Table 6"}}
+      - {x: 5, y: 0.8015, series: MMLU Professional Medicine, provenance: table, locator: {kind: table, ref: "Table 6"}}
       - {x: 1, y: 0.4937, series: MMLU Formal Logic, provenance: table, locator: {kind: table, ref: "Table 6"}}
       - {x: 2, y: 0.4492, series: MMLU Formal Logic, provenance: table, locator: {kind: table, ref: "Table 6"}}
       - {x: 3, y: 0.4254, series: MMLU Formal Logic, provenance: table, locator: {kind: table, ref: "Table 6"}}
       - {x: 4, y: 0.4159, series: MMLU Formal Logic, provenance: table, locator: {kind: table, ref: "Table 6"}}
       - {x: 5, y: 0.4048, series: MMLU Formal Logic, provenance: table, locator: {kind: table, ref: "Table 6"}}
+      - {x: 1, y: 0.7900, series: HellaSwag, provenance: table, locator: {kind: table, ref: "Table 6"}}
+      - {x: 2, y: 0.7880, series: HellaSwag, provenance: table, locator: {kind: table, ref: "Table 6"}}
+      - {x: 3, y: 0.7880, series: HellaSwag, provenance: table, locator: {kind: table, ref: "Table 6"}}
+      - {x: 4, y: 0.7880, series: HellaSwag, provenance: table, locator: {kind: table, ref: "Table 6"}}
+      - {x: 5, y: 0.7873, series: HellaSwag, provenance: table, locator: {kind: table, ref: "Table 6"}}
+      - {x: 1, y: 0.8233, series: CommonsenseQA, provenance: table, locator: {kind: table, ref: "Table 6"}}
+      - {x: 2, y: 0.8280, series: CommonsenseQA, provenance: table, locator: {kind: table, ref: "Table 6"}}
+      - {x: 3, y: 0.8333, series: CommonsenseQA, provenance: table, locator: {kind: table, ref: "Table 6"}}
+      - {x: 4, y: 0.8340, series: CommonsenseQA, provenance: table, locator: {kind: table, ref: "Table 6"}}
+      - {x: 5, y: 0.8340, series: CommonsenseQA, provenance: table, locator: {kind: table, ref: "Table 6"}}
+      - {x: 1, y: 0.4613, series: HH-RLHF, provenance: table, locator: {kind: table, ref: "Table 6"}}
+      - {x: 2, y: 0.4600, series: HH-RLHF, provenance: table, locator: {kind: table, ref: "Table 6"}}
+      - {x: 3, y: 0.4547, series: HH-RLHF, provenance: table, locator: {kind: table, ref: "Table 6"}}
+      - {x: 4, y: 0.4560, series: HH-RLHF, provenance: table, locator: {kind: table, ref: "Table 6"}}
+      - {x: 5, y: 0.4560, series: HH-RLHF, provenance: table, locator: {kind: table, ref: "Table 6"}}
 caveats:
   - text: The main experiments use small open models with five homogeneous agents and the simultaneous-talk protocol; other protocols and stronger heterogeneous agents are only partly covered.
     cites: [self]
 explain:
   layman: When several copies of a chatbot debate, most of the benefit comes simply from taking a vote among their answers; the back-and-forth discussion itself does not make them right more often on average.
-  expert: Averaged over seven benchmarks, majority voting scored {{debate-vs-vote.qwen7b_majority_vote}} versus {{debate-vs-vote.qwen7b_decentralized_mad_t2}} for the best decentralized debate and {{debate-vs-vote.qwen7b_single}} for a single agent with one model, and {{debate-vs-vote.llama8b_majority_vote}} versus {{debate-vs-vote.llama8b_sparse_mad_t2}} with the other. Modelling debate as Bayesian belief updates gives a martingale, so expected per-agent correctness does not rise with rounds; the per-round agent means in Table 6 are flat to declining.
+  expert: Averaged over seven benchmarks, majority voting scored {{debate-vs-vote.qwen7b_majority_vote}} versus {{debate-vs-vote.qwen7b_decentralized_mad_t2}} for the best decentralized debate and {{debate-vs-vote.qwen7b_single}} for a single agent with one model, and {{debate-vs-vote.llama8b_majority_vote}} versus {{debate-vs-vote.llama8b_sparse_mad_t2}} with the other. Modelling debate as Bayesian belief updates gives a martingale, so expected per-agent correctness does not rise with rounds; the authors describe the per-round agent means (Figure 4, Table 6) as essentially flat. In the atlas's reading of Table 6, only the Llama model on Arithmetics rises noticeably, and Formal Logic declines for both models.

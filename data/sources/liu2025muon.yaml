@@ -39,7 +39,7 @@ laws:
 caveats:
   - text: The comparison covers five small dense models and one data mixture, and the developer reports results about its own optimizer recipe; the advantage at frontier scale is not shown by the sweep itself.
     cites: [self]
-  - text: The fitted exponents of the two optimizers differ only slightly, so the compute saving is mostly a constant factor over the fitted range and its extrapolation depends on that small difference.
+  - text: "Atlas inference: the fitted exponents of the two optimizers differ only slightly, so the compute saving is mostly a constant factor over the fitted range and its extrapolation depends on that small difference. The unit of C is not stated; read in FLOPs, the fits would give implausibly low losses at the sweep's budgets, so C is presumably in a larger unit."
     cites: [self]
 explain:
   layman: Muon is a training method that updates whole weight matrices in a more balanced way than the standard Adam method. In the developer's tests it reached the same quality with about half the training compute.

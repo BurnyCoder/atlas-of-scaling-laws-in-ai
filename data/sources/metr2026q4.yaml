@@ -56,7 +56,7 @@ laws:
       metric: task duration (human expert time) at which the fitted logistic success curve crosses one half
       metric_unit: minutes of human expert time (doubling times in months or days, as written)
       eval_set: METR TH1.1 and TH2 task suites; TH2 (verifiable) subset; MirrorCode for comparison
-      notes: Trends are fitted to frontier models. TH2 tasks are harder at a given length, so horizons on the combined suite are lower than on TH1.1 alone, and TH2 time estimates are mostly METR's own rather than human baselines.
+      notes: Trends are fitted to frontier models. METR describes TH2 as generally a harder set of tasks at a fixed time horizon, and TH2 time estimates are mostly METR's own rather than human baselines. The TH2 (verifiable) trend excludes GPT-4o and o1, which fail all its score thresholds.
 caveats:
   - text: METR says the faster doubling on the verifiable TH2 subset could reflect a real acceleration but also narrower task distributions or a shorter date range, and it does not settle which.
     cites: [self]

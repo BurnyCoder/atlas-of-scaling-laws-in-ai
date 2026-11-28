@@ -23,7 +23,7 @@ quotes:
 laws:
   - id: interaction-vs-thinking
     name: Prompted interaction scaling versus per-step compute (WebArena subset)
-    summary: Prompting a web agent to check again after it declares completion raised task success more than spending similar extra compute on longer per-step thinking or best-of-n.
+    summary: Prompting a web agent to check again after it declares completion raised task success more than per-step budget forcing or per-step best-of-n, each applied once (Table 6); the paper's token-budget comparison in Figure 2 points the same way, with best-of-n the most expensive.
     stats:
       baseline_sr_percent: {value: 23.81, locator: {kind: table, ref: "Table 6"}}
       check_again_sr_percent: {value: 26.14, locator: {kind: table, ref: "Table 6"}}
@@ -51,7 +51,7 @@ laws:
       eval_set: WebVoyager
       notes: Gemma 3 12B trained with online RL (filtered behaviour cloning) on synthetic tasks.
 caveats:
-  - text: The interaction-scaling comparison uses a small subsample of WebArena tasks and a single base model; effect sizes of a few points are close to run-to-run variation.
+  - text: The interaction-scaling comparison uses a subsample of WebArena tasks and a single base model, averaged over three runs without reported variance; differences of a few points may be within run-to-run variation (atlas inference).
     cites: [self]
 explain:
   layman: For AI agents that browse the web, letting them take more actions, such as double-checking before they finish, can help more than letting them think longer before each action.

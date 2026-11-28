@@ -51,7 +51,7 @@ laws:
 caveats:
   - text: The doubling times are rounded summaries of Epoch AI data without uncertainty intervals; the underlying data and Epoch's own fits are recorded separately.
     cites: [self, sevilla2022eras, epoch2026models]
-  - text: OWID notes that the page is maintained and revised over time, so the figures may change between versions.
+  - text: OWID says it will update the key metrics monthly, so the figures may change between versions of the page.
     cites: [self]
 explain:
   layman: Modern AI became more capable mostly by scaling up three inputs together, training data, model size and computing power, each of which has grown exponentially since 2010, with compute growing fastest.

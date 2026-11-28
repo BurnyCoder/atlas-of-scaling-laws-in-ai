@@ -16,7 +16,7 @@ categories: [rl, limits]
 claim_strength: observation
 disputes:
   - id: ord2025rlscale
-    note: Argues that the cost of reaching a given capability falls quickly, so the inference burden is less persistent, and that the RL-scaling evidence behind the claimed poor returns to RL is too thin to support it.
+    note: Argues that both of Ord's claims may be overstated. The cost of reaching a given capability falls quickly, so the inference burden might not be so persistent. The RL-scaling evidence is thin, read off few points of a chart without axis numbers, and RL compute efficiency has likely improved since o1 and o3.
 quotes:
   - text: "While the framing is useful, the cost to reach a given capability level falls fast, and the RL scaling data is thin."
     locator: {kind: text, ref: "Summary"}
@@ -41,8 +41,8 @@ laws:
       eval_set: FrontierMath
       notes: A single benchmark example plus a rough trend; the post says the decline might slow and may partly reflect benchmark-specific gains of distilled models.
 caveats:
-  - text: The annual cost decline is described by the author as very rough and partly an artifact of measuring capability with benchmarks on which distilled models do well.
+  - text: The author calls the annual cost decline very rough, says it might slow down, and says it might partly be an artifact of measuring capability with benchmarks on which distilled models do disproportionately well.
     cites: [self]
 explain:
-  layman: Toby Ord argued that scaling up reinforcement learning mostly pays off by making models think longer, which makes every use more expensive forever. This reply agrees with the framing but argues that the cost of reaching any given level of capability has been falling quickly, and that the evidence on how well RL scales is thin.
-  expert: On FrontierMath, matching roughly {{cost-decline.frontiermath_accuracy_percent}}% accuracy took about {{cost-decline.tokens_april_2025:,.0f}} output tokens in April 2025 but about {{cost-decline.tokens_december_2025:,.0f}} in December 2025, about a {{cost-decline.cost_reduction_over_eight_months_x}}x cost reduction; the author estimates a {{cost-decline.cost_reduction_per_year_low_x}} to {{cost-decline.cost_reduction_per_year_high_x}}x annual decline, and questions reading a precise RL-versus-inference exchange rate off the two panels of the o1 chart.
+  layman: Toby Ord argued that scaling up reinforcement learning mostly pays off by making models think longer, which makes every later use of the model more expensive. This reply agrees with the framing but argues that the cost of reaching any given level of capability has been falling quickly, and that the evidence on how well RL scales is thin.
+  expert: On FrontierMath, matching roughly {{cost-decline.frontiermath_accuracy_percent}}% accuracy took about {{cost-decline.tokens_april_2025:,.0f}} output tokens in April 2025 but about {{cost-decline.tokens_december_2025:,.0f}} in December 2025, about a {{cost-decline.cost_reduction_over_eight_months_x}}x cost reduction; the author puts the trend at very roughly a {{cost-decline.cost_reduction_per_year_low_x}} to {{cost-decline.cost_reduction_per_year_high_x}}x cost reduction per year, and questions reading a precise RL-versus-inference exchange rate off the two panels of the o1 chart.

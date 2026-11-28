@@ -25,24 +25,24 @@ laws:
     summary: Growth exponent of the compute-optimal number of parameters of encoder-decoder motion-forecasting transformers, from isoFLOP analysis.
     form: proportional
     params:
-      a: {value: 0.63, locator: {kind: section, ref: "Sec. 4"}}
+      a: {value: 0.63, locator: {kind: section, ref: "Sec. 4"}, note: "Printed in Sec. 4.1 with an uncertainty of plus or minus 0.08; the paper reports three standard deviations for the fitted optima, and the convention for the exponent uncertainty is not stated."}
     x: &c {label: Training compute, symbol: x, unit: FLOPs, scale: log, plot_range: [1.0e18, 1.0e23]}
     y: {label: Compute-optimal parameters (relative), unit: relative to reference, scale: log}
     other_inputs: &ref
       x_ref: {label: Reference compute, unit: FLOPs, scale: log, default: 1.0e20}
     setup: &setup
-      metric: compute-optimal allocation from isoFLOP minima of training cross-entropy
-      eval_set: internal driving logs (training distribution)
-      param_def: unknown
+      metric: compute-optimal allocation from parabola minima of final validation cross-entropy in iso-FLOP bands
+      eval_set: internal driving logs (validation split)
+      param_def: non-embedding
       compute_unit: FLOPs
-      notes: Data are counted in training examples (scenes) rather than tokens, because the number of tokens per example is fixed. The plotted compute range is display-only.
-    fit_method: &fit "IsoFLOP analysis following Hoffmann et al. (Sec. 4.1)"
+      notes: Data are counted in training examples (scenes) rather than tokens, because the number of tokens per example is fixed. The study trains models over a stated range of non-embedding sizes at several compute budgets spanning more than two orders of magnitude (Sec. 4.1), but the budgets are not given as numbers, so the plotted compute range is display-only.
+    fit_method: &fit "Parabola fit in log size per iso-FLOP band, then a power law through the per-band optima, following Hoffmann et al. (Sec. 4.1)"
   - id: d-opt
     name: Compute-optimal number of training examples
     summary: Growth exponent of the compute-optimal number of training examples.
     form: proportional
     params:
-      a: {value: 0.44, locator: {kind: section, ref: "Sec. 4"}}
+      a: {value: 0.44, locator: {kind: section, ref: "Sec. 4"}, note: "Printed in Sec. 4.1 with an uncertainty of plus or minus 0.06 (same convention caveat)."}
     x: *c
     y: {label: Compute-optimal training examples (relative), unit: relative to reference, scale: log}
     other_inputs: *ref
@@ -55,13 +55,16 @@ laws:
       model_vs_data_growth: {value: 1.5, locator: {kind: section, ref: "Sec. 4"}, note: "Optimal model size grows about this many times as fast as the number of training examples."}
       llm_size_ratio: {value: 50, locator: {kind: section, ref: "Sec. 1"}, note: "At equal training compute, an optimal language model is about this many times larger."}
       dataset_thousand_hours: {value: 500, locator: {kind: abstract}, note: "Approximate size of the driving dataset in thousands of hours."}
+      models_trained: {value: 84, locator: {kind: section, ref: "Sec. 4.1"}, note: "Models trained across the compute budgets of the allocation study, ranging in size between the smallest and largest recorded here."}
+      smallest_model_params: {value: 9.0e5, locator: {kind: section, ref: "Sec. 4.1"}}
+      largest_model_params: {value: 1.18e8, locator: {kind: section, ref: "Sec. 4.1"}}
     x: {label: Training compute, unit: FLOPs, scale: log}
     y: {label: Compute-optimal parameters, unit: parameters, scale: log}
     setup: *setup
 caveats:
-  - text: The two printed allocation exponents sum to more than one, whereas a compute budget proportional to parameters times examples implies a sum of one, so they are presumably separate fits with some error; with data counted in examples rather than tokens the exponents should not be compared directly with language-model exponents.
+  - text: The two printed allocation exponents sum to more than one, whereas a compute budget proportional to parameters times examples implies a sum of one; the excess is smaller than the uncertainties printed with the exponents, so it is consistent with separate fits with error (atlas check). With data counted in examples rather than tokens, the exponents should not be compared directly with language-model exponents.
     cites: [self, hoffmann2022]
-  - text: The driving dataset and models are the developer's own, so the results cannot be reproduced independently.
+  - text: The driving dataset and models are the developer's own, so the results cannot be reproduced independently, and the largest model in the allocation study is small by language-model standards.
     cites: [self]
 explain:
   layman: Self-driving models that predict how cars and pedestrians will move improve predictably with more training compute, like language models. At the same budget, though, the best driving model is much smaller than the best language model, and it should grow faster than its data.

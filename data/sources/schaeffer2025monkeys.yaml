@@ -28,15 +28,15 @@ laws:
     params:
       a: {value: 8.026, locator: {kind: table, ref: "Table 1"}}
       b: {value: 0.194, locator: {kind: table, ref: "Table 1"}}
-    x: &attempts {label: Attempts per problem (k), symbol: k, unit: attempts, scale: log, plot_range: [1, 10000]}
+    x: &attempts {label: Attempts per problem (k), symbol: k, unit: attempts, scale: log, fit_range: [1, 10000]}
     y: &passk {label: Share of problems solved within k attempts (pass@k), unit: fraction, scale: linear}
     setup: &setup-math
       metric: "pass@k averaged over problems, fitted as -log(pass@k) = a k^(-b)"
       metric_unit: fraction of problems
-      eval_set: "Brown et al. (2024) samples of the Pythia family on a set of MATH problems"
+      eval_set: "Brown et al. (2024) samples of the Pythia family on 128 MATH problems (Table 1)"
       param_def: total
       compute_unit: attempts per problem
-      notes: The underlying data have up to ten thousand independent attempts per problem; the plot range is display-only.
+      notes: "Brown et al. drew 10,000 independent attempts per problem (Appendix A), so the fit range is k from 1 to 10,000."
     fit_method: &fit "Least squares between actual and predicted -log(pass@k) (Sec. 3)"
   - id: pythia-160m
     name: Pythia 160M on MATH, repeated sampling
@@ -116,10 +116,10 @@ laws:
     setup: &setup-jb
       metric: "attack success rate ASR@k on text jailbreak prompts, fitted as -log(ASR@k) = a k^(-b)"
       metric_unit: fraction of prompts
-      eval_set: "Hughes et al. (2024) Best-of-N jailbreaking data on HarmBench text prompts"
+      eval_set: "Hughes et al. (2024) Best-of-N jailbreaking data on 159 HarmBench text prompts"
       param_def: unknown
       compute_unit: jailbreak attempts per prompt
-      notes: Attempts were drawn until a success or a cap of ten thousand attempts, in minibatches, so attempts are not fully independent (Appendix A).
+      notes: "Attempts were drawn until a success or a cap of 10,000 attempts, in minibatches of 60, so attempts are not fully independent (Appendix A); the fit range is k from 1 to the 10,000 cap."
     fit_method: *fit
     notes: The model label is kept exactly as printed in Table 2.
   - id: jailbreak-claude-sonnet
@@ -182,9 +182,9 @@ caveats:
     cites: [self]
   - text: The jailbreaking attempts were drawn in minibatches and stopped at the first success, so they are not fully independent; the authors call this a second-order correction.
     cites: [self]
-  - text: The aggregate power law arises from the distribution of per-problem difficulty, so its exponent describes the benchmark's mix of problems as much as the model; a different problem set can change it.
+  - text: The paper derives the aggregate power law from the distribution of per-problem single-attempt success rates. As an atlas inference, not a claim of the paper, the exponent therefore reflects the benchmark's mix of problems as much as the model, and a different problem set could change it.
     cites: [self]
 disputes: []
 explain:
   layman: When a model gets many tries per problem, each single problem gets solved exponentially fast as tries grow, yet the overall success curve follows a slower power law. The reason is that a few very hard problems, each with a tiny chance of success, dominate the overall curve.
-  expert: "For the Pythia family on MATH, -log(pass@k) = a k^(-b) with b rising from {{pythia-70m.b}} to {{pythia-12b.b}} across model sizes; for Best-of-N jailbreaking, b ranges from {{jailbreak-gemini-pro.b}} to {{jailbreak-gpt4o-mini.b}}. If the single-attempt success rate has density near zero that behaves like p to the power b minus one, the aggregate decays as k to the power minus b, so the exponent can be estimated from the distribution of per-problem success rates, which the authors report needs far less inference compute than fitting the curve."
+  expert: "For the Pythia family on MATH, -log(pass@k) = a k^(-b) with b rising from {{pythia-70m.b}} to {{pythia-12b.b}} across model sizes; for Best-of-N jailbreaking, b ranges from {{jailbreak-gemini-pro.b}} to {{jailbreak-gpt4o-mini.b}}. If the single-attempt success rate has density near zero that behaves like p to the power b minus one, the aggregate negative log success, which is close to the aggregate failure rate at large k, decays as k to the power minus b, so the exponent can be estimated from the distribution of per-problem success rates, which the authors report needs far less inference compute than fitting the curve."
