@@ -70,12 +70,16 @@ def run(names: list[str] | None = None) -> int:
         for fig in selected:
             page.goto(url + fig.route, wait_until="networkidle")
             page.reload(wait_until="networkidle")  # apply the stored light theme
-            page.wait_for_function(f"document.querySelectorAll('.js-plotly-plot').length > {fig.index}", timeout=20000)
+            # Chart containers (.chart) exist before Plotly draws them; some pages draw lazily on scroll,
+            # so bring the target into view and wait until Plotly has rendered it.
+            page.wait_for_function(f"document.querySelectorAll('.chart').length > {fig.index}", timeout=20000)
+            page.evaluate("i => document.querySelectorAll('.chart')[i].scrollIntoView({block: 'center'})", fig.index)
+            page.wait_for_function(f"document.querySelectorAll('.chart')[{fig.index}].classList.contains('js-plotly-plot')", timeout=20000)
             page.wait_for_timeout(1200)
             for fmt, folder in (("svg", PAPER_DIR), ("png", README_DIR)):
                 data_url = page.evaluate(
                     """([i, fmt, w, h]) => window.__atlasPlotly.toImage(
-                        document.querySelectorAll('.js-plotly-plot')[i], {format: fmt, width: w, height: h, scale: fmt === 'png' ? 2 : 1})""",
+                        document.querySelectorAll('.chart')[i], {format: fmt, width: w, height: h, scale: fmt === 'png' ? 2 : 1})""",
                     [fig.index, fmt, fig.width, fig.height],
                 )
                 _save_data_url(data_url, folder / f"{fig.name}.{fmt}")
