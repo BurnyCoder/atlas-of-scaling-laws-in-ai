@@ -41,6 +41,8 @@ laws:
       eval_set: SWE-bench Verified
       notes: Claude 3.5 Sonnet generates and selects; a locally run Qwen2.5-Coder-32B-Instruct scans files for relevance. The coverage sweep over serial and parallel compute is shown only in Figure 5.
 caveats:
+  - text: Coverage under repeated sampling grows roughly log-linearly in the number of samples, the effect this system exploits.
+    cites: [brown2024monkeys]
   - text: The gap between coverage and the selected score shows that selection, not generation, limits the final result; the sweep over compute allocations is reported only as a figure.
     cites: [self]
 explain:

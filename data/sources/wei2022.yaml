@@ -47,6 +47,8 @@ laws:
       - {x: 2.6e23, y: 5.2e10, series: augmented prompting, label: "Calibration via P(True) (Anthropic)", provenance: table, locator: {kind: table, ref: "Table 1"}}
       - {x: 1.4e22, y: 6.0e9, series: augmented prompting, label: "Ask me anything prompting (EleutherAI)", provenance: table, locator: {kind: table, ref: "Table 1"}}
 caveats:
+  - text: Observational scaling laws find that several abilities described as emergent follow smooth sigmoids against capability measures fitted across model families.
+    cites: [ruan2024]
   - text: A later analysis argues that many apparent emergent abilities are produced by discontinuous or nonlinear metrics such as exact-match accuracy, and that the same model outputs scored with continuous metrics improve smoothly.
     cites: [schaeffer2023]
   - text: The emergence scale is the smallest evaluated model that clears chance, so it depends on which model sizes were trained and evaluated, and rows mix different model families.

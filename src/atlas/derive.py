@@ -305,6 +305,12 @@ def run_consistency() -> dict[str, Any]:
         reducible = p["A"] / n_max ** p["alpha"] + p["B"] / d_max ** p["beta"]
         corners[f"{src}/{law_id}"] = {"N_max": n_max, "D_max": d_max, "E": p["E"], "reducible_at_corner": reducible, "ratio_to_E": reducible / p["E"] if p["E"] else math.inf}
     checks["chinchilla_form_corner_plausibility"] = corners
+    # Llama 3: the printed (alpha, A) should reproduce the token count the paper states for its
+    # extrapolation to the flagship budget (Sec. 3.2.1).
+    llama = laws[("llama3-2024", "optimal-tokens")]
+    stated = next(p for p in llama.points if "extrapolation" in p.label)
+    checks["llama3_tokens_from_printed_constants"] = llama.params["k"].value * stated.x ** llama.params["a"].value
+    checks["llama3_tokens_stated"] = stated.y
     out["reproduction"] = {"verdict": "computed", "note": "Values recomputed from curated constants; see tests/test_consistency.py for the assertions."}
     return out
 

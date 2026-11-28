@@ -34,7 +34,9 @@ from atlas.textnorm import normalize, number_present
 log = logging.getLogger(__name__)
 
 NEAR_THRESHOLD = 95.0  # protocol section 5
-PASSING = {"verbatim", "near", "found", "manual", "ok"}  # verdicts that satisfy CI
+# Verdicts that satisfy CI. "weak": a small whole number found in the text, but with no words
+# describing it nearby; it passes but is flagged on the site and counted in the methodology.
+PASSING = {"verbatim", "near", "found", "manual", "weak", "ok"}
 _DIGITS = re.compile(r"\d+")
 
 
@@ -127,6 +129,34 @@ def _dataset_text(source: Source, path: str) -> tuple[str, str]:
     return law.dataset.file, normalize((ROOT / law.dataset.file).read_text(encoding="utf-8"))
 
 
+_STOP = {"with", "from", "that", "this", "than", "into", "over", "per", "the", "and", "for", "law", "laws", "stats", "value", "percent", "ratio", "model", "models"}
+
+
+def _is_small_whole(value: float) -> bool:
+    """Whole numbers below 100 occur everywhere in a paper (section numbers, counts, years' digits),
+    so finding them in the text is weak evidence on its own."""
+    return value == round(value) and abs(value) < 100
+
+
+def context_evidence(value: float, keywords: set[str], texts: list[str]) -> tuple[str, int]:
+    """Best window (about 240 characters) around an occurrence of `value` and how many keywords it contains."""
+    number = str(int(round(value)))
+    best, best_hits = "", 0
+    for text in texts:
+        for m in re.finditer(rf"(?<![\d.]){re.escape(number)}(?![\d])", text):
+            window = text[max(0, m.start() - 120) : m.end() + 120]
+            hits = sum(1 for k in keywords if k in window.lower())
+            if hits > best_hits:
+                best, best_hits = window, hits
+    return best, best_hits
+
+
+def _keywords(name: str, *extra: str) -> set[str]:
+    """Content words from a constant's name, its law's name and its note, for the context check."""
+    words = re.findall(r"[a-z]{4,}", " ".join([name.replace("_", " "), *extra]).lower())
+    return {w for w in words if w not in _STOP}
+
+
 def _value_written(value: float, texts: list[str]) -> bool:
     """True if `value` is written in any of the normalized texts."""
     return any(number_present(value, t) for t in texts)
@@ -167,6 +197,15 @@ def verify_source(source: Source, fetcher: Fetcher) -> tuple[dict[str, dict], li
             record["status"] = "found" if _value_written(payload.value, [dataset_text[1]]) else "fail"
         elif kind == "param":
             record["status"] = "found" if _value_written(payload.value, texts) else "fail"
+            if record["status"] == "found" and _is_small_whole(payload.value):
+                # A small whole number is only convincing next to words describing it.
+                law = source.laws[int(path.split(".")[1])]
+                keywords = _keywords(path.split(".")[-1], law.name, payload.note)
+                snippet, hits = context_evidence(payload.value, keywords, texts)
+                record["context"] = snippet[:240]
+                record["context_hits"] = hits
+                if hits < 2 and payload.manual is None:  # one shared word is often coincidence
+                    record["status"] = "weak"
         else:  # tabulated point: both coordinates must be written in the source
             ok = _value_written(payload.x, texts) and _value_written(payload.y, texts)
             record["status"] = "found" if ok else "fail"
@@ -248,5 +287,6 @@ def item_statuses(source: Source, verdicts: dict[str, dict]) -> dict[str, dict]:
                 "status": record["status"],
                 "method": record.get("method", ""),
                 "verified_at": record.get("verified_at", ""),
+                "context": record.get("context", ""),
             }
     return out

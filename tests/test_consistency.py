@@ -81,6 +81,14 @@ def test_chinchilla_form_corner_plausibility_finding(c):
     assert implausible == {f"aghajanyan2023/{m}" for m in ("text", "code", "image", "image-text")}
 
 
+def test_llama3_printed_constants_vs_stated_extrapolation_finding(c):
+    """Finding: Llama 3's printed (alpha, A) = (0.53, 0.29) give far fewer tokens at the flagship budget
+    than the 16.55T the paper states for its extrapolation (Sec. 3.2.1); the printed constants are
+    rounded or refer to a different unit, so they cannot reproduce the paper's own prediction."""
+    ratio = c["llama3_tokens_stated"] / c["llama3_tokens_from_printed_constants"]
+    assert ratio > 1.3
+
+
 def test_o1_last_test_time_point_matches_reported_pass1(c):
     """The highest digitized test-time point of the o1 chart matches the reported pass@1 within reading error."""
     assert c["o1_highest_test_time_point_percent"] == pytest.approx(c["o1_reported_pass1_percent"], abs=1.5)

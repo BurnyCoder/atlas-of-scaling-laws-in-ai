@@ -175,6 +175,10 @@ laws:
     y: *passrate
     setup: *setup
 caveats:
+  - text: Related RL post-training laws model how learning efficiency grows with model size.
+    cites: [tan2025rlpost]
+  - text: The compute-optimal number of parallel rollouts per problem grows with the compute budget and then saturates.
+    cites: [cheng2026isocompute]
   - text: The starting reward of each curve is not reported, so the absolute height of the low-compute end of every curve on this page is set by a slider rather than by the paper.
     cites: [self]
   - text: Pass rates are measured on held-out prompts from the training distribution, not on independent benchmarks, so the asymptote describes in-distribution performance.

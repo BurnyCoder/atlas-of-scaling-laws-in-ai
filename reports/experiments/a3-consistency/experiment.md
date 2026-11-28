@@ -20,6 +20,7 @@ Each check recomputes a quantity from the curated constants and compares it with
 | Tokens per parameter at Chinchilla budget: replication fit | 18.4 | replication paper: around 20 |
 | ScaleRL asymptote spread across fit windows | 0.010 | stated margin ±0.02 |
 | o1 highest digitized test-time point (%) | 74.88 | text: 74.0 |
+| Llama 3 tokens at the flagship budget from the printed (alpha, A) | 1.05e+13 | stated extrapolation: 1.655e+13 |
 | Chinchilla Table 3, 6ND / C for the 400M row | 1.000 | paper's FLOP count vs 6ND: 0.99-1.10 (Table A4) |
 | Chinchilla Table 3, 6ND / C for the 1B row | 1.002 | paper's FLOP count vs 6ND: 0.99-1.10 (Table A4) |
 | Chinchilla Table 3, 6ND / C for the 10B row | 1.000 | paper's FLOP count vs 6ND: 0.99-1.10 (Table A4) |
@@ -60,6 +61,7 @@ Each check recomputes a quantity from the curated constants and compares it with
    - Chinchilla, its replication, and three of Aghajanyan et al.'s modalities (speech, speech-text, molecules) give a reducible loss that is a fraction of the irreducible term, as a fit to measured losses should.
    - The other four Aghajanyan et al. fits (text, code, image, image-text) give a reducible loss several times the irreducible term. Their printed constants cannot reproduce measured losses when evaluated in raw parameter and token counts, and the paper does not state other units.
    - This is flagged in the source's caveats and on its overview tile. It was found after the protocol was written (post-hoc check).
-6. **o1.** The highest digitized test-time point agrees with the single-sample score stated in the post's text, within reading error. This independently checks the digitization calibration.
+6. **Llama 3.** The printed allocation constants, evaluated at the flagship budget, give considerably fewer training tokens than the extrapolation the paper states in the same section. The printed constants are probably rounded too coarsely, or refer to a different unit, to reproduce the paper's own prediction. This is post-hoc.
+7. **o1.** The highest digitized test-time point agrees with the single-sample score stated in the post's text, within reading error. This independently checks the digitization calibration.
 
 The checks run on every commit; see the CI workflow.

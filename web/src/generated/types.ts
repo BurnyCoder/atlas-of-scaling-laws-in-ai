@@ -186,8 +186,12 @@ export type Title2 = string;
 export type Type = "paper" | "blog" | "model-card" | "tech-report" | "dataset" | "dashboard";
 export type Url = string;
 export type VendorReported = boolean;
+/**
+ * Source text around a small whole number (evidence for weak matches).
+ */
+export type Context = string;
 export type Method = string;
-export type Status = "verbatim" | "near" | "found" | "manual" | "fail" | "missing";
+export type Status = "verbatim" | "near" | "found" | "weak" | "manual" | "fail" | "missing";
 export type VerifiedAt = string;
 export type Sources = SourceOut[];
 
@@ -438,6 +442,7 @@ export interface Verification {
  * Verification state of one checked item, as shown by the site's badges.
  */
 export interface VerdictOut {
+  context: Context;
   method: Method;
   status: Status;
   verified_at: VerifiedAt;

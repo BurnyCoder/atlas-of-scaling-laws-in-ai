@@ -40,6 +40,10 @@ laws:
       eval_set: METR Time Horizon 1.1 task suite (software engineering, ML research and cybersecurity tasks)
       notes: Error bars are METR's confidence intervals for each model. METR flags very long horizons as unreliable with the current task suite.
 caveats:
+  - text: METR's own doubling-time estimate has been revised across task suites and updates; the disagreements page shows the series of estimates.
+    cites: [kwa2025metr, metr2026th11, metr2026q4]
+  - text: A statistical critique finds time-horizon estimates sensitive to modelling choices in the logistic fits and the trend.
+    cites: [nguyen2026horizons]
   - text: METR states that its longest measured horizons are unreliable with the current task suite, so the newest points carry very wide intervals.
     cites: [self]
   - text: Some models were measured long after release and others were skipped, so the set of points is not a complete census of frontier models.

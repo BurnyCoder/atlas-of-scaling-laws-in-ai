@@ -35,3 +35,14 @@ def test_changed_number_fails_even_if_fuzzy_score_is_high():
 def test_absent_quote_fails():
     result = match_quote("Scaling laws are dead and data is all you need.", SOURCE)
     assert result.status == "fail"
+
+
+def test_small_whole_number_context_evidence():
+    """A small whole number counts as strong evidence only if words describing it are nearby."""
+    from atlas.verify import _keywords, context_evidence
+
+    text = "Section 7 shows results. The doubling time is 7 months for frontier models since 2019."
+    snippet, hits = context_evidence(7, _keywords("doubling_months", "Doubling time of the horizon"), [text])
+    assert hits >= 2 and "doubling time is 7 months" in snippet
+    _, none = context_evidence(7, _keywords("ensemble_size", "Votes per question"), ["See Figure 7 for details."])
+    assert none == 0

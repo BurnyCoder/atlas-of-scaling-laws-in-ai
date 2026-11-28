@@ -96,7 +96,9 @@
     "reducible_at_corner": 0.3312732680054824,
     "ratio_to_E": 0.19562611787261272
    }
-  }
+  },
+  "llama3_tokens_from_printed_constants": 10463652401050.807,
+  "llama3_tokens_stated": 16550000000000.0
  },
  "reproduction": {
   "verdict": "computed",

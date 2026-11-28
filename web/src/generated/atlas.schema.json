@@ -1182,6 +1182,12 @@
    "additionalProperties": false,
    "description": "Verification state of one checked item, as shown by the site's badges.",
    "properties": {
+    "context": {
+     "default": "",
+     "description": "Source text around a small whole number (evidence for weak matches).",
+     "title": "Context",
+     "type": "string"
+    },
     "method": {
      "default": "",
      "title": "Method",
@@ -1192,6 +1198,7 @@
       "verbatim",
       "near",
       "found",
+      "weak",
       "manual",
       "fail",
       "missing"
@@ -1208,7 +1215,8 @@
    "required": [
     "status",
     "method",
-    "verified_at"
+    "verified_at",
+    "context"
    ],
    "title": "VerdictOut",
    "type": "object"
