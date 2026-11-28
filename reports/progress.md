@@ -40,21 +40,31 @@
 
 **Order change against the plan:** the literature reviews were written after curation rather than before it. The curation agents fact-checked every candidate as they extracted it, which was the purpose of the planned standalone check.
 
-**Now:** the README and docs pull request.
+**Done since the last update (2026-11-28):**
+- Paper (`reports/paper.pdf`) and `reports/summary.md`.
+- Adversarial NeurIPS-style review ([reviews/review-1.md](reviews/review-1.md)).
+- Full meaning re-check of every batch ([reviews/](reviews/)); point-by-point [response](reviews/review-1-response.md).
+- Site fixes: dotted curves where no fit range is stated, comparator extrapolation marking, declared exponent kinds, "found in source text" badges.
+- Stricter context rule for short decimals.
+- Revised analyses: A1 paired window test, A2 frontier variant, A3 DeepSeek and Jones checks and the perplexity reading of Aghajanyan et al., scripted review error rate.
+- Deviations addendum to the preregistration; screening record.
+- Hugging Face dataset ([BurnyCoder/atlas-of-scaling-laws-in-ai](https://huggingface.co/datasets/BurnyCoder/atlas-of-scaling-laws-in-ai)) in the collection [Atlas of Scaling Laws in AI](https://huggingface.co/collections/BurnyCoder/atlas-of-scaling-laws-in-ai-6b0ab50573427605f5b09b85).
 
-**Remaining:**
-- cross-batch caveats and disputes suggested by the batch agents
-- the small-number evidence rule
-- the adversarial (NeurIPS-style) review and its fixes
-- paper.pdf and summary.md
-- the Hugging Face dataset and collection
-- the final fact-check and compliance check
+**Now:** merging the review pull request and the final compliance check.
 
-**Share done:** about 75%. **Estimated remaining:** two to three hours of agent time.
+**Remaining (follow-ups, see the README's to-do list):**
+- locator-scoped matching of constants;
+- a second review on a fresh sample;
+- a machine-checked comparability tag for overview overlays.
 
-**Positive results:** two pre-registered reproductions succeeded. Every curated item passes verification.
+**Share done:** about 95% of the plan.
+
+**Positive results:**
+- Two pre-registered computational reproductions agree with METR's and Epoch AI's published estimates.
+- Every curated item passes verification after the re-check.
 
 **Negative results and caveats:**
-- Several published constant sets are internally inconsistent or implausible (A3).
-- Many test-time and agent results are vendor-reported and figure-only.
-- METR's doubling time depends strongly on the fit window.
+- The review found meaning errors that string matching cannot catch (see its error rate). Every batch was re-checked as a result.
+- Several published constant sets are internally inconsistent (A3: a Chinchilla Table 3 row; Llama 3's constants vs its own extrapolation; Aghajanyan et al.'s Eq. 3 vs its Table 1 caption).
+- Vendor-reported and figure-only evidence is a substantial minority of the test-time and agent evidence.
+- Window dependence of METR's doubling time is not established: the paired-bootstrap interval includes zero.

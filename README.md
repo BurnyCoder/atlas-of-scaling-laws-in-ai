@@ -8,7 +8,7 @@
 - [Tools](https://burnycoder.github.io/atlas-of-scaling-laws-in-ai/#/tools)
 - [Where sources disagree](https://burnycoder.github.io/atlas-of-scaling-laws-in-ai/#/disagreements)
 
-**Dataset:** [huggingface.co/datasets/BurnyCoder/atlas-of-scaling-laws-in-ai](https://huggingface.co/datasets/BurnyCoder/atlas-of-scaling-laws-in-ai) · **Paper:** [reports/paper.pdf](reports/paper.pdf)
+**Dataset:** [huggingface.co/datasets/BurnyCoder/atlas-of-scaling-laws-in-ai](https://huggingface.co/datasets/BurnyCoder/atlas-of-scaling-laws-in-ai) · **Collection:** [Atlas of Scaling Laws in AI](https://huggingface.co/collections/BurnyCoder/atlas-of-scaling-laws-in-ai-6b0ab50573427605f5b09b85) · **Paper:** [reports/paper.pdf](reports/paper.pdf)
 
 ![The atlas map: every source by publication date and chapter](docs/images/atlas-map.png)
 
