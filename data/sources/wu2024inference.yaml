@@ -35,10 +35,10 @@ laws:
       metric: inference FLOPs per question at which a model size is compute-optimal (lowest error)
       metric_unit: FLOPs
       eval_set: GSM8K test set, fine-tuned Pythia models with weighted majority voting (Fig. 1)
-      param_def: total
+      param_def: unknown
       compute_unit: FLOPs per question
       flop_convention: Inference FLOPs from the formula of Kaplan et al. (2020), as used in Sec. 4.2
-      notes: The plot range spans the fine-tuned Pythia sizes listed in Table 2 (smallest to largest) and is display-only; the regression is described with the Pythia results of Fig. 1, and the number of points behind it is not stated.
+      notes: The paper does not say whether N counts total or non-embedding parameters (the Kaplan et al. formula it cites uses non-embedding parameters); presumably the nominal Pythia sizes. The plot range spans the fine-tuned Pythia sizes listed in Table 2 (smallest to largest) and is display-only; the regression is described with the Pythia results of Fig. 1, and the number of points behind it is not stated.
     fit_method: "Regression of log10 C on log10 N over the compute-optimal model sizes (Sec. 4.2)"
     notes: The paper writes the relation as C in terms of N; inverting it gives the optimal model size for a budget.
   - id: small-vs-large
@@ -53,7 +53,7 @@ laws:
       metric: problem-solving error rate
       metric_unit: percent
       eval_set: MATH500 and GSM8K test sets; Llemma models fine-tuned on MetaMath, Llemma reward model trained on Math-Shepherd
-      param_def: total
+      param_def: unknown
       compute_unit: FLOPs per question
 caveats:
   - text: The compute-optimal model-size regression is fitted on one small model family on one benchmark, with sample counts on a power-of-two grid; the uncertainty of the slope is not reported.

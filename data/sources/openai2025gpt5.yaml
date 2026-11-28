@@ -30,12 +30,12 @@ laws:
     setup:
       metric: benchmark scores and output tokens relative to o3
       metric_unit: percent
-      eval_set: visual reasoning, agentic coding and graduate-level science evaluations (unspecified mix); GPQA; AIME 2025
+      eval_set: "Token comparison: CharXiv-Reasoning, SWE-bench Verified and GPQA Diamond (the post's three charts of pass@1 against average output tokens); GPQA (GPT-5 pro); AIME 2025"
       param_def: unknown
       compute_unit: output tokens
-      notes: All models evaluated at high reasoning effort; the token savings are stated as a range without per-benchmark values.
+      notes: "The headline benchmark scores are at high reasoning effort. The text states the token savings only as a range, but the post's interactive charts (embedded Vega-Lite data) give pass@1 and average output tokens at low, medium and high effort for GPT-5 (with thinking) and o3 on CharXiv-Reasoning, SWE-bench Verified and GPQA Diamond; these chart values are not yet recorded as points here."
 caveats:
-  - text: The token savings are given only as a range across capabilities, so they cannot be attached to specific benchmarks or turned into a curve, and they are reported by the developer.
+  - text: The text gives the token savings only as a range across capabilities; per-benchmark values appear only in the post's interactive charts (three effort settings per model on three benchmarks), and all of them are reported by the developer.
     cites: [self]
   - text: By the atlas's reading, fewer tokens at higher accuracy compares two different models, so it shifts the score-versus-tokens curve rather than tracing a test-time scaling law along it.
     cites: [self]

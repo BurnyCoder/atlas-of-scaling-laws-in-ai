@@ -107,8 +107,8 @@ laws:
 caveats:
   - text: Causal and masked losses measure different prediction tasks, so their loss curves are not directly comparable; only the allocation exponents can be compared.
     cites: [self]
-  - text: The compute-optimal allocation for the masked objective puts far more of the budget into model size than language-model laws do; atlas inference, applying text-derived allocation rules to protein models would therefore misallocate compute.
+  - text: The compute-optimal model size for the masked objective grows with compute much faster (a larger exponent) than in language-model laws; within the fitted range its optimal models are nonetheless smaller than the causal ones, and the paper places the crossover beyond that range. Atlas inference, applying text-derived allocation rules to protein models would therefore misallocate compute.
     cites: [self, hoffmann2022]
 explain:
-  layman: Protein language models read amino-acid sequences the way text models read words. This paper works out how to split a training budget between model size and data for the two common training styles, and finds that the masked style wants much bigger models and relatively little data.
+  layman: Protein language models read amino-acid sequences the way text models read words. This paper works out how to split a training budget between model size and data for the two common training styles, and finds that, as the budget grows, the masked style should put most of the extra compute into a bigger model and relatively little into more data.
   expert: With the standard compute approximation proportional to parameters times tokens, the causal objective scales parameters as C^{{clm-n-opt.a}} and tokens as C^{{clm-d-opt.a}}, so model size grows faster than data, while the masked objective scales parameters as C^{{mlm-n-opt.a}} and tokens only as C^{{mlm-d-opt.a}}. Minimal loss falls with compute exponents {{clm-loss.a}} (causal) and {{mlm-loss.a}} (masked).

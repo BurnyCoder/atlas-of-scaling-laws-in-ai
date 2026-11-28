@@ -30,12 +30,12 @@ laws:
         value: 4.1
         ci: [3.7, 4.6]
         locator: {kind: table, ref: "Table A8"}
-        note: Notable models, 2010 to May 2024; 90% CI.
+        note: Notable models, 2010 to May 2024 (333 compute estimates in the database at the time); 90% CI.
       frontier_x_per_year:
         value: 5.3
         ci: [4.9, 5.7]
         locator: {kind: table, ref: "Table A8"}
-        note: Frontier models (running top ten by training compute), 2010 to May 2024; 90% CI.
+        note: Frontier models, defined here as models in the top 10 by training compute among all models released up to their release date (the linked analysis notebook ranks models of every year before applying the 2010 cutoff); 2010 to May 2024; 90% CI. Epoch's current database flags the top 5 instead (epoch2026models).
       recent_frontier_x_per_year:
         value: 4.2
         ci: [3.6, 4.9]
@@ -44,8 +44,8 @@ laws:
       frontier_with_alphago_x_per_year:
         value: 3.3
         ci: [2.8, 4.1]
-        locator: {kind: text}
-        note: Recent frontier rate when the AlphaGo models are included; 90% CI.
+        locator: {kind: text, ref: "Frontier model growth has slowed, and now aligns with overall trends"}
+        note: Recent frontier rate when the AlphaGo models are included (Table A2, discrete acceleration); 90% CI.
       notable_lm_x_per_year:
         value: 9.5
         ci: [7.4, 12.2]
@@ -75,7 +75,7 @@ laws:
         value: 7.1
         ci: [4.8, 10.1]
         locator: {kind: table, ref: "Table A8"}
-        note: Meta AI top models, July 2015 to May 2024; 80% CI.
+        note: Meta AI top models, July 2015 to May 2024. Table A8 labels the interval 80% CI; the body text gives the rounded bounds as a 90% CI.
       previous_analysis_x_per_year:
         value: 4.4
         ci: [3.8, 5.3]
@@ -93,10 +93,12 @@ laws:
 caveats:
   - text: The post calls its conclusion tentative; the frontier rate depends on whether a discontinuity is allowed and on excluding compute outliers such as the AlphaGo models.
     cites: [self]
+  - text: The post labels the confidence level of its bootstrap intervals inconsistently. Appendix A states a lower level than the appendix tables and most of the text, and Table A8 gives the lower level for Meta AI's top models and the recent top language models where the text gives the higher one for the same bounds; the linked analysis notebook computes intervals at the higher level used in the stats notes.
+    cites: [self]
   - text: The notable-model database now includes models released after this post, so refits on the current data can differ; the atlas plots the current database separately.
     cites: [epoch2026models]
   - text: The earlier eras paper on the same database reports its trends as doubling times in months rather than yearly multipliers; this post states that its new estimates are consistent with the previous analysis.
     cites: [self, sevilla2022eras]
 explain:
   layman: The computing power used to train notable AI models has been multiplied by a roughly constant factor every year since 2010, about {{compute-growth.notable_x_per_year}}x per year, and the largest models have kept pace.
-  expert: Exponential fits to Epoch AI's database give {{compute-growth.notable_x_per_year}}x per year for notable models and {{compute-growth.frontier_x_per_year}}x per year for frontier models (2010 to May 2024), with a possible slowdown to {{compute-growth.recent_frontier_x_per_year}}x per year for the frontier after about 2018. Notable language models grew faster, {{compute-growth.notable_lm_x_per_year}}x per year since June 2017, slowing to about {{compute-growth.recent_top_lm_x_per_year}}x per year among the largest ones after mid-2020.
+  expert: Exponential fits to Epoch AI's database give {{compute-growth.notable_x_per_year}}x per year for notable models and {{compute-growth.frontier_x_per_year}}x per year for frontier models (2010 to May 2024), and a slowdown of the frontier to {{compute-growth.recent_frontier_x_per_year}}x per year after about 2018, which the post finds strong evidence for while calling its rate and date non-robust. Notable language models grew faster, {{compute-growth.notable_lm_x_per_year}}x per year since June 2017, slowing to about {{compute-growth.recent_top_lm_x_per_year}}x per year among the largest ones after mid-2020.

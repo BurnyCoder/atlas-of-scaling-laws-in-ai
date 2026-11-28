@@ -39,5 +39,5 @@ caveats:
   - text: The comparison is between two different models, so, by the atlas's reading, fewer tokens for the same score mixes a more capable model with a cheaper test-time setting; the post does not separate the two.
     cites: [self]
 explain:
-  layman: Anthropic added a setting that lets users choose how much the model thinks. On a coding benchmark, a middle setting matched the previous model's best score while writing far fewer words, and the top setting did better than before at lower cost.
+  layman: Anthropic added a setting that lets users choose how much the model thinks. On a coding benchmark, a middle setting matched the previous model's best score while writing far fewer words, and the top setting did better than before while still writing fewer words.
   expert: At medium effort the model matches the best SWE-bench Verified score of Sonnet 4.5 with {{effort.medium_effort_fewer_output_tokens_percent}}% fewer output tokens; at the highest effort it scores {{effort.highest_effort_gain_points}} points higher with {{effort.highest_effort_fewer_tokens_percent}}% fewer tokens, i.e. test-time compute is exposed as a user-set knob.

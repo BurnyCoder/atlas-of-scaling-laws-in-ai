@@ -40,7 +40,7 @@ laws:
     setup:
       metric: reconstruction MSE divided by the MSE of always predicting the mean activation
       metric_unit: normalized MSE
-      eval_set: residual-stream activations of GPT-4 at a late layer
+      eval_set: residual-stream activations of GPT-4 at a layer five-sixths of the way into the network, mean-subtracted and normalized to unit norm (Sec. 2.1)
       param_def: not-applicable
       notes: Holds only for small k relative to the model width. The paper writes log without a base; the natural logarithm is assumed here. Autoencoders are trained to convergence, not to a compute-optimal frontier.
     fit_method: "Joint fit of Eq. 3 to autoencoders trained to convergence at several n and k (Sec. 3.1.4)"

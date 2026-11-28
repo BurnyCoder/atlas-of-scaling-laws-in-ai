@@ -36,10 +36,10 @@ laws:
     other_inputs: &d
       D: {label: Training tokens, unit: tokens, scale: log, fit_range: [5.0e9, 1.0e11], default: 1.0e11}
     setup: &setup
-      metric: loss on held-out data of each modality
+      metric: final loss of each run on its own modality (Sec. 5.1); the data split it is measured on is not stated
       metric_unit: cross-entropy per token (unit not stated)
-      eval_set: held-out split of each uni-modal dataset
-      tokenizer: modality-specific (BPE for text and code, VQ-VAE image tokens, HuBERT speech tokens)
+      eval_set: not stated (single-epoch training on each modality's dataset, Sec. 4.5)
+      tokenizer: one vocabulary shared by all modalities (Sec. 4.2), with image tokens from a Make-A-Scene VQGAN, speech units from HuBERT, and BPE for text, code and molecules
       param_def: unknown
       compute_unit: FLOPs
       loss_kind: total
@@ -47,7 +47,7 @@ laws:
     fit_method: &fit "Huber loss (sigma = 0.03) between the log-sum-exp of the three terms and the measured loss, minimized with L-BFGS from the grid of initialisations of Hoffmann et al. (Sec. 5.1, Eq. 3)"
   - id: code
     name: "Code (Table 1)"
-    summary: Uni-modal Chinchilla fit for source code, with a very low irreducible loss and steep exponents.
+    summary: Uni-modal Chinchilla fit for source code, with a very low fitted floor E and steep exponents.
     form: chinchilla
     params:
       E: {value: 0.16, locator: {kind: table, ref: "Table 1, Code"}}
@@ -136,11 +136,11 @@ laws:
     setup: *setup
     fit_method: *fit
 caveats:
-  - text: Each modality uses its own tokenizer and dataset, so irreducible losses and prefactors are not comparable across modalities; only the exponents carry over loosely.
+  - text: Each modality has its own kind of tokens and its own dataset (the vocabulary is shared, but image, speech and text tokens come from different tokenizers), so irreducible losses and prefactors are not comparable across modalities; only the exponents carry over loosely.
     cites: [self]
   - text: The paper describes its text coefficients as similar to Chinchilla's and attributes any differences to its different dataset; the printed text exponents are nonetheless noticeably smaller than Chinchilla's (atlas comparison).
     cites: [self, hoffmann2022]
-  - text: "Atlas reading, not a statement of the paper: Eq. 3 fits the log-sum-exp of the three terms to the measured loss itself, so the Chinchilla expression with the Table 1 constants equals the exponential of the loss (perplexity), and it is drawn as such. Read directly as a loss, the text, image and image-text fits would exceed the loss of a uniform guess over the shared vocabulary at every studied size, which is impossible, whereas read as perplexity all seven fits give plausible losses inside the fitted range. The code fit's floor lies below a perplexity of one, so it must not be extrapolated."
+  - text: "Atlas reading, not a statement of the paper: Eq. 3 as printed fits the log-sum-exp of the three terms to the measured loss itself, whereas Hoffmann et al. fit it to the log of the loss. Taken literally, the Chinchilla expression with the Table 1 constants then equals the exponential of the loss (a perplexity if the loss is in nats; the paper does not state its unit), and it is drawn as such. Eq. 3 contains other typographical slips, so this reading is uncertain. Read directly as a loss, the text, image and image-text fits would exceed the loss of a uniform guess over the shared vocabulary stated in Sec. 4.2 at the largest fitted sizes, which is implausible for trained models. Read as perplexity, all seven fits give plausible losses at the largest fitted sizes, but the code fit's floor lies below a perplexity of one, which no model can reach. Neither reading fits every printed constant, and the code fit must not be extrapolated."
     cites: [self]
 explain:
   layman: The same kind of scaling law that describes text models also fits models of code, images, speech and molecules, but each kind of data improves at its own rate. Code and molecules gain the most from scale, image and image-text data the least.

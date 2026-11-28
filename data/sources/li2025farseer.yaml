@@ -54,7 +54,7 @@ laws:
       headline_improvement_percent: {value: 433, locator: {kind: abstract}, note: "Stated in the abstract as reducing extrapolation error by this percentage; Sec. 4.3 describes it as the increase of Chinchilla's error over Farseer's."}
       models_trained: {value: 1000, locator: {kind: abstract}, note: "Approximately."}
       h100_gpu_hours: {value: 3.0e6, locator: {kind: abstract}, note: "Roughly."}
-    notes: Farseer and Chinchilla were compared on the same extrapolation targets, which include a model more than an order of magnitude larger than the largest fitted one.
+    notes: The extrapolation statistics come from a separate fit on a grid of smaller models (Sec. 4.3), not from the full grid behind Eq. 15 whose ranges are shown here. Farseer and Chinchilla were compared on the same extrapolation targets, which include a model that the paper says lies more than an order of magnitude beyond the largest model of that smaller calibration grid.
 caveats:
   - text: The abstract describes the improvement as a reduction of more than the entire error, which only makes sense as a ratio between the two errors; the underlying averages are the relative errors listed for Farseer and Chinchilla.
     cites: [self]

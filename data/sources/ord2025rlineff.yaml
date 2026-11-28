@@ -18,7 +18,7 @@ quotes:
     locator: {kind: text, ref: "Summary"}
 laws:
   - id: information-per-token
-    name: Information learned per generated token, RL versus pretraining
+    name: Upper bound on information available to learn from per generated token, RL versus pretraining
     summary: Ord's back-of-envelope estimate of how much less information RL on long reasoning chains gives a model per unit of training than next-token prediction.
     stats:
       inefficiency_factor_low: {value: 1000, locator: {kind: text, ref: "Summary"}}
@@ -30,9 +30,11 @@ laws:
     setup:
       metric: bits of information revealed to the model per generated token
       metric_unit: bits per token
-      notes: An argument from information theory with assumed episode lengths, not a measurement; pretraining is credited with roughly one token's worth of information per token.
+      notes: An argument from information theory with assumed episode lengths, not a measurement; pretraining is credited with roughly one token's worth of information per token, which Ord bounds at a few bits late in training.
 caveats:
   - text: The estimate assumes at most one bit of information per episode at assumed episode lengths, because frontier labs do not publish their RL episode lengths; the essay notes that shorter episodes earlier in training carry more information per token.
+    cites: [self]
+  - text: Ord stresses that these are ceilings on the information revealed to the model, which may not be reached or used well, and that rewards scoring partial success could reveal more than one bit per episode.
     cites: [self]
 explain:
   layman: Ord argues that reinforcement learning on long reasoning tasks gives a model very little to learn from, because it only finds out whether its whole long answer was right at the end, whereas ordinary pretraining gives feedback on every word.

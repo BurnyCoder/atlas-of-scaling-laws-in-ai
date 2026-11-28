@@ -35,7 +35,7 @@ laws:
       eval_set: GPQA Diamond, AIME 2024, AIME 2025-I and AIME 2025-II (Table 3)
       param_def: total
       compute_unit: total generated tokens and sequential tokens
-      notes: Eight open models spanning the stated parameter range, grouped into short-horizon reasoning, long-horizon reasoning and non-reasoning models.
+      notes: Eight open models, grouped into short-horizon reasoning, long-horizon reasoning and non-reasoning models; the abstract states a parameter range that the listed models do not obviously match (see caveats).
 caveats:
   - text: Results are for open models and a fixed set of strategies; by the atlas's reading, the recipe for choosing a strategy is derived from the same benchmarks on which it is reported, with no held-out benchmark.
     cites: [self]

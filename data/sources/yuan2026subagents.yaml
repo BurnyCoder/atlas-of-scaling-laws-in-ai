@@ -59,7 +59,7 @@ laws:
       metric_unit: count; percent
       eval_set: AgentIF-OneDay; Terminal Bench 2.1
 caveats:
-  - text: No uncertainty is reported for the ablations, and repeated runs are stated only for Terminal Bench, so the differences between neighbouring agent caps may partly be noise (atlas inference).
+  - text: No uncertainty is reported for the ablations, and repeated runs are stated only for Terminal Bench, so the differences between neighbouring agent caps may partly be noise (atlas inference). The cap of four, where both curves peak, is also the default the authors chose from pilot experiments.
     cites: [self]
 explain:
   layman: Splitting a task among helper agents only pays off when the task really breaks into independent pieces; for tightly connected tasks, one agent does better, and simply allowing more helpers does not help.

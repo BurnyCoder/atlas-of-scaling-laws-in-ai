@@ -16,9 +16,9 @@ quotes:
 laws:
   - id: o1-chart-reading
     name: Reading of the o1 launch chart
-    summary: Ord reads both o1 panels as spanning about two orders of magnitude and compares the accuracy gained across them.
+    summary: Ord reads both o1 panels as log axes covering almost exactly two orders of magnitude and compares the accuracy gained across them.
     stats:
-      assumed_span_x: {value: 100, locator: {kind: text}, note: "Read from the unnumbered log axes of the o1 chart."}
+      assumed_span_x: {value: 100, locator: {kind: text}, note: "Ord's reading of the unnumbered log x-axes of the o1 chart, which he states as almost exactly two orders of magnitude (100x) for both panels; he then treats it as the compute ratio between the first and last points of each panel."}
       rl_from_percent: {value: 33, locator: {kind: text}}
       rl_to_percent: {value: 66, locator: {kind: text}}
       inference_from_percent: {value: 20, locator: {kind: text}}
@@ -30,7 +30,7 @@ laws:
       metric: AIME pass@1 accuracy read from the o1 chart
       notes: Ord's reading; the atlas digitizes the same chart in openai2024o1.
 caveats:
-  - text: Ord reads the spans from axes without numbers. Atlas inference, stated by neither Ord nor OpenAI, from the atlas's own digitization of the same chart (the OpenAI o1 entry) and assuming standard base-ten minor ticks; the plotted points span somewhat less than the assumed {{o1-chart-reading.assumed_span_x}}-fold range in each panel, and less in the test-time panel than in the training panel.
+  - text: Ord reads the spans from axes without numbers. Atlas inference, stated by neither Ord nor OpenAI, from the atlas's own digitization of the same chart (the OpenAI o1 entry) and assuming standard base-ten minor ticks; the plotted points span somewhat less than the {{o1-chart-reading.assumed_span_x}}-fold range Ord reads in each panel, and less in the test-time panel than in the training panel.
     cites: [self, openai2024o1]
 explain:
   layman: Ord argues that, on OpenAI's own chart, each order of magnitude of extra reinforcement-learning training compute improved a reasoning model only about half as much as an order of magnitude of extra thinking at answer time, so RL needs twice as many orders of magnitude for the same gain.

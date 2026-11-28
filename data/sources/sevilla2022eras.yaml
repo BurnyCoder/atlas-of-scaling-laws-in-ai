@@ -36,7 +36,7 @@ laws:
         value: 5.7
         ci: [4.3, 9.0]
         locator: {kind: table, ref: "Table 2"}
-        note: Deep Learning Trend, 2010 to 2022, regular-scale models (n = 72); bootstrap median 5.6.
+        note: Deep Learning Trend, 2010 to 2022, regular-scale models (n = 72); bootstrap median 5.6. Table 3 reports n = 72 for 2012-2022 regular-scale models with interval [4.9, 6.7], and n = 77 for 2010-2022.
       large_scale_doubling_months:
         value: 9.9
         ci: [7.7, 17.1]
@@ -70,6 +70,8 @@ laws:
     fit_method: "Log-linear regression of training compute on publication date per era; 95% intervals from a bootstrap with B = 1000 samples"
 caveats:
   - text: The era boundaries are partly a modelling choice; the paper discusses alternative interpretations, and the large-scale trend rests on few models.
+    cites: [self]
+  - text: The paper's summaries are not fully consistent. The pre-deep-learning doubling time is rounded differently in the abstract and the conclusion from the Table 2 value, and Table 2's deep-learning row is labelled as starting in 2010 while its sample size matches the 2012 to 2022 regular-scale regression of Table 3, which reports a narrower interval.
     cites: [self]
   - text: Epoch's later analysis on a database with many more models summarises the deep-learning-era trend as a yearly growth multiplier rather than a doubling time.
     cites: [sevilla2024compute, epoch2026models]

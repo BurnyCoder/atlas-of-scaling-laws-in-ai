@@ -87,7 +87,7 @@ laws:
     x: {label: Total training compute, unit: GMAC, scale: log}
     y: {label: Retrieval error, unit: one minus Recall@5, scale: log}
     setup:
-      metric: zero-shot image-text retrieval error (Recall@K with K = 5)
+      metric: zero-shot image retrieval error (Recall@K with K = 5), as plotted in Figure 1(b); Sec. 4.2 evaluates both text and image retrieval
       eval_set: MS-COCO and Flickr30K test splits
       compute_unit: GMAC (total training compute)
 caveats:

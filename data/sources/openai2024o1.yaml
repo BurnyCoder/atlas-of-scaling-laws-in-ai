@@ -45,6 +45,7 @@ laws:
     setup:
       metric: pass@1 accuracy on AIME
       metric_unit: percent
+      eval_set: AIME (exam year not stated in the figure)
       compute_unit: unknown (log axis without tick labels)
       notes: As for the training panel; the decade length is inferred separately for this panel.
   - id: aime-sampling

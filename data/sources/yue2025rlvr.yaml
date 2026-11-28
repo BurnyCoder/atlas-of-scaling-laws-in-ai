@@ -118,8 +118,8 @@ laws:
 caveats:
   - text: Large-k coverage can in principle be reached by chance with enough samples; the authors address this by checking chains of thought manually on a subset and by using coding tasks, where guessing is implausible.
     cites: [self]
-  - text: The RL runs studied are comparatively short; a later study with much longer and more diverse RL training reports tasks where the trained model solves problems that the base model fails at any sampling budget.
+  - text: The RL runs studied are comparatively short; a later study with much longer and more diverse RL training reports tasks where the trained model solves problems that the base model fails at every sampling budget it tested.
     cites: [liu2025prorl]
 explain:
-  layman: Reinforcement learning makes a model more likely to get a math problem right on its first try, but when both models are allowed many attempts, the original model solves at least as many problems. The training mostly teaches the model to pick answers it could already find, rather than new ways to reason.
+  layman: In this paper's experiments, reinforcement learning makes a model more likely to get a math problem right on its first try, but as both models are allowed more and more attempts, the original model catches up and eventually solves more problems. The authors conclude that this training mostly teaches the model to pick answers it could already find, rather than new ways to reason; a later study with much longer training disputes how general that conclusion is.
   expert: On Omni-MATH-Test, a short GRPO run raises pass@1 from {{passk-vs-rl-steps.base_pass1_test}}% (base) to {{rl-algorithms.grpo_pass1}}%, while pass@256 slips from {{passk-vs-rl-steps.base_pass256_test}}% to {{rl-algorithms.grpo_pass256}}%; longer training continues both trends. On AIME 2024 with many samples per problem, {{solvable-coverage.aime24_base_only_percent}}% of problems are solved only by the base model and {{solvable-coverage.aime24_rl_only_percent}}% only by the RL model.

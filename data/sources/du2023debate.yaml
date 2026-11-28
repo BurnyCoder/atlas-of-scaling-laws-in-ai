@@ -40,7 +40,7 @@ laws:
       metric: accuracy
       metric_unit: percent
       eval_set: arithmetic expressions; GSM8K (grade school math)
-      notes: Experiments use gpt-3.5-turbo-0301 (Figure 11 also mixes in other models); Table 1 also reports a chess move-optimality score and standard errors.
+      notes: Experiments use gpt-3.5-turbo-0301 (Figure 11 also mixes in other models); Table 1 also reports a chess move-optimality score and plus-minus uncertainties whose type (standard error or deviation) the paper does not state. App. A.2 evaluates arithmetic and GSM8K on one hundred problems each.
   - id: debate-factuality
     name: Debate versus single agent (factuality tasks)
     summary: Debate also raised factual accuracy on biographies and MMLU relative to a single agent.
@@ -60,6 +60,8 @@ caveats:
     cites: [self]
   - text: A later study across seven benchmarks finds that majority voting alone accounts for most of the gains attributed to multi-agent debate, and that earlier reported advantages of debate over voting may partly reflect error-prone answer extraction.
     cites: [choi2025debatevote]
+  - text: Debate makes every agent answer again in each round after reading the others, so it spends more model calls and longer prompts than majority voting over the same agents; the comparison is not matched in inference compute (atlas inference). The reasoning tasks use small problem sets (evaluation details in the appendix), and on GSM8K the gap between debate and majority voting is smaller than the sum of their printed uncertainties.
+    cites: [self]
 explain:
   layman: Several copies of a chatbot answer a question, read each other's answers, and revise their own over a few rounds. The final answers were more accurate than one copy answering alone, and more agents and more rounds helped.
   expert: With {{debate-vs-voting.agents}} agents and two rounds, debate reached {{debate-vs-voting.arithmetic_debate_percent}}% on arithmetic versus {{debate-vs-voting.arithmetic_majority_percent}}% for majority voting and {{debate-vs-voting.arithmetic_single_percent}}% for a single agent, and {{debate-vs-voting.gsm_debate_percent}}% versus {{debate-vs-voting.gsm_majority_percent}}% on GSM8K. On arithmetic, accuracy rises with more agents and with more rounds in Figure 10 (not tabulated), although the paper notes that rounds beyond four performed about the same as four.

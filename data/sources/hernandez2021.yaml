@@ -42,7 +42,7 @@ laws:
       eval_set: held-out Python code from public GitHub repositories
       param_def: non-embedding
       notes: Valid only in the low-data regime, defined in the paper as at most a tenth of the data needed to reach almost all of the infinite-data performance. The paper reports a good fit over three orders of magnitude of fine-tuning data without stating the endpoints, so the plotted x range is display-only, covering three decades that include the Figure 1 example and keep the effective data well above the fine-tuning data at the default model size, as the low-data regime requires (atlas choice). At the Figure 1 example configuration, the Table 1 constants give a multiplier about half the approximate value in that caption (atlas computation).
-    fit_method: &fit "Fit in the low-data regime of D_T = k D_F^alpha N^beta (Eq. 1.1); details in App. C"
+    fit_method: &fit "Low-data regime only: per-D_F fits of the logit of the fraction D_T/(D_F + D_T) against N, then a fit of those fits (App. C, Eq. C.1) giving equal weight to each fine-tuning dataset size, written as D_T = k D_F^alpha N^beta (Eq. 1.1)"
   - id: mix-to-python
     name: "Transfer from a text and non-Python code mixture to Python"
     summary: The same law for pre-training on an equal mix of natural language and non-Python code, which transfers more in the low-data regime but with a smaller data exponent.

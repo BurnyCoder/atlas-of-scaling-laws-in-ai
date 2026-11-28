@@ -67,11 +67,11 @@ laws:
     setup:
       metric: perplexity-based loss on WikiText-103, WikiText-2 and Penn Treebank, converted to effective compute
       metric_unit: months per halving of required compute (or doubling of effective compute)
-      eval_set: over 200 published language-model evaluations on WikiText and Penn Treebank, 2012 to 2023
+      eval_set: over 200 language-model evaluations on WikiText and Penn Treebank, 2012 to 2023, collected from papers or run by the authors
       param_def: unknown
       compute_unit: FLOP
       flop_convention: "C = 6ND"
-      notes: Algorithmic progress is modelled as growth over time of effective parameters and effective data in a Chinchilla-style loss with dataset-specific constants.
+      notes: Algorithmic progress is modelled as growth over time of effective parameters and effective data in a Chinchilla-style loss with dataset-specific constants; the core model omits the irreducible-loss term (Appendix H checks a variant that includes it).
     fit_method: "Augmented scaling law (Eq. 8) fitted to published results; model selection by cross-validation; 95% intervals from bootstrapping"
 caveats:
   - text: The data are sparse before 2017 and papers may omit information such as parameter counts, so intervals are wide; scaling and algorithmic innovations arrived together, which makes their contributions hard to separate.

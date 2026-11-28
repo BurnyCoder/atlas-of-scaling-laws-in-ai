@@ -67,7 +67,7 @@ laws:
       metric: cost per question of the cheapest model on the Pareto frontier that reaches a given benchmark score
       metric_unit: percent decline per quarter, or factor per year
       eval_set: five main benchmarks covering mathematics, hard sciences and games of skill
-      notes: A parametric model is fitted to the empirical cost-performance Pareto frontier over time; the authors decline to bootstrap the two-stage estimate, so no confidence intervals are reported.
+      notes: A parametric model is fitted to the empirical cost-performance Pareto frontier over time; the authors decline to bootstrap the two-stage estimate, so no confidence intervals are reported. The report does not state whether costs are inflation-adjusted.
 caveats:
   - text: No uncertainty intervals are given, because the authors judge a bootstrap of their two-stage estimate not credible enough.
     cites: [self]

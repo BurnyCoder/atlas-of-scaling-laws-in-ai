@@ -28,7 +28,7 @@ laws:
     stats:
       token_ratio_low_x: {value: 1.41, locator: {kind: abstract}}
       token_ratio_high_x: {value: 3.31, locator: {kind: abstract}}
-      loopsbench_max_task_gain_pp: {value: 14.3, locator: {kind: section, ref: "Sec. 4.1"}, note: "Largest task-pass gain on LoopsBench (Codex and Claude Code)."}
+      loopsbench_max_task_gain_pp: {value: 14.3, locator: {kind: section, ref: "Sec. 4.1"}, note: "Claude Code's task-pass gain on LoopsBench (Table 3: 21.4 vs 7.1), the largest of the three agents; Codex gained less and Kimi Code was unchanged."}
       claude_code_swe_verified_drop_pp: {value: 24.0, locator: {kind: section, ref: "Sec. 4.1"}, note: "Claude Code task-pass change on SWE-bench Verified with concurrency."}
       tasks: {value: 354, locator: {kind: abstract}}
       executions: {value: 2124, locator: {kind: abstract}}
@@ -40,7 +40,9 @@ laws:
       eval_set: RepoZero, NL2Repo, ProgramBench, LoopsBench (long-horizon); SWE-bench Verified (bounded)
       notes: Pooled McNemar tests with Holm correction find significant overall declines for Claude Code and Kimi Code and a non-significant improvement for Codex (Sec. 4.1).
 caveats:
-  - text: The comparison toggles a product feature of closed agent harnesses, so the number of sub-agents spawned is chosen by each agent rather than controlled, and the study cannot separate the effect of parallelism from harness-specific behaviour.
+  - text: The comparison toggles the built-in concurrency feature of three vendor agent harnesses, so the number of sub-agents spawned is chosen by each agent rather than controlled, and the study cannot separate the effect of parallelism from harness-specific behaviour (atlas inference).
+    cites: [self]
+  - text: Despite parallel execution, mean runtime rose under concurrency for all three agents overall, so in this study the extra sub-agents bought neither lower latency nor, on bounded tasks, higher pass rates.
     cites: [self]
 explain:
   layman: Letting coding assistants spin up parallel helper agents can help on very long programming projects, but it usually costs several times more tokens and can make results worse on ordinary bug fixes.

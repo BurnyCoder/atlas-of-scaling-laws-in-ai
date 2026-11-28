@@ -25,7 +25,7 @@ laws:
     form: proportional
     params:
       a: {value: 0.57, locator: {kind: section, ref: "Sec. 5 (Figure 6)"}}
-    x: &budget {label: "Inference budget C(S, V)", symbol: x, unit: solution-equivalents, scale: log, fit_range: [3, 32896]}
+    x: &budget {label: "Inference budget C(S, V)", symbol: x, unit: solution-equivalents, scale: log, plot_range: [3, 32896]}
     y: {label: Optimal number of solutions (relative), unit: relative to reference, scale: log}
     other_inputs: &ref
       x_ref: {label: Reference budget, unit: solution-equivalents, scale: log, default: 100}
@@ -35,7 +35,7 @@ laws:
       eval_set: a random subset of 128 MATH test problems; Llama-3.1-8B-Instruct solutions with a fine-tuned generative verifier (GenRM-FT)
       param_def: total
       compute_unit: "C(S, V) = S (1 + lambda V), proportional to inference FLOPs when solver and verifier share a model; lambda is the ratio of verification to solution tokens"
-      notes: "Budgets come from a grid of solution and verification counts in powers of two, up to 128 solutions per problem and 128 verifications per solution (Sec. 5.2), with lambda = 2 for GenRM-FT (Sec. 4); the fit range [3, 32896] is computed by the atlas from that grid as C = S(1 + 2V) at its corners."
+      notes: "Budgets come from a grid of solution and verification counts in powers of two, up to 128 solutions per problem and 128 verifications per solution (Sec. 5.2), with lambda = 2 for GenRM-FT (Sec. 4); the paper does not state the budget range of the power-law fit, so [3, 32896], computed by the atlas from that grid as C = S(1 + 2V) at its corners, is a display-only plot range."
     fit_method: &fit "Power-law fit to the optimal count at each budget, read from interpolated success-rate curves (Sec. 3.2)"
   - id: v-opt
     name: Compute-optimal number of verifications under GenRM
@@ -62,12 +62,12 @@ laws:
     setup:
       metric: success rate (share of problems solved), Best-of-N selection for GenRM and majority voting for self-consistency
       metric_unit: percent
-      eval_set: "Random subsets of 128 MATH test problems and 64 GPQA diamond problems, plus AIME24; several Llama and Qwen models"
+      eval_set: "Random subsets of 128 MATH test problems and 64 GPQA diamond problems, plus AIME24 (GenRM-FT generalization), AIME 2025 (QwQ-32B) and 128 LiveCodeBench problems (appendix); several Llama and Qwen models"
       compute_unit: solution-equivalents
 caveats:
   - text: Compute is counted in solution-equivalents assuming solver and verifier are the same model, so the comparison changes if a cheaper verifier is used.
     cites: [self]
-  - text: The exponents come from one solver and verifier pair on MATH; the appendix reports the qualitative finding across other models, not a single set of exponents.
+  - text: The exponents come from one solver and verifier pair on MATH; the appendix reports different exponents for other models, with solutions always scaled faster than verifications, so the values are model-dependent.
     cites: [self]
 explain:
   layman: Checking each answer with a second pass of the model sounds smarter than just taking a majority vote, but it costs extra computation. At realistic budgets, simply generating more answers and voting wins; checking only pays off when a lot of compute is available.

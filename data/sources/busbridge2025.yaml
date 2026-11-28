@@ -38,10 +38,10 @@ laws:
     setup: &setup
       metric: validation cross-entropy
       metric_unit: nats per token
-      eval_set: English C4 (validation split)
+      eval_set: English C4 (validation data; the exact split is not stated)
       param_def: non-embedding
       compute_unit: FLOPs
-      flop_convention: "Non-embedding FLOPs with attention included, F(N) approx 2N(1 + c1 N^(-1/3) + c2 N^(-2/3)) for fixed-aspect-ratio models (Sec. 4, App. H.1)"
+      flop_convention: "Total forward FLOPs per token, including the attention-context and vocabulary-projection terms, approximated in non-embedding N as F(N) approx 2N(1 + c1 N^(-1/3) + c2 N^(-2/3)) for fixed-aspect-ratio models; training costs 3F(N)D (Sec. 5 Eq. 9, App. H.1 Eqs. 57-69)"
       loss_kind: total
       notes: The parameter fit range is the span of teacher and student sizes stated in Sec. 1. Models use maximal update parameterization.
     fit_method: &fit "Huber loss (delta = 1e-4) on log-loss residuals, minimized with L-BFGS-B from a grid of initializations; 90% intervals by bootstrap (4096 resamples) following Besiroglu et al. (App. F.1-F.3)"
@@ -91,6 +91,8 @@ caveats:
   - text: All experiments use one corpus (English C4, repeated in the largest token runs), one architecture family and pure distillation at unit temperature, so the constants are specific to that setting.
     cites: [self]
   - text: The Table 6 caption defines both allocation exponents with the same formula, while the values differ and sum to about one, so one of the two printed formulas is presumably a typo; the values are recorded as printed.
+    cites: [self]
+  - text: The number of supervised runs differs inside the paper, with the appendix describing the teachers giving one more run than Table 6 and the coefficient-estimation appendix, which state the number of samples actually fitted; the atlas records the Table 6 count.
     cites: [self]
   - text: The irreducible loss is lower than Chinchilla's, which the paper suspects is due to its use of maximal update parameterization. The paper reports its supervised allocation exponents as consistent with Chinchilla's; the parameter and data exponents themselves are not directly comparable with Chinchilla's because of the outer exponent (atlas inference).
     cites: [self, hoffmann2022]

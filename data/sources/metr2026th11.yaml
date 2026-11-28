@@ -36,13 +36,14 @@ laws:
       tasks: {value: 228, locator: {kind: appendix, ref: "Comparison of Old and New Estimates"}}
       tasks_8h_plus: {value: 31, locator: {kind: appendix, ref: "Comparison of Old and New Estimates"}}
       models: {value: 14, locator: {kind: appendix, ref: "Comparison of Old and New Estimates"}}
+      sota_models: {value: 11, locator: {kind: appendix, ref: "Comparison of Old and New Estimates"}, note: Row "SoTA Models" of the table.}
     x: {label: Model release date, unit: year, scale: linear}
     y: {label: 50% time horizon, unit: minutes, scale: log}
     setup:
       metric: task duration (human expert time) at which the fitted logistic success curve crosses one half
       metric_unit: minutes of human expert time
       eval_set: METR Time Horizon 1.1 task suite
-      notes: Doubling times come from exponential fits to frontier models over the stated release-date windows.
+      notes: Doubling times come from exponential fits over the stated release-date windows to METR's SOTA models (a model counts if its measured horizon is at least the highest measured so far, per METR's public analysis code), not to every model measured.
   - id: doubling-th1-rereported
     name: The same doubling times on the original suite, as re-reported in the post
     summary: METR's comparison column for the original task suite, over the same three windows.
@@ -61,13 +62,14 @@ laws:
       tasks: {value: 170, locator: {kind: appendix, ref: "Comparison of Old and New Estimates"}}
       tasks_8h_plus: {value: 14, locator: {kind: appendix, ref: "Comparison of Old and New Estimates"}}
       models: {value: 33, locator: {kind: appendix, ref: "Comparison of Old and New Estimates"}}
+      sota_models: {value: 17, locator: {kind: appendix, ref: "Comparison of Old and New Estimates"}, note: Row "SoTA Models" of the table.}
     x: {label: Model release date, unit: year, scale: linear}
     y: {label: 50% time horizon, unit: minutes, scale: log}
     setup:
       metric: task duration (human expert time) at which the fitted logistic success curve crosses one half
       metric_unit: minutes of human expert time
       eval_set: METR original time-horizon task suite (HCAST, RE-Bench, SWAA)
-      notes: Doubling times come from exponential fits to frontier models over the stated release-date windows.
+      notes: Doubling times come from exponential fits over the stated release-date windows to METR's SOTA models (a model counts if its measured horizon is at least the highest measured so far, per METR's public analysis code), not to every model measured.
 caveats:
   - text: METR notes the trend is somewhat sensitive to task composition, and the new suite still has few tasks that the latest models fail, so the newest horizons remain poorly constrained.
     cites: [self]

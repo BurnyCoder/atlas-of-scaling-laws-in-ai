@@ -39,7 +39,7 @@ laws:
       E: {value: 2.7648, locator: {kind: table, ref: "Table 2 (App. K)"}}
       gamma_w: {value: 2.6745, locator: {kind: table, ref: "Table 2 (App. K)"}, note: "Saturation scale of the weight precision in the effective parameter count."}
       n_w: {value: 0.3037, locator: {kind: table, ref: "Table 2 (App. K)"}, note: "Offset inside the weight exponential."}
-      gamma_i: {value: 2.2102, locator: {kind: table, ref: "Table 2 (App. K)"}, note: "Saturation scale of the activation precision."}
+      gamma_i: {value: 2.2102, locator: {kind: table, ref: "Table 2 (App. K)"}, note: "Printed as gamma_i; presumably the activation-precision scale written gamma_a in Eq. 4 (atlas reading; Table 2 does not define it)."}
       n_i: {value: 1.4072, locator: {kind: table, ref: "Table 2 (App. K)"}}
       gamma_kv: {value: 0.9578, locator: {kind: table, ref: "Table 2 (App. K)"}, note: "Saturation scale of the key-value cache precision."}
       n_kv: {value: 2.4185, locator: {kind: table, ref: "Table 2 (App. K)"}}

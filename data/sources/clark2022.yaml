@@ -33,17 +33,17 @@ laws:
       E_start: {value: 1.847, locator: {kind: table, ref: "Table 3"}}
       E_max: {value: 314.478, locator: {kind: table, ref: "Table 3"}}
     x: &n {label: Dense base-model parameters, symbol: N, unit: parameters, scale: log, fit_range: [1.5e7, 1.3e9]}
-    y: &loss {label: Validation loss, unit: nats per token (negative log-likelihood), scale: log}
+    y: &loss {label: Validation loss, unit: negative log-likelihood per token (log base not stated), scale: log}
     other_inputs: &e
       E: {label: Number of experts, unit: experts, scale: log, fit_range: [1, 512], default: 64}
     setup: &setup
       metric: final validation negative log-likelihood after a fixed token budget, treated by the paper as the converged value (Sec. 2, App. F)
       metric_unit: negative log-likelihood per token
       eval_set: validation split matching the training distribution (MassiveText-style corpus of Rae et al.)
-      param_def: unknown
+      param_def: active
       compute_unit: FLOPs per token (inference cost F)
       loss_kind: total
-      notes: N is the parameter count of the dense model each routed model is built from (Table 4 lists the sizes, from tens of millions to above a billion), so routed models with the same N have the same per-token compute. Experts vary over powers of two up to the largest count in the sweep. Every model is trained on the same number of tokens, and the paper states that the numerical values hold only at that token count (Sec. 5).
+      notes: N is the parameter count of the dense model each routed model is built from, defined in Sec. 2.1 as the number of parameters any one input interacts with, hence active parameters; whether embeddings are counted is not stated (Table 4 lists the sizes, from tens of millions to above a billion), so routed models with the same N have the same per-token compute. Experts vary over powers of two up to the largest count in the sweep. Every model is trained on the same number of tokens, and the paper states that the numerical values hold only at that token count (Sec. 5).
     fit_method: &fit "Best of repeated L-BFGS-B solutions of Eq. 1 on base-ten log loss over the sweep of routed and dense models; fit quality reported as leave-one-out RMSLE (Sec. 4, Table 1)"
   - id: rl-r
     name: "Routed models with reinforcement-learned routing (Eq. 1)"

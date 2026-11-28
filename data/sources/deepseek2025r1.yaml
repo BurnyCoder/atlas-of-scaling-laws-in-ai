@@ -27,7 +27,7 @@ laws:
     stats:
       aime_pass1_initial_percent: {value: 15.6, locator: {kind: section, ref: "Sec. 2"}}
       aime_pass1_final_percent: {value: 77.9, locator: {kind: section, ref: "Sec. 2"}}
-      aime_self_consistency_percent: {value: 86.7, locator: {kind: section, ref: "Sec. 2"}}
+      aime_self_consistency_percent: {value: 86.7, locator: {kind: section, ref: "Sec. 2"}, note: "Self-consistency decoding; the Figure 1 caption names this metric Cons@16."}
       rl_steps_total: {value: 10400, locator: {kind: text, ref: "R1-Zero training details"}, note: "Written as '10,400 steps'."}
       length_limit_switch_step: {value: 8200, locator: {kind: text, ref: "R1-Zero training details"}, note: "Maximum length raised at the '8.2k step', where performance and response length jump."}
       questions_per_step: {value: 32, locator: {kind: text, ref: "R1-Zero training details"}}
@@ -55,10 +55,10 @@ laws:
       eval_set: AIME 2024
       param_def: active
 caveats:
-  - text: An earlier version of the paper reported a lower final pass@1 for R1-Zero from a shorter run; the values here are from the latest version, whose run raised the maximum response length partway through training.
+  - text: The first version of the paper reported a lower final pass@1 for R1-Zero without stating the number of training steps; the values here are from the latest version, which describes a run whose maximum response length was raised partway through training.
     cites: [self]
   - text: The results are reported by the developer about its own model; the training curve is only published as a figure, and training compute is given only as GPU hours and rental cost (Supplementary, "Training Cost"), not in FLOPs.
     cites: [self]
 explain:
-  layman: DeepSeek showed that a large language model can learn to reason through long chains of thought using reinforcement learning alone, with only a reward for correct answers. Over a long run of training updates its score on a hard math competition rose from poor to roughly the level of the best reasoning models of the time.
+  layman: DeepSeek reports that a large language model can learn to reason through long chains of thought using reinforcement learning alone, rewarded only by simple rules that check whether the answer is correct and properly formatted. Over a long run of training updates its score on a hard math competition rose from poor to roughly the level of the best reasoning models of the time.
   expert: R1-Zero applies GRPO with rule-based rewards directly to the base model. AIME 2024 pass@1 rises from {{r1-zero-aime.aime_pass1_initial_percent}}% to {{r1-zero-aime.aime_pass1_final_percent}}% over {{r1-zero-aime.rl_steps_total:,.0f}} steps (self-consistency {{r1-zero-aime.aime_self_consistency_percent}}%), with a jump when the response-length cap is raised at step {{r1-zero-aime.length_limit_switch_step:,.0f}}. The full DeepSeek-R1 model reaches {{r1-test-time.r1_pass1_percent}}% pass@1, and {{r1-test-time.r1_pass64_percent}}% when any of many sampled chains may be correct (pass@k).

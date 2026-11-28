@@ -4,7 +4,8 @@
 id: liang2024dit
 title: Scaling Laws For Diffusion Transformers
 authors: [Zhengyang Liang, Hao He, Ceyuan Yang, Bo Dai]
-org: Shanghai AI Laboratory / CUHK / HKU
+# org: affiliations of v1 (https://arxiv.org/html/2410.08184v1); v2 lists University of Toronto / Vector Institute, CUHK and HKU.
+org: Shanghai AI Laboratory / CUHK / ByteDance / HKU
 date: 2024-10-10
 type: paper
 url: https://arxiv.org/abs/2410.08184
@@ -76,7 +77,8 @@ laws:
     y: {label: FID, unit: FID, scale: log}
     setup:
       <<: *setup
-      metric: Frechet Inception Distance of generated images
+      metric: FID of generated images of compute-optimal models, computed with CLIP ViT-L/14 features instead of Inception features (Sec. 3.4), so values are not comparable with standard FID
+      eval_set: not stated in the main text (reference images and prompts for FID unspecified)
     fit_method: *fit
   - id: validation
     name: Validation at a larger budget

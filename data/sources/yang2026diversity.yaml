@@ -64,8 +64,10 @@ laws:
 caveats:
   - text: Homogeneous accuracy is not monotone in the number of agents in the tabulated results, and results are reported without uncertainty, so differences of a few points between neighbouring agent counts may be noise.
     cites: [self]
-  - text: An earlier study with a different protocol reports steady gains from adding homogeneous voting agents up to much larger ensembles; this paper attributes saturation to correlated outputs among homogeneous agents.
+  - text: An earlier study with a different protocol reports steady gains from adding homogeneous voting agents up to larger ensembles; this paper attributes saturation to correlated outputs among homogeneous agents.
     cites: [li2024moreagents]
+  - text: The homogeneous baseline in Table 2 is the average of three single-model runs, while the fully diverse team mixes base models, so the agent-count reduction compares a mixed team with the mean of homogeneous teams rather than with the strongest homogeneous team; model diversity is not separated from model strength (atlas inference).
+    cites: [self]
 explain:
   layman: Adding more copies of the same AI agent quickly stops helping because they tend to make the same mistakes; a small team of genuinely different agents can beat a much larger team of identical ones.
   expert: The paper lower-bounds recoverable information by a fast-then-slow function of the number of effective channels, which grows slowly for correlated homogeneous agents. Empirically, full diversity with {{diversity-efficiency.l4_agents_to_match}} agents reached {{diversity-efficiency.vote_l4_accuracy_at_match}}% (voting) versus {{diversity-efficiency.vote_l1_accuracy}}% for {{diversity-efficiency.l1_agents}} homogeneous agents, an {{diversity-efficiency.agent_reduction_x}}x reduction in agents.

@@ -21,8 +21,8 @@ quotes:
     locator: {kind: abstract}
 laws:
   - id: slg-vs-bon
-    name: Scaling-Law Guided search versus best-of-N (AIME 2024)
-    summary: Allocating samples to intermediate states with the best predicted reward tail matches the peak reward of best-of-N with half the samples on the larger model.
+    name: Scaling-Law Guided search versus best-of-N (text says AIME 2024; the matching figure panel is AMC 2023)
+    summary: Allocating samples to intermediate states with the best predicted reward tail matches the peak reward of best-of-N with half the samples on the larger model. The text attributes this example to AIME 2024, but the values match the AMC 2023 panel of the paper's main-results figure.
     stats:
       bon_peak_n: {value: 1000, locator: {kind: section, ref: "Sec. 5.2"}}
       bon_peak_score: {value: 337.9, locator: {kind: section, ref: "Sec. 5.2"}}
@@ -33,13 +33,15 @@ laws:
     setup:
       metric: "Total reward: the sum over test problems of the highest outcome-reward-model score among each problem's candidates (Sec. 5.1), from Skywork-Reward-V2-Llama-3.1-8B"
       metric_unit: reward-model units
-      eval_set: AIME 2024 with Qwen2.5-7B-Instruct
-      param_def: total
+      eval_set: "Qwen2.5-7B-Instruct; the text (Sec. 5.2) labels the example AIME 2024, but the values match Fig. 2(e), AMC 2023 (40 problems), not Fig. 2(d), AIME 2024 (30 problems)"
+      param_def: unknown
       compute_unit: number of samples
-      notes: The reward tail is assumed approximately Gaussian, which the appendix checks empirically.
+      notes: "The reward tail is assumed approximately Gaussian, which the appendix checks empirically. In Fig. 2(d) (AIME 2024, 7B) best-of-N at N=1000 is about 247 and SLG at N=500 about 226, consistent with the paper's own '256.0 vs 247.1' for AIME 2024 in the same section; in Fig. 2(e) (AMC 2023, 7B) best-of-N at N=1000 and SLG at N=500 are both about 338 (read from the rendered SVG panels 7b_aime.svg and 7b_amc.svg)."
 caveats:
   - text: The prediction relies on a parametric (approximately Gaussian) tail of the reward distribution; scores are reward-model values rather than accuracy, so gains in reward need not mean more correct answers.
     cites: [self]
+  - text: The paper is internally inconsistent about this example. Its text places the half-budget match on AIME 2024 with the larger model, while the same section reports a much lower best-of-N total for that benchmark and model at the largest budget, and the plotted panels show the stated values on AMC 2023 instead. The atlas keeps the values as printed and records the benchmark as uncertain.
+    cites: [self]
 explain:
   layman: When a model writes many answers and a scoring model picks the best, how good the winner is depends on the rare best answers. Estimating how often such rare high-scoring answers occur lets one predict the payoff of more samples, and spend samples more cleverly.
-  expert: Modelling the upper tail of the reward distribution predicts the expected maximum reward of best-of-N without exhaustive sampling. The resulting Scaling-Law Guided search has vanishing regret against an oracle and, on AIME 2024, reached a total reward of {{slg-vs-bon.slg_score}} with {{slg-vs-bon.slg_n}} samples versus {{slg-vs-bon.bon_peak_score}} for best-of-N with {{slg-vs-bon.bon_peak_n:,.0f}}.
+  expert: Modelling the upper tail of the reward distribution predicts the expected maximum reward of best-of-N without exhaustive sampling. The resulting Scaling-Law Guided search has vanishing regret against an oracle and, in the example the text attributes to AIME 2024 (the plotted values match the AMC 2023 panel), reached a total reward of {{slg-vs-bon.slg_score}} with {{slg-vs-bon.slg_n}} samples versus {{slg-vs-bon.bon_peak_score}} for best-of-N with {{slg-vs-bon.bon_peak_n:,.0f}}.
