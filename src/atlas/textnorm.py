@@ -45,7 +45,7 @@ _PDF_HYPHEN_BREAK = re.compile(r"(\w)-\n(\w)")
 
 # Signed decimal numbers with optional thousands separators ("1,500") and decimals ("406.4").
 # The thousands group requires exactly three digits so that a list "1.69, 2" is not merged.
-_NUMBER = re.compile(r"(?<![\w.])-?\d{1,3}(?:,\d{3})+(?:\.\d+)?(?![\d])|(?<![\w.])-?\d+(?:\.\d+)?")
+_NUMBER = re.compile(r"(?<![\w.])-?\d{1,3}(?:,\d{3})+(?:\.\d+)?(?![\d])|(?<![\w.])-?\d+(?:\.\d+)?(?:[eE][-+]?\d+(?![\d.]))?")
 
 
 def normalize(text: str, pdf: bool = False) -> str:
@@ -83,6 +83,11 @@ _SCALES = [
 ]
 
 
+def _plain(value: float) -> str:
+    """Shortest plain decimal for a value: 0.13 -> "0.13", 2.0 -> "2"."""
+    return f"{value:.10f}".rstrip("0").rstrip(".")
+
+
 def _close(a: float, b: float) -> bool:
     """Numbers equal up to float noise (values are compared as written, not rounded)."""
     return math.isclose(a, b, rel_tol=1e-9, abs_tol=1e-12)
@@ -105,6 +110,9 @@ def number_present(value: float, normalized_text: str) -> bool:
     tokens = number_tokens(normalized_text)
     if any(_close(value, t) for t in tokens):
         return True
+    # A positive curated exponent written with its sign inside the exponent: "x^{-0.13}", "x^-0.13".
+    if value > 0 and re.search(rf"\^\s*\{{?\s*-\s*{re.escape(_plain(value))}0*(?![\d])", normalized_text):
+        return True
     # Magnitudes written with a scale word or suffix: "400 Million", "1.5 Trillion", "70B", "8k".
     for scale, words in _SCALES:
         scaled = value / scale
@@ -112,7 +120,7 @@ def number_present(value: float, normalized_text: str) -> bool:
             continue
         number = f"{scaled:.6f}".rstrip("0").rstrip(".")  # 400.0 -> "400", 20.2 -> "20.2"
         # An integer may also be written with a decimal zero ("8.0 Billion").
-        pattern = re.escape(number) + (r"(?:\.0+)?" if "." not in number else "")
+        pattern = re.escape(number) + (r"(?:\.0+)?" if "." not in number else "0*")  # "72.90B" = 72.9e9
         if re.search(rf"(?<![\w.]){pattern}\s*(?:{words})(?![a-z])", normalized_text, re.I):
             return True
     if value != 0 and (abs(value) >= 1e5 or abs(value) < 1e-3):

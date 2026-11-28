@@ -54,6 +54,17 @@ def test_number_present_latex_alttext_scientific_notation():
     assert number_present(1.6e7, normalize(r"C_{{\rm c}}=1.6\times 10^{7} PF-days"))
 
 
+def test_number_present_exponent_minus_and_e_notation_and_padding():
+    # "(N/N_0)^{-0.13}": the curated alpha is positive; the minus belongs to the exponent notation.
+    assert number_present(0.13, normalize(r"L(N)=2.20+(N/6.3e1)^{-0.13}"))
+    assert not number_present(0.14, normalize(r"L(N)=2.20+(N/6.3e1)^{-0.13}"))
+    # Mid-range e-notation: "7.61e-2" is -0.0761 when signed, and 6.3e1 is 63.
+    assert number_present(-0.0761, normalize("d = -7.61e-2 and A = 1.63e-2"))
+    assert number_present(63.0, normalize("(N/6.3e1)"))
+    # Padded decimals with a scale suffix: 72.9e9 printed as "72.90B".
+    assert number_present(72.9e9, normalize("active 72.90B parameters"))
+
+
 def test_number_present_scale_words_and_suffixes():
     text = normalize("400 Million 1.92e+19 8.0 Billion; 67 Billion 5.76e+23 1.5 Trillion; Chinchilla 70B")
     assert number_present(4e8, text)
