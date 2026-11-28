@@ -29,7 +29,7 @@ def server():
 def _routes() -> list[tuple[str, bool]]:
     """(hash route, whether it must contain at least one chart) for every page of the site."""
     atlas = json.loads((DIST / "data" / "atlas.json").read_text(encoding="utf-8"))
-    routes = [("#/", True), ("#/chapters", False), ("#/tools", False), ("#/sources", False),
+    routes = [("#/", True), ("#/overview", True), ("#/chapters", False), ("#/tools", False), ("#/sources", False),
               ("#/methodology", False), ("#/glossary", False), ("#/disagreements", False)]
     routes += [("#/tools/compute-optimal", True), ("#/tools/time-horizons", True), ("#/tools/exponents", True), ("#/tools/rl-map", True), ("#/tools/compute-trends", False)]
     routes += [(f"#/chapter/{c['id']}", False) for c in atlas["categories"]]
