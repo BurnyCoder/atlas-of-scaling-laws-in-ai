@@ -42,12 +42,12 @@ laws:
       metric: final loss on a held-out test set
       metric_unit: cross-entropy (unit not stated in the text)
       eval_set: held-out split of C4
-      param_def: unknown
+      param_def: total
       compute_unit: FLOPs
-      flop_convention: "C = 6ND (Chinchilla convention)"
+      flop_convention: "C = 6ND (Chinchilla convention); parameter counts include embedding parameters (App. S, Eq. 23)"
       loss_kind: total
       notes: Eq. (17) assumes the model has at least the compute-optimal number of parameters for its unique tokens. R_D is the number of repetitions beyond the first epoch and R_N the number of times the unique-parameter allocation is repeated.
-    fit_method: "Chinchilla constants refitted on C4 (App. B); the decay constants R_N* and R_D* fitted on the multi-epoch runs (Sec. 3.1, Table 1)"
+    fit_method: "Chinchilla constants refitted on C4 (App. B); the decay constants R_N* and R_D* then fitted with the other constants fixed, by Huber loss on the log-sum-exp form as in Hoffmann et al. (Sec. 3.1, Eq. 16, Table 1)"
   - id: fit-quality
     name: Decay constants and fit quality
     summary: Unrounded decay constants of the fit and the coefficient of determination compared with simpler variants.
@@ -68,7 +68,7 @@ caveats:
   - text: The coefficient of determination of the full fit is modest, and the paper notes that double descent and noisy single runs per data budget complicate fitting the decay constants.
     cites: [self]
   - text: The Chinchilla constants underneath are refitted on C4 rather than taken from the original paper, so absolute losses are not comparable with the original Chinchilla fit.
-    cites: [hoffmann2022]
+    cites: [self, hoffmann2022]
 explain:
   layman: When there is not enough fresh text, a language model can reread the same text several times. A few passes are almost as good as new text, but each further pass is worth less, and eventually rereading stops helping at all.
-  expert: Effective data is U_D plus U_D times R_D* times one minus exp(-R_D/R_D*), with R_D* = {{data-constrained-loss.R_D_star}}, so effective data can never exceed the unique tokens multiplied by one plus R_D*. Excess parameters decay faster (R_N* = {{data-constrained-loss.R_N_star}}), so the data-constrained optimum spends extra compute on epochs before parameters. The full fit reaches a coefficient of determination of {{fit-quality.r2_eq14}} versus {{fit-quality.r2_no_decay}} for plain Chinchilla.
+  expert: Effective data is U_D plus U_D times R_D* times one minus exp(-R_D/R_D*), with R_D* = {{data-constrained-loss.R_D_star}}, so effective data can never exceed the unique tokens multiplied by one plus R_D*. Excess parameters decay faster (R_N* = {{data-constrained-loss.R_N_star}}), so the paper's data-constrained frontier allocates extra compute to epochs faster than to parameters. The full fit reaches a coefficient of determination of {{fit-quality.r2_eq14}} versus {{fit-quality.r2_no_decay}} for plain Chinchilla.

@@ -38,6 +38,7 @@
       laws: [clark2022/s-base, clark2022/rl-r, clark2022/hash]
     - title: "Fine-grained mixture of experts"
       laws: [krajewski2024/moe-granularity, krajewski2024/dense]
+      note: The x axis is total non-embedding parameters, so the curves compare models of equal total size; the paper's claim that mixture-of-experts wins is made at equal compute. The dense curve is dashed beyond the much smaller dense models it was fitted on.
     - title: "Joint dense and mixture-of-experts law"
       laws: [ludziejewski2025/joint-moe]
     - title: "Ling: compute-optimal size, dense versus mixture of experts"
@@ -84,6 +85,7 @@
       laws: [hilton2023/coinrun-easy, hilton2023/starpilot-easy]
     - title: "RL scaling laws in Craftax and Starpilot"
       laws: [zheng2026rlcraftax/elo-starpilot, zheng2026rlcraftax/elo-craftax]
+      note: Elo is measured against a different pool of agents in each environment, so the two heights are not comparable; compare how each curve rises with compute.
     - title: "Does RL expand reasoning? pass@1 and pass@256 during training"
       laws: [yue2025rlvr/passk-vs-rl-steps]
 
@@ -129,13 +131,15 @@
   items:
     - title: "One law, many modalities (Henighan et al.)"
       laws: [henighan2020/image-8x8-n, henighan2020/image-16x16-n, henighan2020/image-32x32-n, henighan2020/video-n, henighan2020/math-n]
+      note: Each modality has its own tokens, so a loss per token means something different in each; compare the slopes and how close each curve is to its floor, not the heights.
     - title: "Mixed-modal scaling laws (Aghajanyan et al.)"
       laws: [aghajanyan2023/text, aghajanyan2023/code, aghajanyan2023/image, aghajanyan2023/image-text, aghajanyan2023/speech, aghajanyan2023/speech-text, aghajanyan2023/molecules]
-      note: Each modality improves at its own rate; compare the slopes rather than the heights. Evaluated literally, the printed constants give implausibly high absolute losses, and the paper does not state the units of model and data size.
+      note: Each modality has its own tokens, so compare slopes, not heights. The curves show perplexity, the exponential of the loss, which is the quantity the paper's fitting equation makes its constants describe (atlas reading).
     - title: "Contrastive image-text models (CLIP)"
       laws: [cherti2022/imagenet-openclip, cherti2022/imagenet-clip]
     - title: "Speech language models"
       laws: [cuervo2024/speech, cuervo2024/speech-unigram]
+      note: The two curves use different speech tokenizations, so their losses are not on the same scale; compare the slopes.
     - title: "Diffusion transformers: loss of compute-optimal models"
       laws: [liang2024dit/loss]
     - title: "Protein language models: compute-optimal size"

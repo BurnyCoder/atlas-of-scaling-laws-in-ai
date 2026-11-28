@@ -10,16 +10,22 @@ METR reports that the length of tasks frontier agents can complete with 50% reli
 - For each model the file gives a release date, METR's 50% horizon estimate with a confidence interval, and an `is_sota` flag.
 - The file also stores METR's own doubling-time estimates, which are the comparison target.
 
-## Method (fixed in advance)
+## Method
+**Pre-registered** ([preregistration.md §6](../../preregistration.md)):
 - **Fit:** ordinary least squares of log₂(p50 horizon in minutes) on release date in decimal years. The slope is doublings per year, and the doubling time is 365.25 / slope days.
 - **Uncertainty:** a nonparametric bootstrap over models, with 10,000 resamples, seed 20261128, giving a 95% percentile interval.
 - **Main window (A1a)**, matching METR's stated filter: state-of-the-art models released from 2023-01-01, excluding points whose central estimate exceeds 16 h, which METR calls unreliable.
 - **Sensitivity windows:**
-  - A1b: all years
+  - A1b: all years (the protocol named a 2019 start; METR's all-time window was used instead)
   - A1c: from 2024
   - A1d: all models, not only state of the art
-  - A1e: including horizons above 16 h
 - **Falsification criterion:** the A1a point estimate falls outside METR's stored 95% interval.
+
+**Post hoc** (added after seeing the data; see the [deviations addendum](../../preregistration.md#addendum-2026-11-28-deviations-from-this-protocol)):
+- A1e: including horizons above 16 h.
+- **Window difference:** a paired bootstrap over the 2023-onward models. Each resample refits both the 2023-onward and the 2024-onward window, giving a 95% interval for the difference in doubling time. The two windows are nested, so comparing their separate intervals would be misleading.
+
+**Not run:** the release vs. evaluation date sensitivity, because the released file has release dates only.
 
 ## Results
 <!-- BEGIN atlas:a1-results -->
@@ -36,14 +42,19 @@ METR reports that the length of tasks frontier agents can complete with 50% reli
 Data sha256 `aae31902b0519a4da73e16643915e5e8aca13cd3315c3aac893ce3d6dfe92ad9`. Method: OLS of log2(p50 minutes) on release date (decimal years); bootstrap over models, 10,000 resamples, seed 20261128, 95% percentile interval.
 <!-- END atlas:a1-results -->
 
+<!-- BEGIN atlas:a1-window -->
+Post hoc, paired bootstrap: A1a (from 2023) minus A1c (from 2024) doubling time, days: 24.0 days (95% CI 0.0 to 48.9); the interval includes zero, so the two windows are not statistically distinguishable.
+<!-- END atlas:a1-window -->
+
 <!-- BEGIN atlas:a1-verdict -->
-**Reproduced.** Refit 128.7 days vs METR 128.7 days (METR 95% CI 104.4–158.0). METR bootstraps hierarchically over tasks and runs; this refit bootstraps over models using only per-model estimates.
+**Reproduced (computational).** Refit 128.7 days vs METR 128.7 days (METR 95% CI 104.4–158.0). A computational reproduction: the same least-squares computation on METR's own per-model estimates, not an independent measurement. METR bootstraps hierarchically over tasks and runs; this refit bootstraps over models.
 <!-- END atlas:a1-verdict -->
 
 ## Interpretation
-- **The point estimate matches.** The refit's estimates for A1a and A1b coincide with the two estimates stored in METR's file. This strongly suggests METR's point estimates are this same ordinary least-squares fit on state-of-the-art models up to 16 h. This is a reproduction of the computation, not an independent confirmation of the underlying measurements.
+- **The point estimate matches: a computational reproduction.** The refit's estimates for A1a and A1b coincide with the two estimates stored in METR's file. This strongly suggests METR's point estimates are this same unweighted ordinary least-squares fit on state-of-the-art models up to 16 h. It reproduces the computation on METR's own per-model estimates; it is not an independent confirmation of the underlying measurements.
+- **The criterion has little power.** METR's interval is wide, so many different fits would pass it. The exact match of the point estimates is the stronger evidence.
 - **The interval width is similar but not identical.** Our bootstrap resamples whole models, while METR's resamples tasks and runs hierarchically.
-- **The estimate depends on the window.** Starting the fit in 2024 gives a markedly shorter doubling time than starting it in 2023 or using all years. Adding models that were not state of the art, or the horizons above 16 h, changes it little.
+- **Window dependence is not established.** Starting the fit in 2024 gives a shorter point estimate than starting it in 2023, and using all years gives a longer one. But the paired-bootstrap interval for the 2023 vs 2024 difference includes zero (post hoc; see above), so with this few models the data do not show that the recent trend is faster. The two windows differ only by the models released in 2023 (compare the model counts of A1a and A1c). A resample that draws none of them gives a difference of exactly zero, which is why the interval's lower end sits at zero: the evidence for a difference rests on very few models. Adding models that were not state of the art, or the horizons above 16 h, changes the estimate little.
 - **Small samples.** The windows contain only a dozen or so models. The trend is the slope of a line through few points, and the bootstrap intervals are correspondingly wide.
 
 ## Threats to validity

@@ -59,7 +59,7 @@ laws:
 caveats:
   - text: All numbers are reported by the developer about its own product, on an internal evaluation and internal usage data that are not released, without absolute scores, sample sizes or uncertainty.
     cites: [self]
-  - text: The comparison is not compute-matched; the multi-agent system spends far more tokens than the single agent, so the gain mixes the effect of the architecture with the effect of a larger token budget, which the post itself names as the main driver.
+  - text: The comparison is not compute-matched. The post does not give the token counts of the two compared systems, but its usage multiples imply that multi-agent systems spend several times the tokens of a single agent (atlas inference), so the gain mixes the effect of the architecture with the effect of a larger token budget, which the post itself names as the main driver.
     cites: [self]
 explain:
   layman: Anthropic found that a lead AI agent which hands parts of a research question to several helper agents working in parallel did much better than one agent working alone, mainly because the team gets to read and think with many more words in total. The catch is cost; such teams burn through far more tokens than a normal chat.

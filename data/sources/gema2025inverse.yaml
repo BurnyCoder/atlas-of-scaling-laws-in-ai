@@ -36,7 +36,7 @@ laws:
 caveats:
   - text: Other studies find that the best test-time strategies improve monotonically with budget, so inverse scaling is task- and method-specific.
     cites: [agarwal2025tts]
-  - text: The tasks were constructed to elicit failures of long reasoning; on standard arithmetic benchmarks the same models keep high accuracy with extended reasoning, so the results show that inverse scaling exists, not how common it is.
+  - text: The tasks were designed to identify conditions that trigger inverse scaling, and on standard arithmetic benchmarks the same models keep high accuracy with extended reasoning. Atlas inference, not stated by the authors, is that the results therefore show that inverse scaling exists, not how common it is.
     cites: [self]
 explain:
   layman: Letting a reasoning model think longer usually helps, but this paper builds tasks where thinking longer makes answers worse, for example by getting distracted by irrelevant details or talking itself into spurious patterns.

@@ -72,4 +72,4 @@ caveats:
     cites: [self]
 explain:
   layman: OpenAI showed that its first reasoning model got better at a hard math exam both when it was trained with more reinforcement learning and when it was allowed to think longer before answering.
-  expert: Both panels show roughly log-linear gains in pass@1, but without tick labels the slopes cannot be converted into returns per FLOP. From the minor-tick pattern, the plotted points span less than two decades of compute in each panel. The text reports {{aime-sampling.pass1_percent}}% pass@1, {{aime-sampling.consensus64_percent}}% with consensus voting, and {{aime-sampling.rerank1000_percent}}% with learned re-ranking.
+  expert: Both panels show roughly log-linear gains in pass@1, but without tick labels the slopes cannot be converted into returns per FLOP. By the atlas's reading of the minor-tick pattern (an inference, not a statement of the post), the plotted points span less than two decades of compute in each panel. The text reports {{aime-sampling.pass1_percent}}% pass@1, {{aime-sampling.consensus64_percent}}% with consensus voting, and {{aime-sampling.rerank1000_percent}}% with learned re-ranking.

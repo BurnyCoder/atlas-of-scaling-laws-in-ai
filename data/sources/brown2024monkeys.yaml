@@ -32,7 +32,7 @@ laws:
     setup:
       metric: coverage, the fraction of problems solved by any of k samples (pass@k)
       metric_unit: percent of problems
-      eval_set: "SWE-bench Lite (Moatless Tools agent), CodeContests, MATH"
+      eval_set: "SWE-bench Lite (Moatless Tools agent), CodeContests, MATH (128 random test problems)"
       param_def: not-applicable
       compute_unit: number of samples per problem
       notes: Coverage assumes a perfect verifier; on SWE-bench Lite and CodeContests it is checked with the tasks' unit tests, on MATH against the reference answer.
@@ -64,7 +64,7 @@ laws:
     setup:
       metric: success rate with majority vote or reward-model selection, versus coverage
       metric_unit: percent of problems
-      eval_set: MATH (subset evaluated in the paper), Llama-3-8B-Instruct samples
+      eval_set: MATH (128 random test problems), Llama-3-8B-Instruct samples
       compute_unit: number of samples per problem
   - id: swebench-cost
     name: Repeated sampling versus stronger single samples on SWE-bench Lite (Table 1)
@@ -87,7 +87,7 @@ laws:
 caveats:
   - text: Coverage is the success rate with a perfect verifier; without one, the paper finds that majority voting and reward models plateau, so coverage overstates what repeated sampling delivers on tasks without automatic checks.
     cites: [self]
-  - text: A follow-up shows that per-problem success rates are themselves log-linear in the number of samples, and that the aggregate power law arises from a heavy-tailed distribution of single-sample success across problems.
+  - text: A follow-up shows that on each single problem the failure rate falls exponentially with the number of samples, and that the aggregate power law arises from a heavy-tailed distribution of single-sample success rates across problems.
     cites: [schaeffer2025monkeys]
   - text: The paper notes that some curves, such as a small instruct model on formal math proofs, do not follow the exponentiated power law closely.
     cites: [self]
@@ -95,4 +95,4 @@ caveats:
     cites: [self]
 explain:
   layman: If you let a language model try a problem many times and have a reliable way to check answers, the chance that at least one try is right keeps climbing as you add tries, over a very wide range. A weaker model with many tries can beat a stronger model with one.
-  expert: Coverage (pass@k) rises roughly log-linearly in k and is modelled as the exponential of a power law in k. On SWE-bench Lite an open coding model goes from {{coverage.swebench_one_sample_percent}}% with one sample to {{coverage.swebench_many_samples_percent}}% with {{coverage.swebench_many_samples_k}} samples, above the single-sample state of the art of {{coverage.swebench_single_sample_sota_percent}}%. On MATH, coverage reaches {{verifier-plateau.coverage_10000_samples_percent}}% while majority voting and reward-model selection stay near {{verifier-plateau.best_selection_10000_samples_percent}}%, so the gains require a verifier.
+  expert: Coverage (pass@k) often rises roughly log-linearly in k and is modelled as the exponential of a power law in k. On SWE-bench Lite an open coding model goes from {{coverage.swebench_one_sample_percent}}% with one sample to {{coverage.swebench_many_samples_percent}}% with {{coverage.swebench_many_samples_k}} samples, above the single-sample state of the art of {{coverage.swebench_single_sample_sota_percent}}%. On MATH, coverage reaches {{verifier-plateau.coverage_10000_samples_percent}}% while majority voting and reward-model selection stay near {{verifier-plateau.best_selection_10000_samples_percent}}%, so the gains require a verifier.

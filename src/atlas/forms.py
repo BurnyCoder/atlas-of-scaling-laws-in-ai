@@ -41,6 +41,7 @@ class Form:
     js: str  # JavaScript expression body
     example: dict[str, dict[str, float]] = field(default_factory=dict)
     exponents: dict[str, str] = field(default_factory=dict)  # exponent param -> input it scales
+    exponent_kind: str = ""  # one of EXPONENT_KINDS when exponents is non-empty
     _fn: Callable[..., Any] | None = None
 
     def evaluate(self, values: dict[str, float]) -> float:
@@ -48,6 +49,18 @@ class Form:
         assert self._fn is not None
         args = [values[name] for name in self.inputs + self.params]
         return float(self._fn(*args))
+
+
+# What an exponent means, declared per form so the exponent atlas never mixes unlike quantities
+# (review C3): a loss that falls as resource^-exponent above a fitted floor (reducible loss), a loss
+# that falls with no floor (total loss), a quantity that grows as resource^exponent (sign as fitted),
+# or an exponent nested inside a further transform, which is not comparable with direct exponents.
+EXPONENT_KINDS = {
+    "decay_reducible": "Loss above a fitted floor falls as resource^-exponent",
+    "decay_total": "Loss with no fitted floor falls as resource^-exponent",
+    "growth": "Quantity scales as resource^exponent (sign as fitted)",
+    "inner": "Exponent inside a composite form; not comparable with direct exponents",
+}
 
 
 def _symbol_table(inputs: list[str], params: list[str]) -> dict[str, sp.Symbol]:
@@ -84,10 +97,13 @@ def _build_form(form_id: str, spec: dict[str, Any]) -> Form:
         js=jscode(evaluated),
         example=spec.get("example") or {},
         exponents=dict(spec.get("exponents") or {}),
+        exponent_kind=spec.get("exponent_kind", ""),
     )
     bad = {k: v for k, v in form.exponents.items() if k not in params or v not in inputs}
     if bad:
         raise ValueError(f"form {form_id}: exponents {bad} must map params to inputs")
+    if form.exponents and form.exponent_kind not in EXPONENT_KINDS:
+        raise ValueError(f"form {form_id}: exponent_kind must be one of {sorted(EXPONENT_KINDS)}")
     ordered = [symbols[n] for n in inputs + params]
     form._fn = sp.lambdify(ordered, evaluated, modules="math")
     return form
@@ -131,6 +147,7 @@ def generate_ts(forms: dict[str, Form]) -> str:
         "  output: string;",
         "  latex: string;",
         "  exponents: Readonly<Record<string, string>>;",
+        '  exponentKind: "" | "decay_reducible" | "decay_total" | "growth" | "inner";',
         "  f: (v: Record<string, number>) => number;",
         "}",
         "",
@@ -148,6 +165,7 @@ def generate_ts(forms: dict[str, Form]) -> str:
             f"    output: {json.dumps(form.output)},",
             f"    latex: {json.dumps(form.latex)},",
             f"    exponents: {json.dumps(form.exponents)},",
+            f"    exponentKind: {json.dumps(form.exponent_kind)},",
             f"    f: (v: Record<string, number>): number => {{",
             f"      const {{ {names} }} = v;",
             f"      return {form.js};",

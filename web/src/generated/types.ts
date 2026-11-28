@@ -9,6 +9,10 @@ export type Slot = number;
 export type Title = string;
 export type Categories = CategoryOut[];
 export type Description1 = string;
+/**
+ * What the exponents mean: decay_reducible, decay_total, growth or inner.
+ */
+export type ExponentKind = string;
 export type Id1 = string;
 export type Inputs = string[];
 export type Latex = string;
@@ -219,6 +223,7 @@ export interface CategoryOut {
  */
 export interface FormOut {
   description: Description1;
+  exponent_kind: ExponentKind;
   exponents: Exponents;
   id: Id1;
   inputs: Inputs;

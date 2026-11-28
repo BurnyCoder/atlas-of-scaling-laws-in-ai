@@ -19,7 +19,7 @@ This review surveys what already exists for collecting, visualizing and fitting 
 - redraws many scaling laws interactively from their published constants;
 - covers test-time, RL and agent scaling alongside pretraining;
 - attaches a verified quote and an exact location to each number;
-- marks fitted ranges against extrapolation;
+- draws a curve solid only inside the fitted range the source states, dashed beyond it and dotted where no range is stated;
 - reproduces headline trends from released data.
 
 This atlas does those things. It reuses the existing collections rather than duplicating them:

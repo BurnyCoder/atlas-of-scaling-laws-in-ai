@@ -71,9 +71,9 @@ laws:
 caveats:
   - text: METR notes the trend is somewhat sensitive to task composition, and the new suite still has few tasks that the latest models fail, so the newest horizons remain poorly constrained.
     cites: [self]
-  - text: The post's original-suite estimate over the full period is shorter than the headline of the original paper and rests on a larger model set, so the two are not independent confirmations.
+  - text: The post's original-suite estimate over the full period is shorter than the doubling time in the original paper and uses a larger model set on the same original tasks, so the two are not independent confirmations (atlas inference).
     cites: [self, kwa2025metr]
-  - text: Doubling times shrink as the fit window moves later, so a single rate summarises the record poorly; later updates report still shorter doubling times on harder tasks.
+  - text: Doubling times shrink as the fit window moves later, so a single rate summarises the record poorly (atlas inference); a later update reports a still shorter doubling time on a harder, automatically scored task subset.
     cites: [self, metr2026q4]
 explain:
   layman: METR re-ran its measurement of how long a task AI agents can finish with more and longer tasks. On the new suite the full-record trend is unchanged, but progress among models released since 2023 looks faster than the original suite suggested.

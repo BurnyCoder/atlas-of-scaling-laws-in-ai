@@ -33,7 +33,7 @@ laws:
     y: {label: Downstream performance, unit: normalized score, scale: linear}
     setup:
       metric: principal components of standard benchmark scores; downstream metrics fitted as sigmoids of a linear function of the PCs
-      eval_set: standard LM benchmarks of public pretrained and instruction-tuned models
+      eval_set: standard LM benchmarks of public pretrained base models (instruction-tuned and proprietary models are analysed separately, Sec. 4.2 and App. C.1)
       param_def: not-applicable
       notes: Training compute enters only through each family's efficiency in converting compute to capabilities; no model is trained.
 caveats:

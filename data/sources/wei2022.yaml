@@ -26,12 +26,12 @@ laws:
     x: {label: Training compute at emergence, unit: FLOPs, scale: log}
     y: {label: Parameters at emergence, unit: parameters, scale: log}
     setup:
-      metric: smallest model scale at which performance is clearly above random (training FLOPs and parameters)
+      metric: smallest model scale at which performance is clearly above random (few-shot prompting), or at which an augmented prompting or finetuning strategy starts to beat the baseline without it (training FLOPs and parameters)
       metric_unit: FLOPs; parameters
       eval_set: tasks from the cited papers (BIG-Bench, MMLU, TruthfulQA, arithmetic and others)
       param_def: total
       compute_unit: FLOPs
-      notes: Each row comes from a different model family and paper, so the points mix architectures and training recipes; emergence thresholds depend on the models that happened to be evaluated.
+      notes: Each row comes from a different model family and paper, so the points mix architectures and training recipes. The authors state that the emergence scale is not an immutable property of an ability.
     points:
       - {x: 2.3e22, y: 1.3e10, series: few-shot prompting, label: "Addition/subtraction, three digits (GPT-3)", provenance: table, locator: {kind: table, ref: "Table 1"}}
       - {x: 3.1e23, y: 1.75e11, series: few-shot prompting, label: "Addition/subtraction, four to five digits (GPT-3)", provenance: table, locator: {kind: table, ref: "Table 1"}}
@@ -51,7 +51,7 @@ caveats:
     cites: [ruan2024]
   - text: A later analysis argues that many apparent emergent abilities are produced by discontinuous or nonlinear metrics such as exact-match accuracy, and that the same model outputs scored with continuous metrics improve smoothly.
     cites: [schaeffer2023]
-  - text: The emergence scale is the smallest evaluated model that clears chance, so it depends on which model sizes were trained and evaluated, and rows mix different model families.
+  - text: The authors state that the scale at which an ability emerges is not an immutable property of the ability and can shift with, for example, higher-quality training data; rows mix different model families. Atlas inference, not stated by the authors in these words, is that because the threshold is read off the smallest evaluated model above chance, it also depends on which model sizes happened to be trained and evaluated.
     cites: [self]
 explain:
   layman: Some abilities of language models, such as multi-step arithmetic, seem to appear suddenly once models pass a certain size, instead of improving gradually. This paper collected such cases and argued that they cannot be forecast by extrapolating from smaller models.

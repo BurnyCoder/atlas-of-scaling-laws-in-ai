@@ -27,7 +27,8 @@ laws:
     summary: Parameter count of the deployed generative recommender and its improvement in online A/B tests.
     stats:
       params: {value: 1.5e12, locator: {kind: abstract}}
-      online_ab_gain_percent: {value: 12.4, locator: {kind: abstract}}
+      online_ab_gain_percent: {value: 12.4, locator: {kind: abstract}, note: "Online E-Task gain of the ranking model over the DLRM baseline (Table 7), the largest online gain reported."}
+      online_ab_gain_c_task_percent: {value: 4.4, locator: {kind: table, ref: "Table 7"}, note: "Online C-Task gain of the same ranking model."}
       dlrm_saturation_params: {value: 2.0e11, locator: {kind: text, ref: "Experiments, scaling comparison of GRs and DLRMs"}, note: "Conventional recommenders saturate at about this many parameters in the paper's comparison."}
     x: {label: Training compute, unit: FLOPs, scale: log}
     y: {label: Recommendation quality, unit: unknown, scale: linear}
@@ -37,8 +38,10 @@ laws:
       param_def: total
       notes: The compute scaling plot is a figure without printed constants; the paper reports better scaling than conventional recommenders in both embedding and non-embedding parameters.
 caveats:
-  - text: Results are reported by the developer on proprietary data and online tests that cannot be reproduced, and the headline parameter count includes embedding parameters, so it is not comparable with dense language-model sizes.
+  - text: Results are reported by the developer on proprietary data and online tests that cannot be reproduced.
+    cites: [self]
+  - text: "Atlas inference: the paper does not split the headline parameter count, but recommendation models of this kind keep most parameters in embedding tables, so the count is probably dominated by embeddings and is not comparable with dense language-model sizes."
     cites: [self]
 explain:
   layman: Recommendation systems such as social media feeds usually stop improving when given more compute. Recasting recommendation as predicting the next user action, like a language model predicts the next word, made quality keep improving as compute grew.
-  expert: Generative recommenders built on the HSTU sequential transducer show a power-law relation between training compute and quality over the range plotted, unlike conventional deep learning recommendation models. The deployed model has {{deployment.params}} parameters and improved online metrics by {{deployment.online_ab_gain_percent}}%, while conventional recommenders saturated near {{deployment.dlrm_saturation_params}} parameters.
+  expert: Generative recommenders built on the HSTU sequential transducer show a power-law relation between training compute and quality over the range plotted, unlike conventional deep learning recommendation models. The deployed model has {{deployment.params}} parameters and improved online metrics by up to {{deployment.online_ab_gain_percent}}% (the ranking model's E-Task; its C-Task gain was {{deployment.online_ab_gain_c_task_percent}}%), while conventional recommenders saturated near {{deployment.dlrm_saturation_params}} parameters.

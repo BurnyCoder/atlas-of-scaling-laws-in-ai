@@ -43,7 +43,7 @@ laws:
       - {x: 16, y: 92.1, series: heterogeneous personas, provenance: table, locator: {kind: table, ref: "Table 1"}}
   - id: diversity-efficiency
     name: Agents needed to match sixteen homogeneous agents
-    summary: Averaged over seven benchmarks, full diversity (different models and personas) with {{diversity-efficiency.l4_agents_to_match}} agents matched the accuracy of {{diversity-efficiency.l1_agents}} homogeneous agents, for both voting and debate.
+    summary: In the paper's diversity-layer comparison, full diversity (different models and personas) with {{diversity-efficiency.l4_agents_to_match}} agents matched or exceeded the accuracy of {{diversity-efficiency.l1_agents}} homogeneous agents, for both voting and debate.
     stats:
       l1_agents: {value: 16, locator: {kind: table, ref: "Table 2"}}
       l4_agents_to_match: {value: 2, locator: {kind: table, ref: "Table 2"}}
@@ -57,12 +57,12 @@ laws:
     x: {label: Number of agents, unit: agents, scale: log}
     y: {label: Average accuracy, unit: "%", scale: linear}
     setup:
-      metric: accuracy averaged over seven benchmarks
+      metric: accuracy as reported in Table 2 (the caption does not state how the seven benchmarks are aggregated; the values differ from the Table 1 averages)
       metric_unit: percent
       eval_set: GSM8K, ARC, Formal Logic, TruthfulQA, HellaSwag, WinoGrande, Professional Medicine
-      notes: Diversity layers L1 (none), L2 (personas), L3 (models), L4 (models and personas); agent counts tested are two to sixteen.
+      notes: Diversity layers L1 (none), L2 (personas), L3 (models), L4 (models and personas); L1 and L2 results are averaged over three single-model runs; agent counts tested are two to sixteen.
 caveats:
-  - text: Homogeneous accuracy is not monotone in the number of agents in the tabulated results, and single runs are reported without uncertainty, so differences of a few points between neighbouring agent counts may be noise.
+  - text: Homogeneous accuracy is not monotone in the number of agents in the tabulated results, and results are reported without uncertainty, so differences of a few points between neighbouring agent counts may be noise.
     cites: [self]
   - text: An earlier study with a different protocol reports steady gains from adding homogeneous voting agents up to much larger ensembles; this paper attributes saturation to correlated outputs among homogeneous agents.
     cites: [li2024moreagents]

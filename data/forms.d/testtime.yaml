@@ -25,6 +25,7 @@ log_linear_tradeoff:
   output: C_test
   expr: "10**(a*log(C_train)/log(10) + b*elo + c)"
   exponents: {a: C_train}
+  exponent_kind: growth
   latex_names: {C_train: "C_{\\mathrm{train}}"}
   example:
     inputs: {C_train: 1.0e15, elo: -1000.0}
@@ -38,6 +39,7 @@ neg_log_power_law:
   output: p
   expr: "exp(-a*k**(-b))"
   exponents: {b: k}
+  exponent_kind: inner
   example:
     inputs: {k: 100.0}
     params: {a: 4.113, b: 0.370}
@@ -50,6 +52,7 @@ log10_linear:
   output: y
   expr: "10**(a*log(x)/log(10) + b)"
   exponents: {a: x}
+  exponent_kind: growth
   example:
     inputs: {x: 1.0e9}
     params: {a: 1.19, b: 2.03}

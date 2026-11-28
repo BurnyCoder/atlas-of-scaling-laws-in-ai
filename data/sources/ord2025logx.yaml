@@ -17,4 +17,4 @@ laws: []
 caveats: []
 explain:
   layman: An essay arguing that charts with a logarithmic compute axis can make steep cost increases look like steady progress, especially when the axis has no numbers.
-  expert: Ord compares the reasoning-model launch charts with brute-force repeated sampling, whose coverage also rises roughly linearly in log compute, and argues that gains on a log-x chart should be judged against that baseline and against the absolute cost, which unlabelled axes hide.
+  expert: Ord compares the reasoning-model launch charts with brute-force repeated sampling, whose coverage also rises roughly linearly in log compute, and argues that the published charts cannot distinguish the reasoning models' scaling from that baseline, so gains on a log-x chart should be judged against it and against the absolute cost, which unlabelled axes hide. He guesses, without quantitative evidence, that o1 does better than brute force.

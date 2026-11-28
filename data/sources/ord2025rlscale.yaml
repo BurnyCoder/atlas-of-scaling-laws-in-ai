@@ -30,8 +30,8 @@ laws:
       metric: AIME pass@1 accuracy read from the o1 chart
       notes: Ord's reading; the atlas digitizes the same chart in openai2024o1.
 caveats:
-  - text: The spans are read from axes without numbers; the minor-tick pattern of the same chart implies the plotted points span somewhat less than two orders of magnitude in each panel, more so for the test-time panel.
-    cites: [openai2024o1]
+  - text: Ord reads the spans from axes without numbers. Atlas inference, stated by neither Ord nor OpenAI, from the atlas's own digitization of the same chart (the OpenAI o1 entry) and assuming standard base-ten minor ticks; the plotted points span somewhat less than the assumed {{o1-chart-reading.assumed_span_x}}-fold range in each panel, and less in the test-time panel than in the training panel.
+    cites: [self, openai2024o1]
 explain:
-  layman: Ord argues that, on OpenAI's own chart, giving a reasoning model more training by reinforcement learning helped about half as much per step of compute as letting it think longer at answer time.
+  layman: Ord argues that, on OpenAI's own chart, each order of magnitude of extra reinforcement-learning training compute improved a reasoning model only about half as much as an order of magnitude of extra thinking at answer time, so RL needs twice as many orders of magnitude for the same gain.
   expert: Reading each panel as a {{o1-chart-reading.assumed_span_x}}-fold span, RL took AIME accuracy from {{o1-chart-reading.rl_from_percent}}% to {{o1-chart-reading.rl_to_percent}}% while inference took it from {{o1-chart-reading.inference_from_percent}}% to {{o1-chart-reading.inference_to_percent}}%, so matching the inference gain with RL would need a {{o1-chart-reading.rl_scaleup_for_inference_gain_x:,.0f}}-fold scale-up.

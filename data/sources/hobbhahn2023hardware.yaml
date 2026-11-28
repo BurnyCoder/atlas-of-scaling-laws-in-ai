@@ -59,7 +59,7 @@ laws:
       tensor_fp16_speedup_x:
         value: 10
         locator: {kind: text, ref: "Summary"}
-        note: Further performance increase from switching FP32 to tensor-FP16.
+        note: Further performance increase from switching FP32 to tensor-FP16; the report says this estimate uses limited data.
       accelerators:
         value: 47
         locator: {kind: text, ref: "Summary"}

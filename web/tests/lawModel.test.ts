@@ -1,7 +1,7 @@
 // Unit tests for curve sampling, fit-range splitting, formatting and compute-optimal allocation.
 import { describe, expect, it } from "vitest";
 import type { Law } from "../src/generated/types";
-import { chinchillaOptimum, curveSegments, decadesOutside, grid, plotRange } from "../src/lib/lawModel";
+import { allocationKind, chinchillaOptimum, curveSegments, decadesOutside, grid, paramValues, plotRange } from "../src/lib/lawModel";
 import { fmt } from "../src/lib/format";
 
 const chinchilla: Law = {
@@ -40,11 +40,26 @@ describe("lawModel", () => {
 
   it("splits the curve into extrapolation, fit and extrapolation segments that touch", () => {
     const segs = curveSegments(chinchilla, 7e6, 1.6e11, { D: 1.4e12 }, 120);
-    expect(segs.map((s) => s.inFit)).toEqual([false, true, false]);
+    expect(segs.map((s) => s.kind)).toEqual(["extrapolated", "fitted", "extrapolated"]);
     expect(segs[1].x[0]).toBe(segs[0].x[segs[0].x.length - 1]);
     // Loss decreases with N at fixed D.
     const ys = segs.flatMap((s) => s.y);
     expect(ys[0]).toBeGreaterThan(ys[ys.length - 1]);
+  });
+
+  it("never marks a curve as fitted when the source states no fitted range (review C2)", () => {
+    const noRange: Law = { ...chinchilla, x: { ...chinchilla.x, fit_range: null } };
+    const segs = curveSegments(noRange, 7e6, 1.6e11, { D: 1.4e12 }, 60);
+    expect(segs.map((s) => s.kind)).toEqual(["unstated"]);
+  });
+
+  it("classes a compute-optimal allocation by the fit's N and D ranges (review M1)", () => {
+    const withD: Law = { ...chinchilla, other_inputs: { D: { ...chinchilla.other_inputs.D, fit_range: [5e9, 5e11] } } };
+    const p = paramValues(withD);
+    expect(allocationKind(withD, chinchillaOptimum(p, 1e21))).toBe("fitted");
+    expect(allocationKind(withD, chinchillaOptimum(p, 1e27))).toBe("extrapolated");
+    // N inside its range but no D range stated: never "fitted".
+    expect(allocationKind(chinchilla, chinchillaOptimum(p, 1e21))).toBe("unstated");
   });
 
   it("measures decades outside the fit range", () => {

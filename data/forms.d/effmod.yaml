@@ -9,6 +9,7 @@ data_constrained_loss:
   output: L
   expr: "A/(k*U_D + R_N_star*k*U_D*(1 - exp(-R_N/R_N_star)))**alpha + B/(U_D + R_D_star*U_D*(1 - exp(-R_D/R_D_star)))**beta + E"
   exponents: {beta: U_D}
+  exponent_kind: decay_reducible
   latex_names: {U_D: "U_{D}", R_D: "R_{D}", R_N: "R_{N}", R_N_star: "R_{N}^{*}", R_D_star: "R_{D}^{*}"}
   example:
     inputs: {U_D: 1.0e11, R_D: 3.0, R_N: 0.0}
@@ -22,6 +23,7 @@ transfer_effective_data:
   output: D_T
   expr: "k*D_F**alpha*N**beta"
   exponents: {alpha: D_F, beta: N}
+  exponent_kind: growth
   latex_names: {D_F: "D_{F}"}
   example:
     inputs: {D_F: 3.0e5, N: 4.0e7}
@@ -47,6 +49,7 @@ moe_granularity_loss:
   output: L
   expr: "c + (g/G**gamma + a)/N**alpha + b/D**beta"
   exponents: {alpha: N, beta: D, gamma: G}
+  exponent_kind: decay_reducible
   example:
     inputs: {N: 1.0e9, D: 2.894e10, G: 16.0}
     params: {a: 18.1, alpha: 0.115, b: 30.8, beta: 0.147, g: 2.1, gamma: 0.58, c: 0.47}
@@ -71,6 +74,7 @@ chinchilla_outer_exponent:
   output: L
   expr: "E + (A/N**alpha + B/D**beta)**gamma"
   exponents: {alpha: N, beta: D}
+  exponent_kind: inner
   example:
     inputs: {N: 1.0e9, D: 2.0e10}
     params: {E: 1.220, A: 3355.0, B: 18186.0, alpha: 0.408, beta: 0.431, gamma: 0.452}
@@ -83,6 +87,7 @@ distillation_student_loss:
   output: L_S
   expr: "L_T + L_T**(-c_0)*(1 + (L_T/((E + (A/N_S**alpha + B/D_S**beta)**gamma)*d_1))**(f_1**(-1)))**(-c_1*f_1)*(A_d/N_S**alpha_d + B_d/D_S**beta_d)**gamma_d"
   exponents: {alpha_d: N_S, beta_d: D_S}
+  exponent_kind: inner
   latex_names: {L_T: "L_{T}", N_S: "N_{S}", D_S: "D_{S}", A_d: "A'", B_d: "B'", alpha_d: "\\alpha'", beta_d: "\\beta'", gamma_d: "\\gamma'", c_0: "c_{0}", c_1: "c_{1}", d_1: "d_{1}", f_1: "f_{1}"}
   example:
     inputs: {L_T: 2.2, N_S: 1.0e9, D_S: 2.0e10}
@@ -96,6 +101,7 @@ proportional_decay:
   output: y
   expr: "(x/x_ref)**(-b)"
   exponents: {b: x}
+  exponent_kind: decay_total
   latex_names: {x_ref: 'x_{\mathrm{ref}}'}
   example:
     inputs: {x: 30.0, x_ref: 15.0}

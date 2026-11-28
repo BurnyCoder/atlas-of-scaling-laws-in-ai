@@ -24,7 +24,7 @@ laws:
       fewer_output_tokens_low_percent: {value: 50, locator: {kind: section, ref: "Faster, more efficient thinking"}}
       fewer_output_tokens_high_percent: {value: 80, locator: {kind: section, ref: "Faster, more efficient thinking"}}
       pro_gpqa_percent: {value: 88.4, locator: {kind: section, ref: "Evaluations"}, note: "GPT-5 pro (extended reasoning), without tools."}
-      aime2025_no_tools_percent: {value: 94.6, locator: {kind: section, ref: "Evaluations"}}
+      aime2025_no_tools_percent: {value: 94.6, locator: {kind: section, ref: "Evaluations"}, note: "GPT-5 (with thinking) on AIME 2025 without tools, at high reasoning effort."}
     x: {label: Output tokens, unit: tokens, scale: log}
     y: {label: Benchmark score, unit: "%", scale: linear}
     setup:
@@ -37,7 +37,7 @@ laws:
 caveats:
   - text: The token savings are given only as a range across capabilities, so they cannot be attached to specific benchmarks or turned into a curve, and they are reported by the developer.
     cites: [self]
-  - text: Fewer tokens at higher accuracy reflects a better model rather than a test-time scaling law; it shifts the curve rather than tracing it.
+  - text: By the atlas's reading, fewer tokens at higher accuracy compares two different models, so it shifts the score-versus-tokens curve rather than tracing a test-time scaling law along it.
     cites: [self]
 explain:
   layman: OpenAI said its new model thinks more efficiently than the previous reasoning model, getting better answers while writing far fewer words of reasoning, and that a version allowed to reason longer scores higher still.

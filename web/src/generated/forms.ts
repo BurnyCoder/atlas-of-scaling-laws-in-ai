@@ -10,6 +10,7 @@ export interface FormDef {
   output: string;
   latex: string;
   exponents: Readonly<Record<string, string>>;
+  exponentKind: "" | "decay_reducible" | "decay_total" | "growth" | "inner";
   f: (v: Record<string, number>) => number;
 }
 
@@ -23,6 +24,7 @@ export const FORMS: Record<string, FormDef> = {
     output: "y",
     latex: "\\left(\\frac{x_{c}}{x}\\right)^{\\alpha}",
     exponents: {"alpha": "x"},
+    exponentKind: "decay_total",
     f: (v: Record<string, number>): number => {
       const { x, x_c, alpha } = v;
       return Math.pow(x_c/x, alpha);
@@ -37,6 +39,7 @@ export const FORMS: Record<string, FormDef> = {
     output: "L",
     latex: "L_{\\infty} + \\left(\\frac{x_{0}}{x}\\right)^{\\alpha}",
     exponents: {"alpha": "x"},
+    exponentKind: "decay_reducible",
     f: (v: Record<string, number>): number => {
       const { x, L_inf, x_0, alpha } = v;
       return L_inf + Math.pow(x_0/x, alpha);
@@ -51,6 +54,7 @@ export const FORMS: Record<string, FormDef> = {
     output: "y",
     latex: "\\left(\\frac{x}{x_{\\mathrm{ref}}}\\right)^{a}",
     exponents: {"a": "x"},
+    exponentKind: "growth",
     f: (v: Record<string, number>): number => {
       const { x, x_ref, a } = v;
       return Math.pow(x/x_ref, a);
@@ -65,6 +69,7 @@ export const FORMS: Record<string, FormDef> = {
     output: "y",
     latex: "k x^{a}",
     exponents: {"a": "x"},
+    exponentKind: "growth",
     f: (v: Record<string, number>): number => {
       const { x, k, a } = v;
       return k*Math.pow(x, a);
@@ -79,6 +84,7 @@ export const FORMS: Record<string, FormDef> = {
     output: "L",
     latex: "E + \\frac{A}{N^{\\alpha}} + \\frac{B}{D^{\\beta}}",
     exponents: {"alpha": "N", "beta": "D"},
+    exponentKind: "decay_reducible",
     f: (v: Record<string, number>): number => {
       const { N, D, E, A, B, alpha, beta } = v;
       return A*Math.pow(N, -alpha) + B*Math.pow(D, -beta) + E;
@@ -93,6 +99,7 @@ export const FORMS: Record<string, FormDef> = {
     output: "L",
     latex: "\\left(\\left(\\frac{N_{c}}{N}\\right)^{\\frac{\\alpha_{N}}{\\alpha_{D}}} + \\frac{D_{c}}{D}\\right)^{\\alpha_{D}}",
     exponents: {"alpha_N": "N", "alpha_D": "D"},
+    exponentKind: "decay_total",
     f: (v: Record<string, number>): number => {
       const { N, D, N_c, D_c, alpha_N, alpha_D } = v;
       return Math.pow(Math.pow(N_c/N, alpha_N/alpha_D) + D_c/D, alpha_D);
@@ -107,6 +114,7 @@ export const FORMS: Record<string, FormDef> = {
     output: "R",
     latex: "R_{0} + \\frac{A - R_{0}}{1 + \\left(\\frac{C_{\\mathrm{mid}}}{C}\\right)^{B}}",
     exponents: {},
+    exponentKind: "",
     f: (v: Record<string, number>): number => {
       const { C, R_0, A, B, C_mid } = v;
       return R_0 + (A - R_0)/(Math.pow(C_mid/C, B) + 1);
@@ -121,6 +129,7 @@ export const FORMS: Record<string, FormDef> = {
     output: "y",
     latex: "y_{0} \\cdot 2^{\\frac{t - t_{0}}{T_{d}}}",
     exponents: {},
+    exponentKind: "",
     f: (v: Record<string, number>): number => {
       const { t, y_0, t_0, T_d } = v;
       return Math.pow(2, (t - t_0)/T_d)*y_0;
@@ -135,6 +144,7 @@ export const FORMS: Record<string, FormDef> = {
     output: "c",
     latex: "e^{a k^{b}}",
     exponents: {},
+    exponentKind: "",
     f: (v: Record<string, number>): number => {
       const { k, a, b } = v;
       return Math.exp(a*Math.pow(k, b));
@@ -149,6 +159,7 @@ export const FORMS: Record<string, FormDef> = {
     output: "f",
     latex: "\\frac{\\gamma}{1 + e^{- \\beta \\left(\\log{\\left(V \\right)} - \\alpha\\right)}} + \\delta",
     exponents: {},
+    exponentKind: "",
     f: (v: Record<string, number>): number => {
       const { V, gamma, beta, alpha, delta } = v;
       return delta + gamma/(1 + Math.exp(-beta*(-alpha + Math.log(V))));
@@ -163,6 +174,7 @@ export const FORMS: Record<string, FormDef> = {
     output: "y",
     latex: "k \\left(n + n_{0}\\right)^{a}",
     exponents: {"a": "n"},
+    exponentKind: "growth",
     f: (v: Record<string, number>): number => {
       const { n, k, n_0, a } = v;
       return k*Math.pow(n + n_0, a);
@@ -177,6 +189,7 @@ export const FORMS: Record<string, FormDef> = {
     output: "S",
     latex: "a + b \\log{\\left(c \\right)}",
     exponents: {},
+    exponentKind: "",
     f: (v: Record<string, number>): number => {
       const { c, a, b } = v;
       return a + b*Math.log(c);
@@ -191,6 +204,7 @@ export const FORMS: Record<string, FormDef> = {
     output: "H",
     latex: "\\frac{\\log{\\left(s \\right)}}{\\log{\\left(p \\right)}}",
     exponents: {},
+    exponentKind: "",
     f: (v: Record<string, number>): number => {
       const { p, s } = v;
       return Math.log(s)/Math.log(p);
@@ -205,6 +219,7 @@ export const FORMS: Record<string, FormDef> = {
     output: "P",
     latex: "\\frac{\\left(1 + e^{- b_{0} - \\frac{b_{T} \\log{\\left(T \\right)}}{\\log{\\left(2 \\right)}}}\\right)^{- \\nu}}{1 + e^{- c_{0} - \\frac{c_{A} \\log{\\left(X \\right)}}{\\log{\\left(2 \\right)}}}}",
     exponents: {},
+    exponentKind: "",
     f: (v: Record<string, number>): number => {
       const { T, X, c_0, c_A, b_0, b_T, nu } = v;
       return Math.pow(Math.exp(-b_0 - b_T*Math.log(T)/Math.log(2)) + 1, -nu)/(Math.exp(-c_0 - c_A*Math.log(X)/Math.log(2)) + 1);
@@ -219,6 +234,7 @@ export const FORMS: Record<string, FormDef> = {
     output: "L",
     latex: "\\frac{A}{\\left(k U_{D} + R_{N}^{*} k U_{D} \\left(1 - e^{\\frac{\\left(-1\\right) R_{N}}{R_{N}^{*}}}\\right)\\right)^{\\alpha}} + \\frac{B}{\\left(U_{D} + R_{D}^{*} U_{D} \\left(1 - e^{\\frac{\\left(-1\\right) R_{D}}{R_{D}^{*}}}\\right)\\right)^{\\beta}} + E",
     exponents: {"beta": "U_D"},
+    exponentKind: "decay_reducible",
     f: (v: Record<string, number>): number => {
       const { U_D, R_D, R_N, A, B, E, alpha, beta, R_N_star, R_D_star, k } = v;
       return A*Math.pow(R_N_star*U_D*k*(1 - Math.exp(-R_N/R_N_star)) + U_D*k, -alpha) + B*Math.pow(R_D_star*U_D*(1 - Math.exp(-R_D/R_D_star)) + U_D, -beta) + E;
@@ -233,6 +249,7 @@ export const FORMS: Record<string, FormDef> = {
     output: "D_T",
     latex: "k D_{F}^{\\alpha} N^{\\beta}",
     exponents: {"alpha": "D_F", "beta": "N"},
+    exponentKind: "growth",
     f: (v: Record<string, number>): number => {
       const { D_F, N, k, alpha, beta } = v;
       return Math.pow(D_F, alpha)*Math.pow(N, beta)*k;
@@ -247,6 +264,7 @@ export const FORMS: Record<string, FormDef> = {
     output: "L",
     latex: "10^{\\frac{a \\log{\\left(N \\right)}}{\\log{\\left(10 \\right)}} + \\frac{b \\log{\\left(\\frac{1}{\\frac{1}{E - 1 + \\frac{1}{\\frac{1}{E_{\\mathrm{start}}} - \\frac{1}{E_{\\max}}}} + \\frac{1}{E_{\\max}}} \\right)}}{\\log{\\left(10 \\right)}} + \\frac{c \\log{\\left(N \\right)} \\log{\\left(\\frac{1}{\\frac{1}{E - 1 + \\frac{1}{\\frac{1}{E_{\\mathrm{start}}} - \\frac{1}{E_{\\max}}}} + \\frac{1}{E_{\\max}}} \\right)}}{\\log{\\left(10 \\right)} \\log{\\left(10 \\right)}} + d}",
     exponents: {},
+    exponentKind: "",
     f: (v: Record<string, number>): number => {
       const { N, E, a, b, c, d, E_start, E_max } = v;
       return Math.pow(10, a*Math.log(N)/Math.log(10) + b*Math.log(1/(1/(E - 1 + 1/(1/E_start - 1/E_max)) + 1/E_max))/Math.log(10) + c*Math.log(N)*Math.log(1/(1/(E - 1 + 1/(1/E_start - 1/E_max)) + 1/E_max))/Math.pow(Math.log(10), 2) + d);
@@ -261,6 +279,7 @@ export const FORMS: Record<string, FormDef> = {
     output: "L",
     latex: "c + \\frac{\\frac{g}{G^{\\gamma}} + a}{N^{\\alpha}} + \\frac{b}{D^{\\beta}}",
     exponents: {"alpha": "N", "beta": "D", "gamma": "G"},
+    exponentKind: "decay_reducible",
     f: (v: Record<string, number>): number => {
       const { N, D, G, a, alpha, b, beta, g, gamma, c } = v;
       return c + Math.pow(N, -alpha)*(a + Math.pow(G, -gamma)*g) + Math.pow(D, -beta)*b;
@@ -275,6 +294,7 @@ export const FORMS: Record<string, FormDef> = {
     output: "L",
     latex: "a \\left(\\frac{1}{\\frac{1}{E - 1 + \\frac{1}{\\frac{1}{E_{\\mathrm{start}}} - \\frac{1}{E_{\\max}}}} + \\frac{1}{E_{\\max}}}\\right)^{\\delta} N^{\\alpha + \\gamma \\log{\\left(\\frac{1}{\\frac{1}{E - 1 + \\frac{1}{\\frac{1}{E_{\\mathrm{start}}} - \\frac{1}{E_{\\max}}}} + \\frac{1}{E_{\\max}}} \\right)}} + b \\left(\\frac{1}{\\frac{1}{E - 1 + \\frac{1}{\\frac{1}{E_{\\mathrm{start}}} - \\frac{1}{E_{\\max}}}} + \\frac{1}{E_{\\max}}}\\right)^{\\omega} D^{\\beta + \\zeta \\log{\\left(\\frac{1}{\\frac{1}{E - 1 + \\frac{1}{\\frac{1}{E_{\\mathrm{start}}} - \\frac{1}{E_{\\max}}}} + \\frac{1}{E_{\\max}}} \\right)}} + c",
     exponents: {},
+    exponentKind: "",
     f: (v: Record<string, number>): number => {
       const { N, D, E, a, alpha, delta, gamma, b, beta, omega, zeta, E_start, E_max, c } = v;
       return Math.pow(D, beta + zeta*Math.log(1/(1/(E - 1 + 1/(1/E_start - 1/E_max)) + 1/E_max)))*b*Math.pow(1/(1/(E - 1 + 1/(1/E_start - 1/E_max)) + 1/E_max), omega) + Math.pow(N, alpha + gamma*Math.log(1/(1/(E - 1 + 1/(1/E_start - 1/E_max)) + 1/E_max)))*a*Math.pow(1/(1/(E - 1 + 1/(1/E_start - 1/E_max)) + 1/E_max), delta) + c;
@@ -289,6 +309,7 @@ export const FORMS: Record<string, FormDef> = {
     output: "L",
     latex: "E + \\left(\\frac{A}{N^{\\alpha}} + \\frac{B}{D^{\\beta}}\\right)^{\\gamma}",
     exponents: {"alpha": "N", "beta": "D"},
+    exponentKind: "inner",
     f: (v: Record<string, number>): number => {
       const { N, D, E, A, B, alpha, beta, gamma } = v;
       return E + Math.pow(A*Math.pow(N, -alpha) + B*Math.pow(D, -beta), gamma);
@@ -303,6 +324,7 @@ export const FORMS: Record<string, FormDef> = {
     output: "L_S",
     latex: "L_{T} + L_{T}^{- c_{0}} \\left(1 + \\left(\\frac{L_{T}}{\\left(E + \\left(\\frac{A}{N_{S}^{\\alpha}} + \\frac{B}{D_{S}^{\\beta}}\\right)^{\\gamma}\\right) d_{1}}\\right)^{\\frac{1}{f_{1}}}\\right)^{- c_{1} f_{1}} \\left(\\frac{A'}{N_{S}^{\\alpha'}} + \\frac{B'}{D_{S}^{\\beta'}}\\right)^{\\gamma'}",
     exponents: {"alpha_d": "N_S", "beta_d": "D_S"},
+    exponentKind: "inner",
     f: (v: Record<string, number>): number => {
       const { L_T, N_S, D_S, E, A, B, alpha, beta, gamma, A_d, B_d, alpha_d, beta_d, gamma_d, c_0, c_1, d_1, f_1 } = v;
       return L_T + Math.pow(L_T, -c_0)*Math.pow(A_d*Math.pow(N_S, -alpha_d) + B_d*Math.pow(D_S, -beta_d), gamma_d)*Math.pow(Math.pow(L_T/(d_1*(E + Math.pow(A*Math.pow(N_S, -alpha) + B*Math.pow(D_S, -beta), gamma))), 1/f_1) + 1, -c_1*f_1);
@@ -317,6 +339,7 @@ export const FORMS: Record<string, FormDef> = {
     output: "y",
     latex: "\\left(\\frac{x}{x_{\\mathrm{ref}}}\\right)^{- b}",
     exponents: {"b": "x"},
+    exponentKind: "decay_total",
     f: (v: Record<string, number>): number => {
       const { x, x_ref, b } = v;
       return Math.pow(x/x_ref, -b);
@@ -331,6 +354,7 @@ export const FORMS: Record<string, FormDef> = {
     output: "L",
     latex: "\\left(\\frac{N_{c}}{N}\\right)^{\\alpha_{N}} + \\left(\\frac{S_{c}}{S}\\right)^{\\alpha_{S}}",
     exponents: {"alpha_N": "N", "alpha_S": "S"},
+    exponentKind: "decay_total",
     f: (v: Record<string, number>): number => {
       const { N, S, N_c, S_c, alpha_N, alpha_S } = v;
       return Math.pow(N_c/N, alpha_N) + Math.pow(S_c/S, alpha_S);
@@ -345,6 +369,7 @@ export const FORMS: Record<string, FormDef> = {
     output: "L",
     latex: "e^{a_{1} N^{\\gamma_{1}} + b_{1}} + e^{a_{2} N^{\\gamma_{2}} + b_{2}} D^{- e^{a_{3} N^{\\gamma_{3}} + b_{3}}}",
     exponents: {},
+    exponentKind: "",
     f: (v: Record<string, number>): number => {
       const { N, D, a1, g1, b1, a2, g2, b2, a3, g3, b3 } = v;
       return Math.exp(Math.pow(N, g1)*a1 + b1) + Math.pow(D, -Math.exp(Math.pow(N, g3)*a3 + b3))*Math.exp(Math.pow(N, g2)*a2 + b2);
@@ -359,6 +384,7 @@ export const FORMS: Record<string, FormDef> = {
     output: "I",
     latex: "\\left(\\left(\\frac{N_{c}}{N}\\right)^{\\alpha_{N}} + \\left(\\frac{E_{c}}{E}\\right)^{\\alpha_{E}}\\right)^{- \\frac{1}{\\beta}}",
     exponents: {"alpha_N": "N", "alpha_E": "E"},
+    exponentKind: "inner",
     f: (v: Record<string, number>): number => {
       const { N, E, N_c, E_c, alpha_N, alpha_E, beta } = v;
       return Math.pow(Math.pow(E_c/E, alpha_E) + Math.pow(N_c/N, alpha_N), -1/beta);
@@ -373,6 +399,7 @@ export const FORMS: Record<string, FormDef> = {
     output: "k",
     latex: "\\frac{K_{\\max}}{1 + \\frac{N_{0}}{N}}",
     exponents: {},
+    exponentKind: "",
     f: (v: Record<string, number>): number => {
       const { N, K_max, N_0 } = v;
       return K_max/(1 + N_0/N);
@@ -387,6 +414,7 @@ export const FORMS: Record<string, FormDef> = {
     output: "L",
     latex: "e^{\\alpha + \\beta_{k} \\log{\\left(k \\right)} + \\beta_{n} \\log{\\left(n \\right)} + \\gamma \\log{\\left(k \\right)} \\log{\\left(n \\right)}} + e^{\\zeta + \\eta \\log{\\left(k \\right)}}",
     exponents: {},
+    exponentKind: "",
     f: (v: Record<string, number>): number => {
       const { n, k, alpha, beta_k, beta_n, gamma, zeta, eta } = v;
       return Math.exp(eta*Math.log(k) + zeta) + Math.exp(alpha + beta_k*Math.log(k) + beta_n*Math.log(n) + gamma*Math.log(k)*Math.log(n));
@@ -401,6 +429,7 @@ export const FORMS: Record<string, FormDef> = {
     output: "Elo",
     latex: "d_{\\mathrm{Elo}} \\log{\\left(C \\right)} + a_{\\mathrm{Elo}}",
     exponents: {},
+    exponentKind: "",
     f: (v: Record<string, number>): number => {
       const { C, a_Elo, d_Elo } = v;
       return a_Elo + d_Elo*Math.log(C)/Math.log(10);
@@ -415,6 +444,7 @@ export const FORMS: Record<string, FormDef> = {
     output: "elo",
     latex: "\\min\\left(0, \\max\\left(m^{\\mathrm{plateau}}_{S} S + c^{\\mathrm{plateau}}, m^{\\mathrm{incline}}_{S} S + \\frac{m^{\\mathrm{incline}}_{C} \\log{\\left(C \\right)}}{\\log{\\left(10 \\right)}} + c^{\\mathrm{incline}}\\right)\\right)",
     exponents: {},
+    exponentKind: "",
     f: (v: Record<string, number>): number => {
       const { C, S, m_plateau_S, c_plateau, m_incline_C, m_incline_S, c_incline } = v;
       return Math.min(0, Math.max(S*m_plateau_S + c_plateau, S*m_incline_S + c_incline + m_incline_C*Math.log(C)/Math.log(10)));
@@ -429,6 +459,7 @@ export const FORMS: Record<string, FormDef> = {
     output: "C_test",
     latex: "10^{\\frac{a \\log{\\left(C_{\\mathrm{train}} \\right)}}{\\log{\\left(10 \\right)}} + b elo + c}",
     exponents: {"a": "C_train"},
+    exponentKind: "growth",
     f: (v: Record<string, number>): number => {
       const { C_train, elo, a, b, c } = v;
       return Math.pow(10, a*Math.log(C_train)/Math.log(10) + b*elo + c);
@@ -443,6 +474,7 @@ export const FORMS: Record<string, FormDef> = {
     output: "p",
     latex: "e^{- a k^{- b}}",
     exponents: {"b": "k"},
+    exponentKind: "inner",
     f: (v: Record<string, number>): number => {
       const { k, a, b } = v;
       return Math.exp(-a*Math.pow(k, -b));
@@ -457,6 +489,7 @@ export const FORMS: Record<string, FormDef> = {
     output: "y",
     latex: "10^{\\frac{a \\log{\\left(x \\right)}}{\\log{\\left(10 \\right)}} + b}",
     exponents: {"a": "x"},
+    exponentKind: "growth",
     f: (v: Record<string, number>): number => {
       const { x, a, b } = v;
       return Math.pow(10, a*Math.log(x)/Math.log(10) + b);

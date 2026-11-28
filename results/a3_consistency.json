@@ -8,19 +8,27 @@
   "besiroglu_replication_a_from_constants": 0.5126121076233184,
   "besiroglu_replication_tokens_per_param_at_chinchilla_budget": 18.391244955314203,
   "hoffmann_table2_a_approach3": 0.46,
+  "hoffmann_table2_a_approach3_ci": [
+   0.454,
+   0.455
+  ],
   "besiroglu_printed_a_unrounded": 0.454,
   "besiroglu_printed_a_replication": 0.5126,
-  "chinchilla_table3_6nd_over_c": {
+  "chinchilla_table3_c_over_6nd": {
    "400M": 1.0,
-   "1B": 1.0016528925619834,
-   "10B": 1.0004878048780486,
-   "67B": 1.046875,
-   "175B": 1.009090909090909,
-   "280B": 1.0012121212121212,
-   "520B": 1.0005830903790087,
-   "1T": 1.0015748031496063,
-   "10T": 0.9978461538461538
+   "1B": 0.9983498349834984,
+   "10B": 0.9995124329595321,
+   "67B": 0.9552238805970149,
+   "175B": 0.9909909909909911,
+   "280B": 0.9987893462469734,
+   "520B": 0.9994172494172493,
+   "1T": 0.9984276729559749,
+   "10T": 1.002158495220475
   },
+  "deepseek_m_times_d_prefactor": 1.0001194,
+  "deepseek_m_plus_d_exponents": 1.0,
+  "jones_test_cut_per_tenfold_from_slope": 15.848931924611133,
+  "jones_test_cut_per_tenfold_stated": 15.0,
   "scalerl_asymptote_spread_across_windows": 0.010000000000000009,
   "scalerl_stated_error_margin": 0.02,
   "o1_highest_test_time_point_percent": 74.88,
@@ -31,70 +39,176 @@
     "D_max": 500000000000.0,
     "E": 1.69,
     "reducible_at_corner": 0.35557367242118376,
-    "ratio_to_E": 0.21039862273442828
+    "total_at_corner": 2.0455736724211837,
+    "ratio_to_E": 0.21039862273442828,
+    "drawn_as": "loss",
+    "implausible": false,
+    "implausible_if_read_as_loss": false
    },
    "aghajanyan2023/text": {
-    "N_max": 30000000000.0,
+    "N_max": 6700000000.0,
     "D_max": 100000000000.0,
     "E": 2.42,
-    "reducible_at_corner": 13.961091909866848,
-    "ratio_to_E": 5.769046243746632
+    "reducible_at_corner": 15.945104156721257,
+    "total_at_corner": 18.36510415672126,
+    "ratio_to_E": 6.588886015174073,
+    "drawn_as": "perplexity",
+    "implausible": false,
+    "implausible_if_read_as_loss": false
    },
    "aghajanyan2023/code": {
-    "N_max": 30000000000.0,
+    "N_max": 6700000000.0,
     "D_max": 100000000000.0,
     "E": 0.16,
-    "reducible_at_corner": 1.4354821446374666,
-    "ratio_to_E": 8.971763403984166
+    "reducible_at_corner": 1.4957628883754739,
+    "total_at_corner": 1.6557628883754738,
+    "ratio_to_E": 9.348518052346712,
+    "drawn_as": "perplexity",
+    "implausible": false,
+    "implausible_if_read_as_loss": false
    },
    "aghajanyan2023/image": {
-    "N_max": 30000000000.0,
+    "N_max": 6700000000.0,
     "D_max": 100000000000.0,
     "E": 2.84,
-    "reducible_at_corner": 47.3346603768089,
-    "ratio_to_E": 16.667133935496093
+    "reducible_at_corner": 50.52218640183759,
+    "total_at_corner": 53.36218640183759,
+    "ratio_to_E": 17.789502254168166,
+    "drawn_as": "perplexity",
+    "implausible": false,
+    "implausible_if_read_as_loss": true
    },
    "aghajanyan2023/image-text": {
-    "N_max": 30000000000.0,
+    "N_max": 6700000000.0,
     "D_max": 100000000000.0,
     "E": 2.47,
-    "reducible_at_corner": 58.31609779996758,
-    "ratio_to_E": 23.609756194318855
+    "reducible_at_corner": 61.809464373865225,
+    "total_at_corner": 64.27946437386522,
+    "ratio_to_E": 25.024074645289563,
+    "drawn_as": "perplexity",
+    "implausible": false,
+    "implausible_if_read_as_loss": true
    },
    "aghajanyan2023/speech": {
-    "N_max": 30000000000.0,
+    "N_max": 6700000000.0,
     "D_max": 100000000000.0,
     "E": 3.02,
-    "reducible_at_corner": 0.5571300397068525,
-    "ratio_to_E": 0.18448014559829554
+    "reducible_at_corner": 0.6087577481413861,
+    "total_at_corner": 3.628757748141386,
+    "ratio_to_E": 0.2015754132918497,
+    "drawn_as": "perplexity",
+    "implausible": false,
+    "implausible_if_read_as_loss": false
    },
    "aghajanyan2023/speech-text": {
-    "N_max": 30000000000.0,
+    "N_max": 6700000000.0,
     "D_max": 100000000000.0,
     "E": 2.69,
-    "reducible_at_corner": 0.6165713540354719,
-    "ratio_to_E": 0.2292086817975732
+    "reducible_at_corner": 0.6659492486948573,
+    "total_at_corner": 3.3559492486948574,
+    "ratio_to_E": 0.2475647764664897,
+    "drawn_as": "perplexity",
+    "implausible": false,
+    "implausible_if_read_as_loss": false
    },
    "aghajanyan2023/molecules": {
-    "N_max": 30000000000.0,
+    "N_max": 6700000000.0,
     "D_max": 100000000000.0,
     "E": 2.39,
-    "reducible_at_corner": 0.2824101185418367,
-    "ratio_to_E": 0.11816322951541283
+    "reducible_at_corner": 0.29799380054068514,
+    "total_at_corner": 2.6879938005406854,
+    "ratio_to_E": 0.12468359855258791,
+    "drawn_as": "perplexity",
+    "implausible": false,
+    "implausible_if_read_as_loss": false
+   },
+   "sardana2023/fit-le100": {
+    "N_max": 6000000000.0,
+    "D_max": 246000000000.0,
+    "E": 0.17,
+    "reducible_at_corner": 2.046879442065898,
+    "total_at_corner": 2.2168794420658977,
+    "ratio_to_E": 12.040467306269987,
+    "drawn_as": "loss",
+    "implausible": false,
+    "implausible_if_read_as_loss": false
+   },
+   "sardana2023/fit-le250": {
+    "N_max": 6000000000.0,
+    "D_max": 615000000000.0,
+    "E": 0.98,
+    "reducible_at_corner": 1.2759850695708894,
+    "total_at_corner": 2.2559850695708894,
+    "ratio_to_E": 1.3020255811947852,
+    "drawn_as": "loss",
+    "implausible": false,
+    "implausible_if_read_as_loss": false
+   },
+   "sardana2023/fit-le500": {
+    "N_max": 6000000000.0,
+    "D_max": 1230000000000.0,
+    "E": 0.95,
+    "reducible_at_corner": 1.3306567176227784,
+    "total_at_corner": 2.2806567176227786,
+    "ratio_to_E": 1.4006912817081878,
+    "drawn_as": "loss",
+    "implausible": false,
+    "implausible_if_read_as_loss": false
+   },
+   "sardana2023/fit-all": {
+    "N_max": 6000000000.0,
+    "D_max": 1510000000000.0,
+    "E": 1.45,
+    "reducible_at_corner": 0.7507155579468875,
+    "total_at_corner": 2.2007155579468876,
+    "ratio_to_E": 0.5177348675495776,
+    "drawn_as": "loss",
+    "implausible": false,
+    "implausible_if_read_as_loss": false
+   },
+   "krajewski2024/dense": {
+    "N_max": 85000000.0,
+    "D_max": 66000000000.0,
+    "E": 0.47,
+    "reducible_at_corner": 2.761667811739058,
+    "total_at_corner": 3.231667811739058,
+    "ratio_to_E": 5.875888961146932,
+    "drawn_as": "loss",
+    "implausible": false,
+    "implausible_if_read_as_loss": false
+   },
+   "cuervo2024/speech": {
+    "N_max": 823000000.0,
+    "D_max": 8500000000.0,
+    "E": 1.73,
+    "reducible_at_corner": 0.2468152001301521,
+    "total_at_corner": 1.976815200130152,
+    "ratio_to_E": 0.14266774573997232,
+    "drawn_as": "loss",
+    "implausible": false,
+    "implausible_if_read_as_loss": false
    },
    "besiroglu2024/replication-fit": {
     "N_max": 16000000000.0,
     "D_max": 500000000000.0,
     "E": 1.8172,
     "reducible_at_corner": 0.24573948588949035,
-    "ratio_to_E": 0.13522974129952145
+    "total_at_corner": 2.0629394858894905,
+    "ratio_to_E": 0.13522974129952145,
+    "drawn_as": "loss",
+    "implausible": false,
+    "implausible_if_read_as_loss": false
    },
    "besiroglu2024/hoffmann-unrounded": {
     "N_max": 16000000000.0,
     "D_max": 500000000000.0,
     "E": 1.6934,
     "reducible_at_corner": 0.3312732680054824,
-    "ratio_to_E": 0.19562611787261272
+    "total_at_corner": 2.0246732680054826,
+    "ratio_to_E": 0.19562611787261272,
+    "drawn_as": "loss",
+    "implausible": false,
+    "implausible_if_read_as_loss": false
    }
   },
   "llama3_tokens_from_printed_constants": 10463652401050.807,

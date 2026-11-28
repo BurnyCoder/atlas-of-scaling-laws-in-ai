@@ -264,6 +264,7 @@ class FormOut(_Strict):
     output: str
     latex: str
     exponents: dict[str, str] = Field(default_factory=dict, description="Exponent param -> input it scales.")
+    exponent_kind: str = Field("", description="What the exponents mean: decay_reducible, decay_total, growth or inner.")
 
 
 class CategoryOut(_Strict):

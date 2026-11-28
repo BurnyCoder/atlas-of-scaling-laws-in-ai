@@ -29,13 +29,13 @@ laws:
       a: {value: 1.724, ci: [1.685, 1.763], locator: {kind: equation, ref: "Sec. 4.4 (Turn count follows power-law scaling)"}, note: "95% CI on the exponent as printed."}
     stats:
       r_squared: {value: 0.974, locator: {kind: equation, ref: "Sec. 4.4 (Turn count follows power-law scaling)"}}
-    x: {label: Number of agents, symbol: n, unit: agents, scale: linear, plot_range: [1, 9]}
+    x: {label: Number of agents, symbol: n, unit: agents, scale: linear, fit_range: [1, 4], plot_range: [1, 10]}
     y: {label: Total reasoning turns per trial, unit: turns, scale: log}
     setup:
       metric: total reasoning turns (reasoning-response exchanges) per trial
       metric_unit: turns
       eval_set: six agentic benchmarks (Finance Agent, BrowseComp Plus, WorkBench, Plancraft, SWE-bench Verified, Terminal-Bench)
-      notes: Fitted across architecture-aggregated means; the paper notes substantial within-architecture variance. All configurations were matched for total reasoning-token budget. The paper explores up to nine agents, so the plot range is display only.
+      notes: Fitted across architecture-aggregated means; the paper notes substantial within-architecture variance. All configurations were matched for total reasoning-token budget. Agent counts in the data span one to four (log-transform note under Table 4); the paper itself extrapolates the fit to teams of six and ten, which the plot range covers.
     fit_method: "Power-law fit across architecture-aggregated means (Sec. 4.4)"
   - id: message-density
     name: Success rate against message density
@@ -67,7 +67,7 @@ laws:
       max_relative_loss_percent: {value: 70.0, locator: {kind: abstract}, note: "Printed with a minus sign (sequential planning, independent agents)."}
       capability_ceiling_percent: {value: 45, locator: {kind: section, ref: "Sec. 1 (Introduction)"}, note: "Single-agent accuracy above which additional agents give negative returns."}
       agent_count_coef: {value: 0.040, locator: {kind: table, ref: "Table 4"}, note: "Coefficient of log(1 + number of agents); p = 0.487, not significant."}
-      baseline_x_agents_coef_magnitude: {value: 0.236, locator: {kind: table, ref: "Table 4"}, note: "Interaction of single-agent baseline with log agent count; printed as negative, p = 0.004."}
+      baseline_x_agents_coef_magnitude: {value: 0.236, locator: {kind: table, ref: "Table 4"}, note: "Interaction of single-agent baseline with log agent count; printed as negative, p = 0.004 under naive OLS. Under cluster-robust standard errors the paper reports it only as a directional pattern."}
       error_amplification_independent_x: {value: 17.2, locator: {kind: section, ref: "Sec. 1 (Introduction)"}}
       error_amplification_centralized_x: {value: 4.4, locator: {kind: section, ref: "Sec. 1 (Introduction)"}}
     x: {label: Number of agents, unit: agents, scale: linear}
@@ -84,4 +84,4 @@ caveats:
     cites: [self]
 explain:
   layman: Adding more AI agents to a team does not reliably help. Whether a team beats a single agent depends on the task; teams help on tasks that split into independent parts and hurt on step-by-step planning, and once a single agent is already fairly good, extra agents mostly add overhead.
-  expert: Across {{scaling-principle.configurations}} configurations, the best multi-agent variant ranged from {{scaling-principle.max_relative_gain_percent}}% better to {{scaling-principle.max_relative_loss_percent}}% worse than a single agent. Reasoning turns scale as T = {{turn-count.k}} (n + {{turn-count.n_0}})^{{turn-count.a}}, so coordination cost grows super-linearly. The regression reaches a cross-validated R squared of {{scaling-principle.r2_cv_intelligence_index}}, and the log agent-count coefficient ({{scaling-principle.agent_count_coef}}) is not significant on its own.
+  expert: Across {{scaling-principle.configurations}} configurations, multi-agent performance relative to a single agent ranged from {{scaling-principle.max_relative_gain_percent}}% better (centralized coordination on financial reasoning) to {{scaling-principle.max_relative_loss_percent}}% worse (independent agents on sequential planning). Reasoning turns scale as T = {{turn-count.k}} (n + {{turn-count.n_0}})^{{turn-count.a}}, so coordination cost grows super-linearly. The regression reaches a cross-validated R squared of {{scaling-principle.r2_cv_intelligence_index}}, and the log agent-count coefficient ({{scaling-principle.agent_count_coef}}) is not significant on its own.

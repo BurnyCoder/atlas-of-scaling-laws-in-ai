@@ -34,8 +34,9 @@ from atlas.textnorm import normalize, number_present
 log = logging.getLogger(__name__)
 
 NEAR_THRESHOLD = 95.0  # protocol section 5
-# Verdicts that satisfy CI. "weak": a small whole number found in the text, but with no words
-# describing it nearby; it passes but is flagged on the site and counted in the methodology.
+# Verdicts that satisfy CI. "weak": a common number (small whole number or short decimal) found in
+# the text, but with no words describing it nearby; it passes but is flagged on the site and counted
+# in the methodology.
 PASSING = {"verbatim", "near", "found", "manual", "weak", "ok"}
 _DIGITS = re.compile(r"\d+")
 
@@ -132,18 +133,34 @@ def _dataset_text(source: Source, path: str) -> tuple[str, str]:
 _STOP = {"with", "from", "that", "this", "than", "into", "over", "per", "the", "and", "for", "law", "laws", "stats", "value", "percent", "ratio", "model", "models"}
 
 
-def _is_small_whole(value: float) -> bool:
-    """Whole numbers below 100 occur everywhere in a paper (section numbers, counts, years' digits),
-    so finding them in the text is weak evidence on its own."""
-    return value == round(value) and abs(value) < 100
+def _needs_context(value: float) -> bool:
+    """Numbers that occur everywhere in a paper, so finding one in the text is weak evidence on its
+    own: whole numbers below 100 (section numbers, counts, years' digits) and decimals with at most
+    two significant digits, such as 0.47, 0.1 or 2.5 (review M8)."""
+    if value == round(value):
+        return abs(value) < 100
+    if "e" in f"{abs(value):g}":  # very small magnitudes are written distinctively (1e-05, 10^-5)
+        return False
+    return len(f"{abs(value):.2g}") >= len(f"{abs(value):g}") and float(f"{value:.2g}") == value
+
+
+def _number_pattern(value: float) -> str:
+    """Regex for `value` as written in text: whole numbers as digits; decimals with or without the
+    leading zero (0.47 or .47), never as part of a longer number (0.475 or 10.47)."""
+    if value == round(value):
+        return rf"(?<![\d.]){int(round(value))}(?![\d])"
+    whole, frac = f"{abs(value):g}".split(".")
+    lead = "0?" if whole == "0" else re.escape(whole)
+    sign = "[-−]" if value < 0 else ""
+    return rf"(?<![\d.]){sign}{lead}\.{frac}(?![\d])"
 
 
 def context_evidence(value: float, keywords: set[str], texts: list[str]) -> tuple[str, int]:
     """Best window (about 240 characters) around an occurrence of `value` and how many keywords it contains."""
-    number = str(int(round(value)))
+    pattern = _number_pattern(value)
     best, best_hits = "", 0
     for text in texts:
-        for m in re.finditer(rf"(?<![\d.]){re.escape(number)}(?![\d])", text):
+        for m in re.finditer(pattern, text):
             window = text[max(0, m.start() - 120) : m.end() + 120]
             hits = sum(1 for k in keywords if k in window.lower())
             if hits > best_hits:
@@ -197,8 +214,8 @@ def verify_source(source: Source, fetcher: Fetcher) -> tuple[dict[str, dict], li
             record["status"] = "found" if _value_written(payload.value, [dataset_text[1]]) else "fail"
         elif kind == "param":
             record["status"] = "found" if _value_written(payload.value, texts) else "fail"
-            if record["status"] == "found" and _is_small_whole(payload.value):
-                # A small whole number is only convincing next to words describing it.
+            if record["status"] == "found" and _needs_context(payload.value):
+                # A common number is only convincing next to words describing it.
                 law = source.laws[int(path.split(".")[1])]
                 keywords = _keywords(path.split(".")[-1], law.name, payload.note)
                 snippet, hits = context_evidence(payload.value, keywords, texts)

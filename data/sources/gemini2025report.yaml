@@ -29,4 +29,4 @@ caveats:
     cites: [self]
 explain:
   layman: Google's report on its Gemini models says that letting a model think for more tokens before answering raises its scores on math, coding and science tests, and that users can cap this thinking to save cost.
-  expert: The report varies the thinking budget, the cap on internal reasoning tokens, and shows accuracy rising on AIME 2025, LiveCodeBench and GPQA diamond (Figure 4), without numbers in the text; see the Gemini 2.5 Flash launch post for the budget range.
+  expert: The report varies the thinking budget, the cap on internal reasoning tokens, and shows accuracy rising on AIME 2025, LiveCodeBench and GPQA diamond (Figure 4), without numbers in the text. The report's text does not state the budget range; the Gemini 2.5 Flash launch post states the range for that model.

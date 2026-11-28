@@ -55,9 +55,16 @@ laws:
         note: Upper end of the same range.
       chips_median_flop:
         value: 9.0e29
-        ci: [1.0e29, 5.0e30]
         locator: {kind: text, ref: "Chip manufacturing capacity"}
-        note: Median projection of about 100M H100-equivalents dedicated to training; the interval is the stated range of 20 million to 400 million H100-equivalents.
+        note: Median projection of about 100M H100-equivalents dedicated to training.
+      chips_low_flop:
+        value: 1.0e29
+        locator: {kind: text, ref: "Chip manufacturing capacity"}
+        note: Lower end of the stated range of estimates (20 million H100-equivalents); a range of estimates, not a confidence interval.
+      chips_high_flop:
+        value: 5.0e30
+        locator: {kind: text, ref: "Chip manufacturing capacity"}
+        note: Upper end of the same range (400 million H100-equivalents).
       data_low_flop:
         value: 6.0e28
         locator: {kind: text, ref: "Data scarcity"}
@@ -88,4 +95,4 @@ caveats:
     cites: [sevilla2024compute]
 explain:
   layman: Epoch AI asked whether the rapid growth of AI training can continue to the end of the decade, and checked power, chips, data and communication delays. It concludes that each of these allows training runs far larger than today's, so the trend can likely continue, though the required training clusters would be extremely expensive.
-  expert: Extrapolating roughly {{constraints-2030.trend_x_per_year}}x yearly growth gives runs of about {{constraints-2030.feasible_flop_2030}} FLOP by 2030, which the report judges feasible. Power would allow {{constraints-2030.power_single_campus_low_flop}} to {{constraints-2030.power_single_campus_high_flop}} FLOP from single campuses (up to {{constraints-2030.power_distributed_high_flop}} if distributed), chip production about {{constraints-2030.chips_median_flop}} FLOP, data {{constraints-2030.data_low_flop}} to {{constraints-2030.data_high_flop}} FLOP, and the latency wall at least {{constraints-2030.latency_low_flop}} FLOP. The report names power and chip availability as the most binding constraints.
+  expert: Extrapolating roughly {{constraints-2030.trend_x_per_year}}x yearly growth gives runs of about {{constraints-2030.feasible_flop_2030}} FLOP by 2030, which the report judges feasible. Power would allow {{constraints-2030.power_single_campus_low_flop}} to {{constraints-2030.power_single_campus_high_flop}} FLOP from single campuses (up to {{constraints-2030.power_distributed_high_flop}} if distributed), chip production about {{constraints-2030.chips_median_flop}} FLOP (range {{constraints-2030.chips_low_flop}} to {{constraints-2030.chips_high_flop}}), data {{constraints-2030.data_low_flop}} to {{constraints-2030.data_high_flop}} FLOP, and the latency wall at least {{constraints-2030.latency_low_flop}} FLOP. The report names power and chip availability as the most binding constraints.

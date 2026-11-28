@@ -50,7 +50,7 @@ export function homeView(atlas: Atlas): HTMLElement {
     h(
       "p",
       { class: "lede" },
-      "Scaling laws reported across AI research, model releases and blog posts, redrawn from the numbers the authors published. Every quote and constant is checked against its source, every point says where it came from, and every curve shows where its data ends and extrapolation begins.",
+      "Scaling laws reported across AI research, model releases and blog posts, redrawn from the numbers the authors published. Every quote and constant is checked to appear in its source text, every point says where it came from, and every curve is solid only where the source states the data it was fitted on, dashed beyond it and dotted where no range is stated.",
     ),
     h(
       "p",
@@ -62,7 +62,7 @@ export function homeView(atlas: Atlas): HTMLElement {
       { class: "grid cols-4" },
       statTile("Sources", String(atlas.meta.n_sources), `${nFeatured} featured with full explorers`),
       statTile("Laws and measurements", String(atlas.meta.n_laws)),
-      statTile("Checked items", `${verified.pass}/${verified.total}`, "quotes, constants and table values verified against the sources"),
+      statTile("Checked items", `${verified.pass}/${verified.total}`, "quotes, constants and table values found in the source text; meaning checked by sampled review"),
       statTile("Plotted points", String(atlas.meta.n_points), "from tables, text, datasets and digitized figures"),
     ),
     h("h2", {}, "The atlas map"),

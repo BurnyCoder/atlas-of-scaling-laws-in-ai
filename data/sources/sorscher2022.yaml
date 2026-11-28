@@ -24,9 +24,9 @@ laws:
     stats:
       imagenet_discard_percent: {value: 20, locator: {kind: section, ref: "Sec. 7 (Discussion)"}}
     x: {label: Fraction of training data kept, unit: fraction, scale: linear}
-    y: {label: Test accuracy, unit: "%", scale: linear}
+    y: {label: ImageNet top-5 validation accuracy, unit: "%", scale: linear}
     setup:
-      metric: test accuracy after training on a pruned dataset
+      metric: top-5 validation accuracy of a ResNet-50 trained on the pruned dataset
       eval_set: ImageNet
       param_def: not-applicable
       notes: The exponential-scaling result is derived for a perceptron in a teacher-student model; on real data the paper reports better-than-power-law scaling with pruned dataset size for ResNets on CIFAR-10, SVHN and ImageNet.

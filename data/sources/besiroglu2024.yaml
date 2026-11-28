@@ -61,7 +61,7 @@ laws:
       alpha: {value: 0.3392, locator: {kind: table, ref: "Table 1 (Hoffmann et al.'s estimate)"}}
       beta: {value: 0.2849, locator: {kind: table, ref: "Table 1 (Hoffmann et al.'s estimate)"}}
     stats:
-      a_printed: {value: 0.454, locator: {kind: table, ref: "Table 1 (Hoffmann et al.'s estimate)"}, note: "Allocation exponent printed next to the unrounded constants."}
+      a_printed: {value: 0.454, locator: {kind: table, ref: "Table 1 (Hoffmann et al.'s estimate)"}, note: "Allocation exponent listed in the replication's Table 1 column for Hoffmann et al.'s estimate, next to the unrounded constants; Hoffmann et al.'s own Table 2 prints 0.46 for Approach 3, with the interval 0.454 to 0.455."}
     x: {label: Parameters, symbol: N, unit: parameters, scale: log, fit_range: [7.0e7, 1.6e10]}
     y: {label: Training loss, unit: cross-entropy, scale: linear}
     other_inputs:
@@ -79,4 +79,4 @@ caveats:
     cites: [self]
 explain:
   layman: Researchers rebuilt the data behind one of Chinchilla's three methods from a chart in the paper and refitted it. Their fit agrees with Chinchilla's other two methods and with how Chinchilla itself was trained, but not with the constants Chinchilla printed for that third method.
-  expert: The refit gives alpha {{replication-fit.alpha}} and beta {{replication-fit.beta}}, so the allocation exponent beta over alpha plus beta is close to one half, versus the original {{hoffmann-unrounded.alpha}} and {{hoffmann-unrounded.beta}}. The authors attribute the discrepancy to the original optimizer stopping early, which also produced implausibly narrow bootstrap intervals.
+  expert: The refit gives alpha {{replication-fit.alpha}} and beta {{replication-fit.beta}}, so the allocation exponent beta over alpha plus beta is close to one half, versus the original {{hoffmann-unrounded.alpha}} and {{hoffmann-unrounded.beta}}. The authors attribute the discrepancies to two factors, namely that the original optimizer stopped before convergence and that the constants printed in the body of the paper are rounded in a way that biases predictions.

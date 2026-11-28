@@ -40,5 +40,5 @@ caveats:
   - text: The results are reported by the developer about its own model.
     cites: [self]
 explain:
-  layman: DeepSeek says it now spends a substantial fraction of its pretraining budget on reinforcement learning after pretraining, and credits that larger budget for much of the model's improvement in reasoning and tool use.
+  layman: DeepSeek says it now spends a substantial fraction of its pretraining budget on reinforcement learning after pretraining, and credits that larger budget for the model's gains on reasoning benchmarks.
   expert: The report states an RL post-training budget above {{post-training-budget.post_training_share_min_percent}}% of pretraining cost, with agentic RL over more than {{post-training-budget.synthesized_environments:,.0f}} synthesized environments and {{post-training-budget.synthesized_prompts:,.0f}} prompts, and observes consistent gains correlated with the extended RL budget, which it hypothesises would continue with more compute.

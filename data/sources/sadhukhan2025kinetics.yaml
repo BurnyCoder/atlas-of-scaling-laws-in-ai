@@ -19,31 +19,37 @@ quotes:
     locator: {kind: abstract}
   - text: "in test-time scaling, attention, rather than parameter count, emerges as the dominant cost factor"
     locator: {kind: abstract}
+  - text: "Although upper bounded by the oracle top-k attention performance, block top- k achieves a good trade-off between effectiveness and tractability."
+    locator: {kind: caption, ref: "Fig. 9"}
 laws:
   - id: kinetics
     name: Test-time allocation under compute plus memory-access cost
-    summary: Counting memory access as well as arithmetic, compute is best spent first on model size up to a threshold and only then on more samples or longer reasoning; sparse attention widens the gap further.
+    summary: Counting memory access as well as arithmetic, compute is best spent first on model size up to a threshold and only then on more samples or longer reasoning; sparse attention widens the gap further, with the largest gains measured for an oracle top-k attention that the authors present as an upper bound and smaller gains for a practical block top-k attention.
     stats:
-      size_threshold_params: {value: 14.0e9, locator: {kind: section, ref: "Sec. 1"}, note: "Empirical threshold, stated as around this many parameters."}
+      size_threshold_params: {value: 14.0e9, locator: {kind: section, ref: "Sec. 1"}, note: "Empirical threshold for the Qwen3 series, stated as around this many parameters; Sec. 3.1 reports a critical size of 7B for the DeepSeek-R1-Distilled-Qwen series."}
       largest_model_params: {value: 32.0e9, locator: {kind: abstract}}
-      resource_reduction_x: {value: 3, locator: {kind: section, ref: "Sec. 1"}, note: "Up to this factor fewer resources for the same accuracy on NVIDIA B200 hardware."}
-      sparse_gain_low_cost_points: {value: 60, locator: {kind: abstract}, note: "Stated as over this many points of AIME accuracy in low-cost regimes."}
-      sparse_gain_high_cost_points: {value: 5, locator: {kind: abstract}, note: "Stated as over this many points in high-cost regimes."}
+      resource_reduction_x: {value: 3, locator: {kind: section, ref: "Sec. 1"}, note: "Up to this factor fewer resources for the same accuracy on NVIDIA B200 hardware, from choosing model size by Kinetics (dense attention)."}
+      sparse_gain_low_cost_points: {value: 60, locator: {kind: abstract}, note: "Oracle top-k sparse attention, which the paper uses as an upper bound of sparse attention (Sec. 4.2, Fig. 8); stated as over this many points of AIME accuracy in low-cost regimes (up to this many in Sec. 1 and Sec. 4.2)."}
+      sparse_gain_high_cost_points: {value: 5, locator: {kind: abstract}, note: "Oracle top-k sparse attention (upper bound, Sec. 4.2); stated as over this many points in high-cost regimes."}
+      block_topk_gain_low_cost_points: {value: 45, locator: {kind: section, ref: "Sec. 5"}, note: "Practical block top-k sparse attention versus dense attention, AIME24, low-cost regime (also in Sec. 1)."}
+      block_topk_resource_reduction_x: {value: 8.58, locator: {kind: section, ref: "Sec. 5"}, note: "Practical block top-k sparse attention: this factor fewer resources than dense attention for equivalent accuracy, AIME24 (also in Sec. 1)."}
     x: {label: Inference cost, unit: eFLOPs, scale: log}
-    y: {label: AIME accuracy, unit: "%", scale: linear}
+    y: {label: AIME24 accuracy or solving rate, unit: "%", scale: linear}
     setup:
-      metric: problem-solving accuracy on AIME at matched inference cost
+      metric: "Problem-solving accuracy on AIME24 at matched inference cost. For Best-of-N this is the oracle solving rate (coverage: a problem counts as solved if any of N trials is correct), which the paper describes as an upper bound via test-time scaling; for Long-CoTs it is accuracy at a capped generation length."
       metric_unit: percent
-      eval_set: AIME (with best-of-N and long chain-of-thought strategies)
+      eval_set: "AIME24 (main text); AIME25 and a 50-problem LiveCodeBench v5 subset in Secs. 8-9"
       param_def: total
       compute_unit: "eFLOPs = compute FLOPs + memory-access cost times the hardware's arithmetic intensity (Eq. 3)"
       flop_convention: "Compute cost counts parameter FLOPs and attention FLOPs over input and output lengths; memory cost counts KV-cache reads (Eqs. 1-2)"
-      notes: Model family spans sub-billion to tens of billions of parameters.
+      notes: "Qwen3 models from 0.6B to 32B parameters (plus Qwen3-30B-A3B MoE and DeepSeek-R1-Distilled-Qwen); NVIDIA B200 specifications as the hardware reference."
 caveats:
   - text: The threshold and savings depend on the hardware's ratio of compute to memory bandwidth through the arithmetic-intensity factor, so they move with hardware generations.
     cites: [self]
   - text: Compute-only analyses of test-time scaling, which favour small models with many samples, are argued to be biased by ignoring attention and memory costs.
     cites: [self, wu2024inference]
+  - text: The headline sparse-attention gains use oracle top-k attention, and Best-of-N is scored as oracle coverage; the paper presents both as upper bounds. The practical block top-k method gains less.
+    cites: [self]
 explain:
   layman: Earlier studies said a small model that tries many times can be as good as a big model, if you only count arithmetic. Counting the time spent moving data in memory, which dominates long answers, this paper finds it is usually better to use a bigger model first and add extra attempts after.
-  expert: With eFLOPs, which add KV-cache memory traffic scaled by hardware arithmetic intensity, attention rather than parameters dominates test-time cost, so the Pareto frontier favours models above about {{kinetics.size_threshold_params}} parameters before adding best-of-N or longer reasoning. Sparse attention lowers per-token cost and gains over {{kinetics.sparse_gain_low_cost_points}} points of AIME accuracy at low cost.
+  expert: With eFLOPs, which add KV-cache memory traffic scaled by hardware arithmetic intensity, attention rather than parameters dominates test-time cost, so the Pareto frontier favours models above about {{kinetics.size_threshold_params}} parameters (for the main Qwen series; the threshold is lower for a distilled series) before adding Best-of-N or longer reasoning. Sparse attention lowers per-token cost; with an oracle top-k selection, presented as an upper bound, it gains over {{kinetics.sparse_gain_low_cost_points}} points of AIME accuracy at low cost, while the practical block top-k variant gains {{kinetics.block_topk_gain_low_cost_points}} points and matches dense accuracy with {{kinetics.block_topk_resource_reduction_x}} times fewer resources. Best-of-N accuracy here is oracle coverage, not accuracy with a learned verifier.

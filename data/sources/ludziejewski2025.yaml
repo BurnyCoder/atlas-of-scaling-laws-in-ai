@@ -36,11 +36,11 @@ laws:
       E_start: {value: 2.0732, locator: {kind: table, ref: "Table 3"}}
       E_max: {value: 290.4521, locator: {kind: table, ref: "Table 3"}}
       c: {value: 1.3637, locator: {kind: table, ref: "Table 3"}}
-    x: {label: Active parameters, symbol: N, unit: parameters, scale: log, plot_range: [1.0e7, 1.0e10]}
+    x: {label: Active parameters (including embeddings), symbol: N, unit: parameters, scale: log, fit_range: [7.9e7, 2.7e9]}
     y: &loss {label: Final training loss, unit: cross-entropy, scale: linear}
     other_inputs:
-      D: {label: Training tokens, unit: tokens, scale: log, default: 2.0e10}
-      E: {label: Number of experts (one means dense), unit: experts, scale: log, default: 8}
+      D: {label: Training tokens, unit: tokens, scale: log, fit_range: [5.0e8, 8.0e10], default: 2.0e10}
+      E: {label: Number of experts (one means dense), unit: experts, scale: log, fit_range: [1, 32], default: 8}
     setup: &setup
       metric: final training loss
       metric_unit: cross-entropy (unit not stated)
@@ -50,8 +50,8 @@ laws:
       compute_unit: FLOPs
       flop_convention: "Training FLOPs as counted in App. A.2; F/6 used in the compute-optimal solution (Eq. 7)"
       loss_kind: total
-      notes: App. E lists all training runs, which reach a few billion active and total parameters; the plotted range is display-only. Experts are non-granular Switch-style layers.
-    fit_method: "LBFGS on the Huber loss (delta = 0.01) of Eq. 6 over all training runs, following Hoffmann et al. (Sec. 5.2)"
+      notes: N_act counts active parameters including the embedding and unembedding (App. A.1). The fit ranges of active parameters, tokens and experts are the extremes of the training runs listed in App. E; the largest active size is also stated in Sec. 1. Experts are non-granular Switch-style layers.
+    fit_method: "LBFGS on the Huber loss (delta = 0.01) of the predicted log loss, Eq. 6 computed in log space with logsumexp, over all training runs with underperforming runs down-weighted, following Hoffmann et al. (Sec. 5.2, App. B)"
   - id: optimal-active-params-1e21
     name: Compute-optimal active parameters at a fixed budget, by number of experts (Table 1)
     summary: At a fixed training budget, the compute-optimal number of active parameters falls as experts are added.
@@ -89,4 +89,4 @@ caveats:
     cites: [clark2022, krajewski2024]
 explain:
   layman: Mixture-of-experts models are usually thought to need more memory than ordinary models for the same quality. This paper fits one law for both kinds and finds that, if a mixture-of-experts model is trained on more data, it can match or beat an ordinary model that takes the same memory.
-  expert: Both the prefactor and the exponent of each term depend on ln E_hat. With alpha = {{joint-moe.alpha}} and gamma = {{joint-moe.gamma}}, the parameter exponent becomes slightly flatter with more experts, while the data exponent beta + zeta ln E_hat steepens (zeta = {{joint-moe.zeta}}), which is why the compute-optimal tokens-per-parameter ratio rises with the number of experts (Table 1).
+  expert: Both the prefactor and the exponent of each term depend on ln E_hat. With alpha = {{joint-moe.alpha}} and gamma = {{joint-moe.gamma}}, the parameter exponent becomes slightly flatter with more experts, while the data exponent beta + zeta ln E_hat steepens (zeta = {{joint-moe.zeta}}), which the paper gives as one reason the compute-optimal tokens-per-parameter ratio rises with the number of experts (Table 1, App. B).

@@ -25,11 +25,11 @@ laws:
     stats:
       tasks: {value: 228, locator: {kind: abstract}}
       ais: {value: 26, locator: {kind: abstract}}
-      task_families: {value: 79, locator: {kind: section, ref: "Sec. 2.2"}}
+      task_families: {value: 79, locator: {kind: section, ref: "Sec. 2.4.2"}}
       flat_region_low_min: {value: 2, locator: {kind: abstract}}
       flat_region_high_min: {value: 30, locator: {kind: abstract}}
     x: {label: Human completion time, unit: minutes, scale: log}
-    y: {label: AI difficulty (spline), unit: logit scale, scale: linear}
+    y: {label: AI difficulty (time-to-difficulty conversion), unit: standardized units (scale arbitrary up to an affine map), scale: linear}
     setup:
       metric: fitted conversion from human task time to AI difficulty, and time horizons evaluated with cross-validated proper scoring rules
       eval_set: METR Time Horizon 1.1 task suite
@@ -39,5 +39,5 @@ caveats:
   - text: The paper does not dispute the exponential growth of time horizons over release dates; it changes individual point estimates, some beyond the original confidence intervals, and argues for reading horizons alongside construct-validity diagnostics.
     cites: [self, metr2026timehorizons]
 explain:
-  layman: METR measures AI progress by the length of software tasks, timed on humans, that an AI can finish half the time. This paper re-estimates those numbers with more flexible statistics and finds that tasks taking people a few minutes to half an hour are all about equally hard for AIs, so some jumps in time horizon are much easier than they look.
-  expert: On {{reestimation.tasks}} tasks and {{reestimation.ais}} AIs, replacing the logistic model linear in log human time with a shared monotone spline or an explanatory item-response model improves every cross-validated proper scoring rule. The fitted difficulty curve is nearly flat between {{reestimation.flat_region_low_min}} and {{reestimation.flat_region_high_min}} minutes, so equal multiplicative jumps in horizon are not equally hard.
+  layman: METR measures AI progress by the length of software tasks, timed on humans, that an AI can finish half the time. This paper re-estimates those numbers with more flexible statistics and finds that tasks taking people a few minutes to half an hour are all about equally hard for AIs, so a jump in time horizon within that range is much easier than a jump of the same ratio elsewhere.
+  expert: On {{reestimation.tasks}} tasks and {{reestimation.ais}} AIs, a shared monotone spline and an explanatory item-response model both beat a shared-slope logistic baseline, linear in log human time, in point estimate on every metric of a suite of proper scoring rules cross-validated over task families; much of the gain comes from AIs whose horizons fall in the flat region. The fitted difficulty curve is nearly flat between {{reestimation.flat_region_low_min}} and {{reestimation.flat_region_high_min}} minutes, so equal multiplicative jumps in horizon are not equally hard.

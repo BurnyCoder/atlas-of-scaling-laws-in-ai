@@ -24,13 +24,13 @@ laws:
       cluster_gpus: {value: 200000, locator: {kind: section, ref: "Scaling Up Reinforcement Learning"}}
       training_compute_efficiency_gain_x: {value: 6, locator: {kind: section, ref: "Scaling Up Reinforcement Learning"}, note: "Infrastructure and algorithmic improvements to training compute efficiency."}
     x: {label: RL training compute, unit: unknown, scale: log}
-    y: {label: Humanity's Last Exam pass@1, unit: "%", scale: linear}
+    y: {label: "Humanity's Last Exam pass@1 (text-only subset; without tools and with Python and Internet tools)", unit: "%", scale: linear}
     setup:
-      metric: pass@1 on Humanity's Last Exam (text-only subset) over training, shown only as a chart
+      metric: pass@1 on Humanity's Last Exam (text-only subset) over training, shown only as a chart titled for use of Python and Internet tools, with one series without tools and one with tools
       metric_unit: percent
       eval_set: Humanity's Last Exam
       param_def: unknown
-      compute_unit: unknown (the chart's compute axis carries no numbers in the page text)
+      compute_unit: unknown (the chart's compute axis carries no numbers in the page text; the chart data embedded in the page give only ordinal positions)
 caveats:
   - text: The post's chart of performance over training labels its horizontal axis only as compute, without numbers in the page text, so the returns to RL compute cannot be quantified from it.
     cites: [self, ord2025logx]

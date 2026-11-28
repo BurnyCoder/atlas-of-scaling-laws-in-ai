@@ -31,8 +31,8 @@ laws:
       B: {value: 1987.40, locator: {kind: table, ref: "Table 1, Text"}}
       alpha: {value: 0.18, locator: {kind: table, ref: "Table 1, Text"}}
       beta: {value: 0.22, locator: {kind: table, ref: "Table 1, Text"}}
-    x: &n {label: Parameters, symbol: N, unit: parameters, scale: log, fit_range: [8.0e6, 3.0e10]}
-    y: &loss {label: Loss, unit: cross-entropy per token, scale: linear}
+    x: &n {label: Parameters, symbol: N, unit: parameters, scale: log, fit_range: [8.0e6, 6.7e9]}
+    y: &loss {label: "Perplexity, the exponential of the per-token loss (atlas reading, see caveats)", unit: perplexity, scale: linear}
     other_inputs: &d
       D: {label: Training tokens, unit: tokens, scale: log, fit_range: [5.0e9, 1.0e11], default: 1.0e11}
     setup: &setup
@@ -43,8 +43,8 @@ laws:
       param_def: unknown
       compute_unit: FLOPs
       loss_kind: total
-      notes: Fit ranges are the model and token ranges stated in the abstract. Losses are per token of each modality's own tokenizer, so constants are not comparable across modalities.
-    fit_method: &fit "Huber loss minimized with L-BFGS from a grid of initialisations as in Hoffmann et al., with a larger Huber parameter (Sec. 5.1)"
+      notes: The uni-modal fits use seven model sizes up to the largest recorded on the x axis and three dataset sizes (Sec. 5.1); the larger models in the abstract test generalization only (Sec. 4.3). Eq. 3 fits the log-sum-exp of the three terms to the measured loss, so the Chinchilla expression with these constants gives the exponential of the loss, and the y axis is labelled accordingly (atlas reading). Losses are per token of each modality's own tokens, so constants are not comparable across modalities.
+    fit_method: &fit "Huber loss (sigma = 0.03) between the log-sum-exp of the three terms and the measured loss, minimized with L-BFGS from the grid of initialisations of Hoffmann et al. (Sec. 5.1, Eq. 3)"
   - id: code
     name: "Code (Table 1)"
     summary: Uni-modal Chinchilla fit for source code, with a very low irreducible loss and steep exponents.
@@ -62,7 +62,7 @@ laws:
     fit_method: *fit
   - id: image
     name: "Image (Table 1)"
-    summary: Uni-modal Chinchilla fit for image tokens, with the shallowest exponents of all modalities.
+    summary: Uni-modal Chinchilla fit for image tokens, with shallow exponents close to those of the interleaved image-text fit.
     form: chinchilla
     params:
       E: {value: 2.84, locator: {kind: table, ref: "Table 1, Image"}}
@@ -138,10 +138,10 @@ laws:
 caveats:
   - text: Each modality uses its own tokenizer and dataset, so irreducible losses and prefactors are not comparable across modalities; only the exponents carry over loosely.
     cites: [self]
-  - text: The text constants differ from Chinchilla's; the paper attributes this to a different dataset.
+  - text: The paper describes its text coefficients as similar to Chinchilla's and attributes any differences to its different dataset; the printed text exponents are nonetheless noticeably smaller than Chinchilla's (atlas comparison).
     cites: [self, hoffmann2022]
-  - text: Evaluated literally with parameter and token counts, the printed constants give losses several times the irreducible term even at the largest model and data sizes studied, which is implausible for a fit to measured losses. The paper does not state the units of N and D, so the absolute height of these curves may not be meaningful; the exponents and the comparison between modalities are the robust content (atlas consistency check, not a statement of the paper).
+  - text: "Atlas reading, not a statement of the paper: Eq. 3 fits the log-sum-exp of the three terms to the measured loss itself, so the Chinchilla expression with the Table 1 constants equals the exponential of the loss (perplexity), and it is drawn as such. Read directly as a loss, the text, image and image-text fits would exceed the loss of a uniform guess over the shared vocabulary at every studied size, which is impossible, whereas read as perplexity all seven fits give plausible losses inside the fitted range. The code fit's floor lies below a perplexity of one, so it must not be extrapolated."
     cites: [self]
 explain:
-  layman: The same kind of scaling law that describes text models also fits models of code, images, speech and molecules, but each kind of data improves at its own rate. Code and molecules gain the most from scale, images the least.
+  layman: The same kind of scaling law that describes text models also fits models of code, images, speech and molecules, but each kind of data improves at its own rate. Code and molecules gain the most from scale, image and image-text data the least.
   expert: Exponents range from alpha = {{image-text.alpha}} for interleaved image-text to {{code.alpha}} for code and {{molecules.alpha}} for molecules, with text at {{text.alpha}} and {{text.beta}}. The paper then adds an interaction term for pairs of modalities to model synergy and competition, which is not drawn here.

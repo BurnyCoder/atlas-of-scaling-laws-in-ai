@@ -24,7 +24,7 @@ quotes:
 laws:
   - id: moe-granularity
     name: Fine-grained mixture-of-experts loss (Eq. 9)
-    summary: Final loss of mixture-of-experts models as a function of active parameters, training tokens and granularity, at a fixed expansion rate.
+    summary: Final loss of mixture-of-experts models as a function of total non-embedding parameters, training tokens and granularity, at a fixed expansion rate.
     form: moe_granularity_loss
     params:
       a: {value: 18.1, locator: {kind: table, ref: "Table 1, MoE"}}
@@ -34,7 +34,7 @@ laws:
       g: {value: 2.1, locator: {kind: table, ref: "Table 1, MoE"}}
       gamma: {value: 0.58, locator: {kind: table, ref: "Table 1, MoE"}}
       c: {value: 0.47, locator: {kind: table, ref: "Table 1, MoE"}}
-    x: {label: Active parameters, symbol: N, unit: parameters, scale: log, plot_range: [1.0e8, 1.0e10]}
+    x: {label: Total non-embedding parameters (excluding router), symbol: N, unit: parameters, scale: log, fit_range: [1.29e8, 3.7e9]}
     y: &loss {label: Final loss, unit: cross-entropy, scale: linear}
     other_inputs:
       D: {label: Training tokens, unit: tokens, scale: log, fit_range: [1.6e10, 1.3e11], default: 1.3e11}
@@ -44,11 +44,11 @@ laws:
       metric_unit: cross-entropy (unit not stated)
       eval_set: C4
       tokenizer: GPT-2
-      param_def: active
+      param_def: total
       compute_unit: FLOPs
       flop_convention: "Training FLOPs including the router cost of granularity (Sec. 6.1, App. E)"
       loss_kind: total
-      notes: The expansion rate is held fixed in all fits, at the value recommended by Clark et al. The paper writes models as E x N_act and states that the compute-optimal N refers to active parameters. The training runs cover the token and granularity ranges shown; the paper gives the sizes of its runs as total parameters, so the x range here is display-only.
+      notes: The expansion rate is held fixed in all fits, at the value recommended by Clark et al. N in the fit is the total number of non-embedding parameters, excluding the router (Sec. 5 and Sec. 6.1), not the active parameters; the paper labels models as E x N_act, and at the fixed expansion rate the total is a fixed multiple of the active count. The fitted N, token and granularity ranges are those of the training runs stated in Sec. 5.
     fit_method: &fit "Huber loss (delta = 0.1) minimized with BFGS, weight decay 5e-4 on the coefficients (Sec. 5.4)"
   - id: dense
     name: Dense Transformer baseline (Eq. 1)
@@ -60,13 +60,14 @@ laws:
       B: {value: 26.7, locator: {kind: table, ref: "Table 1, Dense (b)"}}
       alpha: {value: 0.126, locator: {kind: table, ref: "Table 1, Dense"}}
       beta: {value: 0.127, locator: {kind: table, ref: "Table 1, Dense"}}
-    x: {label: Parameters, symbol: N, unit: parameters, scale: log, plot_range: [1.0e8, 1.0e10]}
+    x: {label: Non-embedding parameters, symbol: N, unit: parameters, scale: log, fit_range: [3.0e6, 8.5e7]}
     y: *loss
     other_inputs:
-      D: {label: Training tokens, unit: tokens, scale: log, fit_range: [1.6e10, 1.3e11], default: 1.3e11}
+      D: {label: Training tokens, unit: tokens, scale: log, fit_range: [1.6e10, 6.6e10], default: 6.6e10}
     setup:
       <<: *setup
-      param_def: unknown
+      param_def: non-embedding
+      notes: The dense models of Table 4 span the non-embedding parameter and token ranges recorded here, far below the mixture-of-experts runs in total parameters, so the dense curve at mixture-of-experts sizes is an extrapolation. Only the parameter and data coefficients are fitted to the dense runs; the irreducible term is taken from the mixture-of-experts fit (Sec. 5.4).
     fit_method: *fit
   - id: fit-quality
     name: Fit quality
@@ -74,7 +75,7 @@ laws:
     stats:
       rmse_fit: {value: 0.015, locator: {kind: section, ref: "Sec. 5.4"}}
       rmse_validation: {value: 0.019, locator: {kind: section, ref: "Sec. 5.4"}, note: "Fit excluding the lowest-perplexity models, evaluated on them."}
-    x: {label: Active parameters, unit: parameters, scale: log}
+    x: {label: Total non-embedding parameters (excluding router), unit: parameters, scale: log}
     y: *loss
     setup: *setup
   - id: optimal-tokens
@@ -108,6 +109,8 @@ laws:
 caveats:
   - text: All fits use a single expansion rate, so the law does not say how loss changes with the number of experts at fixed granularity; a follow-up joint law from the same group addresses this.
     cites: [self, ludziejewski2025]
+  - text: At equal total parameters the dense fit predicts a lower loss than the mixture-of-experts fit; the paper notes that dense models scale better in total parameters because they use every parameter on each token, and argues that the fair comparison is at equal training compute, where the mixture of experts wins.
+    cites: [self]
   - text: The compute-optimal configurations in Table 2 are projections of the fitted law far beyond the trained model and token ranges, not trained models.
     cites: [self]
   - text: The conclusion that mixture-of-experts models are always more efficient than dense models contradicts the earlier finding that routing stops helping beyond a cutoff size; the paper attributes the difference to training each configuration for a compute-matched number of tokens instead of a fixed one.

@@ -1,6 +1,6 @@
 # Atlas of Scaling Laws in AI
 
-**An interactive, fully sourced atlas of the scaling laws reported across AI.** It covers pretraining, architecture and efficiency, test-time compute, RL compute, agents and agent swarms, other modalities and scientific domains, macro trends, and the critiques and failure modes of all of these. Every chart is redrawn from the equations, tables and datasets the authors published, every quote and constant is machine-checked against its source, and every curve shows where its data ends and extrapolation begins.
+**An interactive, fully sourced atlas of the scaling laws reported across AI.** It covers pretraining, architecture and efficiency, test-time compute, RL compute, agents and agent swarms, other modalities and scientific domains, macro trends, and the critiques and failure modes of all of these. Every chart is redrawn from the equations, tables and datasets the authors published, every quote and constant is machine-checked to appear in its source text, and every curve is solid only where the source states the data it was fitted on (dashed beyond, dotted where no range is stated).
 
 **Live site:** https://burnycoder.github.io/atlas-of-scaling-laws-in-ai/
 - [Overview: all the key laws on one page](https://burnycoder.github.io/atlas-of-scaling-laws-in-ai/#/overview)
@@ -8,7 +8,7 @@
 - [Tools](https://burnycoder.github.io/atlas-of-scaling-laws-in-ai/#/tools)
 - [Where sources disagree](https://burnycoder.github.io/atlas-of-scaling-laws-in-ai/#/disagreements)
 
-**Dataset:** [huggingface.co/datasets/BurnyCoder/atlas-of-scaling-laws-in-ai](https://huggingface.co/datasets/BurnyCoder/atlas-of-scaling-laws-in-ai) · **Paper:** [reports/paper.pdf](reports/paper.pdf)
+**Dataset:** [huggingface.co/datasets/BurnyCoder/atlas-of-scaling-laws-in-ai](https://huggingface.co/datasets/BurnyCoder/atlas-of-scaling-laws-in-ai) · **Collection:** [Atlas of Scaling Laws in AI](https://huggingface.co/collections/BurnyCoder/atlas-of-scaling-laws-in-ai-6b0ab50573427605f5b09b85) · **Paper:** [reports/paper.pdf](reports/paper.pdf)
 
 ![The atlas map: every source by publication date and chapter](docs/images/atlas-map.png)
 
@@ -22,7 +22,7 @@ This project collects them in one place. For each one it shows:
 - what the law means, and where it stops being trustworthy.
 
 ## In expert terms
-The atlas is a curated, machine-verified database: one YAML file per source. Each file records:
+The atlas is a curated database, checked by machine against the source texts: one YAML file per source. Each file records:
 - the functional form;
 - constants with locators and reported uncertainty;
 - the fitted range and setup: metric and unit, eval set, parameter definition, FLOP convention, reducible or total loss;
@@ -33,7 +33,7 @@ The atlas is a curated, machine-verified database: one YAML file per source. Eac
 A Python pipeline does the following.
 - **Validates** everything against a pydantic schema and a pre-registered curation policy.
 - **Generates code from one definition per form.** Each functional form is written once in sympy, which yields both the displayed LaTeX and the evaluated TypeScript.
-- **Verifies every source.** It fetches the pinned arXiv version, or the page through a browser and Wayback fallback chain. Every quote must match verbatim (near-verbatim only if all digits match), every constant must appear in the text, and arXiv metadata must agree with arXiv. Verdicts are committed and checked offline in CI.
+- **Verifies every source.** It fetches the pinned arXiv version, or the page through a browser and Wayback fallback chain. Every quote must match verbatim (near-verbatim only if all digits match), every constant must appear in the text, and arXiv metadata must agree with arXiv. Verdicts are committed and checked offline in CI. This establishes that a value is written in the source, not that it means what the atlas says (symbol, unit, axis, sign); an adversarial review checked a random sample for meaning ([methodology](#methodology)).
 - **Reproduces published trends** from released data (METR, Epoch AI).
 - **Runs consistency checks** that recompute each source's own derived claims from the extracted constants.
 
@@ -43,29 +43,29 @@ A Python pipeline does the following.
 |---|---|
 | Sources | 135 |
 | Featured sources (full explorers) | 59 |
-| Laws and measurements | 297 |
-| Fitted constants and reported statistics | 1160 |
-| Verbatim quotes | 225 |
+| Laws and measurements | 299 |
+| Fitted constants and reported statistics | 1177 |
+| Verbatim quotes | 226 |
 | Functional forms (sympy) | 32 |
-| Checked items passing verification | 1587 / 1587 |
+| Checked items passing verification | 1630 / 1630 |
 <!-- END atlas:atlas-counts -->
 
 **Reproductions** (pre-registered in [reports/preregistration.md](reports/preregistration.md); CPU only):
 
 - **A1: METR time-horizon doubling time.** Refitted from METR's CC BY data file, it matches METR's stored estimate; the full table is in [the A1 report](reports/experiments/a1-metr-reproduction/experiment.md).
 <!-- BEGIN atlas:a1-verdict -->
-**Reproduced.** Refit 128.7 days vs METR 128.7 days (METR 95% CI 104.4–158.0). METR bootstraps hierarchically over tasks and runs; this refit bootstraps over models using only per-model estimates.
+**Reproduced (computational).** Refit 128.7 days vs METR 128.7 days (METR 95% CI 104.4–158.0). A computational reproduction: the same least-squares computation on METR's own per-model estimates, not an independent measurement. METR bootstraps hierarchically over tasks and runs; this refit bootstraps over models.
 <!-- END atlas:a1-verdict -->
 - **A2: Epoch AI training-compute growth.** Refitted from Epoch's CC BY CSV: [the A2 report](reports/experiments/a2-epoch-reproduction/experiment.md).
 <!-- BEGIN atlas:a2-verdict -->
 **Reproduced.** Refit ×3.79/year vs published ×4.1/year (90% CI 3.7–4.6). Epoch's published fit used its dataset as of 2024 and its own notability and confidence filters; the CSV has been revised since.
 <!-- END atlas:a2-verdict -->
-- **A3: Consistency checks** ([report](reports/experiments/a3-consistency/experiment.md)). They found inconsistencies inside published sources, which are reported rather than silently corrected:
-  - Chinchilla's printed Approach 3 interval does not contain the exponent implied by its unrounded constants.
-  - One row of Chinchilla's Table 3 departs from C = 6ND.
-  - Rounding alone changes the tokens per parameter implied by the Chinchilla fit substantially.
-  - Four of Aghajanyan et al.'s printed uni-modal fits give implausible absolute losses when evaluated in raw parameter and token counts.
-- **Unlabelled axes.** OpenAI's o1 chart has log axes without numbers. Its minor-tick pattern implies the plotted points span somewhat less than two orders of magnitude, so a widely cited reading (100× per panel) overstates the span; the ratio of the two slopes survives.
+- **A3: Consistency checks** ([report](reports/experiments/a3-consistency/experiment.md)). Each check recomputes a quantity the source states from the constants the atlas extracted. Mismatches are reported, not corrected:
+  - Chinchilla's Approach 3 exponent: Hoffmann et al.'s Table 2 prints a point estimate outside its own interval. [Besiroglu et al.](https://arxiv.org/abs/2404.10102) already discuss this, together with the effect of rounding the constants on the tokens per parameter; the atlas reproduces their numbers.
+  - One row of Chinchilla's Table 3 (the Gopher-sized budget) lies outside the C/6ND range the paper states in Table A4. The likely cause is that this budget is Rae et al.'s FLOP count, which the paper itself contrasts with its own larger count (App. F).
+  - DeepSeek LLM's allocation constants multiply back to the compute budget, and Jones's fitted slope reproduces the trade-off stated in the text (both pre-registered; both pass).
+  - Aghajanyan et al.'s Eq. 3 fits the log-sum-exp of the three terms to the loss itself, not to its logarithm as in Chinchilla, so their printed constants describe perplexity. Read as losses, the image and image-text fits would exceed a uniform guess over 2^20 tokens, which is impossible; read as perplexities, all of them are plausible. The atlas draws them as perplexity (its own reading), and notes that the paper's Table 1 caption calls them Chinchilla fits.
+- **Unlabelled axes.** OpenAI's o1 chart has log axes without numbers. Assuming standard base-ten minor ticks, its tick pattern implies the plotted points span somewhat less than two orders of magnitude. A reading of about 100× per panel, used for example by [Ord](https://www.tobyord.com/writing/how-well-does-rl-scale), would then overstate the span; the ratio of the two slopes does not depend on it.
 
 ![METR time horizons with the atlas's refit (A1)](docs/images/time-horizons.png)
 
@@ -87,10 +87,10 @@ See [reports/state-of-the-art-review.md](reports/state-of-the-art-review.md).
 - **Overview:** the most important laws as about 60 interactive tiles, with chapter filters, search, sliders, equations, key constants and explanations.
 - **Atlas map:** every source by date in eight colored chapter lanes; click a marker to open it.
 - **Source pages and law explorers:** each has
-  - the curve (solid inside the fitted range, dashed outside) with sliders that warn when you extrapolate;
+  - the curve (solid inside the fitted range the source states, dashed outside, dotted where no range is stated) with sliders that warn when you extrapolate;
   - points marked by provenance, with error bars;
   - the KaTeX equation, generated from the same sympy expression that draws the curve;
-  - constants with deep links and verification badges;
+  - constants with deep links and badges saying whether each value was found in the source text;
   - setup and units, a data table with CSV download, caveats, disputes and BibTeX.
 - **Tools:**
   - compute-optimal allocation across published loss fits;
@@ -119,12 +119,12 @@ These are the site's own charts, exported by `uv run atlas figures`.
 <!-- BEGIN atlas:chapter-counts -->
 | Chapter | Sources | Featured | Laws |
 |---|---|---|---|
-| Pretraining | 19 | 10 | 60 |
+| Pretraining | 19 | 10 | 61 |
 | Architecture & efficiency | 10 | 8 | 29 |
 | Test-time compute | 23 | 9 | 44 |
 | RL compute | 15 | 5 | 44 |
 | Agents & swarms | 20 | 8 | 38 |
-| Other modalities & domains | 14 | 8 | 48 |
+| Other modalities & domains | 14 | 8 | 49 |
 | Macro trends | 18 | 9 | 19 |
 | Limits, critiques & safety | 16 | 2 | 15 |
 <!-- END atlas:chapter-counts -->
@@ -164,11 +164,24 @@ See [docs/architecture.md](docs/architecture.md) for the module map, and [docs/a
 <!-- BEGIN atlas:verification-statuses -->
 | Verdict | Items |
 |---|---|
-| found | 1330 |
+| found | 1281 |
 | manual | 18 |
-| verbatim | 225 |
-| weak | 14 |
+| verbatim | 226 |
+| weak | 105 |
 <!-- END atlas:verification-statuses -->
+- **Review of meaning.** An adversarial review read a random sample of sources against their text:
+
+<!-- BEGIN atlas:review-rate -->
+| Sampled sources | Count | Share | 95% Wilson CI |
+|---|---|---|---|
+| At least one critical or major error in the data file | 5/34 | 15% | 6%–30% |
+| At least one finding of any severity | 26/34 | 76% | 60%–88% |
+
+Random sample of 34 of 135 sources, read against their text for meaning (reports/reviews/review-1.md).
+<!-- END atlas:review-rate -->
+
+  The errors it found were fixed, and every curation batch was then re-checked in full ([reports/reviews/](reports/reviews/)).
+- **Deviations from the protocol** are listed in the [preregistration's addendum](reports/preregistration.md#addendum-2026-11-28-deviations-from-this-protocol). In short: the per-batch spot-check was replaced by a later global review and full re-checks, several A1/A2 variants and A3 checks were added after seeing the data and are labelled post hoc, and dropped items were recorded only after review ([data/screening.yaml](data/screening.yaml)).
 - **Reproducibility.** The external datasets are committed byte-for-byte with sha256 ([data/external/README.md](data/external/README.md)), bootstraps are seeded, and one command regenerates every number in this README (`uv run atlas report`).
 
 ## Install and use
@@ -223,11 +236,14 @@ docs/             architecture, curation guide, generated source list, images
 ```
 
 ## To do
-- [ ] Require a short verbatim evidence phrase for small whole-number constants, which are easy to match by accident.
+- [ ] Match each constant within the table, equation or section its locator names, rather than anywhere in the document (review M8).
 - [ ] Add extractors for Epoch's hardware dataset and digitize the few remaining figure-only central results, such as the reward-model over-optimization coefficients.
 - [ ] Add laws as new reports appear, and re-run `atlas verify` periodically, since pages change.
 - [ ] Interactive mixed-modal interaction terms (Aghajanyan et al.) and data-mixing laws.
-- [ ] Have human experts review the featured entries.
+- [ ] Have human experts review the featured entries, and run a second adversarial review on a fresh random sample to measure the error rate after the re-checks.
+- [ ] Enforce comparability on overview overlays with a `comparable_with` tag checked by the build, instead of notes (review M14).
+- [ ] Mark analytic derivations (such as horizon compounding), which have no fitted range, so they are not drawn in the "range not stated" style.
+- [ ] Log search queries and screening decisions for future source additions in `data/screening.yaml` as they happen.
 
 ## License and citation
 - **Code:** [MIT](LICENSE).

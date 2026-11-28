@@ -38,7 +38,7 @@ laws:
       metric: task duration at which the fitted logistic success curve crosses one half
       metric_unit: minutes (human expert completion time)
       eval_set: METR Time Horizon 1.1 task suite (software engineering, ML research and cybersecurity tasks)
-      notes: Error bars are METR's confidence intervals for each model. METR flags very long horizons as unreliable with the current task suite.
+      notes: Error bars are METR's 95% confidence intervals for each model. METR flags very long horizons as unreliable with the current task suite.
 caveats:
   - text: METR's own doubling-time estimate has been revised across task suites and updates; the disagreements page shows the series of estimates.
     cites: [kwa2025metr, metr2026th11, metr2026q4]
@@ -50,4 +50,4 @@ caveats:
     cites: [self]
 explain:
   layman: METR asks how long a task (timed by skilled humans) an AI agent can finish with even odds. That task length has grown very quickly, doubling every few months for several years.
-  expert: Under Time Horizon 1.1, METR's stored estimate of the doubling time of the 50% time horizon is {{p50-horizon-trend.doubling_days_from_2023}} days for models released from 2023 on, versus {{p50-horizon-trend.doubling_days_all_time}} days over the full record. The atlas re-fits this trend from the same file in analysis A1.
+  expert: Under Time Horizon 1.1, METR's stored estimate of the doubling time of the 50% time horizon is {{p50-horizon-trend.doubling_days_from_2023}} days for models released from 2023 on, versus {{p50-horizon-trend.doubling_days_all_time}} days over the full record (stitched, with pre-2023 models at their original-suite estimates). The atlas re-fits this trend from the same file in analysis A1.

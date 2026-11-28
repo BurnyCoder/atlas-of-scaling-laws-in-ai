@@ -1,0 +1,35 @@
+# Screening record (review finding M13; protocol section 7).
+#
+# Global context: data/candidates.csv lists every candidate source from the seed search and its
+# decision. This file records how the candidates were found and every item (source, law, constant,
+# quote or point) that was considered during curation or re-checking and left out, with the reason.
+# `atlas report` counts the entries for the flow table in reports/literature-review.md.
+#
+# Honest limitation: the six curation batches did not log their dropped items one by one, and the
+# three seed surveys did not log their search queries. The entries under curation_batches are
+# reconstructed from the batch reports and are incomplete; the re-check entries are complete.
+
+search:
+  method: Three independent web surveys run by agents, each told to list candidate sources with a URL, a verbatim quote and the reported constants, and to mark anything it could not verify as UNVERIFIED.
+  queries_logged: false
+  surveys:
+    - Pretraining, architecture and efficiency, and other modalities
+    - Test-time compute, RL compute, agents and swarms
+    - Macro trends, limits, critiques and safety
+
+dropped:
+  # Items left out during the six curation batches (reconstructed from the batch reports).
+  - {source: sardana2023, item: compute-optimal parameter counts (Table 2), stage: curation, reason: "One printed parameter count looks like a typo, so the parameter points were left out and only the token points kept."}
+  - {source: kimi2026k25, item: swarm-mode benchmark scores from the release blog, stage: curation, reason: "Numbers were not in the fetched page text; the technical report's table scores are included instead."}
+  - {source: kimi2026k26, item: swarm-mode benchmark scores from the release blog, stage: curation, reason: "Numbers were not in the fetched page text."}
+  - {source: qian2024macnet, item: logistic constants of the collaborative scaling curve, stage: curation, reason: "The paper reports no fitted constants, so no curve is drawn; the form is described in notes."}
+  - {source: du2023debate, item: curve of its multi-agent debate figure, stage: curation, reason: "Figure only; not digitized."}
+  - {source: ehrlich2025codemonkeys, item: coverage curve of its scaling figure, stage: curation, reason: "Figure only; not digitized."}
+  - {source: novikov2025alphaevolve, item: ablation curves, stage: curation, reason: "Figure only; not digitized."}
+  - {source: li2026mas, item: full scaling curves, stage: curation, reason: "Figure only; only values stated in the text are included."}
+  # Items removed or withheld during the re-check of every batch after review 1 (complete; details
+  # with excerpts and locators in reports/reviews/recheck-*.md).
+  - {source: anthropic2025claude37, item: maximum thinking-budget statistic on the SWE-bench law, stage: recheck, reason: "That evaluation was run without extended thinking, so the budget did not belong to the law (review m2)."}
+  - {source: zhang2024wukong, item: curve of the Sec. 7.2 quality-compute fit, stage: recheck, reason: "The constants are recorded as statistics, but the printed positive exponent contradicts the paper's own table, so no curve is drawn."}
+  - {source: zheng2026rlcraftax, item: caveat clause that the log-linear Elo law cannot continue without bound, stage: recheck, reason: "The paper does not say it; replaced by the authors' own limitation."}
+  - {source: metr2026q4, item: inference that harder task suites give lower horizons, stage: recheck, reason: "Not stated by METR; replaced by METR's own description of the suite."}

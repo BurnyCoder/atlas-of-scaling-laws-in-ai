@@ -39,8 +39,8 @@ laws:
       param_def: unknown
       notes: Laws are fitted to subsets of models and checkpoints within each family and evaluated on held-out target models of that family.
 caveats:
-  - text: Seed-to-seed variation of a few percent in loss bounds how precisely any scaling law can predict a single model, and it is comparable to many effects that published pretraining experiments report.
+  - text: Seed-to-seed variation of a few percent in loss bounds how precisely any scaling law can predict a single model, and it is as large as the smallest effects that most published controlled pretraining experiments report.
     cites: [self]
 explain:
   layman: The authors gathered training records of many published language models and fitted a large number of scaling laws to them, to learn which ways of fitting give the most reliable predictions.
-  expert: "Across {{estimation-practice.pretrained_models}} models, fitting intermediate checkpoints rather than only final losses improves extrapolation, and seed variance of up to {{estimation-practice.seed_variation_percent}}% in loss sets a floor on achievable accuracy, so several small models can be more informative than one large one."
+  expert: "Across {{estimation-practice.pretrained_models}} models, fitting intermediate checkpoints rather than only final losses improves extrapolation, and seed variance of up to {{estimation-practice.seed_variation_percent}}% in loss limits achievable accuracy; because of this seed variability, training several small models is sometimes more useful than training a single large one."

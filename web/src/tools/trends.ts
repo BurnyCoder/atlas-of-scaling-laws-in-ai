@@ -59,6 +59,13 @@ function pointTraces(law: Law, color: string, keep?: (label: string) => boolean)
   }));
 }
 
+/** The build date as a decimal year: dashed trend lines are extended to it, not to a hand-typed year (review m28). */
+function buildYear(atlas: Atlas): number {
+  const d = new Date(`${atlas.meta.build_date}T00:00:00Z`);
+  const start = Date.UTC(d.getUTCFullYear(), 0, 1);
+  return d.getUTCFullYear() + (d.getTime() - start) / (365.25 * 86400e3);
+}
+
 export function timeHorizonsTool(atlas: Atlas): HTMLElement {
   const law = findLaw(atlas, "metr2026timehorizons", "p50-horizon-trend");
   const chart = h("div", { class: "chart" });
@@ -76,7 +83,7 @@ export function timeHorizonsTool(atlas: Atlas): HTMLElement {
       const fit = res.fits[select.value];
       const xs = law.points.filter((p) => fit.models.includes(p.label)).map((p) => p.x);
       const span: [number, number] = [Math.min(...xs), Math.max(...xs)];
-      const traces = [...pointTraces(law, color), ...trendTraces(fit.line, span, 2027.5, token("--ink-2"), `Atlas refit: doubling every ${fit.doubling_days.toFixed(0)} days`)];
+      const traces = [...pointTraces(law, color), ...trendTraces(fit.line, span, buildYear(atlas), token("--ink-2"), `Atlas refit: doubling every ${fit.doubling_days.toFixed(0)} days`)];
       void draw(chart, traces, baseLayout({ height: 460, xaxis: { title: { text: "Model release date" } }, yaxis: { type: "log", title: { text: "50% time horizon (minutes)" } } }));
     };
     select.addEventListener("change", redraw);
@@ -123,7 +130,7 @@ export function computeTrendsTool(atlas: Atlas): HTMLElement {
       const lastX = until ? Number(until.slice(0, 4)) + 0.4 : Math.max(...law.points.map((p) => p.x));
       const traces = [
         ...pointTraces(law, color),
-        ...trendTraces(fit.line, [2010, lastX], 2027.5, token("--ink-2"), `Atlas refit: ×${fit.growth_per_year.toFixed(2)} per year`),
+        ...trendTraces(fit.line, [2010, lastX], buildYear(atlas), token("--ink-2"), `Atlas refit: ×${fit.growth_per_year.toFixed(2)} per year`),
       ];
       void draw(chart, traces, baseLayout({ height: 480, xaxis: { title: { text: "Publication date" } }, yaxis: { type: "log", title: { text: "Training compute (FLOP)" } } }));
     };

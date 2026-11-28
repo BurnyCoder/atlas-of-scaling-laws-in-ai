@@ -35,9 +35,9 @@ laws:
       c_incline: {value: -4400, locator: {kind: table, ref: "Table III (incline, c)"}}
     stats:
       incline_elo_per_decade: {value: 500, locator: {kind: section, ref: "Sec. IV-A 1"}}
-      perfect_play_compute_growth_per_board_size_x: {value: 7, locator: {kind: section, ref: "Sec. IV-A 2"}}
-      takeoff_compute_growth_per_board_size_x: {value: 4, locator: {kind: section, ref: "Sec. IV-A 3"}}
-      random_to_perfect_elo_per_board_size: {value: 500, locator: {kind: section, ref: "Sec. IV-A 4"}}
+      perfect_play_compute_growth_per_board_size_x: {value: 7, locator: {kind: section, ref: "Sec. IV-A 2"}, note: "Follows from Table III (atlas check): the incline reaches zero Elo where log10 C rises by 430/510 per board size, a factor of about 7."}
+      takeoff_compute_growth_per_board_size_x: {value: 4, locator: {kind: section, ref: "Sec. IV-A 3"}, note: "Stated by the paper as a derived quantity, but not implied by the Table III constants (atlas check): the incline meets the plateau where log10 C rises by 160/510 per board size, a factor of about 2.1. Treat it as a separate statement of the paper, not a consequence of the fit."}
+      random_to_perfect_elo_per_board_size: {value: 500, locator: {kind: section, ref: "Sec. IV-A 4"}, note: "Described by the paper as a property of the game itself rather than of the agent, i.e. a separate measurement; the fitted plateau falls by only 270 Elo per board size (Table III), so it is not implied by the constants (atlas check)."}
     x: {label: Training compute, symbol: C, unit: FLOPs, scale: log, plot_range: [1.0e10, 1.0e17]}
     y: {label: Elo against perfect play, unit: Elo, scale: linear}
     other_inputs:
@@ -49,7 +49,7 @@ laws:
       param_def: not-applicable
       compute_unit: FLOPs (the paper labels the axis FLOPS-seconds)
       flop_convention: "Training compute of each AlphaZero run; the log of compute is base ten (the incline slope m_flops matches the stated Elo per order of magnitude)"
-      notes: The frontier is the maximum Elo over all agent sizes at each compute level; the plot range is read from the axis of Fig. 6 and is display-only.
+      notes: "The frontier is the maximum Elo over all agent sizes at each compute level. Runs were capped at 1E+12 FLOPS-seconds (3x3 board) up to 1E+17 (9x9 board) (Table II), but the lowest compute in the fit is not stated, so the plot range is read from the axis of Fig. 6 and is display-only."
     fit_method: "Change-point model (plateau, incline, clamp at zero) fitted with L-BFGS to the frontiers of all board sizes at once (Sec. III-E)"
     notes: The fit is joint over board sizes; the paper also shows that fits on small boards predict the frontiers of larger boards.
   - id: train-test
@@ -91,6 +91,8 @@ caveats:
   - text: Elo is measured relative to a perfect player, which exists only because small Hex boards are solved; language-model benchmarks have no such anchor.
     cites: [self]
   - text: The train-test trade-off is fitted on a single board size and its constants appear only in the figure, not in the text.
+    cites: [self]
+  - text: By the atlas's own calculation, two of the paper's derived quantities, the growth of takeoff compute and of the random-to-perfect Elo gap per board size, do not follow from the fitted Table III constants; only the incline slope and the growth of perfect-play compute do, so the atlas stores the other two as separate statements.
     cites: [self]
 explain:
   layman: An AlphaZero agent learning the board game Hex gets better in a predictable way as it is given more training compute, and bigger boards simply shift the curve. The agent can also make up for less training by searching more moves at play time, and the exchange rate between the two is steady.

@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 420" font-family="Segoe UI, system-ui, sans-serif" font-size="13">
+  <!-- Architecture of the Atlas of Scaling Laws in AI: curation inputs, Python pipeline, outputs. -->
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#52514e"/>
+    </marker>
+    <style>
+      .box { fill: #fcfcfb; stroke: #c3c2b7; stroke-width: 1.2; rx: 8; }
+      .in { stroke: #2a78d6; stroke-width: 2; }
+      .pipe { stroke: #1baf7a; stroke-width: 2; }
+      .out { stroke: #eb6834; stroke-width: 2; }
+      .title { font-weight: 700; fill: #0b0b0b; }
+      .sub { fill: #52514e; font-size: 11.5px; }
+      .head { font-weight: 700; font-size: 14px; fill: #52514e; }
+      .edge { stroke: #52514e; stroke-width: 1.4; fill: none; marker-end: url(#arrow); }
+    </style>
+  </defs>
+  <text x="95" y="28" class="head" text-anchor="middle">Curation</text>
+  <text x="500" y="28" class="head" text-anchor="middle">Python pipeline (src/atlas)</text>
+  <text x="895" y="28" class="head" text-anchor="middle">Outputs</text>
+
+  <rect class="box in" x="10" y="45" width="170" height="62"/>
+  <text x="95" y="70" class="title" text-anchor="middle">data/sources/*.yaml</text>
+  <text x="95" y="90" class="sub" text-anchor="middle">one file per source</text>
+  <rect class="box in" x="10" y="125" width="170" height="62"/>
+  <text x="95" y="150" class="title" text-anchor="middle">data/forms.yaml</text>
+  <text x="95" y="170" class="sub" text-anchor="middle">each law shape once (sympy)</text>
+  <rect class="box in" x="10" y="205" width="170" height="62"/>
+  <text x="95" y="230" class="title" text-anchor="middle">data/external/</text>
+  <text x="95" y="250" class="sub" text-anchor="middle">Epoch + METR CC BY data</text>
+  <rect class="box in" x="10" y="285" width="170" height="62"/>
+  <text x="95" y="310" class="title" text-anchor="middle">digitize/*.yaml</text>
+  <text x="95" y="330" class="sub" text-anchor="middle">figure calibrations</text>
+
+  <rect class="box pipe" x="250" y="45" width="230" height="62"/>
+  <text x="365" y="70" class="title" text-anchor="middle">load + validate</text>
+  <text x="365" y="90" class="sub" text-anchor="middle">schema, policy, cross-references</text>
+  <rect class="box pipe" x="250" y="125" width="230" height="62"/>
+  <text x="365" y="150" class="title" text-anchor="middle">forms codegen</text>
+  <text x="365" y="170" class="sub" text-anchor="middle">sympy to TypeScript + LaTeX</text>
+  <rect class="box pipe" x="250" y="205" width="230" height="62"/>
+  <text x="365" y="230" class="title" text-anchor="middle">derive (A1, A2, A3)</text>
+  <text x="365" y="250" class="sub" text-anchor="middle">reproductions, consistency</text>
+  <rect class="box pipe" x="250" y="285" width="230" height="62"/>
+  <text x="365" y="310" class="title" text-anchor="middle">digitize</text>
+  <text x="365" y="330" class="sub" text-anchor="middle">ticks + markers to data</text>
+
+  <rect class="box pipe" x="530" y="45" width="210" height="102"/>
+  <text x="635" y="72" class="title" text-anchor="middle">verify</text>
+  <text x="635" y="93" class="sub" text-anchor="middle">fetch: arXiv / page / Chrome / Wayback</text>
+  <text x="635" y="111" class="sub" text-anchor="middle">quotes, constants, metadata,</text>
+  <text x="635" y="129" class="sub" text-anchor="middle">context of small numbers</text>
+  <rect class="box pipe" x="530" y="185" width="210" height="82"/>
+  <text x="635" y="212" class="title" text-anchor="middle">export</text>
+  <text x="635" y="233" class="sub" text-anchor="middle">atlas.json, static pages,</text>
+  <text x="635" y="251" class="sub" text-anchor="middle">templates resolved</text>
+  <rect class="box pipe" x="530" y="300" width="210" height="62"/>
+  <text x="635" y="325" class="title" text-anchor="middle">report / figures / paper</text>
+  <text x="635" y="345" class="sub" text-anchor="middle">numbers only from scripts</text>
+
+  <rect class="box out" x="800" y="45" width="190" height="62"/>
+  <text x="895" y="70" class="title" text-anchor="middle">results/</text>
+  <text x="895" y="90" class="sub" text-anchor="middle">verdicts, analyses</text>
+  <rect class="box out" x="800" y="135" width="190" height="62"/>
+  <text x="895" y="160" class="title" text-anchor="middle">Website</text>
+  <text x="895" y="180" class="sub" text-anchor="middle">Vite + Plotly, GitHub Pages</text>
+  <rect class="box out" x="800" y="225" width="190" height="62"/>
+  <text x="895" y="250" class="title" text-anchor="middle">Paper + README</text>
+  <text x="895" y="270" class="sub" text-anchor="middle">generated tables, site figures</text>
+  <rect class="box out" x="800" y="315" width="190" height="62"/>
+  <text x="895" y="340" class="title" text-anchor="middle">Hugging Face dataset</text>
+  <text x="895" y="360" class="sub" text-anchor="middle">CSV tables + atlas.json</text>
+
+  <path class="edge" d="M180,76 H246"/>
+  <path class="edge" d="M180,156 H246"/>
+  <path class="edge" d="M180,236 H246"/>
+  <path class="edge" d="M180,316 H246"/>
+  <path class="edge" d="M480,76 H526"/>
+  <path class="edge" d="M480,156 C505,156 505,215 526,215"/>
+  <path class="edge" d="M480,236 C505,236 505,236 526,236"/>
+  <path class="edge" d="M480,316 C505,316 505,250 526,250"/>
+  <path class="edge" d="M635,147 V181"/>
+  <path class="edge" d="M635,267 V296"/>
+  <path class="edge" d="M740,76 H796"/>
+  <path class="edge" d="M740,226 C770,226 770,166 796,166"/>
+  <path class="edge" d="M740,331 C770,331 770,256 796,256"/>
+  <path class="edge" d="M740,246 C775,246 775,346 796,346"/>
+  <text x="500" y="405" class="sub" text-anchor="middle">CI runs offline: schema, policy, verdict freshness (hash of each checked item), consistency tests, generated-code diff, browser smoke test</text>
+</svg>

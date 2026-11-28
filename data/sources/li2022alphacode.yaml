@@ -74,6 +74,7 @@ laws:
       metric_unit: percent from the top; rating points
       eval_set: recent Codeforces contests with more than five thousand participants each
       compute_unit: not applicable
+      notes: "The contest system was an ensemble of the 41B and 9B models with clustering, limited to 10 submissions per problem (Sec. 5.1); it was slightly worse on the test set than the 41B model alone with clustering."
 caveats:
   - text: The log-linear trend holds over the sampled range only; the 10@k curve already bends down at the largest budgets, so extrapolating to more samples overstates gains.
     cites: [self]

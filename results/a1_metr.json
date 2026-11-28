@@ -211,6 +211,23 @@
    ]
   }
  },
+ "post_hoc": [
+  "A1e_from_2023_sota_including_over16h",
+  "window_difference"
+ ],
+ "not_run": {
+  "release_vs_evaluation_date": "the released file has release dates only, no evaluation dates"
+ },
+ "window_difference": {
+  "compared": "A1a (from 2023) minus A1c (from 2024) doubling time, days",
+  "point": 23.99666847958767,
+  "ci95": [
+   0.0,
+   48.94127994969772
+  ],
+  "excludes_zero": false,
+  "pre_registered": false
+ },
  "reproduction": {
   "compared": "A1a vs METR from_2023_on",
   "our_days": 128.69029257942262,
@@ -220,7 +237,7 @@
    158.012
   ],
   "within_metr_ci": true,
-  "verdict": "reproduced",
-  "note": "METR bootstraps hierarchically over tasks and runs; this refit bootstraps over models using only per-model estimates."
+  "verdict": "reproduced (computational)",
+  "note": "A computational reproduction: the same least-squares computation on METR's own per-model estimates, not an independent measurement. METR bootstraps hierarchically over tasks and runs; this refit bootstraps over models."
  }
 }

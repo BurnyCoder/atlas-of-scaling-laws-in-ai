@@ -24,7 +24,6 @@ laws:
       high_compute_percent: {value: 70.3, locator: {kind: appendix, ref: "SWE-bench Verified: information about the scaffolding"}}
       standard_percent: {value: 63.7, locator: {kind: appendix, ref: "SWE-bench Verified: information about the scaffolding"}}
       tasks_in_subset: {value: 489, locator: {kind: appendix, ref: "SWE-bench Verified: information about the scaffolding"}}
-      max_thinking_tokens: {value: 128000, locator: {kind: text, ref: "Frontier reasoning made practical"}, note: "API users can set a thinking budget up to the output limit, written as 128K tokens."}
     x: {label: Test-time compute setting, unit: "", scale: linear}
     y: {label: SWE-bench Verified resolved, unit: "%", scale: linear}
     setup:
@@ -33,7 +32,7 @@ laws:
       eval_set: SWE-bench Verified, restricted to the tasks that run on Anthropic's infrastructure
       param_def: unknown
       compute_unit: number of parallel attempts not stated
-      notes: Both scores are on the same subset; the number of parallel attempts and the scoring model are not disclosed.
+      notes: "Both scores are on the same 489-task subset. The standard score is the post's 'no extended thinking' pass@1 setup (a bash tool, a string-replacement file-editing tool and a planning tool); the high-compute score samples parallel attempts with that scaffold, discards patches that break visible regression tests and ranks the rest with a scoring model. The number of parallel attempts and the scoring model are not disclosed. The post's headline pass@1 instead counts the eleven unrunnable tasks as failures."
 caveats:
   - text: The number of parallel attempts is not stated, so the gain cannot be expressed per unit of compute.
     cites: [self]

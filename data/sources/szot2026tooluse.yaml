@@ -103,7 +103,7 @@ laws:
 caveats:
   - text: The law predicts a normalized score defined relative to the best run observed for each benchmark, so its ceiling is tied to this study's own population of runs rather than to absolute task success.
     cites: [self]
-  - text: Fitted constants differ widely across model sizes (the exponent ranges from far above one to near zero), so the curve shape is size-specific and the per-size fits should not be interpolated.
+  - text: Fitted constants differ widely across model sizes (the exponent ranges from far above one to near zero), so the curve shape is size-specific; the atlas advises against interpolating between the per-size fits (atlas inference).
     cites: [self]
 explain:
   layman: When training AI agents to use software tools on synthetic practice tasks, it pays more to invent more varied tools and data than to write ever more tasks for the same tools, and this trade-off can be predicted in advance.

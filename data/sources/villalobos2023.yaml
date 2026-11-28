@@ -20,8 +20,8 @@ quotes:
     locator: {kind: text, ref: "Executive summary"}
 laws: []
 caveats:
-  - text: The review predates the Chinchilla replication debate and the scaling of reasoning models with RL and test-time compute, so its coverage stops in early 2023.
-    cites: [self]
+  - text: Atlas note, from the publication dates rather than a statement of the review, is that it predates the Chinchilla replication debate and the scaling of reasoning models with RL and test-time compute, so its coverage stops in early 2023.
+    cites: [self, besiroglu2024]
 explain:
   layman: An earlier survey by Epoch AI that collected many published scaling laws into one database and summarised what they have in common, which makes it a predecessor of this atlas.
-  expert: The review compiles fitted scaling laws across tasks and architectures, notes that a plain power law describes only the middle power-law region of a learning curve, and recommends the estimator of Alabdulmohsin et al. or broken neural scaling laws for capturing the transitions into and out of that region.
+  expert: The review compiles fitted scaling laws across tasks and architectures, notes that a plain power law describes only the middle power-law region of a learning curve, and suggests that the estimator of Alabdulmohsin et al. or broken neural scaling laws seemed the best options at the time for capturing the transitions into and out of that region.

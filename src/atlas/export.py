@@ -122,7 +122,7 @@ def build_export(atlas: Atlas, verdicts: dict[str, dict]) -> AtlasOut:
         CategoryOut(id=cid, title=title, description=CATEGORY_DESCRIPTIONS[cid], slot=i + 1)
         for i, (cid, title) in enumerate(CATEGORY_TITLES.items())
     ]
-    forms = [FormOut(id=f.id, name=f.name, description=f.description, inputs=f.inputs, params=f.params, output=f.output, latex=f.latex, exponents=f.exponents) for f in atlas.forms.values()]
+    forms = [FormOut(id=f.id, name=f.name, description=f.description, inputs=f.inputs, params=f.params, output=f.output, latex=f.latex, exponents=f.exponents, exponent_kind=f.exponent_kind) for f in atlas.forms.values()]
     return AtlasOut(meta=meta, categories=categories, forms=forms, sources=sources, overview=atlas.overview)
 
 
@@ -204,7 +204,7 @@ def copy_results(data_dir: Path) -> list[Path]:
     out_dir = data_dir / "results"
     out_dir.mkdir(parents=True, exist_ok=True)
     written = []
-    for path in sorted((ROOT / "results").glob("a[0-9]_*.json")):
+    for path in sorted((ROOT / "results").glob("[ar][0-9]_*.json")):
         target = out_dir / path.name
         target.write_text(path.read_text(encoding="utf-8"), encoding="utf-8", newline="\n")
         written.append(target)

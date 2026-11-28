@@ -26,8 +26,8 @@ laws:
     name: GPT-4 loss and HumanEval predicted from smaller runs
     summary: A power law with an irreducible term, fitted to smaller runs, predicted GPT-4's final loss on an internal code dataset; a power law in compute also predicted its mean log pass rate on a subset of HumanEval.
     stats:
-      loss_fit_max_compute_ratio: {value: 10000, locator: {kind: section, ref: "Sec. 3.1"}, note: "Smaller models used for the loss fit had at most this many times less compute than GPT-4."}
-      humaneval_fit_max_compute_ratio: {value: 1000, locator: {kind: section, ref: "Sec. 3.2"}, note: "Smaller models used for the HumanEval prediction had at most this many times less compute."}
+      loss_fit_max_compute_ratio: {value: 10000, locator: {kind: section, ref: "Sec. 3.1"}, note: "The report says the loss-fit models used 'at most 10,000x less compute than GPT-4'; read with the abstract ('no more than 1/1,000th the compute' for the HumanEval case), each fitting run used at most 1/10,000 of GPT-4's compute, i.e. at least this many times less."}
+      humaneval_fit_max_compute_ratio: {value: 1000, locator: {kind: section, ref: "Sec. 3.2"}, note: "Each run used for the HumanEval prediction had no more than 1/1,000 of GPT-4's compute (abstract), i.e. at least this many times less."}
       humaneval_hardest_excluded: {value: 15, locator: {kind: section, ref: "Sec. 3.2"}, note: "Number of hardest HumanEval problems left out before splitting the rest into difficulty buckets."}
       humaneval_difficulty_buckets: {value: 6, locator: {kind: section, ref: "Sec. 3.2"}}
     x: {label: Training compute (normalized so that GPT-4 is one), unit: fraction of GPT-4 compute, scale: log}
@@ -42,10 +42,10 @@ laws:
 caveats:
   - text: No fitted constants, absolute compute or model sizes are reported, so the prediction cannot be reproduced or placed on a common compute axis.
     cites: [self]
-  - text: The HumanEval prediction covers a subset of problems and models chosen so that every problem is solved at least once, and the report notes that performance on individual problems can worsen with scale.
+  - text: The HumanEval prediction covers a subset of problems and models chosen so that every problem is solved at least once, and the report notes that performance on an individual problem may occasionally worsen with scale.
     cites: [self]
   - text: The results are reported by the developer about its own model and were not independently reproduced.
     cites: [self]
 explain:
   layman: OpenAI predicted GPT-4's loss on a held-out code dataset shortly after its training run started, and its score on part of a coding benchmark before training finished, using only much smaller runs; both predictions matched the final model.
-  expert: "The loss fit used runs with at most {{predictable-scaling.loss_fit_max_compute_ratio:,.0f}} times less compute, and the HumanEval fit runs with at most {{predictable-scaling.humaneval_fit_max_compute_ratio:,.0f}} times less, after dropping the {{predictable-scaling.humaneval_hardest_excluded}} hardest problems and splitting the rest into {{predictable-scaling.humaneval_difficulty_buckets}} difficulty buckets. The report gives neither constants nor absolute compute."
+  expert: "The loss fit used only runs with at least {{predictable-scaling.loss_fit_max_compute_ratio:,.0f}} times less compute than GPT-4, and the HumanEval fit runs with at least {{predictable-scaling.humaneval_fit_max_compute_ratio:,.0f}} times less (the report's wording is 'at most ... less compute', which its abstract states as an upper limit on each run's share of GPT-4's compute), after dropping the {{predictable-scaling.humaneval_hardest_excluded}} hardest problems and splitting the rest into {{predictable-scaling.humaneval_difficulty_buckets}} difficulty buckets. The report gives neither constants nor absolute compute."

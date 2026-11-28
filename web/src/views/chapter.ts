@@ -22,7 +22,7 @@ function sourceCard(atlas: Atlas, s: SourceOut): HTMLElement {
       badge(s.claim_strength),
       s.tier === "featured" ? badge("featured") : null,
       s.laws.length ? badge(`${s.laws.length} ${s.laws.length === 1 ? "law" : "laws"}`) : null,
-      v.total ? h("span", { class: `badge ${v.pass === v.total ? "ok" : "warn"}` }, `${v.pass}/${v.total} verified`) : null,
+      v.total ? h("span", { class: `badge ${v.pass === v.total ? "ok" : "warn"}` }, `${v.pass}/${v.total} found in source`) : null,
       s.vendor_reported ? h("span", { class: "badge warn" }, "vendor-reported") : null,
       s.categories.slice(1).map((c) => badge(atlas.category.get(c)?.title ?? c, slotColor(atlas.category.get(c)?.slot ?? 1))),
     ),

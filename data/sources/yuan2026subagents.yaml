@@ -47,7 +47,7 @@ laws:
       - {x: 6, y: 53.74, series: Deep Research Bench II, provenance: table, locator: {kind: table, ref: "Table 3"}}
   - id: bridge-edges
     name: Structure of AgentIF-OneDay tasks
-    summary: The average number of bridge edges per AgentIF-OneDay task is close to the cap at which the score peaks.
+    summary: The paper hypothesizes that scores peak at a cap of four agents because of task structure; AgentIF-OneDay tasks average {{bridge-edges.mean_bridge_edges}} bridge edges, which it reads as suggesting three to four subtasks.
     stats:
       mean_bridge_edges: {value: 2.82, locator: {kind: section, ref: "Sec. 5.4"}}
       single_agent_terminal_bench: {value: 76.71, locator: {kind: table, ref: "Table 1"}, note: "Single-agent resolution rate on Terminal Bench 2.1, above every multi-agent method in Table 1."}
@@ -59,7 +59,7 @@ laws:
       metric_unit: count; percent
       eval_set: AgentIF-OneDay; Terminal Bench 2.1
 caveats:
-  - text: Each configuration is a single run per benchmark with no reported uncertainty, so the differences between neighbouring agent caps may partly be noise.
+  - text: No uncertainty is reported for the ablations, and repeated runs are stated only for Terminal Bench, so the differences between neighbouring agent caps may partly be noise (atlas inference).
     cites: [self]
 explain:
   layman: Splitting a task among helper agents only pays off when the task really breaks into independent pieces; for tightly connected tasks, one agent does better, and simply allowing more helpers does not help.

@@ -62,12 +62,12 @@ export function sourcesView(atlas: Atlas): HTMLElement {
     "div",
     {},
     h("h1", {}, "Sources"),
-    h("p", { class: "lede" }, "Every source in the atlas, with the share of its quotes, constants and table values that were verified against the source text."),
+    h("p", { class: "lede" }, "Every source in the atlas, with the share of its quotes, constants and table values that were found in the source text."),
     h("div", { class: "filters" }, search, cat, tier, count, h("button", { class: "btn", type: "button", onclick: exportBib }, "BibTeX of these rows"), h("button", { class: "btn", type: "button", onclick: exportCsv }, "CSV of these rows")),
     h(
       "div",
       { class: "table-wrap", style: "max-height:none" },
-      h("table", { class: "data" }, h("thead", {}, h("tr", {}, ["Title", "Authors", "Organisation", "Date", "Chapter", "Claim", "Laws", "Verified", "License"].map((t) => h("th", { scope: "col" }, t)))), tbody),
+      h("table", { class: "data" }, h("thead", {}, h("tr", {}, ["Title", "Authors", "Organisation", "Date", "Chapter", "Claim", "Laws", "Found in source", "License"].map((t) => h("th", { scope: "col" }, t)))), tbody),
     ),
   );
 }

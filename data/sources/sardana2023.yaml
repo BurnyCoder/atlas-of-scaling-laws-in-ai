@@ -31,8 +31,8 @@ laws:
       beta: {value: 0.13, locator: {kind: table, ref: "Table 1 (≤100 tok/param)"}}
     x: &n {label: Parameters, symbol: N, unit: parameters, scale: log, fit_range: [1.5e8, 6.0e9]}
     y: &loss {label: Final training loss, unit: unknown, scale: linear}
-    other_inputs: &d
-      D: {label: Training tokens, unit: tokens, scale: log, plot_range: [1.0e9, 1.0e13], default: 1.0e11}
+    other_inputs:
+      D: {label: Training tokens, unit: tokens, scale: log, fit_range: [1.51e9, 2.46e11], default: 1.0e11}
     setup: &setup
       metric: smoothed final training loss (average over the last ten batches)
       eval_set: training distribution (general web text and code, single epoch)
@@ -40,7 +40,7 @@ laws:
       compute_unit: FLOPs
       flop_convention: "Training FLOPs ≈ 6ND; inference FLOPs ≈ 2N per token"
       loss_kind: total
-      notes: MPT-style models trained for one epoch on token budgets from a small to an extreme multiple of their parameter count; not every size was trained at every ratio. Each fit uses only runs up to the stated tokens-per-parameter cap.
+      notes: MPT-style models trained for one epoch on token budgets from a small to an extreme multiple of their parameter count; not every size was trained at every ratio. Each fit uses only runs up to the stated tokens-per-parameter cap. The token fit ranges are atlas arithmetic, parameters times tokens-per-parameter ratio over the runs listed in Table 4 that fall under each cap; the covered region is not a rectangle, because the largest models were trained only at small ratios.
     fit_method: &fit "Chinchilla Approach 3: Huber loss (delta 1e-3) on log loss with an LSE parameterization, minimized by L-BFGS from a grid of initialisations (Eq. 4)"
   - id: fit-le250
     name: Chinchilla-form fit, runs up to a higher tokens-per-parameter ratio (Table 1)
@@ -54,7 +54,8 @@ laws:
       beta: {value: 0.16, locator: {kind: table, ref: "Table 1 (≤250 tok/param)"}}
     x: *n
     y: *loss
-    other_inputs: *d
+    other_inputs:
+      D: {label: Training tokens, unit: tokens, scale: log, fit_range: [1.51e9, 6.15e11], default: 1.0e11}
     setup: *setup
     fit_method: *fit
   - id: fit-le500
@@ -69,7 +70,8 @@ laws:
       beta: {value: 0.16, locator: {kind: table, ref: "Table 1 (≤500 tok/param)"}}
     x: *n
     y: *loss
-    other_inputs: *d
+    other_inputs:
+      D: {label: Training tokens, unit: tokens, scale: log, fit_range: [1.51e9, 1.23e12], default: 1.0e11}
     setup: *setup
     fit_method: *fit
   - id: fit-all
@@ -84,7 +86,8 @@ laws:
       beta: {value: 0.24, locator: {kind: table, ref: "Table 1 (All Data)"}}
     x: *n
     y: *loss
-    other_inputs: *d
+    other_inputs:
+      D: {label: Training tokens, unit: tokens, scale: log, fit_range: [1.51e9, 1.51e12], default: 1.0e11}
     setup: *setup
     fit_method: *fit
   - id: inference-savings
@@ -133,6 +136,8 @@ caveats:
   - text: The paper notes that the rounding of the original Chinchilla constants biases predictions, citing a replication.
     cites: [self, besiroglu2024]
   - text: Losses are smoothed final training losses on the authors' own data mixture, and the fitted constants differ strongly from Chinchilla's, so the curves describe this setup rather than a universal law.
+    cites: [self]
+  - text: None of the parametric fits describes the smallest model's long-ratio runs well; the authors conclude that the form is not flexible enough to model both small and larger models at extreme training durations.
     cites: [self]
 explain:
   layman: If a model will answer a very large number of requests, it pays to train a smaller model on much more data than the usual rule suggests, because a smaller model is cheaper to run. Models kept improving even when trained on far more data per parameter than usual.

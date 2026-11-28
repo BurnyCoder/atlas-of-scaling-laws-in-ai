@@ -29,8 +29,8 @@ laws:
       loss_fit_compute_saving_x: {value: 300, locator: {kind: abstract}, note: "Fitting runs take this many times less compute than the targets."}
       loss_rel_error_percent: {value: 0.7, locator: {kind: section, ref: "Sec. 4"}, note: "Relative error of the loss prediction for both target runs."}
       downstream_fit_compute_saving_x: {value: 20, locator: {kind: abstract}}
-      downstream_rel_error_compute_optimal_percent: {value: 0.05, locator: {kind: section, ref: "Sec. 4"}, note: "Average top-1 error of the near compute-optimal target."}
-      downstream_rel_error_overtrained_percent: {value: 3.6, locator: {kind: section, ref: "Sec. 4"}, note: "Average top-1 error of the over-trained target."}
+      downstream_rel_error_compute_optimal_percent: {value: 0.05, locator: {kind: section, ref: "Sec. 4"}, note: "Relative error of the predicted average top-1 error (17-task split, RedPajama) for the near compute-optimal 6.9B-parameter, 138B-token target."}
+      downstream_rel_error_overtrained_percent: {value: 3.6, locator: {kind: section, ref: "Sec. 4"}, note: "Relative error of the predicted average top-1 error (17-task split, RedPajama) for the over-trained 1.4B-parameter, 900B-token target."}
     x: {label: Training compute, unit: FLOPs, scale: log}
     y: {label: Validation loss, unit: unknown, scale: linear}
     setup:
@@ -42,7 +42,7 @@ laws:
       loss_kind: total
       notes: "Loss law L(C, M) = E + (a M^eta + b M^-eta) C^-eta with token multiplier M = D/N (Eq. 4); downstream error is modelled as a function of loss (Eq. 5)."
 caveats:
-  - text: Average downstream error is predictable but individual tasks are much noisier, and removing the largest fitting model makes the downstream prediction error jump.
+  - text: Average downstream error is predictable but individual-task predictions are significantly noisier, and removing the largest fitting model from the downstream fit makes the prediction error jump.
     cites: [self]
 explain:
   layman: Models are often trained on far more data than the compute-optimal amount to make them cheaper to run. This paper shows that the loss and the average benchmark error of such over-trained models can still be predicted from much smaller experiments.

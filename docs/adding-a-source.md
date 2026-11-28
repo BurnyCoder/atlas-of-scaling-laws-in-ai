@@ -1,6 +1,6 @@
 # Adding a source to the atlas
 
-This is the curation procedure. It implements the protocol in [reports/preregistration.md](../reports/preregistration.md). Each step is checked by the pipeline, so mistakes surface as errors rather than silently reaching the site.
+This is the curation procedure. It implements the protocol in [reports/preregistration.md](../reports/preregistration.md). Each step is checked by the pipeline, so mistakes in quotes, digits and metadata surface as errors rather than silently reaching the site. The pipeline cannot check meaning (which symbol, unit, axis or sign a value has), so read each value in its table or sentence before recording it.
 
 ## 1. One YAML file per source
 

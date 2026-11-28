@@ -28,7 +28,7 @@ laws:
       metric: accuracy
       metric_unit: percent
       eval_set: MMLU subjects (Abstract Algebra, Philosophy)
-      notes: Only values stated in the text of Sec. 4.3 (Qwen2.5-72B, history padded to a fixed length) and Sec. 4.4 (Llama-3.1-70B in an AutoGen group-chat debate) are recorded; the full curves are in figures.
+      notes: Only values stated in the text of Sec. 4.3 (Qwen2.5-72B, history padded to a fixed length) and Sec. 4.4 (Llama-3.1-70B in an AutoGen group-chat debate) are recorded; the full curves are in figures. Philosophy under AutoGen declines monotonically rather than peaking.
     points:
       - {x: 2, y: 60.78, series: Abstract Algebra (fixed context), provenance: text, locator: {kind: section, ref: "Sec. 4.3"}}
       - {x: 4, y: 72.55, series: Abstract Algebra (fixed context), label: peak, provenance: text, locator: {kind: section, ref: "Sec. 4.3"}}
@@ -40,9 +40,9 @@ laws:
       - {x: 8, y: 86.67, series: Philosophy (AutoGen), provenance: text, locator: {kind: section, ref: "Sec. 4.4"}}
   - id: logical-reasoning-drop
     name: Accuracy loss on logical reasoning as agents are added
-    summary: On logical-reasoning subjects, accuracy fell by {{logical-reasoning-drop.drop_percent}}% between one and eight agents for the larger Llama model.
+    summary: On logical-reasoning subjects, accuracy fell by {{logical-reasoning-drop.drop_points}} percentage points between one and eight agents for the larger Llama model (the appendix gives this drop for Abstract Algebra; Formal Logic fell further).
     stats:
-      drop_percent: {value: 27.45, locator: {kind: section, ref: "Sec. 4.2"}, note: "Llama-3.1-70B, from one to eight agents."}
+      drop_points: {value: 27.45, locator: {kind: section, ref: "Sec. 4.2"}, note: "Llama-3.1-70B, from one to eight agents; an absolute drop in percentage points, matching Abstract Algebra in App. D (from about half correct to about a quarter)."}
     x: {label: Number of agents, unit: agents, scale: linear}
     y: {label: Accuracy, unit: "%", scale: linear}
     setup:
@@ -53,5 +53,5 @@ caveats:
   - text: Values are stated in the text only for selected agent counts, without uncertainty; the paper notes that its sequential framework shows substantially higher variance than the debate variant.
     cites: [self]
 explain:
-  layman: When copies of one AI model discuss a problem in turn, a few of them do better than one, but adding more makes things worse again, especially on logic problems, because the discussion gets cluttered.
-  expert: Accuracy follows an inverted U in agent count; with history padded to a fixed length, Abstract Algebra peaks at four agents, which rules out context length alone as the cause. Token cost grows quadratically with agents in this sequential design, and small models degrade monotonically.
+  layman: When copies of one AI model discuss a problem in turn, a few of them can do better than one, but adding more makes things worse again, especially on logic problems, because the discussion gets cluttered.
+  expert: Accuracy follows an inverted U in agent count; with history padded to a fixed length, Abstract Algebra still peaks at four agents, which the paper takes as evidence that context length alone does not explain the decline. Token cost grows quadratically with agents in this sequential design, and small models degrade monotonically.

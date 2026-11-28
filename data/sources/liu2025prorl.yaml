@@ -31,16 +31,22 @@ laws:
       logic_puzzles_gain_percent: {value: 54.8, locator: {kind: section, ref: "Sec. 1"}}
       stem_gain_percent: {value: 25.1, locator: {kind: section, ref: "Sec. 1"}}
       instruction_following_gain_percent: {value: 18.1, locator: {kind: section, ref: "Sec. 1"}}
+      math_gain_percent_sec34: {value: 15.7, locator: {kind: section, ref: "Sec. 3.4"}, note: "The evaluation section's figure for the same comparison; differs from the introduction's."}
+      coding_gain_percent_sec34: {value: 14.4, locator: {kind: section, ref: "Sec. 3.4"}}
+      stem_gain_percent_sec34: {value: 25.9, locator: {kind: section, ref: "Sec. 3.4"}, note: "GPQA Diamond subset; equals the difference of the Table 3 scores in percentage points."}
+      instruction_following_gain_percent_sec34: {value: 22.0, locator: {kind: section, ref: "Sec. 3.4"}, note: "IFEval; equals the difference of the Table 3 scores in percentage points."}
     x: {label: RL training steps, unit: steps, scale: linear}
-    y: {label: Average pass@1 improvement over the starting model, unit: "%", scale: linear}
+    y: {label: Average pass@1 improvement over the starting model, unit: percentage points, scale: linear}
     setup:
       metric: average pass@1 improvement over DeepSeek-R1-Distill-Qwen-1.5B (continuous reward scores for logic puzzles and instruction following)
-      metric_unit: percent
+      metric_unit: percentage points (the paper writes "%"; the evaluation-section gains equal absolute differences of Table 3 scores, atlas inference)
       eval_set: math, coding, logic-puzzle (Reasoning Gym), STEM (GPQA Diamond subset) and instruction-following (IFEval) benchmarks
       param_def: total
       notes: pass@1 estimated from sixteen samples per prompt for math, code and STEM (Sec. 3.4).
 caveats:
   - text: All results are for a single small model; the authors list scalability to larger models as an open limitation, and the gains mix the effects of longer training, KL control, reference resets and a broader task mixture.
+    cites: [self]
+  - text: The paper prints two different sets of average gains over the same starting model, one in the introduction (from Figure 1) and one in the evaluation section (from the result tables), for example {{prolonged-rl-gains.math_gain_percent}} against {{prolonged-rl-gains.math_gain_percent_sec34}} on math; the introduction's figures are shown here. Atlas inference, not stated by the authors - the evaluation-section STEM and instruction-following gains equal the differences of the Table 3 scores, so the gains are absolute differences in percentage points, not relative changes.
     cites: [self]
   - text: On several math benchmarks the paper itself finds that pass at large k decreases or stays flat after RL, consistent with the earlier critique it disputes.
     cites: [self, yue2025rlvr]

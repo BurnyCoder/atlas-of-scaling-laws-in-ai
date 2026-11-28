@@ -25,17 +25,17 @@ laws:
     form: proportional
     params:
       a: {value: 0.57, locator: {kind: section, ref: "Sec. 5 (Figure 6)"}}
-    x: &budget {label: "Inference budget C(S, V)", symbol: x, unit: solution-equivalents, scale: log, plot_range: [1, 20000]}
+    x: &budget {label: "Inference budget C(S, V)", symbol: x, unit: solution-equivalents, scale: log, fit_range: [3, 32896]}
     y: {label: Optimal number of solutions (relative), unit: relative to reference, scale: log}
     other_inputs: &ref
       x_ref: {label: Reference budget, unit: solution-equivalents, scale: log, default: 100}
     setup: &setup
       metric: compute-optimal number of solutions (or verifications) maximizing success rate on MATH
       metric_unit: count
-      eval_set: MATH test problems; Llama-3.1-8B-Instruct solutions with a fine-tuned generative verifier (GenRM-FT)
+      eval_set: a random subset of 128 MATH test problems; Llama-3.1-8B-Instruct solutions with a fine-tuned generative verifier (GenRM-FT)
       param_def: total
       compute_unit: "C(S, V) = S (1 + lambda V), proportional to inference FLOPs when solver and verifier share a model; lambda is the ratio of verification to solution tokens"
-      notes: Budgets come from a grid of solution and verification counts in powers of two; the plot range is display-only.
+      notes: "Budgets come from a grid of solution and verification counts in powers of two, up to 128 solutions per problem and 128 verifications per solution (Sec. 5.2), with lambda = 2 for GenRM-FT (Sec. 4); the fit range [3, 32896] is computed by the atlas from that grid as C = S(1 + 2V) at its corners."
     fit_method: &fit "Power-law fit to the optimal count at each budget, read from interpolated success-rate curves (Sec. 3.2)"
   - id: v-opt
     name: Compute-optimal number of verifications under GenRM
@@ -54,7 +54,7 @@ laws:
     stats:
       genrm_matches_sc_compute_x: {value: 8, locator: {kind: abstract}, note: "GenRM first matches self-consistency after up to this multiple of inference compute."}
       genrm_extra_compute_x: {value: 128, locator: {kind: section, ref: "Sec. 1"}, note: "Additional compute multiple GenRM needs for the gain below."}
-      genrm_gain_points: {value: 3.8, locator: {kind: section, ref: "Sec. 1"}}
+      genrm_gain_points: {value: 3.8, locator: {kind: section, ref: "Sec. 1"}, note: "Stated as a 3.8% gain over the best self-consistency performance (Sec. 4); success rate is itself a percentage, so this is read as percentage points."}
       solutions_vs_verifications_rate_low: {value: 1.5, locator: {kind: section, ref: "Sec. 1"}, note: "Solutions should be scaled faster than verifications by a factor stated as a range."}
       solutions_vs_verifications_rate_high: {value: 2, locator: {kind: section, ref: "Sec. 1"}}
     x: {label: "Inference compute C(S, V)", unit: solution-equivalents, scale: log}
@@ -62,7 +62,7 @@ laws:
     setup:
       metric: success rate (share of problems solved), Best-of-N selection for GenRM and majority voting for self-consistency
       metric_unit: percent
-      eval_set: MATH and a GPQA diamond subset, several Llama and Qwen models
+      eval_set: "Random subsets of 128 MATH test problems and 64 GPQA diamond problems, plus AIME24; several Llama and Qwen models"
       compute_unit: solution-equivalents
 caveats:
   - text: Compute is counted in solution-equivalents assuming solver and verifier are the same model, so the comparison changes if a cheaper verifier is used.

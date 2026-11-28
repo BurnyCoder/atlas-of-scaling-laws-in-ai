@@ -37,7 +37,7 @@ laws:
       metric: gold reward-model score of the optimized policy
       metric_unit: gold RM score (R(0) = 0 by definition)
       eval_set: synthetic setup in which a fixed gold reward model labels the comparisons used to train proxy reward models
-      param_def: total
+      param_def: unknown
       notes: "Best-of-n: R(d) = d (alpha_bon - beta_bon d); RL: R(d) = d (alpha_RL - beta_RL log d), with d the square root of the KL divergence from the initial policy. Coefficients appear only in figures."
 caveats:
   - text: The gold reward model stands in for human labellers, so the forms describe overoptimization of one learned model against another; the authors also note that the RL form has infinite slope at the origin and likely does not hold there.
@@ -46,4 +46,4 @@ caveats:
     cites: [self]
 explain:
   layman: When a chatbot is trained to please a learned reward model, pushing too hard eventually makes it worse by the true standard, because the reward model is only an imperfect stand-in. This paper measures that effect with a synthetic setup and finds simple formulas for when the true score peaks and falls, with bigger reward models delaying the decline.
-  expert: With d the square root of the KL from the initial policy, the gold score follows d(alpha - beta d) for best-of-n and d(alpha - beta log d) for RL; both coefficients scale smoothly with reward-model parameters, and for RL alpha can be held fixed across sizes. The best-of-n form, chosen on data up to n = {{validation-and-setup.bon_n_hypothesis:,.0f}}, predicted results out to n = {{validation-and-setup.bon_n_validation:,.0f}}. RL is far less KL-efficient than best-of-n, and an explicit KL penalty acts like early stopping rather than changing the frontier.
+  expert: With d the square root of the KL from the initial policy, the gold score follows d(alpha - beta d) for best-of-n and d(alpha - beta log d) for RL; both coefficients scale smoothly with reward-model parameters, and for RL alpha can be held fixed across sizes. The best-of-n form, chosen on data up to n = {{validation-and-setup.bon_n_hypothesis:,.0f}}, predicted results out to n = {{validation-and-setup.bon_n_validation:,.0f}}. RL is far less KL-efficient than best-of-n, and an explicit KL penalty acts like early stopping rather than changing the frontier, a result the authors note may be sensitive to hyperparameters.

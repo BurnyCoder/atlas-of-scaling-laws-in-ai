@@ -78,8 +78,8 @@ laws:
 caveats:
   - text: Only two ensemble sizes per model and task are tabulated; the intermediate sizes appear only in figures, so the shape of the curve between a single agent and the largest ensemble is not recoverable from the text.
     cites: [self]
-  - text: The method spends proportionally more tokens as the ensemble grows; the comparison with a single query is not compute-matched.
+  - text: The method spends proportionally more tokens as the ensemble grows, a cost the paper acknowledges in its limitations; the comparison with a single query is not compute-matched.
     cites: [self]
 explain:
   layman: Asking the same AI model the same question many times and taking the most common answer makes it noticeably more accurate, and the trick helps most when the question is hard for the model.
-  expert: With majority voting over {{relative-gain.ensemble_size}} samples, accuracy rises for every model and task in Table 2. The relative gain is largest when the model is weak for the task, for example {{relative-gain.llama13b_math_gain_percent}}% for the smallest model on MATH versus {{relative-gain.gpt35_gsm8k_gain_percent}}% for the strongest model on GSM8K, so sampling-and-voting is a substitute for model scale that saturates as the base accuracy approaches the task ceiling.
+  expert: With majority voting over {{relative-gain.ensemble_size}} samples, accuracy rises for every model and task in Table 2. The relative gain is largest when the model is weak for the task, for example {{relative-gain.llama13b_math_gain_percent}}% for the smallest model on MATH versus {{relative-gain.gpt35_gsm8k_gain_percent}}% for the strongest model on GSM8K. Table 2 marks cases where a smaller model with the ensemble beats a larger model queried once; reading the shrinking gains as saturation near the task ceiling is an atlas inference.

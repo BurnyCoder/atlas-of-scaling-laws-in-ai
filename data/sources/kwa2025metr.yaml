@@ -69,12 +69,12 @@ laws:
       notes: Frontier models from GPT-2 to o3; the trend is a least-squares fit of log time horizon against release date.
     fit_method: "Ordinary least squares of log(time horizon) on release date; uncertainty from a three-level hierarchical bootstrap (Sec. 3.2)"
 caveats:
-  - text: All tasks are automatically scored; the paper notes that realistic tasks rarely are, and it reports lower success on messier tasks, so the horizon may overstate performance on real work.
+  - text: All tasks are automatically scored, whereas the paper notes that realistic tasks rarely are. Agents succeed less often on messier tasks of the same length, so the horizon may overstate performance on real work; the paper finds, however, that improvement over time is similar for the lower- and higher-messiness subsets, with no plateau specific to messier tasks.
     cites: [self]
-  - text: The rate depends on the fit window; restricting to recent models gives markedly shorter doubling times, and the paper flags a possible acceleration since 2024.
+  - text: Fits restricted to recent models give shorter doubling times, and the paper flags a possible acceleration since 2024; it also states that the gap between the 2023 to 2025 trend (non-SWAA tasks) and the full 2019 to 2025 trend is within margin of error.
     cites: [self]
   - text: METR later re-measured the trend on a larger task suite and new infrastructure, which shortened the estimated doubling time for recent models.
     cites: [metr2026th11, metr2026timehorizons, metr2026q4]
 explain:
   layman: METR timed skilled people on software tasks, then found the task length at which each AI agent succeeds half the time. Across models released from 2019 to 2025 that length doubled roughly every {{p50-horizon-doubling.doubling_months_headline}} months.
-  expert: Regressing log 50% time horizon on release date gives a doubling time of {{p50-horizon-doubling.doubling_days_2019_2025}} days (hierarchical bootstrap interval in the stats), versus {{p50-horizon-doubling.doubling_days_p80}} days for the 80% time horizon. Fits restricted to recent models are faster ({{p50-horizon-doubling.doubling_days_2023_2025_non_swaa}} days for non-SWAA tasks and models since 2023, {{p50-horizon-doubling.doubling_days_2024_models}} days for 2024 models), and SWE-bench Verified gives about {{p50-horizon-doubling.doubling_days_swebench_verified}} days.
+  expert: Regressing log 50% time horizon on release date gives a doubling time of {{p50-horizon-doubling.doubling_days_2019_2025}} days (hierarchical bootstrap interval in the stats), versus {{p50-horizon-doubling.doubling_days_p80}} days for the 80% time horizon. Fits restricted to recent models are faster ({{p50-horizon-doubling.doubling_days_2023_2025_non_swaa}} days for non-SWAA tasks and models since 2023, a difference the paper calls within margin of error; {{p50-horizon-doubling.doubling_days_2024_models}} days for 2024 models), and SWE-bench Verified with its annotators' time estimates gives about {{p50-horizon-doubling.doubling_days_swebench_verified}} days.

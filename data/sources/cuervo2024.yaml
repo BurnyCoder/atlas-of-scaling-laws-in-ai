@@ -31,8 +31,8 @@ laws:
       beta: {value: 0.24, locator: {kind: table, ref: "Table 5, Speech"}}
     x: &n {label: Parameters, symbol: N, unit: parameters, scale: log, fit_range: [2.0e7, 8.23e8]}
     y: &loss {label: Test loss, unit: cross-entropy per speech token, scale: linear}
-    other_inputs: &d
-      D: {label: Training tokens (speech units), unit: tokens, scale: log, default: 1.0e10}
+    other_inputs:
+      D: {label: Training tokens (speech units), unit: tokens, scale: log, fit_range: [4.0e7, 8.5e9], default: 4.0e9}
     setup: &setup
       metric: average test loss (Eq. 2)
       metric_unit: cross-entropy per token (unit not stated)
@@ -42,7 +42,7 @@ laws:
       compute_unit: FLOPs
       flop_convention: "C approx 6ND (Hoffmann et al.)"
       loss_kind: total
-      notes: Model sizes span the Table 1 configurations; single-epoch runs are used for these constants. Losses are per speech token and not comparable with text losses.
+      notes: Model sizes span the Table 1 configurations; single-epoch runs are used for these constants. The token range is derived from the data budgets of Sec. 3.3.2 (fixed token-to-parameter ratios per model size, with the largest single-epoch budget being that of the second-smallest model at the largest ratio, which the paper puts just under one epoch); this derivation is an atlas computation. Losses are per speech token and not comparable with text losses.
     fit_method: &fit "Huber loss (delta = 0.03) with L-BFGS, following Hoffmann et al. and Muennighoff et al. (Sec. 3.1)"
   - id: speech-unigram
     name: Speech language models, unigram-compressed tokens (Eq. 4)
@@ -56,10 +56,12 @@ laws:
       beta: {value: 0.16, locator: {kind: table, ref: "Table 5, Speech (Unigram)"}}
     x: *n
     y: *loss
-    other_inputs: *d
+    other_inputs:
+      D: {label: Training tokens (unigram-compressed units), unit: tokens, scale: log, default: 4.0e9}
     setup:
       <<: *setup
       tokenizer: HuBERT units compressed with unigram tokenization
+      notes: Model sizes span the Table 1 configurations. The token range of the compressed runs is not stated; compressed tokens are fewer than HuBERT units for the same audio. Losses are per compressed token.
     fit_method: *fit
   - id: repetition-decay
     name: Decay constants for repeated data and excess parameters (Eq. 7)

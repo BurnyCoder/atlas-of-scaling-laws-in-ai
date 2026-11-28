@@ -31,17 +31,18 @@ laws:
     params:
       a_Elo: {value: -3186, locator: {kind: table, ref: "Table 1"}}
       d_Elo: {value: 240.97, locator: {kind: table, ref: "Table 1"}}
-    x: &compute {label: Training compute, symbol: C, unit: FLOPs, scale: log, plot_range: [1.0e15, 1.0e19]}
-    y: &elo {label: Compute-optimal Elo, unit: Elo points, scale: linear}
+    # fit_range: "the laws fit the data in [1e15,1e17] well" (Sec. 4.3); the plot runs to the 1e19 hero runs.
+    x: &compute {label: Training compute, symbol: C, unit: FLOPs, scale: log, fit_range: [1.0e15, 1.0e17], plot_range: [1.0e15, 1.0e19]}
+    y: &elo {label: "Compute-optimal Elo (relative to the random policy, within each environment's league)", unit: Elo points, scale: linear}
     setup: &setup_elo
       metric: Elo score of the final checkpoint from a simulated round-robin tournament between all trained agents on a fixed evaluation set
-      metric_unit: Elo points (single-agent variant)
+      metric_unit: Elo points relative to the random policy of the same environment (single-agent variant); each environment has its own league
       eval_set: reserved Starpilot or Craftax environment instances
       param_def: not-applicable
       compute_unit: FLOPs
       flop_convention: "C = M x D, with M the training FLOPs per environment frame (FPF) and D the number of frames (Sec. 3.2)"
-      notes: Model size is measured in FLOPs per frame rather than parameters because the agents are convolutional networks.
-    fit_method: &fit "Fit of Eq. 4 to the compute-optimal Elo at each training budget; models at each budget use hyperparameters predicted by the fitted hyperparameter laws (Sec. 3, 4.3)"
+      notes: Model size is measured in FLOPs per frame rather than parameters because the agents are convolutional networks. Elo comes from a separate league in each environment, so Elo levels cannot be compared between Starpilot and Craftax; only the slopes can.
+    fit_method: &fit "Fit of Eq. 4 to the compute-optimal Elo of the isoFLOP parabolas, on the same budgets as the allocation laws (Sec. 4.3); models at each budget use hyperparameters predicted by the fitted hyperparameter laws (Sec. 4.1)"
   - id: elo-craftax
     name: Compute-optimal Elo against training compute, Craftax
     summary: The same log-linear Elo law in Craftax, with a slightly smaller gain per decade of compute.
@@ -69,8 +70,8 @@ laws:
       param_def: not-applicable
       compute_unit: FLOPs
       flop_convention: "C = M x D (Sec. 3.2)"
-      notes: Fitted on budgets between ten to the fifteen and ten to the seventeen FLOPs and evaluated at a tenfold larger budget (Sec. 4.2).
-    fit_method: "Power-law fit M*(C) = a_M C^d_M to the parabola optima (Eq. 3)"
+      notes: Fitted on the budgets in the fitted range and evaluated one decade above it (Sec. 4.2). Atlas computation, not stated by the authors; Table 1 prints the constants to two significant figures, which reproduce the predicted FLOPs per frame of Table 2 only approximately (lower in Starpilot, higher in Craftax), so the drawn curve is slightly off the paper's own prediction.
+    fit_method: "Power-law fit M*(C) = a_M C^d_M to the parabola optima on the fitted budgets (Eq. 3, Sec. 4.2)"
   - id: fpf-craftax
     name: Compute-optimal model size (FLOPs per frame), Craftax
     summary: The same allocation law in Craftax, with a nearly identical exponent but a much smaller coefficient.
@@ -81,7 +82,7 @@ laws:
     x: *compute_fit
     y: *fpf
     setup: *setup_fpf
-    fit_method: "Power-law fit to the parabola optima; the smallest budget was excluded because of a non-monotonic model-size trend (Sec. 4.1, 4.4)"
+    fit_method: "Power-law fit M*(C) = a_M C^d_M to the parabola optima on the fitted budgets, as in Starpilot (Eq. 3, Sec. 4.2). The smallest budget was excluded only from the Craftax batch-size and learning-rate laws, because of a non-monotonic model-size trend (Sec. 4.1, 4.4)"
   - id: prediction-accuracy
     name: Accuracy of the extrapolated predictions (Tables 2 and 3)
     summary: Predictions made from small budgets compared with the empirical optimum or the realized result at larger budgets than those fitted.
@@ -100,7 +101,7 @@ laws:
       param_def: not-applicable
       compute_unit: FLOPs
 caveats:
-  - text: Elo is relative to the league of agents trained in the study, so its absolute values are not comparable across environments or with other papers, and the log-linear Elo law cannot continue without bound.
+  - text: Elo is measured within a closed league of the agents trained in each environment and anchored at that environment's random policy, so Elo levels are not comparable between Starpilot and Craftax or with other papers. The authors note that Elo is a relative metric without direct semantic grounding in the task, so Elo-based laws may be less informative about absolute performance where rewards carry semantic meaning.
     cites: [self]
   - text: The study covers one actor-critic algorithm in two procedurally generated environments; in Craftax the compute-optimal model size is non-monotonic at the smallest budgets, which the authors link to ray interference.
     cites: [self]

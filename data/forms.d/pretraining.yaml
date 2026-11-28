@@ -10,6 +10,7 @@ kaplan_ns:
   # Kaplan et al. (2020), Eq. (1.6) / (5.6): L(N, S) = (N_c/N)^alpha_N + (S_c/S_min)^alpha_S.
   expr: "(N_c/N)**alpha_N + (S_c/S)**alpha_S"
   exponents: {alpha_N: N, alpha_S: S}
+  exponent_kind: decay_total
   latex_names: {N_c: "N_{c}", S_c: "S_{c}", alpha_N: "\\alpha_{N}", alpha_S: "\\alpha_{S}"}
   example:
     inputs: {N: 1.0e9, S: 1.0e5}
