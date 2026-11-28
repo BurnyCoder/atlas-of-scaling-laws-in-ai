@@ -9,6 +9,7 @@ shifted_power_law:
   output: y
   expr: "k*(n + n_0)**a"
   exponents: {a: n}
+  exponent_kind: growth
   latex_names: {n_0: "n_{0}"}
   example:
     inputs: {n: 4.0}

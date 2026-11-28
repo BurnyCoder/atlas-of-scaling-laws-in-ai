@@ -1,8 +1,9 @@
 // Exponent atlas and RL-curve map: cross-source views of fitted constants.
 // Global context: exponents from different setups are not commensurable (different data, tokenizers,
 // parameter counts, losses), so they are never pooled. They are shown in separate small multiples,
-// one per (kind of exponent, resource), with the reported uncertainty, so readers can compare like
-// with like. The RL map places every saturating-sigmoid law by asymptote and midpoint compute.
+// one per (kind of exponent, resource, and for growth exponents the quantity that grows), with the
+// reported uncertainty, so readers can compare like with like. The kind is declared per form in
+// data/forms.yaml (exponent_kind; review C3), never guessed here. The RL map places every saturating-sigmoid law by asymptote and midpoint compute.
 
 import type { Data } from "plotly.js";
 import type { Atlas } from "../data";
@@ -15,8 +16,15 @@ import { slotColor, token } from "../theme";
 import { escapeHtml, h } from "../ui/dom";
 import { dataTable } from "../ui/parts";
 
-/** Forms whose exponent describes decay of a loss/error (y ∝ x^-α) rather than growth (y ∝ x^a). */
-const DECAY_FORMS = new Set(["chinchilla", "kaplan_nd", "power_law", "power_law_offset"]);
+type ExponentKind = "decay_reducible" | "decay_total" | "growth" | "inner";
+
+/** Panel heading, axis title and short label for each declared kind of exponent. */
+const KIND_TEXT: Record<ExponentKind, { title: (resource: string, quantity: string) => string; axis: string; label: string }> = {
+  decay_reducible: { title: (r) => `How fast loss above its fitted floor falls with ${r}`, axis: "Exponent α (loss − floor ∝ resource^−α)", label: "loss decay, reducible part" },
+  decay_total: { title: (r) => `How fast loss falls with ${r} (no fitted floor)`, axis: "Exponent α (loss ∝ resource^−α)", label: "loss decay, total loss" },
+  growth: { title: (r, q) => `How ${q} scales with ${r}`, axis: "Exponent a (quantity ∝ resource^a)", label: "scaling of a quantity" },
+  inner: { title: (r) => `Exponents of ${r} inside composite forms`, axis: "Exponent inside a composite form (see each law's equation)", label: "inside a composite form" },
+};
 
 interface ExponentRow {
   source: SourceOut;
@@ -25,8 +33,9 @@ interface ExponentRow {
   value: number;
   lo: number | null;
   hi: number | null;
-  kind: "decay" | "growth";
+  kind: ExponentKind;
   resource: string; // unit of the input the exponent applies to
+  quantity: string; // for growth exponents, the quantity that scales (the law's y axis); else ""
 }
 
 /** Every exponent in the atlas, with the unit of the resource it scales. */
@@ -35,14 +44,16 @@ export function exponentRows(atlas: Atlas): ExponentRow[] {
   for (const source of atlas.sources) {
     for (const law of source.laws) {
       const form = law.form ? FORMS[law.form] : undefined;
-      if (!form) continue;
+      if (!form || !form.exponentKind) continue;
+      const kind = form.exponentKind;
       for (const [param, input] of Object.entries(form.exponents)) {
         const p = law.params[param];
         if (!p) continue;
         const axis = law.x.symbol === input ? law.x : law.other_inputs[input];
         const lo = p.ci ? p.ci[0] : p.se !== null ? p.value - 1.96 * p.se : null;
         const hi = p.ci ? p.ci[1] : p.se !== null ? p.value + 1.96 * p.se : null;
-        rows.push({ source, law, param, value: p.value, lo, hi, kind: DECAY_FORMS.has(form.id) ? "decay" : "growth", resource: axis?.unit || axis?.label || input });
+        const quantity = kind === "growth" ? law.y.unit || law.y.label : "";
+        rows.push({ source, law, param, value: p.value, lo, hi, kind, resource: axis?.unit || axis?.label || input, quantity });
       }
     }
   }
@@ -53,14 +64,15 @@ export function exponentAtlasTool(atlas: Atlas): HTMLElement {
   const rows = exponentRows(atlas);
   const panels = new Map<string, ExponentRow[]>();
   for (const r of rows) {
-    const key = `${r.kind}|${r.resource}`;
+    const key = `${r.kind}|${r.resource}|${r.quantity}`;
     if (!panels.has(key)) panels.set(key, []);
     panels.get(key)!.push(r);
   }
   const charts = [...panels.entries()]
     .sort((a, b) => b[1].length - a[1].length)
     .map(([key, list]) => {
-      const [kind, resource] = key.split("|");
+      const [kind, resource, quantity] = key.split("|") as [ExponentKind, string, string];
+      const text = KIND_TEXT[kind];
       const el = h("div", { class: "chart small" });
       const labels = list.map((r) => `${byline(r.source)} ${r.source.date.slice(0, 4)} · ${r.law.name} · ${r.param}`);
       const traces: Data[] = [
@@ -75,17 +87,17 @@ export function exponentAtlasTool(atlas: Atlas): HTMLElement {
           hovertemplate: "<b>%{x:.4g}</b><br>%{y}<br>metric: %{customdata[1]}<extra></extra>",
         },
       ];
-      requestAnimationFrame(() => void draw(el, traces, baseLayout({ height: 90 + 34 * list.length, margin: { l: 20, r: 20, t: 10, b: 50 }, showlegend: false, xaxis: { title: { text: kind === "decay" ? "Decay exponent α (error ∝ resource^−α)" : "Growth exponent a (y ∝ resource^a)" } }, yaxis: { automargin: true, tickfont: { size: 11, color: token("--ink-2") } } })));
-      return h("section", { class: "card" }, h("h3", {}, `${kind === "decay" ? "How fast loss falls" : "How fast the optimum grows"} with ${resource}`), h("p", { class: "small muted" }, `${list.length} exponents. Error bars: reported confidence interval, or ±1.96 standard errors.`), el);
+      requestAnimationFrame(() => void draw(el, traces, baseLayout({ height: 90 + 34 * list.length, margin: { l: 20, r: 20, t: 10, b: 50 }, showlegend: false, xaxis: { title: { text: text.axis } }, yaxis: { automargin: true, tickfont: { size: 11, color: token("--ink-2") } } })));
+      return h("section", { class: "card" }, h("h3", {}, text.title(resource, quantity)), h("p", { class: "small muted" }, `${list.length} exponents. Error bars: reported confidence interval, or ±1.96 standard errors.`), el);
     });
   return h(
     "div",
     {},
-    h("p", {}, "Every exponent in the atlas, one panel per kind of exponent and resource. Exponents come from different datasets, tokenizers, parameter definitions and losses, so the panels are for orientation; they are never averaged."),
+    h("p", {}, "Every exponent in the atlas, one panel per kind of exponent and resource. Loss-decay exponents fitted above an irreducible floor (Chinchilla-type) are kept apart from those fitted without a floor (Kaplan-type), because the two exponents describe different quantities. Exponents of other quantities (optimal model size, optimal data, ratios, test-time compute) get one panel per quantity. Exponents come from different datasets, tokenizers, parameter definitions and losses, so the panels are for orientation; they are never averaged."),
     charts.length ? charts : h("p", { class: "muted" }, "No exponents yet."),
     dataTable(
-      ["Source", "Law", "Exponent", "Value", "Interval", "Kind", "Resource", "Metric"],
-      rows.map((r) => [r.source.id, r.law.name, r.param, r.value, r.lo !== null ? `${fmt(r.lo)} – ${fmt(r.hi ?? NaN)}` : "", r.kind, r.resource, r.law.setup.metric]),
+      ["Source", "Law", "Exponent", "Value", "Interval", "Kind", "Resource", "Quantity", "Metric"],
+      rows.map((r) => [r.source.id, r.law.name, r.param, r.value, r.lo !== null ? `${fmt(r.lo)} – ${fmt(r.hi ?? NaN)}` : "", KIND_TEXT[r.kind].label, r.resource, r.quantity, r.law.setup.metric]),
       "exponents.csv",
     ),
   );

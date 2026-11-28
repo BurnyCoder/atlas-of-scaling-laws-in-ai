@@ -264,6 +264,12 @@
      "title": "Description",
      "type": "string"
     },
+    "exponent_kind": {
+     "default": "",
+     "description": "What the exponents mean: decay_reducible, decay_total, growth or inner.",
+     "title": "Exponent Kind",
+     "type": "string"
+    },
     "exponents": {
      "additionalProperties": {
       "type": "string"
@@ -311,7 +317,8 @@
     "params",
     "output",
     "latex",
-    "exponents"
+    "exponents",
+    "exponent_kind"
    ],
    "title": "FormOut",
    "type": "object"

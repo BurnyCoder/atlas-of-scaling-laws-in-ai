@@ -10,6 +10,7 @@ hilton_intrinsic:
   output: I
   expr: "((N_c/N)**alpha_N + (E_c/E)**alpha_E)**(-1/beta)"
   exponents: {alpha_N: N, alpha_E: E}
+  exponent_kind: inner
   latex_names: {N_c: "N_{c}", E_c: "E_{c}", alpha_N: "\\alpha_{N}", alpha_E: "\\alpha_{E}"}
   example:
     inputs: {N: 1.0e6, E: 1.0e8}

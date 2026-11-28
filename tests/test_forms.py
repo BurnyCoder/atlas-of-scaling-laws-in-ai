@@ -27,6 +27,19 @@ def test_every_form_declares_its_symbols(forms):
         assert free == set(form.inputs) | set(form.params), form.id
 
 
+def test_every_exponent_has_a_declared_kind(forms):
+    """Review C3: the exponent atlas groups exponents by a declared kind, never by guessing.
+    A loss-decay exponent must not be shown as a growth exponent."""
+    from atlas.forms import EXPONENT_KINDS
+
+    for form in forms.values():
+        if form.exponents:
+            assert form.exponent_kind in EXPONENT_KINDS, form.id
+    assert forms["chinchilla"].exponent_kind == "decay_reducible"
+    assert forms["kaplan_nd"].exponent_kind == "decay_total"
+    assert forms["power_law_scale"].exponent_kind == "growth"
+
+
 def test_E_is_a_symbol_not_eulers_number(forms):
     # In plain sympy, "E" parses as Euler's number; the registry must treat it as a constant.
     chinchilla = forms["chinchilla"]
