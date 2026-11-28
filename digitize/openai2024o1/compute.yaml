@@ -1,0 +1,297 @@
+# Calibration and results of `uv run atlas digitize`; results are generated, edit only the inputs.
+source: openai2024o1
+figure: Figure "o1 AIME accuracy during training / at test time" (compute.png)
+image_url: https://images.ctfassets.net/kftzwdyauwt9/3OO9wpK8pjcdemjd7g50xk/5ec2cc9d11f008cd754e8cefbc1c99f5/compute.png?w=1600&q=90&fm=png
+sha256: 5ce3103b69220ade15784eeb84723108da44f02db0e6f670c3d411f30b438286
+notes: Y ticks are labelled 0-100 (pass@1 accuracy, %). X axes are labelled "log scale" without numbers; each panel shows
+  two complete groups of eight minor ticks (log10 2..9), so x is reported in decades relative to the first point under the
+  assumption of standard base-10 minor ticks.
+panels:
+- id: train
+  plot_bbox:
+  - 166
+  - 105
+  - 790
+  - 793
+  markers:
+    max_luma: 127
+    min_area: 60
+    max_area: 600
+    expected_count: 8
+  y_axis:
+    tick_band:
+    - 147
+    - 100
+    - 160
+    - 805
+    tick_values:
+    - 100
+    - 80
+    - 60
+    - 40
+    - 20
+    - 0
+  x_axis:
+    tick_band:
+    - 163
+    - 799
+    - 790
+    - 804
+    mode: log_minor_relative
+  pixel_error: 3
+- id: test
+  plot_bbox:
+  - 948
+  - 105
+  - 1575
+  - 793
+  markers:
+    max_luma: 127
+    min_area: 60
+    max_area: 600
+    expected_count: 7
+  y_axis:
+    tick_band:
+    - 930
+    - 100
+    - 941
+    - 805
+    tick_values:
+    - 100
+    - 80
+    - 60
+    - 40
+    - 20
+    - 0
+  x_axis:
+    tick_band:
+    - 946
+    - 799
+    - 1570
+    - 804
+    mode: log_minor_relative
+  pixel_error: 3
+results:
+  train:
+    y_ticks_px:
+    - 118.63
+    - 254.35
+    - 390.04
+    - 525.72
+    - 661.44
+    - 797.17
+    x_ticks_px:
+    - 264.97
+    - 317.48
+    - 355.46
+    - 384.55
+    - 407.99
+    - 428.14
+    - 445.12
+    - 460.51
+    - 564.82
+    - 618.06
+    - 655.19
+    - 684.25
+    - 707.84
+    - 727.99
+    - 745.82
+    - 761.09
+    y_calibration_max_residual: 0.0039
+    x_calibration_max_residual_px: 0.38
+    decade_px: 300.06
+    points:
+    - x: 0.0
+      y: 32.974
+      y_err:
+      - 32.532
+      - 33.416
+      x_err:
+      - -0.01
+      - 0.01
+      px:
+      - 189.0
+      - 573.41
+    - x: 0.5278
+      y: 43.452
+      y_err:
+      - 43.01
+      - 43.894
+      x_err:
+      - 0.5178
+      - 0.5378
+      px:
+      - 347.38
+      - 502.32
+    - x: 0.8698
+      y: 52.265
+      y_err:
+      - 51.823
+      - 52.707
+      x_err:
+      - 0.8598
+      - 0.8798
+      px:
+      - 450.0
+      - 442.52
+    - x: 1.1606
+      y: 52.858
+      y_err:
+      - 52.416
+      - 53.3
+      x_err:
+      - 1.1506
+      - 1.1706
+      px:
+      - 537.27
+      - 438.5
+    - x: 1.2631
+      y: 56.081
+      y_err:
+      - 55.638
+      - 56.523
+      x_err:
+      - 1.2531
+      - 1.273
+      px:
+      - 567.99
+      - 416.63
+    - x: 1.465
+      y: 58.452
+      y_err:
+      - 58.01
+      - 58.894
+      x_err:
+      - 1.455
+      - 1.475
+      px:
+      - 628.6
+      - 400.54
+    - x: 1.6643
+      y: 59.643
+      y_err:
+      - 59.201
+      - 60.085
+      x_err:
+      - 1.6543
+      - 1.6743
+      px:
+      - 688.4
+      - 392.46
+    - x: 1.8824
+      y: 68.691
+      y_err:
+      - 68.249
+      - 69.133
+      x_err:
+      - 1.8724
+      - 1.8924
+      px:
+      - 753.85
+      - 331.07
+  test:
+    y_ticks_px:
+    - 118.63
+    - 254.35
+    - 390.04
+    - 525.72
+    - 661.44
+    - 797.17
+    x_ticks_px:
+    - 946.98
+    - 1008.38
+    - 1051.16
+    - 1085.12
+    - 1112.73
+    - 1135.19
+    - 1155.46
+    - 1173.18
+    - 1293.74
+    - 1354.18
+    - 1397.91
+    - 1431.01
+    - 1458.49
+    - 1481.94
+    - 1502.09
+    - 1519.07
+    y_calibration_max_residual: 0.0039
+    x_calibration_max_residual_px: 0.472
+    decade_px: 346.22
+    points:
+    - x: 0.0
+      y: 20.593
+      y_err:
+      - 20.151
+      - 21.035
+      x_err:
+      - -0.0087
+      - 0.0087
+      px:
+      - 971.25
+      - 657.42
+    - x: 0.2778
+      y: 25.244
+      y_err:
+      - 24.801
+      - 25.686
+      x_err:
+      - 0.2691
+      - 0.2865
+      px:
+      - 1067.43
+      - 625.87
+    - x: 0.6535
+      y: 36.549
+      y_err:
+      - 36.107
+      - 36.991
+      x_err:
+      - 0.6448
+      - 0.6621
+      px:
+      - 1197.49
+      - 549.16
+    - x: 0.8985
+      y: 47.265
+      y_err:
+      - 46.823
+      - 47.707
+      x_err:
+      - 0.8898
+      - 0.9071
+      px:
+      - 1282.32
+      - 476.45
+    - x: 1.1645
+      y: 58.452
+      y_err:
+      - 58.01
+      - 58.895
+      x_err:
+      - 1.1558
+      - 1.1732
+      px:
+      - 1374.42
+      - 400.54
+    - x: 1.5379
+      y: 71.549
+      y_err:
+      - 71.107
+      - 71.991
+      x_err:
+      - 1.5292
+      - 1.5466
+      px:
+      - 1503.7
+      - 311.68
+    - x: 1.629
+      y: 74.88
+      y_err:
+      - 74.438
+      - 75.322
+      x_err:
+      - 1.6204
+      - 1.6377
+      px:
+      - 1535.26
+      - 289.07
