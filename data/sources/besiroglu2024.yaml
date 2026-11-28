@@ -1,0 +1,78 @@
+# Epoch AI's replication of Chinchilla Approach 3 from data reconstructed out of Figure 4.
+# Verified against arXiv HTML v2 (https://arxiv.org/html/2404.10102v2); license CC BY 4.0.
+id: besiroglu2024
+title: "Chinchilla Scaling: A replication attempt"
+authors: [Tamay Besiroglu, Ege Erdil, Matthew Barnett, Josh You]
+org: Epoch AI
+date: 2024-04-15
+type: paper
+url: https://arxiv.org/abs/2404.10102
+arxiv_id: "2404.10102"
+arxiv_version: 2
+accessed: 2026-11-28
+license: CC-BY-4.0
+tier: featured
+categories: [pretraining, limits]
+claim_strength: law
+disputes:
+  - id: hoffmann2022
+    note: Refits the Approach 3 parametric loss on data reconstructed from the original figure and obtains different constants, wider uncertainty, and an allocation consistent with Approaches 1 and 2.
+quotes:
+  - text: "intervals this narrow would require over 600,000 experiments, while they likely only ran fewer than 500"
+    locator: {kind: abstract}
+  - text: "the scaling policy derived from Hoffmann et al.'s estimated parameters suggests using approximately 70 tokens per parameter for optimal performance"
+    locator: {kind: section, ref: "Sec. 3.3"}
+  - text: "our fitted model implies an optimal ratio of around 20 tokens per parameter"
+    locator: {kind: section, ref: "Sec. 3.3"}
+laws:
+  - id: replication-fit
+    name: Replicated Chinchilla parametric loss
+    summary: The same functional form refitted to points reconstructed from the original paper's Figure 4.
+    form: chinchilla
+    params:
+      E: {value: 1.8172, se: 0.03, locator: {kind: table, ref: "Table 1"}}
+      A: {value: 482.01, se: 124.58, locator: {kind: table, ref: "Table 1"}}
+      B: {value: 2085.43, se: 1293.23, locator: {kind: table, ref: "Table 1"}}
+      alpha: {value: 0.3478, se: 0.02, locator: {kind: table, ref: "Table 1"}}
+      beta: {value: 0.3658, se: 0.02, locator: {kind: table, ref: "Table 1"}}
+    x: {label: Parameters, symbol: N, unit: parameters, scale: log, fit_range: [7.0e7, 1.6e10]}
+    y: {label: Training loss, unit: cross-entropy, scale: linear}
+    other_inputs:
+      D: {label: Training tokens, unit: tokens, scale: log, fit_range: [5.0e9, 5.0e11], default: 1.4e12}
+    setup:
+      metric: final training loss on MassiveText (reconstructed from Hoffmann et al. Figure 4)
+      metric_unit: cross-entropy
+      param_def: total
+      compute_unit: FLOPs
+      flop_convention: "C = 6ND"
+      loss_kind: total
+    fit_method: "Huber loss on log loss as in the original paper, with the optimizer run to convergence; standard errors from bootstrapping"
+    notes: The fit range is inherited from the original experiments, whose points were reconstructed from a figure.
+  - id: hoffmann-unrounded
+    name: Original Chinchilla fit with unrounded constants
+    summary: The original Approach 3 estimate with the unrounded exponents and floor recovered from the paper's TeX source.
+    form: chinchilla
+    params:
+      E: {value: 1.6934, locator: {kind: table, ref: "Table 1 (Hoffmann et al.'s estimate)"}}
+      A: {value: 406.4, locator: {kind: table, ref: "Table 1 (Hoffmann et al.'s estimate)"}}
+      B: {value: 410.7, locator: {kind: table, ref: "Table 1 (Hoffmann et al.'s estimate)"}}
+      alpha: {value: 0.3392, locator: {kind: table, ref: "Table 1 (Hoffmann et al.'s estimate)"}}
+      beta: {value: 0.2849, locator: {kind: table, ref: "Table 1 (Hoffmann et al.'s estimate)"}}
+    x: {label: Parameters, symbol: N, unit: parameters, scale: log, fit_range: [7.0e7, 1.6e10]}
+    y: {label: Training loss, unit: cross-entropy, scale: linear}
+    other_inputs:
+      D: {label: Training tokens, unit: tokens, scale: log, fit_range: [5.0e9, 5.0e11], default: 1.4e12}
+    setup:
+      metric: final training loss on MassiveText
+      metric_unit: cross-entropy
+      param_def: total
+      compute_unit: FLOPs
+      flop_convention: "C = 6ND"
+      loss_kind: total
+    fit_method: As reported by Hoffmann et al.; values recovered from the TeX source by the replication authors
+caveats:
+  - text: The data points are reconstructed from a published figure rather than taken from the original training logs, so they inherit the figure's resolution.
+    cites: [self]
+explain:
+  layman: Researchers rebuilt the data behind one of Chinchilla's three methods from a chart in the paper and refitted it. Their fit agrees with Chinchilla's other two methods and with how Chinchilla itself was trained, but not with the constants Chinchilla printed for that third method.
+  expert: The refit gives alpha {{replication-fit.alpha}} and beta {{replication-fit.beta}}, so the allocation exponent beta over alpha plus beta is close to one half, versus the original {{hoffmann-unrounded.alpha}} and {{hoffmann-unrounded.beta}}. The authors attribute the discrepancy to the original optimizer stopping early, which also produced implausibly narrow bootstrap intervals.

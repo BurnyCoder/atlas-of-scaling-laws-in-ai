@@ -1,0 +1,186 @@
+# ScaleRL: sigmoidal compute-performance curves for RL on LLMs (Meta et al.).
+# Verified against arXiv HTML v1 (https://arxiv.org/html/2510.13786v1); license CC BY 4.0.
+# YAML anchors (&name / *name) reuse the shared axis and setup blocks across Table 1 rows.
+id: khatri2025scalerl
+title: The Art of Scaling Reinforcement Learning Compute for LLMs
+authors: [Devvrit Khatri, Lovish Madaan, Rishabh Tiwari, Rachit Bansal, Sai Surya Duvvuri, Manzil Zaheer, Inderjit S. Dhillon, David Brandfonbrener, Rishabh Agarwal]
+org: Meta
+date: 2025-10-15
+type: paper
+url: https://arxiv.org/abs/2510.13786
+arxiv_id: "2510.13786"
+arxiv_version: 1
+accessed: 2026-11-28
+license: CC-BY-4.0
+tier: featured
+categories: [rl]
+claim_strength: law
+quotes:
+  - text: "Stable, scalable recipes follow predictable scaling trajectories, enabling extrapolation from smaller-scale runs."
+    locator: {kind: abstract}
+  - text: "We present the first large-scale systematic study, amounting to more than 400,000 GPU-hours"
+    locator: {kind: abstract}
+  - text: "When designing scalable methods, one should prioritize choices that raise the asymptotic ceiling A"
+    locator: {kind: appendix, ref: "App. A.8"}
+laws:
+  - id: scalerl
+    name: ScaleRL (8B dense)
+    summary: Mean validation pass rate of the ScaleRL recipe against RL training compute, fitted with a saturating sigmoid.
+    form: sigmoid_saturating
+    params:
+      C_mid: {value: 2542, locator: {kind: table, ref: "Table 1"}}
+      B: {value: 1.92, locator: {kind: table, ref: "Table 1"}}
+      A: {value: 0.610, locator: {kind: table, ref: "Table 1"}}
+    x: &compute {label: RL training compute, symbol: C, unit: GPU-hours, scale: log}
+    y: &passrate {label: Mean pass rate on held-out prompts, unit: fraction, scale: linear}
+    other_inputs: &r0
+      R_0: {label: "Starting reward R0 (not reported; illustrative)", unit: fraction, scale: linear, default: 0.0}
+    setup: &setup
+      metric: mean pass rate (mean@16) on held-out prompts
+      metric_unit: fraction of correct generations
+      eval_set: held-out prompts from the Polaris math dataset (in-distribution)
+      param_def: not-applicable
+      compute_unit: GPU-hours
+      notes: Table 1 reports C_mid, B and A only; the starting reward R0 is not reported, so the curve's lower end is set by a slider.
+    fit_method: &fit "Grid search over A and C_mid with B fitted for each candidate; fits begin after the first low-compute phase unless noted (Sec. 2, App. A.5)"
+  - id: scalerl-32k
+    name: ScaleRL with longer generations (32k context)
+    summary: The same recipe with a longer generation budget, which lowers early efficiency but raises the asymptote.
+    form: sigmoid_saturating
+    params:
+      C_mid: {value: 11272, locator: {kind: table, ref: "Table 1"}}
+      B: {value: 1.89, locator: {kind: table, ref: "Table 1"}}
+      A: {value: 0.645, locator: {kind: table, ref: "Table 1"}}
+    x: *compute
+    y: *passrate
+    other_inputs: *r0
+    setup: *setup
+    fit_method: *fit
+  - id: scalerl-scout
+    name: ScaleRL on a mixture-of-experts model (Scout)
+    summary: The recipe applied to a larger mixture-of-experts model, reaching a higher asymptote.
+    form: sigmoid_saturating
+    params:
+      C_mid: {value: 4242, locator: {kind: table, ref: "Table 1"}}
+      B: {value: 1.65, locator: {kind: table, ref: "Table 1"}}
+      A: {value: 0.710, locator: {kind: table, ref: "Table 1"}}
+    x: *compute
+    y: *passrate
+    other_inputs: *r0
+    setup: *setup
+    fit_method: *fit
+  - id: scalerl-8gen
+    name: ScaleRL with fewer generations per prompt
+    summary: Variant with fewer sampled generations per prompt at a fixed total batch.
+    form: sigmoid_saturating
+    params:
+      C_mid: {value: 2542, locator: {kind: table, ref: "Table 1"}}
+      B: {value: 2.44, locator: {kind: table, ref: "Table 1"}}
+      A: {value: 0.585, locator: {kind: table, ref: "Table 1"}}
+    x: *compute
+    y: *passrate
+    other_inputs: *r0
+    setup: *setup
+    fit_method: *fit
+  - id: scalerl-24gen
+    name: ScaleRL with more generations per prompt
+    summary: Variant with more sampled generations per prompt at a fixed total batch.
+    form: sigmoid_saturating
+    params:
+      C_mid: {value: 3054, locator: {kind: table, ref: "Table 1"}}
+      B: {value: 2.22, locator: {kind: table, ref: "Table 1"}}
+      A: {value: 0.590, locator: {kind: table, ref: "Table 1"}}
+    x: *compute
+    y: *passrate
+    other_inputs: *r0
+    setup: *setup
+    fit_method: *fit
+  - id: scalerl-32gen
+    name: ScaleRL with the most generations per prompt
+    summary: Variant with the largest number of sampled generations per prompt at a fixed total batch.
+    form: sigmoid_saturating
+    params:
+      C_mid: {value: 2936, locator: {kind: table, ref: "Table 1"}}
+      B: {value: 2.07, locator: {kind: table, ref: "Table 1"}}
+      A: {value: 0.595, locator: {kind: table, ref: "Table 1"}}
+    x: *compute
+    y: *passrate
+    other_inputs: *r0
+    setup: *setup
+    fit_method: *fit
+  - id: scalerl-bs512
+    name: ScaleRL with a smaller batch
+    summary: Variant with a smaller batch size.
+    form: sigmoid_saturating
+    params:
+      C_mid: {value: 2818, locator: {kind: table, ref: "Table 1"}}
+      B: {value: 1.77, locator: {kind: table, ref: "Table 1"}}
+      A: {value: 0.605, locator: {kind: table, ref: "Table 1"}}
+    x: *compute
+    y: *passrate
+    other_inputs: *r0
+    setup: *setup
+    fit_method: *fit
+  - id: scalerl-bs2048
+    name: ScaleRL with a larger batch
+    summary: Variant with a larger batch size, slower at first but with a higher asymptote.
+    form: sigmoid_saturating
+    params:
+      C_mid: {value: 10909, locator: {kind: table, ref: "Table 1"}}
+      B: {value: 1.70, locator: {kind: table, ref: "Table 1"}}
+      A: {value: 0.645, locator: {kind: table, ref: "Table 1"}}
+    x: *compute
+    y: *passrate
+    other_inputs: *r0
+    setup: *setup
+    fit_method: *fit
+  - id: scalerl-mathcode-math
+    name: ScaleRL trained on math and code (math curve)
+    summary: Joint math and code training, evaluated on math.
+    form: sigmoid_saturating
+    params:
+      C_mid: {value: 2896, locator: {kind: table, ref: "Table 1"}}
+      B: {value: 2.05, locator: {kind: table, ref: "Table 1"}}
+      A: {value: 0.595, locator: {kind: table, ref: "Table 1"}}
+    x: *compute
+    y: *passrate
+    other_inputs: *r0
+    setup: *setup
+    fit_method: *fit
+  - id: scalerl-mathcode-code
+    name: ScaleRL trained on math and code (code curve)
+    summary: Joint math and code training, evaluated on code.
+    form: sigmoid_saturating
+    params:
+      C_mid: {value: 1675, locator: {kind: table, ref: "Table 1"}}
+      B: {value: 1.09, locator: {kind: table, ref: "Table 1"}}
+      A: {value: 0.615, locator: {kind: table, ref: "Table 1"}}
+    x: *compute
+    y: {label: Mean pass rate on held-out code prompts, unit: fraction, scale: linear}
+    other_inputs: *r0
+    setup: *setup
+    fit_method: *fit
+  - id: fit-window-sensitivity
+    name: Sensitivity of the fitted asymptote to the fit window
+    summary: Refitting the long dense-model run over different compute windows moves the asymptote and exponent only within the stated error margin.
+    stats:
+      A_window_1p5k_50k: {value: 0.645, locator: {kind: appendix, ref: "App. A.7"}, note: "Fit window from the end of the first phase to the extrapolation start (GPU-hours)."}
+      B_window_1p5k_50k: {value: 1.70, locator: {kind: appendix, ref: "App. A.7"}}
+      A_window_0_100k: {value: 0.655, locator: {kind: appendix, ref: "App. A.7"}, note: "Fit over the whole run including the low-compute phase."}
+      B_window_0_100k: {value: 1.56, locator: {kind: appendix, ref: "App. A.7"}}
+      A_window_5k_50k: {value: 0.645, locator: {kind: appendix, ref: "App. A.7"}}
+      B_window_5k_50k: {value: 1.67, locator: {kind: appendix, ref: "App. A.7"}}
+      A_error_margin: {value: 0.02, locator: {kind: appendix, ref: "App. A.7"}, note: "From three independent runs of the recipe."}
+    x: *compute
+    y: *passrate
+    setup: *setup
+caveats:
+  - text: The starting reward of each curve is not reported, so the absolute height of the low-compute end of every curve on this page is set by a slider rather than by the paper.
+    cites: [self]
+  - text: Pass rates are measured on held-out prompts from the training distribution, not on independent benchmarks, so the asymptote describes in-distribution performance.
+    cites: [self]
+  - text: The asymptote is estimated by extrapolation; different fit windows move it by about the reported error margin, which is comparable to the differences between several recipe variants.
+    cites: [self]
+explain:
+  layman: Training a language model with reinforcement learning improves it quickly at first, then more slowly, and eventually levels off. This paper shows the leveling-off follows an S-shaped curve that can be predicted from a small fraction of the full run, and that some choices raise the ceiling while others only change how fast it is reached.
+  expert: Reward is modelled as a sigmoid in compute with asymptote A, efficiency exponent B and midpoint C_mid. For the reference recipe, A = {{scalerl.A}}, B = {{scalerl.B}} and C_mid = {{scalerl.C_mid}} GPU-hours. Longer generations and larger batches raise A (to {{scalerl-32k.A}} and {{scalerl-bs2048.A}}) at the cost of a larger C_mid. The stated error margin on A is {{fit-window-sensitivity.A_error_margin}}.

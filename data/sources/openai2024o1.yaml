@@ -1,0 +1,73 @@
+# OpenAI o1 launch post: AIME accuracy against train-time (RL) and test-time compute.
+# Points are digitized from the post's figure: see digitize/openai2024o1/compute.yaml for the
+# calibration, raw pixel centroids and residuals (image itself not committed).
+id: openai2024o1
+title: Learning to reason with LLMs
+authors: [OpenAI]
+org: OpenAI
+date: 2024-09-12
+type: blog
+url: https://openai.com/index/learning-to-reason-with-llms/
+accessed: 2026-11-28
+license: all-rights-reserved
+tier: featured
+categories: [test-time, rl]
+claim_strength: trend
+vendor_reported: true
+quotes:
+  - text: "o1 performance smoothly improves with both train-time and test-time compute"
+    locator: {kind: caption, ref: "Figure caption"}
+laws:
+  - id: train-time
+    name: o1 AIME accuracy against train-time (RL) compute
+    summary: Single-sample AIME accuracy of checkpoints along o1's reinforcement-learning run, against training compute on a log axis without numbers.
+    dataset:
+      file: digitize/openai2024o1/compute.yaml
+      extractor: digitized
+      options: {panel: train, figure_ref: "Figure (left panel, during training)"}
+    x: {label: "Train-time compute (decades above the first point; axis unnumbered in the source)", unit: orders of magnitude, scale: linear}
+    y: {label: AIME pass@1 accuracy, unit: "%", scale: linear}
+    setup:
+      metric: pass@1 accuracy on AIME
+      metric_unit: percent
+      eval_set: AIME (exam year not stated in the figure)
+      compute_unit: unknown (log axis without tick labels)
+      notes: The x positions are inferred from the minor-tick pattern of the unnumbered log axis; only ratios between points are recoverable, not absolute compute.
+  - id: test-time
+    name: o1 AIME accuracy against test-time compute
+    summary: Single-sample AIME accuracy of o1 as more thinking compute is spent at answer time, on a log axis without numbers.
+    dataset:
+      file: digitize/openai2024o1/compute.yaml
+      extractor: digitized
+      options: {panel: test, figure_ref: "Figure (right panel, at test time)"}
+    x: {label: "Test-time compute (decades above the first point; axis unnumbered in the source)", unit: orders of magnitude, scale: linear}
+    y: {label: AIME pass@1 accuracy, unit: "%", scale: linear}
+    setup:
+      metric: pass@1 accuracy on AIME
+      metric_unit: percent
+      compute_unit: unknown (log axis without tick labels)
+      notes: As for the training panel; the decade length is inferred separately for this panel.
+  - id: aime-sampling
+    name: o1 AIME score with more samples per problem
+    summary: Reported AIME accuracy with one sample, with consensus over many samples, and with re-ranking many samples by a learned scorer.
+    stats:
+      pass1_percent: {value: 74, locator: {kind: text, ref: "Evals"}}
+      consensus64_percent: {value: 83, locator: {kind: text, ref: "Evals"}}
+      rerank1000_percent: {value: 93, locator: {kind: text, ref: "Evals"}}
+      gpt4o_percent: {value: 12, locator: {kind: text, ref: "Evals"}, note: GPT-4o on the same exams for comparison.}
+    x: {label: Samples per problem, unit: samples, scale: log}
+    y: {label: AIME accuracy, unit: "%", scale: linear}
+    setup:
+      metric: share of AIME problems solved
+      metric_unit: percent
+      eval_set: AIME 2024
+caveats:
+  - text: Neither compute axis has numbers, so the chart supports only the direction and rough shape of the trends; absolute compute, and how train-time compute compares with test-time compute, cannot be read from it.
+    cites: [self, ord2025logx]
+  - text: The decade spacing on this page is inferred from the minor ticks and assumes a standard base-ten log axis; a critique that reads each panel as spanning about two orders of magnitude assumes a wider span than the tick pattern implies, although the ratio of the two slopes is similar under both readings.
+    cites: [ord2025rlscale]
+  - text: The results are reported by the developer and were not independently reproduced.
+    cites: [self]
+explain:
+  layman: OpenAI showed that its first reasoning model got better at a hard math exam both when it was trained with more reinforcement learning and when it was allowed to think longer before answering.
+  expert: Both panels show roughly log-linear gains in pass@1, but without tick labels the slopes cannot be converted into returns per FLOP. From the minor-tick pattern, the plotted points span less than two decades of compute in each panel. The text reports {{aime-sampling.pass1_percent}}% pass@1, {{aime-sampling.consensus64_percent}}% with consensus voting, and {{aime-sampling.rerank1000_percent}}% with learned re-ranking.
