@@ -106,7 +106,7 @@ blockquote.quote footer { font-size: 0.8rem; color: var(--muted); }
 .chart-tools { display: flex; flex-wrap: wrap; gap: 0.5rem 1rem; align-items: center; margin: 0.4rem 0; font-size: 0.85rem; color: var(--ink-2); }
 .chart-tools button, .btn { font: inherit; font-size: 0.82rem; background: var(--surface); color: var(--ink-1); border: 1px solid var(--border); border-radius: 6px; padding: 0.2rem 0.6rem; cursor: pointer; }
 .chart-tools button[aria-pressed="true"] { background: var(--accent-wash); border-color: var(--axis); }
-.slider { display: grid; grid-template-columns: minmax(8rem, auto) 1fr minmax(6rem, auto); gap: 0.6rem; align-items: center; font-size: 0.85rem; margin: 0.35rem 0; }
+.slider { display: grid; grid-template-columns: minmax(6rem, 38%) minmax(6rem, 1fr) minmax(4.5rem, auto); gap: 0.6rem; align-items: center; font-size: 0.85rem; margin: 0.35rem 0; }
 .slider input[type="range"] { width: 100%; accent-color: var(--ink-2); }
 .slider output { font-variant-numeric: tabular-nums; }
 .how-to { font-size: 0.85rem; color: var(--ink-2); }
