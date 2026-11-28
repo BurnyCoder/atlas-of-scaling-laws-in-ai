@@ -29,8 +29,14 @@ def load_source(path: Path) -> Source:
 
 
 def load_names(path: Path) -> list[str]:
-    """Allow-listed names containing digits (e.g. 'GPT-4', 'Llama 3') for the prose rule."""
-    return list(load_yaml(path) or []) if path.exists() else []
+    """Allow-listed names containing digits (e.g. 'GPT-4', 'Llama 3') for the prose rule.
+
+    Reads data/names.yaml plus data/names.d/*.yaml (per-batch additions).
+    """
+    names = list(load_yaml(path) or []) if path.exists() else []
+    for extra in sorted((path.parent / "names.d").glob("*.yaml")):
+        names += list(load_yaml(extra) or [])
+    return names
 
 
 def cross_errors(sources: list[Source], forms: dict[str, Form]) -> list[str]:
