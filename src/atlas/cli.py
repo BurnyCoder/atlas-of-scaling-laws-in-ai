@@ -11,6 +11,7 @@ Global context: this is the one wrapper that wires the pipeline phases together.
            as an aid when curating a new source.
 * figures: export the site's charts as SVG/PNG for the paper and README (needs a built site).
 * hf-export: write the Hugging Face dataset files to build/hf.
+* paper:   build reports/paper.pdf (generated tables, site figures, bibliography from sources).
 * report:  regenerate the numeric blocks of README.md and reports/ from data and results.
 * derive:  the pre-registered reproductions (A1 METR, A2 Epoch), see atlas.derive.
 """
@@ -137,6 +138,12 @@ def cmd_hf_export(args: argparse.Namespace) -> int:
     return hf.run()
 
 
+def cmd_paper(args: argparse.Namespace) -> int:
+    from atlas import paper
+
+    return paper.run()
+
+
 def cmd_derive(args: argparse.Namespace) -> int:
     from atlas import derive
 
@@ -178,6 +185,8 @@ def main(argv: list[str] | None = None) -> int:
     p.set_defaults(func=cmd_figures)
     p = sub.add_parser("hf-export", help="write the Hugging Face dataset (CSV tables, atlas.json, card) to build/hf")
     p.set_defaults(func=cmd_hf_export)
+    p = sub.add_parser("paper", help="build reports/paper.pdf from reports/paper/paper.md (pandoc + typst)")
+    p.set_defaults(func=cmd_paper)
     p = sub.add_parser("derive", help="run a pre-registered reproduction")
     p.add_argument("analysis", choices=["metr", "epoch", "consistency", "all"])
     p.set_defaults(func=cmd_derive)

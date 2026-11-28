@@ -43,3 +43,4 @@ web/public/s/
 
 # Build outputs (Hugging Face dataset export)
 build/
+reports/paper/references.bib
