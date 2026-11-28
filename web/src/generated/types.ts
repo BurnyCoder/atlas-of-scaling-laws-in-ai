@@ -23,6 +23,26 @@ export type NLaws = number;
 export type NPoints = number;
 export type NQuotes = number;
 export type NSources = number;
+export type Chapter = "pretraining" | "efficiency" | "test-time" | "rl" | "agents" | "modalities" | "macro" | "limits";
+/**
+ * Qualified law ids 'source_id/law_id'; several are overlaid.
+ *
+ * @minItems 1
+ */
+export type Laws = [string, ...string[]];
+/**
+ * Why this matters (prose; numbers only via templates of the first source).
+ */
+export type Note = string;
+/**
+ * Tile title; defaults to the (first) law's name.
+ */
+export type Title1 = string;
+export type Items = OverviewItem[];
+/**
+ * Curated overview page (data/overview.yaml).
+ */
+export type Overview = OverviewGroup[];
 export type Accessed = string;
 export type ArchiveUrl = string | null;
 export type ArxivId = string | null;
@@ -50,7 +70,7 @@ export type Caveats = Caveat[];
 export type ClaimStrength = "law" | "trend" | "observation";
 export type Date = string;
 export type Id2 = string;
-export type Note = string;
+export type Note1 = string;
 export type Disputes = Dispute[];
 export type Doi = string | null;
 export type Expert = string;
@@ -102,8 +122,8 @@ export type Page = number | null;
 export type Ref = string;
 export type Date1 = string;
 export type EvidenceUrl = string;
-export type Note1 = string;
 export type Note2 = string;
+export type Note3 = string;
 export type Se = number | null;
 export type Value = number;
 /**
@@ -134,7 +154,7 @@ export type Notes1 = string;
 export type ParamDef = "non-embedding" | "total" | "active" | "not-applicable" | "unknown";
 export type Tokenizer = string;
 export type Summary = string;
-export type Laws = Law[];
+export type Laws1 = Law[];
 export type License =
   | "CC-BY-4.0"
   | "CC-BY-SA-4.0"
@@ -162,7 +182,7 @@ export type Quotes = [Quote, ...Quote[]];
 export type Text1 = string;
 export type Supersedes = string[];
 export type Tier = "featured" | "catalog";
-export type Title1 = string;
+export type Title2 = string;
 export type Type = "paper" | "blog" | "model-card" | "tech-report" | "dataset" | "dashboard";
 export type Url = string;
 export type VendorReported = boolean;
@@ -178,6 +198,7 @@ export interface AtlasOut {
   categories: Categories;
   forms: Forms;
   meta: MetaOut;
+  overview: Overview;
   sources: Sources;
 }
 /**
@@ -221,6 +242,21 @@ export interface MetaOut {
   n_sources: NSources;
 }
 /**
+ * Overview tiles of one chapter, in display order.
+ */
+export interface OverviewGroup {
+  chapter: Chapter;
+  items: Items;
+}
+/**
+ * One tile of the overview page: a law, or several laws with the same axes drawn together.
+ */
+export interface OverviewItem {
+  laws: Laws;
+  note: Note;
+  title: Title1;
+}
+/**
  * A source as exported to the site.
  */
 export interface SourceOut {
@@ -238,7 +274,7 @@ export interface SourceOut {
   doi: Doi;
   explain: Explain;
   id: Id3;
-  laws: Laws;
+  laws: Laws1;
   license: License;
   license_note: LicenseNote;
   org: Org;
@@ -246,7 +282,7 @@ export interface SourceOut {
   quotes: Quotes;
   supersedes: Supersedes;
   tier: Tier;
-  title: Title1;
+  title: Title2;
   type: Type;
   url: Url;
   vendor_reported: VendorReported;
@@ -264,7 +300,7 @@ export interface Caveat {
  */
 export interface Dispute {
   id: Id2;
-  note: Note;
+  note: Note1;
 }
 /**
  * Plain-language and expert explanations (prose: numbers only through templates).
@@ -328,7 +364,7 @@ export interface Param {
   ci: Ci;
   locator: Locator;
   manual: ManualCheck | null;
-  note: Note2;
+  note: Note3;
   se: Se;
   value: Value;
 }
@@ -347,7 +383,7 @@ export interface Locator {
 export interface ManualCheck {
   date: Date1;
   evidence_url: EvidenceUrl;
-  note: Note1;
+  note: Note2;
 }
 /**
  * One plotted observation with explicit provenance.

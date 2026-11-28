@@ -8,12 +8,12 @@ stops the build, so the website never renders unvalidated data.
 
 from __future__ import annotations
 
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from pathlib import Path
 
 from atlas.forms import Form, load_forms
 from atlas.policy import prose_errors, quote_errors
-from atlas.schema import Source
+from atlas.schema import OverviewGroup, Source
 from atlas.yamlio import load_yaml
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -82,10 +82,35 @@ def cross_errors(sources: list[Source], forms: dict[str, Form]) -> list[str]:
 
 @dataclass
 class Atlas:
-    """Everything loaded and validated: sources (sorted by date) and forms."""
+    """Everything loaded and validated: sources (sorted by date), forms and the overview."""
 
     sources: list[Source]
     forms: dict[str, Form]
+    overview: list[OverviewGroup] = field(default_factory=list)
+
+
+def load_overview(path: Path, sources: list[Source], names: list[str]) -> tuple[list[OverviewGroup], list[str]]:
+    """Load data/overview.yaml and check it: every law reference exists, overlaid laws share axis
+    units (one chart, one meaning per axis), and notes obey the prose rule of their first source."""
+    if not path.exists():
+        return [], []
+    groups = [OverviewGroup.model_validate(g) for g in load_yaml(path) or []]
+    by_ref = {f"{s.id}/{law.id}": (s, law) for s in sources for law in s.laws}
+    errors: list[str] = []
+    for group in groups:
+        for item in group.items:
+            errors += [f"overview: unknown law '{r}'" for r in item.laws if r not in by_ref]
+            found = [by_ref[r] for r in item.laws if r in by_ref]
+            # Only laws that are drawn share a chart; stats-only laws become separate number tiles.
+            drawn = [law for _, law in found if law.form or law.points or law.dataset]
+            units = sorted({(law.x.unit, law.y.unit) for law in drawn})
+            if len(units) > 1:
+                errors.append(f"overview: laws {item.laws} have different axis units {units}")
+            if item.note and found:
+                first = found[0][0]
+                probe = first.model_copy(update={"explain": first.explain.model_copy(update={"layman": item.note}), "caveats": [], "disputes": []})
+                errors += [f"overview note ({item.laws[0]}): {e.split(': ', 2)[-1]}" for e in prose_errors(probe, names) if "explain.layman" in e]
+    return groups, errors
 
 
 def load_selected(ids: list[str], data_dir: Path = DATA) -> Atlas:
@@ -112,6 +137,8 @@ def load_all(data_dir: Path = DATA) -> Atlas:
     errors = cross_errors(sources, forms)
     for src in sources:
         errors += quote_errors(src) + prose_errors(src, names)
+    overview, overview_errors = load_overview(data_dir / "overview.yaml", sources, names)
+    errors += overview_errors
     if errors:
         raise ValueError("Atlas validation failed:\n  " + "\n  ".join(errors))
-    return Atlas(sources=sources, forms=forms)
+    return Atlas(sources=sources, forms=forms, overview=overview)

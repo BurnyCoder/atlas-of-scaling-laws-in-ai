@@ -1,0 +1,153 @@
+# The overview page (#/overview): the most important scaling laws in the atlas, one tile each.
+# Each item lists qualified law ids "source_id/law_id"; several laws in one item are drawn together
+# and must share axis units (checked by `atlas build`). `title` defaults to the first law's name;
+# `note` is optional prose (no hand-typed numbers; templates refer to the first source's laws).
+
+- chapter: pretraining
+  items:
+    - title: "Kaplan et al.: loss falls as a power law in model size"
+      laws: [kaplan2020/loss-params]
+    - title: "Kaplan et al.: loss against compute on the efficient frontier"
+      laws: [kaplan2020/loss-compute-min]
+    - title: "Chinchilla parametric loss and its replication"
+      laws: [hoffmann2022/parametric-loss, besiroglu2024/replication-fit, besiroglu2024/hoffmann-unrounded]
+      note: The same functional form with three sets of constants. The replication refits points reconstructed from the original figure and disputes the original constants.
+    - title: "From Kaplan to Chinchilla: the allocation exponent, one correction at a time"
+      laws: [porian2024/kaplan-repro-owt2, porian2024/head-flops-owt2, porian2024/warmup-owt2, porian2024/cosine-owt2, porian2024/tuned-owt2]
+      note: Each curve is the compute-optimal model size after one more correction to the training setup; the slope falls from Kaplan's value towards Chinchilla's.
+    - title: "Compute-optimal allocation: DeepSeek LLM"
+      laws: [deepseek2024llm/m-opt]
+    - title: "Compute-optimal training tokens: Llama 3"
+      laws: [llama3-2024/optimal-tokens]
+    - title: "Hyperparameters scale too: optimal batch size"
+      laws: [deepseek2024llm/batch-opt]
+    - title: "Chinchilla-form fits depend on how long models were trained"
+      laws: [sardana2023/fit-le100, sardana2023/fit-le250, sardana2023/fit-le500, sardana2023/fit-all]
+    - title: "Farseer: a refined loss surface"
+      laws: [li2025farseer/farseer-surface]
+    - title: "Data scaling across domains (Hestness et al.)"
+      laws: [hestness2017/nmt-lstm, hestness2017/word-lm-lstm, hestness2017/char-lm-rhn, hestness2017/image-resnet-top1, hestness2017/speech-ds2]
+
+- chapter: efficiency
+  items:
+    - title: "Repeated data: scaling under a data budget"
+      laws: [muennighoff2023/data-constrained-loss]
+    - title: "Transfer: pretraining on text acts like extra fine-tuning data"
+      laws: [hernandez2021/text-to-python, hernandez2021/mix-to-python]
+    - title: "Routed mixtures of experts (Clark et al.)"
+      laws: [clark2022/s-base, clark2022/rl-r, clark2022/hash]
+    - title: "Fine-grained mixture of experts"
+      laws: [krajewski2024/moe-granularity, krajewski2024/dense]
+    - title: "Joint dense and mixture-of-experts law"
+      laws: [ludziejewski2025/joint-moe]
+    - title: "Ling: compute-optimal size, dense versus mixture of experts"
+      laws: [tian2025ling/dense-model-scale, tian2025ling/moe-model-scale]
+    - title: "Distillation scaling law"
+      laws: [busbridge2025/distillation]
+    - title: "Scaling laws for precision"
+      laws: [kumar2024/headline]
+
+- chapter: test-time
+  items:
+    - title: "o1: accuracy against test-time compute"
+      laws: [openai2024o1/test-time]
+    - title: "Repeated sampling: coverage grows log-linearly"
+      laws: [brown2024monkeys/coverage]
+    - title: "Why repeated sampling follows power laws (Pythia on MATH)"
+      laws: [schaeffer2025monkeys/pythia-70m, schaeffer2025monkeys/pythia-410m, schaeffer2025monkeys/pythia-1b, schaeffer2025monkeys/pythia-2p8b, schaeffer2025monkeys/pythia-6p9b, schaeffer2025monkeys/pythia-12b]
+    - title: "Best-of-N jailbreaking follows the same law"
+      laws: [schaeffer2025monkeys/jailbreak-claude-sonnet, schaeffer2025monkeys/jailbreak-gpt4o, schaeffer2025monkeys/jailbreak-gpt4o-mini, schaeffer2025monkeys/jailbreak-gemini-flash, schaeffer2025monkeys/jailbreak-gemini-pro]
+    - title: "AlphaCode: solve rate against number of samples"
+      laws: [li2022alphacode/solve-rate-samples]
+    - title: "Trading train-time for test-time compute (Hex)"
+      laws: [jones2021/train-test]
+    - title: "The compute frontier of AlphaZero on Hex"
+      laws: [jones2021/frontier]
+    - title: "Inference scaling: compute-optimal model size for a budget"
+      laws: [wu2024inference/optimal-size]
+    - title: "ARC-AGI: o3 score against cost per task"
+      laws: [arc2024o3/score-vs-cost]
+    - title: "Solve or verify: compute-optimal sampling under a generative verifier"
+      laws: [singhi2025/s-opt, singhi2025/v-opt]
+    - title: "Budget forcing (s1)"
+      laws: [muennighoff2025s1/budget-forcing]
+
+- chapter: rl
+  items:
+    - title: "ScaleRL: RL compute follows a saturating sigmoid"
+      laws: [khatri2025scalerl/scalerl, khatri2025scalerl/scalerl-32k, khatri2025scalerl/scalerl-scout, khatri2025scalerl/scalerl-bs2048, khatri2025scalerl/scalerl-8gen, khatri2025scalerl/scalerl-bs512]
+    - title: "o1: accuracy against train-time (RL) compute"
+      laws: [openai2024o1/train-time]
+    - title: "Larger models learn more per unit of RL compute"
+      laws: [tan2025rlpost/qwen-base-compute-intra, tan2025rlpost/qwen-instruct-compute-intra, tan2025rlpost/llama-instruct-compute-intra]
+    - title: "Scaling laws for single-agent RL"
+      laws: [hilton2023/coinrun-easy, hilton2023/starpilot-easy]
+    - title: "RL scaling laws in Craftax and Starpilot"
+      laws: [zheng2026rlcraftax/elo-starpilot, zheng2026rlcraftax/elo-craftax]
+    - title: "Does RL expand reasoning? pass@1 and pass@256 during training"
+      laws: [yue2025rlvr/passk-vs-rl-steps]
+
+- chapter: agents
+  items:
+    - title: "Multi-agent research system: tokens explain performance"
+      laws: [anthropic2025multiagent/multi-vs-single, anthropic2025multiagent/browsecomp-variance, anthropic2025multiagent/token-cost]
+    - title: "More agents: accuracy with an ensemble of samples"
+      laws: [li2024moreagents/ensemble-40]
+    - title: "Diverse agents beat many identical ones"
+      laws: [yang2026diversity/gsm8k-vote]
+    - title: "Agent systems: coordination overhead grows with team size"
+      laws: [kim2025agentsystems/turn-count]
+    - title: "Agent systems: success against message density"
+      laws: [kim2025agentsystems/message-density]
+    - title: "Long tasks compound per-step accuracy"
+      laws: [sinha2025horizon/horizon-length]
+    - title: "Tool-use agents: environment-composition law"
+      laws: [szot2026tooluse/composition-2b, szot2026tooluse/composition-4b, szot2026tooluse/composition-9b, szot2026tooluse/composition-27b]
+    - title: "Agent test-time compute: more rollouts"
+      laws: [zhu2025agentttc/pass-at-k]
+    - title: "Sub-agent budget"
+      laws: [yuan2026subagents/agent-budget]
+    - title: "Debate rounds versus voting"
+      laws: [choi2025debatevote/debate-rounds]
+
+- chapter: macro
+  items:
+    - title: "Agent time horizons double every few months"
+      laws: [metr2026timehorizons/p50-horizon-trend]
+    - title: "Training compute of notable models"
+      laws: [epoch2026models/training-compute-notable]
+    - title: "Three eras of training compute"
+      laws: [sevilla2022eras/compute-eras]
+    - title: "Algorithmic progress in language models"
+      laws: [ho2024algorithmic/algorithmic-halving]
+    - title: "Densing law: capability density of open models"
+      laws: [xiao2024densing/density-growth]
+    - title: "Machine-learning hardware"
+      laws: [hobbhahn2023hardware/hardware-doubling]
+
+- chapter: modalities
+  items:
+    - title: "One law, many modalities (Henighan et al.)"
+      laws: [henighan2020/image-8x8-n, henighan2020/image-16x16-n, henighan2020/image-32x32-n, henighan2020/video-n, henighan2020/math-n]
+    - title: "Mixed-modal scaling laws (Aghajanyan et al.)"
+      laws: [aghajanyan2023/text, aghajanyan2023/code, aghajanyan2023/image, aghajanyan2023/image-text, aghajanyan2023/speech, aghajanyan2023/speech-text, aghajanyan2023/molecules]
+      note: Each modality improves at its own rate; compare the slopes rather than the heights. Evaluated literally, the printed constants give implausibly high absolute losses, and the paper does not state the units of model and data size.
+    - title: "Contrastive image-text models (CLIP)"
+      laws: [cherti2022/imagenet-openclip, cherti2022/imagenet-clip]
+    - title: "Speech language models"
+      laws: [cuervo2024/speech, cuervo2024/speech-unigram]
+    - title: "Diffusion transformers: loss of compute-optimal models"
+      laws: [liang2024dit/loss]
+    - title: "Protein language models: compute-optimal size"
+      laws: [cheng2024protein/clm-n-opt, cheng2024protein/mlm-n-opt]
+    - title: "Global weather models: data scaling"
+      laws: [yu2026weather/aurora, yu2026weather/aifs, yu2026weather/pangu, yu2026weather/graphcast, yu2026weather/sfno]
+
+- chapter: limits
+  items:
+    - title: "Emergent abilities: the scale at which tasks are solved"
+      laws: [wei2022/emergence-scale]
+    - title: "Sparse autoencoders: reconstruction against latents and sparsity"
+      laws: [gao2024sae/joint-latents-sparsity]
+    - title: "Reward-model over-optimization"
+      laws: [gao2022overopt/validation-and-setup]
