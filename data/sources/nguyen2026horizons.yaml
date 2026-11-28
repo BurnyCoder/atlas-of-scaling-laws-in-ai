@@ -1,0 +1,43 @@
+# Statistical re-estimation of METR time horizons with splines and item-response theory.
+# Verified against arXiv HTML v1 (https://arxiv.org/html/2610.12466v1). The arXiv title uses a
+# LaTeX em dash ("---"), copied as given by the arXiv metadata.
+id: nguyen2026horizons
+title: "On the estimation and validity of AI time horizons---a statistical look at the METR plot"
+authors: [Drew T. Nguyen, William Fithian]
+org: UC Berkeley
+date: 2026-10-08
+type: paper
+url: https://arxiv.org/abs/2610.12466
+arxiv_id: "2610.12466"
+arxiv_version: 1
+accessed: 2026-11-28
+license: arXiv-nonexclusive
+tier: catalog
+categories: [limits, agents]
+claim_strength: observation
+quotes:
+  - text: "it is nearly flat in a region from 2-30 min but close to linear elsewhere"
+    locator: {kind: abstract}
+laws:
+  - id: reestimation
+    name: Data and diagnostics of the time-horizon re-estimation
+    summary: Size of the task suite re-analysed and the region of human task time over which AI difficulty is nearly flat.
+    stats:
+      tasks: {value: 228, locator: {kind: abstract}}
+      ais: {value: 26, locator: {kind: abstract}}
+      task_families: {value: 79, locator: {kind: section, ref: "Sec. 2.2"}}
+      flat_region_low_min: {value: 2, locator: {kind: abstract}}
+      flat_region_high_min: {value: 30, locator: {kind: abstract}}
+    x: {label: Human completion time, unit: minutes, scale: log}
+    y: {label: AI difficulty (spline), unit: logit scale, scale: linear}
+    setup:
+      metric: fitted conversion from human task time to AI difficulty, and time horizons evaluated with cross-validated proper scoring rules
+      eval_set: METR Time Horizon 1.1 task suite
+      param_def: not-applicable
+      notes: Cross-validation is over task families; the release-date trend itself is taken as given and not challenged.
+caveats:
+  - text: The paper does not dispute the exponential growth of time horizons over release dates; it changes individual point estimates, some beyond the original confidence intervals, and argues for reading horizons alongside construct-validity diagnostics.
+    cites: [self, metr2026timehorizons]
+explain:
+  layman: METR measures AI progress by the length of software tasks, timed on humans, that an AI can finish half the time. This paper re-estimates those numbers with more flexible statistics and finds that tasks taking people a few minutes to half an hour are all about equally hard for AIs, so some jumps in time horizon are much easier than they look.
+  expert: On {{reestimation.tasks}} tasks and {{reestimation.ais}} AIs, replacing the logistic model linear in log human time with a shared monotone spline or an explanatory item-response model improves every cross-validated proper scoring rule. The fitted difficulty curve is nearly flat between {{reestimation.flat_region_low_min}} and {{reestimation.flat_region_high_min}} minutes, so equal multiplicative jumps in horizon are not equally hard.

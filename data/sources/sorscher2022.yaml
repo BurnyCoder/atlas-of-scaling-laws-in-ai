@@ -1,0 +1,38 @@
+# Beyond neural scaling laws: data pruning can beat power-law scaling (theory and ImageNet tests).
+# Verified against arXiv HTML v6 (https://arxiv.org/html/2206.14486v6).
+id: sorscher2022
+title: "Beyond neural scaling laws: beating power law scaling via data pruning"
+authors: [Ben Sorscher, Robert Geirhos, Shashank Shekhar, Surya Ganguli, Ari S. Morcos]
+org: Stanford University and Meta AI
+date: 2022-06-29
+type: paper
+url: https://arxiv.org/abs/2206.14486
+arxiv_id: "2206.14486"
+arxiv_version: 6
+accessed: 2026-11-28
+license: arXiv-nonexclusive
+tier: catalog
+categories: [limits, efficiency]
+claim_strength: observation
+quotes:
+  - text: "we can break beyond power law scaling and potentially even reduce it to exponential scaling"
+    locator: {kind: abstract}
+laws:
+  - id: pruning-result
+    name: Self-supervised data pruning on ImageNet
+    summary: A cheap self-supervised pruning metric removes a share of ImageNet without loss of accuracy, matching the best supervised metric.
+    stats:
+      imagenet_discard_percent: {value: 20, locator: {kind: section, ref: "Sec. 7 (Discussion)"}}
+    x: {label: Fraction of training data kept, unit: fraction, scale: linear}
+    y: {label: Test accuracy, unit: "%", scale: linear}
+    setup:
+      metric: test accuracy after training on a pruned dataset
+      eval_set: ImageNet
+      param_def: not-applicable
+      notes: The exponential-scaling result is derived for a perceptron in a teacher-student model; on real data the paper reports better-than-power-law scaling with pruned dataset size for ResNets on CIFAR-10, SVHN and ImageNet.
+caveats:
+  - text: Exponential scaling requires a high-quality pruning metric; the authors find most existing metrics scale poorly to ImageNet, and with an imperfect metric the theory predicts a return to power-law scaling at large data.
+    cites: [self]
+explain:
+  layman: Error usually falls slowly as a power of the amount of training data. This paper shows, in theory and in image experiments, that carefully choosing which examples to keep can make error fall much faster, but only if there is a good way to rank examples.
+  expert: In a teacher-student perceptron model, pruning with a perfect difficulty metric turns the power law in pruned dataset size into an exponential, with the best strategy depending on the initial data size (keep easy examples when data are scarce, hard ones when abundant). A self-supervised prototypicality metric discards {{pruning-result.imagenet_discard_percent}}% of ImageNet without sacrificing performance.

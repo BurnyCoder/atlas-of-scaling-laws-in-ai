@@ -1,0 +1,99 @@
+# Busbridge et al. (Apple): distillation scaling law with a teacher-student capacity gap.
+# Verified against arXiv HTML v2 (https://arxiv.org/html/2502.08606v2).
+# Eq. (1) supervised law L = E + (A/N^alpha + B/D^beta)^gamma; Eq. (8) student law with a broken power
+# law in L_T / (L_S_tilde d_1). Constants and 90% bootstrap intervals from Table 6 (App. F.3).
+id: busbridge2025
+title: Distillation Scaling Laws
+authors: [Dan Busbridge, Amitis Shidani, Floris Weers, Jason Ramapuram, Etai Littwin, Russ Webb]
+org: Apple
+date: 2025-02-12
+type: paper
+url: https://arxiv.org/abs/2502.08606
+arxiv_id: "2502.08606"
+arxiv_version: 2
+accessed: 2026-11-28
+license: arXiv-nonexclusive
+tier: featured
+categories: [efficiency]
+claim_strength: law
+quotes:
+  - text: "a teacher also requires training, supervised learning is generally preferable"
+    locator: {kind: abstract}
+laws:
+  - id: supervised
+    name: Supervised scaling law (Eq. 1)
+    summary: Validation cross-entropy of models trained without a teacher, as an irreducible loss plus a parameter and a data power law raised to an outer exponent.
+    form: chinchilla_outer_exponent
+    params:
+      E: {value: 1.220, ci: [1.190, 1.247], locator: {kind: table, ref: "Table 6, Supervised"}}
+      A: {value: 3355, ci: [3346, 3360], locator: {kind: table, ref: "Table 6, Supervised"}}
+      B: {value: 18186, ci: [18157, 18236], locator: {kind: table, ref: "Table 6, Supervised"}}
+      alpha: {value: 0.408, ci: [0.405, 0.411], locator: {kind: table, ref: "Table 6, Supervised"}}
+      beta: {value: 0.431, ci: [0.428, 0.433], locator: {kind: table, ref: "Table 6, Supervised"}}
+      gamma: {value: 0.452, ci: [0.442, 0.461], locator: {kind: table, ref: "Table 6, Supervised"}}
+    x: {label: Non-embedding parameters, symbol: N, unit: parameters, scale: log, fit_range: [1.43e8, 1.26e10]}
+    y: &ce {label: Validation cross-entropy, unit: nats per token, scale: linear}
+    other_inputs:
+      D: {label: Training tokens, unit: tokens, scale: log, default: 2.0e10}
+    setup: &setup
+      metric: validation cross-entropy
+      metric_unit: nats per token
+      eval_set: English C4 (validation split)
+      param_def: non-embedding
+      compute_unit: FLOPs
+      flop_convention: "Non-embedding FLOPs with attention included, F(N) approx 2N(1 + c1 N^(-1/3) + c2 N^(-2/3)) for fixed-aspect-ratio models (Sec. 4, App. H.1)"
+      loss_kind: total
+      notes: The parameter fit range is the span of teacher and student sizes stated in Sec. 1. Models use maximal update parameterization.
+    fit_method: &fit "Least squares with bootstrapped 90% intervals (4096 resamples) following Besiroglu et al. (App. F.1, F.3)"
+  - id: distillation
+    name: Distilled student cross-entropy (Eq. 8)
+    summary: Student cross-entropy as a function of teacher cross-entropy, student size and distillation tokens; a too-strong teacher eventually hurts (the capacity gap).
+    form: distillation_student_loss
+    params:
+      E: {value: 1.220, ci: [1.190, 1.247], locator: {kind: table, ref: "Table 6, Supervised"}, note: "Supervised constants enter through the student's supervised loss."}
+      A: {value: 3355, ci: [3346, 3360], locator: {kind: table, ref: "Table 6, Supervised"}}
+      B: {value: 18186, ci: [18157, 18236], locator: {kind: table, ref: "Table 6, Supervised"}}
+      alpha: {value: 0.408, ci: [0.405, 0.411], locator: {kind: table, ref: "Table 6, Supervised"}}
+      beta: {value: 0.431, ci: [0.428, 0.433], locator: {kind: table, ref: "Table 6, Supervised"}}
+      gamma: {value: 0.452, ci: [0.442, 0.461], locator: {kind: table, ref: "Table 6, Supervised"}}
+      A_d: {value: 2243, ci: [2227, 2255], locator: {kind: table, ref: "Table 6, Distillation (A')"}}
+      B_d: {value: 24181, ci: [24084, 24266], locator: {kind: table, ref: "Table 6, Distillation (B')"}}
+      alpha_d: {value: 0.321, ci: [0.319, 0.324], locator: {kind: table, ref: "Table 6, Distillation"}}
+      beta_d: {value: 0.637, ci: [0.634, 0.640], locator: {kind: table, ref: "Table 6, Distillation"}}
+      gamma_d: {value: 0.764, ci: [0.732, 0.788], locator: {kind: table, ref: "Table 6, Distillation"}}
+      c_0: {value: 2.549, ci: [2.425, 2.615], locator: {kind: table, ref: "Table 6, Distillation"}}
+      c_1: {value: 522.6, ci: [522.6, 522.6], locator: {kind: table, ref: "Table 6, Distillation"}, note: "The printed bootstrap interval is degenerate."}
+      d_1: {value: 1.315, ci: [1.302, 1.327], locator: {kind: table, ref: "Table 6, Distillation"}}
+      f_1: {value: 0.090, ci: [0.088, 0.093], locator: {kind: table, ref: "Table 6, Distillation"}}
+    x: {label: Teacher cross-entropy, symbol: L_T, unit: nats per token, scale: linear, plot_range: [1.6, 3.2]}
+    y: {label: Student validation cross-entropy, unit: nats per token, scale: linear}
+    other_inputs:
+      N_S: {label: Student non-embedding parameters, unit: parameters, scale: log, fit_range: [1.43e8, 1.26e10], default: 1.0e9}
+      D_S: {label: Distillation tokens, unit: tokens, scale: log, default: 2.0e10}
+    setup:
+      <<: *setup
+      notes: Pure distillation (no ground-truth loss term) at unit temperature; teacher and student are trained on different C4 splits. The teacher-loss range shown is display-only.
+    fit_method: *fit
+  - id: allocation-exponents
+    name: Compute-optimal allocation exponents
+    summary: Exponents a and b of the compute-optimal growth of parameters and tokens implied by each fit.
+    stats:
+      a_supervised: {value: 0.513, ci: [0.513, 0.513], locator: {kind: table, ref: "Table 6"}}
+      b_supervised: {value: 0.486, ci: [0.486, 0.486], locator: {kind: table, ref: "Table 6"}}
+      a_distillation: {value: 0.664, ci: [0.662, 0.665], locator: {kind: table, ref: "Table 6"}}
+      b_distillation: {value: 0.335, ci: [0.334, 0.337], locator: {kind: table, ref: "Table 6"}}
+      runs_supervised: {value: 73, locator: {kind: table, ref: "Table 6"}}
+      runs_distillation: {value: 697, locator: {kind: table, ref: "Table 6"}}
+    x: {label: Training compute, unit: FLOPs, scale: log}
+    y: {label: Compute-optimal size, unit: parameters, scale: log}
+    setup: *setup
+caveats:
+  - text: All experiments use one corpus (English C4), one architecture family and pure distillation at unit temperature, so the constants are specific to that setting.
+    cites: [self]
+  - text: The Table 6 caption defines both allocation exponents with the same formula, while the values differ and sum to about one, so one of the two printed formulas is presumably a typo; the values are recorded as printed.
+    cites: [self]
+  - text: The supervised exponents differ from Chinchilla because of the outer exponent and the use of maximal update parameterization; the paper reports its supervised allocation as consistent with Chinchilla.
+    cites: [self, hoffmann2022]
+explain:
+  layman: Distillation trains a small student model to imitate a larger teacher. The student gets better with a better teacher only up to a point, after which a too-strong teacher starts to hurt. Distillation saves compute when the teacher already exists or will teach many students, but not when a teacher must be trained just for one student.
+  expert: The student loss is the teacher loss plus a mimicry term, (A' N_S^-alpha' + B' D_S^-beta')^gamma' scaled by a power of the teacher loss and by a broken power law with sharpness {{distillation.f_1}} that switches where the ratio of teacher loss to the student's supervised loss equals {{distillation.d_1}}. Distillation data are used more efficiently than supervised data (beta' = {{distillation.beta_d}} versus beta = {{supervised.beta}}).

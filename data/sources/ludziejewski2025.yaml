@@ -1,0 +1,92 @@
+# Ludziejewski et al.: joint scaling law for dense and mixture-of-experts models (number of experts E).
+# Verified against arXiv HTML v2 (https://arxiv.org/html/2502.05172v2).
+# Eq. (6): L(N_act, D, E_hat) = a E_hat^delta N_act^(alpha + gamma ln E_hat) + b E_hat^omega D^(beta + zeta ln E_hat) + c,
+# with the expert transform of Eq. (4) taken from Clark et al. (2022). Constants from Table 3 (App. B).
+id: ludziejewski2025
+title: "Joint MoE Scaling Laws: Mixture of Experts Can Be Memory Efficient"
+authors: [Jan Ludziejewski, Maciej Pióro, Jakub Krajewski, Maciej Stefaniak, Michał Krutul, Jan Małaśnicki, Marek Cygan, Piotr Sankowski, Kamil Adamczewski, Piotr Miłoś, Sebastian Jaszczur]
+org: University of Warsaw / IDEAS NCBR
+date: 2025-02-07
+type: paper
+url: https://arxiv.org/abs/2502.05172
+arxiv_id: "2502.05172"
+arxiv_version: 2
+accessed: 2026-11-28
+license: arXiv-nonexclusive
+tier: featured
+categories: [efficiency]
+claim_strength: law
+quotes:
+  - text: "MoE models can be more memory-efficient than dense models, contradicting conventional wisdom"
+    locator: {kind: abstract}
+laws:
+  - id: joint-moe
+    name: Joint dense and mixture-of-experts loss (Eq. 6)
+    summary: Final training loss as a function of active parameters, training tokens and number of experts; one expert is a dense model.
+    form: joint_moe_loss
+    params:
+      a: {value: 35.91, locator: {kind: table, ref: "Table 3"}}
+      alpha: {value: -0.1889, locator: {kind: table, ref: "Table 3"}}
+      delta: {value: -0.2285, locator: {kind: table, ref: "Table 3"}}
+      gamma: {value: 0.0098, locator: {kind: table, ref: "Table 3"}}
+      b: {value: 35.98, locator: {kind: table, ref: "Table 3"}}
+      beta: {value: -0.1775, locator: {kind: table, ref: "Table 3"}}
+      omega: {value: 0.5529, locator: {kind: table, ref: "Table 3"}}
+      zeta: {value: -0.0259, locator: {kind: table, ref: "Table 3"}}
+      E_start: {value: 2.0732, locator: {kind: table, ref: "Table 3"}}
+      E_max: {value: 290.4521, locator: {kind: table, ref: "Table 3"}}
+      c: {value: 1.3637, locator: {kind: table, ref: "Table 3"}}
+    x: {label: Active parameters, symbol: N, unit: parameters, scale: log, plot_range: [1.0e7, 1.0e10]}
+    y: &loss {label: Final training loss, unit: cross-entropy, scale: linear}
+    other_inputs:
+      D: {label: Training tokens, unit: tokens, scale: log, default: 2.0e10}
+      E: {label: Number of experts (one means dense), unit: experts, scale: log, default: 8}
+    setup: &setup
+      metric: final training loss
+      metric_unit: cross-entropy (unit not stated)
+      eval_set: FineWeb-Edu (training distribution)
+      tokenizer: GPT-2
+      param_def: active
+      compute_unit: FLOPs
+      flop_convention: "Training FLOPs as counted in App. A.2; F/6 used in the compute-optimal solution (Eq. 7)"
+      loss_kind: total
+      notes: App. E lists all training runs, which reach a few billion active and total parameters; the plotted range is display-only. Experts are non-granular Switch-style layers.
+    fit_method: "LBFGS on the Huber loss (delta = 0.01) of Eq. 6 over all training runs, following Hoffmann et al. (Sec. 5.2)"
+  - id: optimal-active-params-1e21
+    name: Compute-optimal active parameters at a fixed budget, by number of experts (Table 1)
+    summary: At a fixed training budget, the compute-optimal number of active parameters falls as experts are added.
+    x: &experts {label: Number of experts, unit: experts, scale: log}
+    y: {label: Compute-optimal active parameters, unit: parameters, scale: log}
+    setup: &setup_opt
+      <<: *setup
+      notes: Configurations derived from the fitted law for the middle training budget of Table 1; not trained models.
+    points:
+      - {x: 1, y: 5.7e9, label: dense, series: "projected, budget 1e21 FLOPs", provenance: table, locator: {kind: table, ref: "Table 1"}}
+      - {x: 2, y: 5.0e9, series: "projected, budget 1e21 FLOPs", provenance: table, locator: {kind: table, ref: "Table 1"}}
+      - {x: 4, y: 4.4e9, series: "projected, budget 1e21 FLOPs", provenance: table, locator: {kind: table, ref: "Table 1"}}
+      - {x: 8, y: 3.8e9, series: "projected, budget 1e21 FLOPs", provenance: table, locator: {kind: table, ref: "Table 1"}}
+      - {x: 16, y: 3.3e9, series: "projected, budget 1e21 FLOPs", provenance: table, locator: {kind: table, ref: "Table 1"}}
+      - {x: 32, y: 2.85e9, series: "projected, budget 1e21 FLOPs", provenance: table, locator: {kind: table, ref: "Table 1"}}
+  - id: optimal-tokens-1e21
+    name: Compute-optimal training tokens at a fixed budget, by number of experts (Table 1)
+    summary: At the same budget, the compute-optimal number of training tokens rises as experts are added.
+    x: *experts
+    y: {label: Compute-optimal training tokens, unit: tokens, scale: log}
+    setup: *setup_opt
+    points:
+      - {x: 1, y: 2.93e10, label: dense, series: "projected, budget 1e21 FLOPs", provenance: table, locator: {kind: table, ref: "Table 1"}}
+      - {x: 2, y: 3.3e10, series: "projected, budget 1e21 FLOPs", provenance: table, locator: {kind: table, ref: "Table 1"}}
+      - {x: 4, y: 3.8e10, series: "projected, budget 1e21 FLOPs", provenance: table, locator: {kind: table, ref: "Table 1"}}
+      - {x: 8, y: 4.43e10, series: "projected, budget 1e21 FLOPs", provenance: table, locator: {kind: table, ref: "Table 1"}}
+      - {x: 16, y: 5.12e10, series: "projected, budget 1e21 FLOPs", provenance: table, locator: {kind: table, ref: "Table 1"}}
+      - {x: 32, y: 5.84e10, series: "projected, budget 1e21 FLOPs", provenance: table, locator: {kind: table, ref: "Table 1"}}
+caveats:
+  - text: The loss is the final training loss on the training distribution, and the largest runs are small by frontier standards, so projections to frontier budgets are extrapolations.
+    cites: [self]
+  - text: The memory-efficiency conclusion depends on the assumed memory budgets, key-value cache size and number formats stated with Table 2.
+    cites: [self]
+  - text: Uses the expert transform of an earlier routed-model law but varies training tokens jointly with experts, unlike that law's fixed token budget.
+    cites: [clark2022, krajewski2024]
+explain:
+  layman: Mixture-of-experts models are usually thought to need more memory than ordinary models for the same quality. This paper fits one law for both kinds and finds that, if a mixture-of-experts model is trained on more data, it can match or beat an ordinary model that takes the same memory.
+  expert: Both the prefactor and the exponent of each term depend on ln E_hat. With alpha = {{joint-moe.alpha}} and gamma = {{joint-moe.gamma}}, the parameter exponent becomes slightly flatter with more experts, while the data exponent beta + zeta ln E_hat steepens (zeta = {{joint-moe.zeta}}), which is why the compute-optimal tokens-per-parameter ratio rises with the number of experts (Table 1).

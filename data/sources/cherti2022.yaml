@@ -1,0 +1,100 @@
+# Cherti et al. (LAION): reproducible scaling laws for contrastive language-image pre-training (OpenCLIP vs CLIP).
+# Verified against arXiv HTML v2 (https://arxiv.org/html/2212.07143v2); license CC BY 4.0.
+# Sec. 4 fits E = beta C^alpha on the Pareto frontier of error against total training compute (GMAC);
+# only the exponents alpha are printed, so the curves use the exponent-only `proportional` form.
+id: cherti2022
+title: Reproducible scaling laws for contrastive language-image learning
+authors: [Mehdi Cherti, Romain Beaumont, Ross Wightman, Mitchell Wortsman, Gabriel Ilharco, Cade Gordon, Christoph Schuhmann, Ludwig Schmidt, Jenia Jitsev]
+org: LAION / Juelich Supercomputing Centre
+date: 2022-12-14
+type: paper
+url: https://arxiv.org/abs/2212.07143
+arxiv_id: "2212.07143"
+arxiv_version: 2
+accessed: 2026-11-28
+license: CC-BY-4.0
+tier: featured
+categories: [modalities]
+claim_strength: law
+quotes:
+  - text: "identify power law scaling for multiple downstream tasks including zero-shot classification, retrieval, linear probing, and end-to-end fine-tuning"
+    locator: {kind: abstract}
+  - text: "the training distribution plays a key role in scaling laws as the OpenAI and OpenCLIP models exhibit different scaling behavior despite identical model architectures and similar training recipes"
+    locator: {kind: abstract}
+laws:
+  - id: imagenet-openclip
+    name: "OpenCLIP (LAION): zero-shot ImageNet error against compute"
+    summary: Zero-shot top-1 ImageNet error of OpenCLIP models trained on LAION, along the compute Pareto frontier, as a power law in total training compute.
+    form: proportional
+    params:
+      a: {value: -0.11, locator: {kind: section, ref: "Sec. 4.1"}}
+    x: &c {label: Total training compute, symbol: x, unit: GMAC, scale: log, plot_range: [1.0e9, 1.0e12]}
+    y: &err {label: Error (relative to reference compute), unit: relative to reference, scale: log}
+    other_inputs: &ref
+      x_ref: {label: Reference compute, unit: GMAC, scale: log, default: 1.0e10}
+    setup: &setup
+      metric: zero-shot top-1 error on ImageNet
+      metric_unit: error rate
+      eval_set: ImageNet validation
+      param_def: not-applicable
+      compute_unit: GMAC (total training compute)
+      notes: Power law fitted to the best model in each compute bin (Pareto frontier); prefactors are not printed. The plotted compute range is display-only.
+    fit_method: &fit "Power law E = beta C^alpha fitted on the Pareto frontier of binned total compute (Sec. 4, Figure 1)"
+  - id: imagenet-clip
+    name: "OpenAI CLIP (WIT-400M): zero-shot ImageNet error against compute"
+    summary: The same fit for OpenAI's CLIP models trained on the private WIT-400M data, which scale more steeply on this task.
+    form: proportional
+    params:
+      a: {value: -0.16, locator: {kind: section, ref: "Sec. 4.1"}}
+    x: *c
+    y: *err
+    other_inputs: *ref
+    setup: *setup
+    fit_method: *fit
+  - id: robustness-openclip
+    name: "OpenCLIP (LAION): ImageNet robustness error against compute"
+    summary: Zero-shot error averaged over ImageNet distribution-shift test sets, OpenCLIP on LAION.
+    form: proportional
+    params:
+      a: {value: -0.13, locator: {kind: section, ref: "Sec. 4.1"}}
+    x: *c
+    y: *err
+    other_inputs: *ref
+    setup: &setup_rob
+      <<: *setup
+      metric: zero-shot top-1 error on ImageNet distribution-shift datasets
+      eval_set: ImageNet robustness test sets
+    fit_method: *fit
+  - id: robustness-clip
+    name: "OpenAI CLIP (WIT-400M): ImageNet robustness error against compute"
+    summary: The same robustness fit for OpenAI CLIP models.
+    form: proportional
+    params:
+      a: {value: -0.24, locator: {kind: section, ref: "Sec. 4.1"}}
+    x: *c
+    y: *err
+    other_inputs: *ref
+    setup: *setup_rob
+    fit_method: *fit
+  - id: retrieval-exponents
+    name: Zero-shot retrieval exponents
+    summary: Exponents of retrieval error (one minus Recall at five) against compute, where OpenCLIP on LAION scales more steeply than CLIP.
+    stats:
+      a_coco_openclip: {value: -0.08, locator: {kind: section, ref: "Sec. 4.2"}}
+      a_coco_clip: {value: -0.05, locator: {kind: section, ref: "Sec. 4.2"}}
+      a_flickr_openclip: {value: -0.19, locator: {kind: section, ref: "Sec. 4.2"}}
+      a_flickr_clip: {value: -0.10, locator: {kind: section, ref: "Sec. 4.2"}}
+    x: {label: Total training compute, unit: GMAC, scale: log}
+    y: {label: Retrieval error, unit: one minus Recall@5, scale: log}
+    setup:
+      metric: zero-shot image-text retrieval error (Recall@K with K = 5)
+      eval_set: MS-COCO and Flickr30K test splits
+      compute_unit: GMAC (total training compute)
+caveats:
+  - text: Exponents come from fits to a handful of Pareto-frontier points per dataset, without reported uncertainty, and the two model families differ in training data, so the comparison mixes data and recipe effects.
+    cites: [self]
+  - text: Which dataset scales better depends on the task (zero-shot classification favours the OpenAI data, retrieval favours LAION), so a single exponent per model family does not exist.
+    cites: [self]
+explain:
+  layman: Image-text models like CLIP get steadily better as they are trained with more compute, and this paper shows it with fully open data and code. How fast they improve depends on the training data, not just the model design.
+  expert: Error follows E proportional to C^alpha along the compute frontier. For zero-shot ImageNet, alpha = {{imagenet-openclip.a}} for OpenCLIP on LAION versus {{imagenet-clip.a}} for OpenAI CLIP on WIT; for retrieval the ordering flips (Flickr30K {{retrieval-exponents.a_flickr_openclip}} versus {{retrieval-exponents.a_flickr_clip}}).

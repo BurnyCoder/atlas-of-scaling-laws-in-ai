@@ -1,0 +1,27 @@
+# Epoch AI scaling-laws literature review: an earlier aggregator of scaling laws (state-of-the-art
+# review). Verified against https://epoch.ai/publications/scaling-laws-literature-review (the old
+# /blog/ URL redirects there); page dated Jan. 26, 2023 and licensed CC BY 4.0.
+id: villalobos2023
+title: Scaling laws literature review
+authors: [Pablo Villalobos]
+org: Epoch AI
+date: 2023-01-26
+type: blog
+url: https://epoch.ai/publications/scaling-laws-literature-review
+accessed: 2026-11-28
+license: CC-BY-4.0
+tier: catalog
+categories: [limits, pretraining]
+claim_strength: observation
+quotes:
+  - text: "I have collected a database of scaling laws for different tasks and architectures, and reviewed dozens of papers in the scaling law literature."
+    locator: {kind: text, ref: "Executive summary"}
+  - text: "a basic power law can effectively model the scaling behavior in the power-law region but not the transitions to the other two regions."
+    locator: {kind: text, ref: "Executive summary"}
+laws: []
+caveats:
+  - text: The review predates the Chinchilla replication debate and the scaling of reasoning models with RL and test-time compute, so its coverage stops in early 2023.
+    cites: [self]
+explain:
+  layman: An earlier survey by Epoch AI that collected many published scaling laws into one database and summarised what they have in common, which makes it a predecessor of this atlas.
+  expert: The review compiles fitted scaling laws across tasks and architectures, notes that a plain power law describes only the middle power-law region of a learning curve, and recommends the estimator of Alabdulmohsin et al. or broken neural scaling laws for capturing the transitions into and out of that region.

@@ -1,0 +1,49 @@
+# ProRL (NVIDIA): prolonged RL training with KL control and reference resets on a 1.5B model.
+# Verified against arXiv HTML v1 (https://arxiv.org/html/2505.24864v1).
+id: liu2025prorl
+title: "ProRL: Prolonged Reinforcement Learning Expands Reasoning Boundaries in Large Language Models"
+authors: [Mingjie Liu, Shizhe Diao, Ximing Lu, Jian Hu, Xin Dong, Yejin Choi, Jan Kautz, Yi Dong]
+org: NVIDIA
+date: 2025-05-30
+type: paper
+url: https://arxiv.org/abs/2505.24864
+arxiv_id: "2505.24864"
+arxiv_version: 1
+accessed: 2026-11-28
+license: arXiv-nonexclusive
+tier: catalog
+categories: [rl]
+claim_strength: trend
+disputes:
+  - id: yue2025rlvr
+    note: Argues that conclusions that RL does not expand reasoning stem from short training runs and math-heavy task mixes; with prolonged and more diverse RL it reports tasks the base model never solves, while agreeing that on some math benchmarks pass at large k does not improve.
+quotes:
+  - text: "ProRL demonstrates continued performance improvements after an unprecedented 2k training steps"
+    locator: {kind: section, ref: "Sec. 1"}
+laws:
+  - id: prolonged-rl-gains
+    name: Average pass@1 gains of the prolonged-RL model over its starting model
+    summary: Gains of the final prolonged-RL model over the distilled starting model, by domain, after more than the usual number of RL steps.
+    stats:
+      rl_steps_min: {value: 2000, locator: {kind: section, ref: "Sec. 1"}, note: "Written as '2k training steps'."}
+      math_gain_percent: {value: 14.7, locator: {kind: section, ref: "Sec. 1"}}
+      coding_gain_percent: {value: 13.9, locator: {kind: section, ref: "Sec. 1"}}
+      logic_puzzles_gain_percent: {value: 54.8, locator: {kind: section, ref: "Sec. 1"}}
+      stem_gain_percent: {value: 25.1, locator: {kind: section, ref: "Sec. 1"}}
+      instruction_following_gain_percent: {value: 18.1, locator: {kind: section, ref: "Sec. 1"}}
+    x: {label: RL training steps, unit: steps, scale: linear}
+    y: {label: Average pass@1 improvement over the starting model, unit: "%", scale: linear}
+    setup:
+      metric: average pass@1 improvement over DeepSeek-R1-Distill-Qwen-1.5B (continuous reward scores for logic puzzles and instruction following)
+      metric_unit: percent
+      eval_set: math, coding, logic-puzzle (Reasoning Gym), STEM (GPQA Diamond subset) and instruction-following (IFEval) benchmarks
+      param_def: total
+      notes: pass@1 estimated from sixteen samples per prompt for math, code and STEM (Sec. 3.4).
+caveats:
+  - text: All results are for a single small model; the authors list scalability to larger models as an open limitation, and the gains mix the effects of longer training, KL control, reference resets and a broader task mixture.
+    cites: [self]
+  - text: On several math benchmarks the paper itself finds that pass at large k decreases or stays flat after RL, consistent with the earlier critique it disputes.
+    cites: [self, yue2025rlvr]
+explain:
+  layman: NVIDIA trained a small reasoning model with reinforcement learning for much longer than usual and on many kinds of tasks, and found it kept improving and could solve some puzzles its starting model could never solve, no matter how many tries it was given.
+  expert: Starting from a distilled small reasoning model, ProRL runs more than {{prolonged-rl-gains.rl_steps_min:,.0f}} RL steps with KL regularisation and periodic reference-policy resets, raising average pass@1 by {{prolonged-rl-gains.math_gain_percent}}% on math, {{prolonged-rl-gains.coding_gain_percent}}% on code and {{prolonged-rl-gains.logic_puzzles_gain_percent}}% on logic puzzles. It reports three regimes for pass at large k (diminishing, plateauing and sustained gains), so whether RL extends the reasoning boundary depends on how much of the task the base model already covers.

@@ -1,0 +1,114 @@
+# Cheng et al.: compute-optimal scaling of protein language models (causal vs masked LM objectives).
+# Verified against arXiv HTML v1 (https://arxiv.org/html/2411.02142v1); license CC BY-NC-SA 4.0.
+# Table 2: N(C) = A C^alpha, D(C) = B C^beta (Eq. 1); Table 3: L(x) = beta_x x^alpha_x (Eq. 2).
+# Table 2 prints A and B as LaTeX "a\times 10^{b}", which the number matcher cannot parse (manual notes).
+id: cheng2024protein
+title: Training Compute-Optimal Protein Language Models
+authors: [Xingyi Cheng, Bo Chen, Pan Li, Jing Gong, Jie Tang, Le Song]
+org: BioMap / Tsinghua University
+date: 2024-11-04
+type: paper
+url: https://arxiv.org/abs/2411.02142
+arxiv_id: "2411.02142"
+arxiv_version: 1
+accessed: 2026-11-28
+license: CC-BY-NC-SA-4.0
+tier: featured
+categories: [modalities]
+claim_strength: law
+quotes:
+  - text: "Both models demonstrate an increase in the growth of model size that surpasses the growth of training tokens."
+    locator: {kind: section, ref: "Sec. 3.1"}
+  - text: "We also find that models trained with CLM can be transferred to MLM."
+    locator: {kind: section, ref: "Sec. 1"}
+laws:
+  - id: clm-n-opt
+    name: Compute-optimal parameters, causal LM objective
+    summary: Compute-optimal non-embedding parameters of protein language models trained with next-token prediction.
+    form: power_law_scale
+    params:
+      k:
+        value: 1.26e-3
+        locator: {kind: table, ref: "Table 2, CLM (A)"}
+        manual: &manual {date: 2026-11-28, evidence_url: "https://arxiv.org/html/2411.02142v1", note: "Table 2 prints the prefactors A and B as LaTeX a\\times 10^{b} (for example 1.26\\times 10^{-3}); the number matcher does not parse LaTeX \\times, so these were checked by hand."}
+      a: {value: 0.578, locator: {kind: table, ref: "Table 2, CLM (alpha)"}}
+    x: &c {label: Training compute, symbol: x, unit: FLOPs, scale: log, fit_range: [1.0e18, 1.0e21]}
+    y: &n {label: Compute-optimal non-embedding parameters, unit: parameters, scale: log}
+    setup: &setup
+      metric: compute-optimal allocation from isoFLOP minima of final validation loss
+      eval_set: held-out protein sequences (final validation loss)
+      tokenizer: amino-acid tokens
+      param_def: non-embedding
+      compute_unit: FLOPs
+      flop_convention: "C = 6ND, N forward-activated non-embedding parameters, D training tokens"
+      notes: IsoFLOP profiles at several compute budgets spanning the fit range (Sec. 3.1).
+    fit_method: &fit "IsoFLOP profiling with smoothed loss; power law through the per-budget optima (Sec. 3.1)"
+  - id: clm-d-opt
+    name: Compute-optimal training tokens, causal LM objective
+    summary: Compute-optimal number of training tokens for the causal objective, growing almost as fast as model size.
+    form: power_law_scale
+    params:
+      k: {value: 123, locator: {kind: table, ref: "Table 2, CLM (B)"}, note: "Printed in scientific notation.", manual: *manual}
+      a: {value: 0.422, locator: {kind: table, ref: "Table 2, CLM (beta)"}}
+    x: *c
+    y: &d {label: Compute-optimal training tokens, unit: tokens, scale: log}
+    setup: *setup
+    fit_method: *fit
+  - id: mlm-n-opt
+    name: Compute-optimal parameters, masked LM objective
+    summary: Compute-optimal non-embedding parameters for the masked objective, growing much faster with compute than for the causal objective.
+    form: power_law_scale
+    params:
+      k: {value: 6.19e-8, locator: {kind: table, ref: "Table 2, MLM (A)"}, manual: *manual}
+      a: {value: 0.776, locator: {kind: table, ref: "Table 2, MLM (alpha)"}}
+    x: *c
+    y: *n
+    setup: *setup
+    fit_method: *fit
+  - id: mlm-d-opt
+    name: Compute-optimal training tokens, masked LM objective
+    summary: Compute-optimal number of training tokens for the masked objective, which grows slowly with compute.
+    form: power_law_scale
+    params:
+      k: {value: 2.02e6, locator: {kind: table, ref: "Table 2, MLM (B)"}, manual: *manual}
+      a: {value: 0.230, locator: {kind: table, ref: "Table 2, MLM (beta)"}}
+    x: *c
+    y: *d
+    setup: *setup
+    fit_method: *fit
+  - id: clm-loss
+    name: Minimal loss against compute, causal LM objective (Table 3)
+    summary: Minimal validation loss at each compute budget for the causal objective, as a power law in compute.
+    form: power_law_scale
+    params:
+      k: {value: 8.251, locator: {kind: table, ref: "Table 3, CLM (beta_C)"}}
+      a: {value: -0.027, locator: {kind: table, ref: "Table 3, CLM (alpha_C)"}}
+    x: *c
+    y: &loss {label: Validation loss, unit: cross-entropy (unit not stated), scale: log}
+    setup:
+      <<: *setup
+      metric: minimal final validation loss per compute budget
+      loss_kind: total
+    fit_method: "Power law L = beta_C C^alpha_C through the per-budget minimal losses (Eq. 2)"
+  - id: mlm-loss
+    name: Minimal loss against compute, masked LM objective (Table 3)
+    summary: Minimal validation loss at each compute budget for the masked objective.
+    form: power_law_scale
+    params:
+      k: {value: 10.125, locator: {kind: table, ref: "Table 3, MLM (beta_C)"}}
+      a: {value: -0.034, locator: {kind: table, ref: "Table 3, MLM (alpha_C)"}}
+    x: *c
+    y: *loss
+    setup:
+      <<: *setup
+      metric: minimal final validation loss per compute budget
+      loss_kind: total
+    fit_method: "Power law L = beta_C C^alpha_C through the per-budget minimal losses (Eq. 2)"
+caveats:
+  - text: Causal and masked losses measure different prediction tasks, so their loss curves are not directly comparable; only the allocation exponents can be compared.
+    cites: [self]
+  - text: The compute-optimal allocation for the masked objective puts far more of the budget into model size than language-model laws do, so applying text-derived allocation rules to protein models would misallocate compute.
+    cites: [self, hoffmann2022]
+explain:
+  layman: Protein language models read amino-acid sequences the way text models read words. This paper works out how to split a training budget between model size and data for the two common training styles, and finds that the masked style wants much bigger models and relatively little data.
+  expert: With the standard compute approximation proportional to parameters times tokens, the causal objective scales parameters as C^{{clm-n-opt.a}} and tokens as C^{{clm-d-opt.a}}, close to equal scaling, while the masked objective scales parameters as C^{{mlm-n-opt.a}} and tokens only as C^{{mlm-d-opt.a}}. Minimal loss falls with compute exponents {{clm-loss.a}} (causal) and {{mlm-loss.a}} (masked).

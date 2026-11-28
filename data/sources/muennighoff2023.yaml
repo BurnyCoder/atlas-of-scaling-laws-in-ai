@@ -1,0 +1,74 @@
+# Muennighoff et al.: Chinchilla generalized to repeated data and excess parameters.
+# Verified against arXiv HTML v5 (https://arxiv.org/html/2305.16264v5).
+# Eq. (17) is the fitted law with all constants inserted; the effective data
+# D' = U_D + U_D R_D* (1 - exp(-R_D / R_D*)) of Eq. (5) appears inside it.
+id: muennighoff2023
+title: Scaling Data-Constrained Language Models
+authors: [Niklas Muennighoff, Alexander M. Rush, Boaz Barak, Teven Le Scao, Aleksandra Piktus, Nouamane Tazi, Sampo Pyysalo, Thomas Wolf, Colin Raffel]
+org: Hugging Face
+date: 2023-05-25
+type: paper
+url: https://arxiv.org/abs/2305.16264
+arxiv_id: "2305.16264"
+arxiv_version: 5
+accessed: 2026-11-28
+license: arXiv-nonexclusive
+tier: featured
+categories: [efficiency, pretraining]
+claim_strength: law
+quotes:
+  - text: "up to 4 epochs of repeated data yields negligible changes to loss"
+    locator: {kind: abstract}
+laws:
+  - id: data-constrained-loss
+    name: Data-constrained scaling law (Eq. 17)
+    summary: Test loss as a function of unique tokens, data repetitions and excess-parameter repetitions; repeated tokens and excess parameters lose value exponentially with each repetition.
+    form: data_constrained_loss
+    params:
+      A: {value: 521, locator: {kind: equation, ref: "Eq. (17)"}}
+      B: {value: 1488, locator: {kind: equation, ref: "Eq. (17)"}}
+      E: {value: 1.87, locator: {kind: equation, ref: "Eq. (17)"}}
+      alpha: {value: 0.35, locator: {kind: equation, ref: "Eq. (17)"}}
+      beta: {value: 0.35, locator: {kind: equation, ref: "Eq. (17)"}}
+      R_N_star: {value: 5.3, locator: {kind: equation, ref: "Eq. (17)"}, note: "Rounded in Eq. (17); the fit gives the unrounded value recorded under fit-quality."}
+      R_D_star: {value: 15.4, locator: {kind: equation, ref: "Eq. (17)"}, note: "Rounded in Eq. (17); the fit gives the unrounded value recorded under fit-quality."}
+      k: {value: 0.051, locator: {kind: equation, ref: "Eq. (17)"}, note: "Eq. (17) ties the unique parameters to the unique tokens by this fixed ratio, the compute-optimal model size for the unique tokens."}
+    x: {label: "Data repetitions R_D (epochs minus one)", symbol: R_D, unit: repetitions, scale: linear, plot_range: [0, 60]}
+    y: {label: Test loss, unit: cross-entropy, scale: linear}
+    other_inputs:
+      U_D: {label: Unique training tokens, unit: tokens, scale: log, default: 1.0e10}
+      R_N: {label: "Excess-parameter repetitions R_N (N / U_N minus one)", unit: repetitions, scale: linear, default: 0.0}
+    setup:
+      metric: final loss on a held-out test set
+      metric_unit: cross-entropy (unit not stated in the text)
+      eval_set: held-out split of C4
+      param_def: unknown
+      compute_unit: FLOPs
+      flop_convention: "C = 6ND (Chinchilla convention)"
+      loss_kind: total
+      notes: Eq. (17) assumes the model has at least the compute-optimal number of parameters for its unique tokens. R_D is the number of repetitions beyond the first epoch and R_N the number of times the unique-parameter allocation is repeated.
+    fit_method: "Chinchilla constants refitted on C4 (App. B); the decay constants R_N* and R_D* fitted on the multi-epoch runs (Sec. 3.1, Table 1)"
+  - id: fit-quality
+    name: Decay constants and fit quality
+    summary: Unrounded decay constants of the fit and the coefficient of determination compared with simpler variants.
+    stats:
+      R_D_star_unrounded: {value: 15.387756, locator: {kind: section, ref: "Sec. 3.1"}}
+      R_N_star_unrounded: {value: 5.309743, locator: {kind: section, ref: "Sec. 3.1"}}
+      r2_eq14: {value: 0.7722, locator: {kind: table, ref: "Table 1, Equation 14"}}
+      r2_no_decay: {value: 0.4452, locator: {kind: table, ref: "Table 1, No decay"}, note: "Plain Chinchilla applied to repeated data, for comparison."}
+      epochs_negligible: {value: 4, locator: {kind: abstract}, note: "Up to this many epochs, repetition changes loss negligibly at fixed compute."}
+    x: {label: "Data repetitions R_D", unit: repetitions, scale: linear}
+    y: {label: Test loss, unit: cross-entropy, scale: linear}
+    setup:
+      metric: coefficient of determination of predicted versus actual final test loss
+      eval_set: held-out split of C4
+caveats:
+  - text: Fitted on models trained on subsets of C4 with cosine schedules and without early stopping; the decay constants may differ for other corpora, deduplication levels and training recipes.
+    cites: [self]
+  - text: The coefficient of determination of the full fit is modest, and the paper notes that double descent and noisy single runs per data budget complicate fitting the decay constants.
+    cites: [self]
+  - text: The Chinchilla constants underneath are refitted on C4 rather than taken from the original paper, so absolute losses are not comparable with the original Chinchilla fit.
+    cites: [hoffmann2022]
+explain:
+  layman: When there is not enough fresh text, a language model can reread the same text several times. A few passes are almost as good as new text, but each further pass is worth less, and eventually rereading stops helping at all.
+  expert: Effective data is U_D plus U_D times R_D* times one minus exp(-R_D/R_D*), with R_D* = {{data-constrained-loss.R_D_star}}, so effective data can never exceed the unique tokens multiplied by one plus R_D*. Excess parameters decay faster (R_N* = {{data-constrained-loss.R_N_star}}), so the data-constrained optimum spends extra compute on epochs before parameters. The full fit reaches a coefficient of determination of {{fit-quality.r2_eq14}} versus {{fit-quality.r2_no_decay}} for plain Chinchilla.

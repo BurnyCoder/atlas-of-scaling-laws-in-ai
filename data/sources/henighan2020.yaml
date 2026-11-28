@@ -1,0 +1,127 @@
+# Henighan et al.: power-law-plus-constant scaling of autoregressive Transformers across modalities.
+# Verified against arXiv HTML v2 (https://arxiv.org/html/2010.14701v2).
+# Table 1 writes each fit as L_inf + (N / N_0)^(-alpha), which is the same function as the atlas
+# form power_law_offset, L_inf + (x_0 / x)^alpha, with x_0 = N_0 and a positive alpha.
+# The scale constants and exponents are printed as LaTeX ("8.0\times 10^{1}", "^{-0.24}"), which the
+# text matcher cannot parse (LaTeX \times, and the minus sign of the exponent), hence the manual notes.
+id: henighan2020
+title: Scaling Laws for Autoregressive Generative Modeling
+authors: [Tom Henighan, Jared Kaplan, Mor Katz, Mark Chen, Christopher Hesse, Jacob Jackson, Heewoo Jun, Tom B. Brown, Prafulla Dhariwal, Scott Gray, Chris Hallacy, Benjamin Mann, Alec Radford, Aditya Ramesh, Nick Ryder, Daniel M. Ziegler, John Schulman, Dario Amodei, Sam McCandlish]
+org: OpenAI
+date: 2020-10-28
+type: paper
+url: https://arxiv.org/abs/2010.14701
+arxiv_id: "2010.14701"
+arxiv_version: 2
+accessed: 2026-11-28
+license: arXiv-nonexclusive
+tier: featured
+categories: [modalities, pretraining]
+claim_strength: law
+quotes:
+  - text: "autoregressive Transformers smoothly improve in performance as model size and compute budgets increase"
+    locator: {kind: abstract}
+laws:
+  - id: image-8x8-n
+    name: "Image modeling, 8x8 pixels: loss against model size"
+    summary: Converged test loss of pixel-level image models on downsampled images, as an irreducible loss plus a power law in non-embedding parameters.
+    form: power_law_offset
+    params:
+      L_inf: {value: 3.12, locator: {kind: table, ref: "Table 1, Image 8x8, L(N)"}}
+      x_0:
+        value: 80
+        locator: {kind: table, ref: "Table 1, Image 8x8, L(N)"}
+        note: "Printed in scientific notation in Table 1."
+        manual: &manual {date: 2026-11-28, evidence_url: "https://arxiv.org/html/2010.14701v2", note: "Table 1 prints the fit as LaTeX L_inf+(N/N_0)^{-alpha} with N_0 in a\\times 10^{b} notation; the value and exponent are read from that LaTeX, which the text matcher cannot parse."}
+      alpha: {value: 0.24, locator: {kind: table, ref: "Table 1, Image 8x8, L(N)"}, note: "Printed as a negative exponent of N over the scale constant.", manual: *manual}
+    x: &n {label: Non-embedding parameters, symbol: x, unit: parameters, scale: log, plot_range: [1.0e4, 1.0e10]}
+    y: &loss {label: Test loss, unit: nats per token, scale: linear}
+    setup: &setup
+      metric: test cross-entropy loss at (approximate) convergence
+      metric_unit: nats per token
+      eval_set: held-out data of the same distribution (YFCC100M images for the image models)
+      param_def: non-embedding
+      compute_unit: PF-days
+      loss_kind: total
+      notes: Table 1 caption gives the unit (nats per token) and the compute unit (petaflop-days). The plotted x range is display-only; the paper shows the fitted model sizes in its figures but does not state them in the text.
+    fit_method: &fit "Least-squares fit of L(x) = L_inf + (x_0/x)^alpha (Eq. 1.1) to converged losses of models of different sizes"
+  - id: image-16x16-n
+    name: "Image modeling, 16x16 pixels: loss against model size"
+    summary: The same fit for images downsampled to an intermediate resolution.
+    form: power_law_offset
+    params:
+      L_inf: {value: 2.64, locator: {kind: table, ref: "Table 1, Image 16x16, L(N)"}}
+      x_0: {value: 280, locator: {kind: table, ref: "Table 1, Image 16x16, L(N)"}, note: "Printed in scientific notation in Table 1.", manual: *manual}
+      alpha: {value: 0.22, locator: {kind: table, ref: "Table 1, Image 16x16, L(N)"}, note: "Printed as a negative exponent of N over the scale constant.", manual: *manual}
+    x: *n
+    y: *loss
+    setup: *setup
+    fit_method: *fit
+  - id: image-32x32-n
+    name: "Image modeling, 32x32 pixels: loss against model size"
+    summary: The same fit for the highest pixel-level resolution studied, whose exponent is the smallest of the image models.
+    form: power_law_offset
+    params:
+      L_inf: {value: 2.20, locator: {kind: table, ref: "Table 1, Image 32x32, L(N)"}}
+      x_0: {value: 63, locator: {kind: table, ref: "Table 1, Image 32x32, L(N)"}, note: "Printed in scientific notation in Table 1.", manual: *manual}
+      alpha: {value: 0.13, locator: {kind: table, ref: "Table 1, Image 32x32, L(N)"}, note: "Printed as a negative exponent of N over the scale constant.", manual: *manual}
+    x: *n
+    y: *loss
+    setup: *setup
+    fit_method: *fit
+  - id: video-n
+    name: "Video modeling (VQ-encoded): loss against model size"
+    summary: Converged test loss of video models trained on VQ-VAE codes, as an irreducible loss plus a power law in non-embedding parameters.
+    form: power_law_offset
+    params:
+      L_inf: {value: 1.01, locator: {kind: table, ref: "Table 1, Video VQ 16x16x16, L(N)"}}
+      x_0: {value: 3.7e4, locator: {kind: table, ref: "Table 1, Video VQ 16x16x16, L(N)"}, note: "Printed in scientific notation in Table 1.", manual: *manual}
+      alpha: {value: 0.24, locator: {kind: table, ref: "Table 1, Video VQ 16x16x16, L(N)"}, note: "Printed as a negative exponent of N over the scale constant.", manual: *manual}
+    x: *n
+    y: *loss
+    setup:
+      <<: *setup
+      eval_set: held-out video clips encoded with a VQ-VAE
+    fit_method: *fit
+  - id: math-n
+    name: "Mathematical problem solving (extrapolation test): loss against model size"
+    summary: Test loss on harder-than-training math problems, as an irreducible loss plus a power law in non-embedding parameters.
+    form: power_law_offset
+    params:
+      L_inf: {value: 0.28, locator: {kind: table, ref: "Table 1, Math (Extrapolate), L(N)"}}
+      x_0: {value: 1.1e4, locator: {kind: table, ref: "Table 1, Math (Extrapolate), L(N)"}, note: "Printed in scientific notation in Table 1.", manual: *manual}
+      alpha: {value: 0.16, locator: {kind: table, ref: "Table 1, Math (Extrapolate), L(N)"}, note: "Printed as a negative exponent of N over the scale constant.", manual: *manual}
+    x: *n
+    y: *loss
+    setup:
+      <<: *setup
+      eval_set: extrapolation test set of procedurally generated math problems (harder than the training distribution)
+      tokenizer: character (byte) level
+    fit_method: *fit
+  - id: nopt-exponents
+    name: Compute-optimal model size against compute, per modality
+    summary: Exponent a of the compute-optimal model size N_opt proportional to compute to the power a, which the paper finds nearly universal across domains.
+    stats:
+      a_language: {value: 0.73, locator: {kind: table, ref: "Table 1, Language, N_opt(C)"}}
+      a_image_8x8: {value: 0.64, locator: {kind: table, ref: "Table 1, Image 8x8, N_opt(C)"}}
+      a_image_16x16: {value: 0.75, locator: {kind: table, ref: "Table 1, Image 16x16, N_opt(C)"}}
+      a_image_32x32: {value: 0.65, locator: {kind: table, ref: "Table 1, Image 32x32, N_opt(C)"}}
+      a_video: {value: 0.71, locator: {kind: table, ref: "Table 1, Video VQ 16x16x16, N_opt(C)"}}
+      a_math: {value: 0.69, locator: {kind: table, ref: "Table 1, Math (Extrapolate), N_opt(C)"}}
+    x: {label: Training compute, unit: PF-days, scale: log}
+    y: {label: Compute-optimal non-embedding parameters, unit: parameters, scale: log}
+    setup:
+      metric: compute-optimal model size
+      param_def: non-embedding
+      compute_unit: PF-days
+      notes: Table 1 writes each relation as N_opt = (C / C_0)^a; only the exponents are recorded here.
+caveats:
+  - text: The largest models were not trained fully to convergence, so the irreducible losses and the reading of the reducible loss as a KL divergence are uncertain, as the paper itself cautions.
+    cites: [self]
+  - text: Losses are in nats per token of each modality's own encoding (pixels, VQ codes, characters), so irreducible losses and exponents are comparable only within a modality and resolution, not across them.
+    cites: [self]
+  - text: The compute-optimal exponents are well above one half; later work on language models that tuned learning-rate schedules per run found compute-optimal model size growing more slowly with compute.
+    cites: [hoffmann2022]
+explain:
+  layman: The same simple rule that describes how language models improve with size also describes models of images, video and math problems. Loss falls smoothly towards a floor as models grow, and the floor is different for each kind of data.
+  expert: Each modality fits an irreducible loss plus a power law in non-embedding parameters with modality-specific constants, for example alpha = {{image-8x8-n.alpha}} for pixel images at the lowest resolution versus {{image-32x32-n.alpha}} at the highest, and {{video-n.alpha}} for VQ-encoded video. The compute-optimal size grows with compute with exponents between {{nopt-exponents.a_image_8x8}} and {{nopt-exponents.a_image_16x16}}, close to the language value {{nopt-exponents.a_language}}.

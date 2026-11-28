@@ -1,0 +1,56 @@
+# Emergent abilities of LLMs: Table 1 lists the scale at which each ability emerges.
+# Verified against arXiv HTML v2 (https://arxiv.org/html/2206.07682v2); license CC BY 4.0.
+id: wei2022
+title: Emergent Abilities of Large Language Models
+authors: [Jason Wei, Yi Tay, Rishi Bommasani, Colin Raffel, Barret Zoph, Sebastian Borgeaud, Dani Yogatama, Maarten Bosma, Denny Zhou, Donald Metzler, Ed H. Chi, Tatsunori Hashimoto, Oriol Vinyals, Percy Liang, Jeff Dean, William Fedus]
+org: Google Research
+date: 2022-06-15
+type: paper
+url: https://arxiv.org/abs/2206.07682
+arxiv_id: "2206.07682"
+arxiv_version: 2
+accessed: 2026-11-28
+license: CC-BY-4.0
+tier: featured
+categories: [limits]
+claim_strength: observation
+quotes:
+  - text: "We consider an ability to be emergent if it is not present in smaller models but is present in larger models."
+    locator: {kind: abstract}
+  - text: "Thus, emergent abilities cannot be predicted simply by extrapolating the performance of smaller models."
+    locator: {kind: abstract}
+laws:
+  - id: emergence-scale
+    name: Scale at which abilities emerge (Table 1)
+    summary: Training compute and parameter count of the smallest model in which each listed ability is observed, for few-shot prompted abilities and for augmented prompting or finetuning strategies.
+    x: {label: Training compute at emergence, unit: FLOPs, scale: log}
+    y: {label: Parameters at emergence, unit: parameters, scale: log}
+    setup:
+      metric: smallest model scale at which performance is clearly above random (training FLOPs and parameters)
+      metric_unit: FLOPs; parameters
+      eval_set: tasks from the cited papers (BIG-Bench, MMLU, TruthfulQA, arithmetic and others)
+      param_def: total
+      compute_unit: FLOPs
+      notes: Each row comes from a different model family and paper, so the points mix architectures and training recipes; emergence thresholds depend on the models that happened to be evaluated.
+    points:
+      - {x: 2.3e22, y: 1.3e10, series: few-shot prompting, label: "Addition/subtraction, three digits (GPT-3)", provenance: table, locator: {kind: table, ref: "Table 1"}}
+      - {x: 3.1e23, y: 1.75e11, series: few-shot prompting, label: "Addition/subtraction, four to five digits (GPT-3)", provenance: table, locator: {kind: table, ref: "Table 1"}}
+      - {x: 1.3e22, y: 7.1e9, series: few-shot prompting, label: "Toxicity classification, CivilComments (Gopher)", provenance: table, locator: {kind: table, ref: "Table 1"}}
+      - {x: 5.0e23, y: 2.8e11, series: few-shot prompting, label: "Truthfulness, TruthfulQA (Gopher)", provenance: table, locator: {kind: table, ref: "Table 1"}}
+      - {x: 5.0e23, y: 7.0e10, series: few-shot prompting, label: "MMLU, thirty topics (Chinchilla)", provenance: table, locator: {kind: table, ref: "Table 1"}}
+      - {x: 2.5e24, y: 5.4e11, series: few-shot prompting, label: "Word in Context (PaLM)", provenance: table, locator: {kind: table, ref: "Table 1"}}
+      - {x: 1.3e23, y: 6.8e10, series: augmented prompting, label: "Instruction following, finetuning (FLAN)", provenance: table, locator: {kind: table, ref: "Table 1"}}
+      - {x: 8.9e19, y: 4.0e7, series: augmented prompting, label: "Scratchpad, eight-digit addition (LaMDA)", provenance: table, locator: {kind: table, ref: "Table 1"}}
+      - {x: 1.3e22, y: 7.1e9, series: augmented prompting, label: "Open-book fact checking (Gopher)", provenance: table, locator: {kind: table, ref: "Table 1"}}
+      - {x: 2.9e23, y: 6.2e10, series: augmented prompting, label: "Chain of thought, StrategyQA (PaLM)", provenance: table, locator: {kind: table, ref: "Table 1"}}
+      - {x: 3.3e22, y: 1.1e10, series: augmented prompting, label: "Differentiable search index (T5)", provenance: table, locator: {kind: table, ref: "Table 1"}}
+      - {x: 2.6e23, y: 5.2e10, series: augmented prompting, label: "Calibration via P(True) (Anthropic)", provenance: table, locator: {kind: table, ref: "Table 1"}}
+      - {x: 1.4e22, y: 6.0e9, series: augmented prompting, label: "Ask me anything prompting (EleutherAI)", provenance: table, locator: {kind: table, ref: "Table 1"}}
+caveats:
+  - text: A later analysis argues that many apparent emergent abilities are produced by discontinuous or nonlinear metrics such as exact-match accuracy, and that the same model outputs scored with continuous metrics improve smoothly.
+    cites: [schaeffer2023]
+  - text: The emergence scale is the smallest evaluated model that clears chance, so it depends on which model sizes were trained and evaluated, and rows mix different model families.
+    cites: [self]
+explain:
+  layman: Some abilities of language models, such as multi-step arithmetic, seem to appear suddenly once models pass a certain size, instead of improving gradually. This paper collected such cases and argued that they cannot be forecast by extrapolating from smaller models.
+  expert: Table 1 lists emergence thresholds spanning several orders of magnitude of training compute, from scratchpad arithmetic in small LaMDA models to Word in Context only in the largest PaLM model. Emergence here means near-random performance below a scale and well-above-random performance above it, which by construction is not predicted by a smooth extrapolation of the smaller models' scores.

@@ -1,0 +1,6 @@
+# Names with digits used in prose by the `rllimits` batch (RL compute; limits, critiques & safety).
+# Model, environment and metric names only; never a bare number.
+- "Dota 2"
+- "Kimi k1.5"
+- "Qwen2.5"
+- "pass@256"

@@ -1,0 +1,48 @@
+# Kimi k1.5 technical report (Moonshot AI): long-context RL with partial rollouts.
+# Verified against arXiv HTML v4 (https://arxiv.org/html/2501.12599v4); license CC BY-NC-ND 4.0, so
+# one short quote only. The arXiv author list is "Kimi Team" followed by named contributors.
+id: kimi2025k15
+title: "Kimi k1.5: Scaling Reinforcement Learning with LLMs"
+authors: [Kimi Team]
+org: Moonshot AI
+date: 2025-01-22
+type: tech-report
+url: https://arxiv.org/abs/2501.12599
+arxiv_id: "2501.12599"
+arxiv_version: 4
+accessed: 2026-11-28
+license: CC-BY-NC-ND-4.0
+tier: catalog
+categories: [rl]
+claim_strength: observation
+vendor_reported: true
+quotes:
+  - text: "the context length as a key dimension of the continued scaling of RL with LLMs"
+    locator: {kind: section, ref: "Sec. 1"}
+laws:
+  - id: k15-results
+    name: Kimi k1.5 benchmark results and RL context length
+    summary: Reported scores of the long chain-of-thought model after RL with a long context window, and of the short chain-of-thought model distilled from it.
+    stats:
+      rl_context_tokens: {value: 128000, locator: {kind: section, ref: "Sec. 1"}, note: "Written as '128k'."}
+      aime_long_cot: {value: 77.5, locator: {kind: abstract}}
+      math500_long_cot: {value: 96.2, locator: {kind: abstract}}
+      codeforces_percentile_long_cot: {value: 94, locator: {kind: abstract}}
+      mathvista_long_cot: {value: 74.9, locator: {kind: abstract}}
+      aime_short_cot: {value: 60.8, locator: {kind: abstract}}
+    x: {label: RL context length, unit: tokens, scale: log}
+    y: {label: Benchmark score, unit: "%", scale: linear}
+    setup:
+      metric: benchmark scores as reported (AIME, MATH-500, Codeforces percentile, MathVista)
+      metric_unit: percent or percentile
+      eval_set: AIME, MATH-500, Codeforces, MathVista
+      param_def: unknown
+      notes: Model size and training compute are not disclosed.
+caveats:
+  - text: The report shows accuracy and response length rising together over RL iterations for an unnamed mid-sized model only in figures, without compute numbers, and model sizes are not disclosed, so no returns to RL compute can be computed.
+    cites: [self]
+  - text: The results are reported by the developer about its own model.
+    cites: [self]
+explain:
+  layman: Moonshot AI trained its Kimi k1.5 model with reinforcement learning while letting it write much longer reasoning, and reports that allowing longer reasoning during training kept improving results, reaching math and coding scores comparable with OpenAI's first reasoning model.
+  expert: Kimi k1.5 scales the RL context window to {{k15-results.rl_context_tokens:,.0f}} tokens, using partial rollouts to reuse long trajectories, and an online-mirror-descent policy update without value functions or process rewards. It reports {{k15-results.aime_long_cot}} on AIME and {{k15-results.math500_long_cot}} on the MATH test subset, and identifies context length as a scaling axis for RL rather than fitting a law.

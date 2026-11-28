@@ -1,0 +1,109 @@
+# Google DeepMind: scaling laws for an actor-critic agent (A2C) in Starpilot and Craftax, with Elo.
+# Verified against arXiv HTML v1 (https://arxiv.org/html/2610.33420v1); license CC BY 4.0.
+# Constants from Table 1. The batch-size and learning-rate coefficients are printed as
+# "7.14\text{e}{-4}" etc., which the number matcher cannot parse, so those laws are omitted.
+id: zheng2026rlcraftax
+title: An Empirical Study of Reinforcement Learning Scaling Laws
+authors: [Zeyu Zheng, Clare Lyle, Khimya Khetarpal, Will Dabney]
+org: Google DeepMind
+date: 2026-10-24
+type: paper
+url: https://arxiv.org/abs/2610.33420
+arxiv_id: "2610.33420"
+arxiv_version: 1
+accessed: 2026-11-28
+license: CC-BY-4.0
+tier: featured
+categories: [rl]
+claim_strength: law
+quotes:
+  - text: "The discovered scaling laws accurately predict the aforementioned three quantities for larger-scale training jobs up to two orders of magnitude in total training compute."
+    locator: {kind: abstract}
+  - text: "Our results show that the Elo score is a much more predictable metric than the mean episode return, making it a better choice for fitting scaling laws."
+    locator: {kind: abstract}
+  - text: "Beneath the surface of the global scaling trend, we also observe a non-monotonic scaling pattern of the compute-optimal model size in Craftax."
+    locator: {kind: abstract}
+laws:
+  - id: elo-starpilot
+    name: Compute-optimal Elo against training compute, Starpilot
+    summary: The best Elo reachable at each training budget rises linearly in the logarithm of compute.
+    form: elo_log10_compute
+    params:
+      a_Elo: {value: -3186, locator: {kind: table, ref: "Table 1"}}
+      d_Elo: {value: 240.97, locator: {kind: table, ref: "Table 1"}}
+    x: &compute {label: Training compute, symbol: C, unit: FLOPs, scale: log, plot_range: [1.0e15, 1.0e19]}
+    y: &elo {label: Compute-optimal Elo, unit: Elo points, scale: linear}
+    setup: &setup_elo
+      metric: Elo score of the final checkpoint from a simulated round-robin tournament between all trained agents on a fixed evaluation set
+      metric_unit: Elo points (single-agent variant)
+      eval_set: reserved Starpilot or Craftax environment instances
+      param_def: not-applicable
+      compute_unit: FLOPs
+      flop_convention: "C = M x D, with M the training FLOPs per environment frame (FPF) and D the number of frames (Sec. 3.2)"
+      notes: Model size is measured in FLOPs per frame rather than parameters because the agents are convolutional networks.
+    fit_method: &fit "Fit of Eq. 4 to the compute-optimal Elo at each training budget; models at each budget use hyperparameters predicted by the fitted hyperparameter laws (Sec. 3, 4.3)"
+  - id: elo-craftax
+    name: Compute-optimal Elo against training compute, Craftax
+    summary: The same log-linear Elo law in Craftax, with a slightly smaller gain per decade of compute.
+    form: elo_log10_compute
+    params:
+      a_Elo: {value: -1987, locator: {kind: table, ref: "Table 1"}}
+      d_Elo: {value: 223.86, locator: {kind: table, ref: "Table 1"}}
+    x: *compute
+    y: *elo
+    setup: *setup_elo
+    fit_method: *fit
+  - id: fpf-starpilot
+    name: Compute-optimal model size (FLOPs per frame), Starpilot
+    summary: The compute-optimal model size, measured in FLOPs per frame, grows as a power of training compute.
+    form: power_law_scale
+    params:
+      k: {value: 5.3, locator: {kind: table, ref: "Table 1"}, note: "a_M in the paper."}
+      a: {value: 0.44, locator: {kind: table, ref: "Table 1"}, note: "d_M in the paper."}
+    x: &compute_fit {label: Training compute, symbol: x, unit: FLOPs, scale: log, fit_range: [1.0e15, 1.0e17]}
+    y: &fpf {label: Compute-optimal FLOPs per frame, unit: FLOPs per frame, scale: log}
+    setup: &setup_fpf
+      metric: compute-optimal FLOPs per frame M* from parabola fits to isoFLOP profiles (Eq. 3)
+      metric_unit: FLOPs per frame
+      eval_set: reserved environment instances (Elo-based isoFLOP optima)
+      param_def: not-applicable
+      compute_unit: FLOPs
+      flop_convention: "C = M x D (Sec. 3.2)"
+      notes: Fitted on budgets between ten to the fifteen and ten to the seventeen FLOPs and evaluated at a tenfold larger budget (Sec. 4.2).
+    fit_method: "Power-law fit M*(C) = a_M C^d_M to the parabola optima (Eq. 3)"
+  - id: fpf-craftax
+    name: Compute-optimal model size (FLOPs per frame), Craftax
+    summary: The same allocation law in Craftax, with a nearly identical exponent but a much smaller coefficient.
+    form: power_law_scale
+    params:
+      k: {value: 0.53, locator: {kind: table, ref: "Table 1"}, note: "a_M in the paper."}
+      a: {value: 0.43, locator: {kind: table, ref: "Table 1"}, note: "d_M in the paper."}
+    x: *compute_fit
+    y: *fpf
+    setup: *setup_fpf
+    fit_method: "Power-law fit to the parabola optima; the smallest budget was excluded because of a non-monotonic model-size trend (Sec. 4.1, 4.4)"
+  - id: prediction-accuracy
+    name: Accuracy of the extrapolated predictions (Tables 2 and 3)
+    summary: Predictions made from small budgets compared with the empirical optimum or the realized result at larger budgets than those fitted.
+    stats:
+      starpilot_fpf_error_percent: {value: 31, locator: {kind: table, ref: "Table 2"}}
+      craftax_fpf_error_percent: {value: 3, locator: {kind: table, ref: "Table 2"}}
+      starpilot_predicted_elo_1e19: {value: 1392.5, locator: {kind: table, ref: "Table 3"}}
+      starpilot_actual_elo_1e19: {value: 1312.3, locator: {kind: table, ref: "Table 3"}}
+      craftax_predicted_elo_1e19: {value: 2266.8, locator: {kind: table, ref: "Table 3"}}
+      craftax_actual_elo_1e19: {value: 2185.9, locator: {kind: table, ref: "Table 3"}}
+    x: {label: Training compute, unit: FLOPs, scale: log}
+    y: {label: Elo, unit: Elo points, scale: linear}
+    setup:
+      metric: predicted versus realized compute-optimal model size and Elo
+      metric_unit: percent error; Elo points
+      param_def: not-applicable
+      compute_unit: FLOPs
+caveats:
+  - text: Elo is relative to the league of agents trained in the study, so its absolute values are not comparable across environments or with other papers, and the log-linear Elo law cannot continue without bound.
+    cites: [self]
+  - text: The study covers one actor-critic algorithm in two procedurally generated environments; in Craftax the compute-optimal model size is non-monotonic at the smallest budgets, which the authors link to ray interference.
+    cites: [self]
+explain:
+  layman: For game-playing agents trained by reinforcement learning, this paper finds that the best batch size, the best network size and the best achievable skill can be predicted from cheap small runs, as long as skill is measured with a chess-style rating instead of raw game score.
+  expert: Compute-optimal Elo is linear in the base-ten logarithm of compute, with a slope d_Elo = {{elo-starpilot.d_Elo}} Elo points per decade in Starpilot and {{elo-craftax.d_Elo}} in Craftax; the optimal FLOPs per frame scales as C to the {{fpf-starpilot.a}} and {{fpf-craftax.a}}. Extrapolated two orders of magnitude beyond the fitted budgets, the predicted Starpilot Elo is {{prediction-accuracy.starpilot_predicted_elo_1e19}} against a realized {{prediction-accuracy.starpilot_actual_elo_1e19}}.

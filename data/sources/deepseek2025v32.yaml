@@ -1,0 +1,44 @@
+# DeepSeek-V3.2 technical report: RL post-training budget above a tenth of pretraining cost.
+# Verified against arXiv HTML v1 (https://arxiv.org/html/2512.02556v1). The arXiv author list is the
+# collective "DeepSeek-AI" followed by named contributors; only the collective author is listed.
+id: deepseek2025v32
+title: "DeepSeek-V3.2: Pushing the Frontier of Open Large Language Models"
+authors: [DeepSeek-AI]
+org: DeepSeek-AI
+date: 2025-12-02
+type: tech-report
+url: https://arxiv.org/abs/2512.02556
+arxiv_id: "2512.02556"
+arxiv_version: 1
+accessed: 2026-11-28
+license: arXiv-nonexclusive
+tier: catalog
+categories: [rl, agents]
+claim_strength: observation
+vendor_reported: true
+quotes:
+  - text: "allocates a post-training computational budget exceeding 10% of the pre-training cost"
+    locator: {kind: section, ref: "Sec. 1"}
+laws:
+  - id: post-training-budget
+    name: Share of compute spent on RL post-training
+    summary: The developer reports an RL post-training budget above a stated fraction of pretraining cost, and agentic RL over many synthesized environments.
+    stats:
+      post_training_share_min_percent: {value: 10, locator: {kind: section, ref: "Sec. 1"}}
+      synthesized_environments: {value: 1800, locator: {kind: section, ref: "Sec. 1"}, note: "Written as 'over 1,800 distinct environments'."}
+      synthesized_prompts: {value: 85000, locator: {kind: section, ref: "Sec. 1"}}
+    x: {label: RL post-training compute, unit: fraction of pretraining cost, scale: linear}
+    y: {label: Benchmark performance, unit: "", scale: linear}
+    setup:
+      metric: share of pretraining cost spent on RL post-training
+      metric_unit: percent
+      param_def: active
+      notes: The report links performance gains over recent months to the growing RL budget but gives no curve of performance against RL compute.
+caveats:
+  - text: The share is a lower bound given in words, with no absolute compute and no performance-versus-compute data, so it documents a spending trend rather than a scaling law.
+    cites: [self]
+  - text: The results are reported by the developer about its own model.
+    cites: [self]
+explain:
+  layman: DeepSeek says it now spends a substantial fraction of its pretraining budget on reinforcement learning after pretraining, and credits that larger budget for much of the model's improvement in reasoning and tool use.
+  expert: The report states an RL post-training budget above {{post-training-budget.post_training_share_min_percent}}% of pretraining cost, with agentic RL over more than {{post-training-budget.synthesized_environments:,.0f}} synthesized environments and {{post-training-budget.synthesized_prompts:,.0f}} prompts, and observes consistent gains correlated with the extended RL budget, which it hypothesises would continue with more compute.

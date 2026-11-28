@@ -1,0 +1,42 @@
+# Zhang et al. (Google DeepMind): multiplicative joint scaling law for LLM fine-tuning.
+# Verified against arXiv HTML v1 (https://arxiv.org/html/2402.17193v1).
+# Eq. (1): L_hat(X, D_f) = A * 1/X^alpha * 1/D_f^beta + E, with X one of model size, pretraining data
+# size or parameter-efficient-tuning parameter count; constants are data-specific and shown in figures.
+id: zhang2024finetune
+title: "When Scaling Meets LLM Finetuning: The Effect of Data, Model and Finetuning Method"
+authors: [Biao Zhang, Zhongtao Liu, Colin Cherry, Orhan Firat]
+org: Google DeepMind
+date: 2024-02-27
+type: paper
+url: https://arxiv.org/abs/2402.17193
+arxiv_id: "2402.17193"
+arxiv_version: 1
+accessed: 2026-11-28
+license: arXiv-nonexclusive
+tier: catalog
+categories: [efficiency]
+claim_strength: law
+quotes:
+  - text: "Scaling LLM model benefits LLM finetuning more than scaling pretraining data."
+    locator: {kind: section, ref: "Sec. 1"}
+laws:
+  - id: study-range
+    name: Range of the fine-tuning scaling study
+    summary: Model sizes and fine-tuning data sizes covered by the experiments behind the multiplicative joint law.
+    stats:
+      min_model_params_billion: {value: 1, locator: {kind: section, ref: "Sec. 1"}}
+      max_model_params_billion: {value: 16, locator: {kind: section, ref: "Sec. 1"}}
+      max_finetuning_examples_million: {value: 20, locator: {kind: section, ref: "Sec. 1"}}
+    x: {label: Fine-tuning examples, unit: examples, scale: log}
+    y: {label: Test perplexity on the downstream task, unit: perplexity, scale: log}
+    setup:
+      metric: downstream test loss or perplexity after fine-tuning
+      eval_set: WMT translation (English-German, English-Chinese) and multilingual summarization
+      param_def: total
+      notes: "Eq. 1 is multiplicative in the scaling factor X and the fine-tuning data size; the fitted constants are task- and method-specific and are reported only in figures."
+caveats:
+  - text: The constants are fitted separately for each task and fine-tuning method (full fine-tuning, LoRA, prompt tuning), and only for bilingual models trained by the authors, so they do not transfer as a single law.
+    cites: [self]
+explain:
+  layman: When a pretrained language model is adapted to a task, more task data helps, and a bigger pretrained model helps more than a model pretrained on more data. Adding more trainable parameters to lightweight adaptation methods helps little.
+  expert: Fine-tuning loss is modelled as A X^-alpha D_f^-beta + E, multiplicative in fine-tuning data D_f and one other factor X (model size, pretraining tokens, or parameter-efficient parameters), fitted on bilingual models from {{study-range.min_model_params_billion}}B to {{study-range.max_model_params_billion}}B parameters. Model scaling helps fine-tuning more than pretraining-data scaling, and the best fine-tuning method depends on task and data size.

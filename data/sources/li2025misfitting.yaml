@@ -1,0 +1,45 @@
+# (Mis)Fitting: survey of how scaling laws are fitted, with replications and a reporting checklist.
+# Verified against arXiv HTML v1 (https://arxiv.org/html/2502.18969v1); license CC BY 4.0.
+id: li2025misfitting
+title: "(Mis)Fitting: A Survey of Scaling Laws"
+authors: [Margaret Li, Sneha Kudugunta, Luke Zettlemoyer]
+org: University of Washington
+date: 2025-02-26
+type: paper
+url: https://arxiv.org/abs/2502.18969
+arxiv_id: "2502.18969"
+arxiv_version: 1
+accessed: 2026-11-28
+license: CC-BY-4.0
+tier: catalog
+categories: [limits]
+claim_strength: observation
+quotes:
+  - text: "All components of this process vary, from the specific equation being fit, to the training setup, to the optimization method."
+    locator: {kind: abstract}
+  - text: "we survey over 50 papers that study scaling trends: while 45 of these papers quantify these trends using a power law, most under-report crucial details needed to reproduce their findings."
+    locator: {kind: abstract}
+laws:
+  - id: reporting-survey
+    name: What scaling-law papers report (Table 1)
+    summary: Counts of surveyed scaling-law papers that report each ingredient needed for reproduction.
+    stats:
+      papers_surveyed: {value: 51, locator: {kind: table, ref: "Table 1"}}
+      with_quantified_law: {value: 45, locator: {kind: table, ref: "Table 1"}}
+      with_training_setup: {value: 40, locator: {kind: table, ref: "Table 1"}}
+      with_variable_definitions: {value: 36, locator: {kind: table, ref: "Table 1"}}
+      with_evaluation_description: {value: 29, locator: {kind: table, ref: "Table 1"}}
+      with_curve_fitting_description: {value: 28, locator: {kind: table, ref: "Table 1"}}
+      with_analysis_code: {value: 19, locator: {kind: table, ref: "Table 1"}}
+      with_scores_or_checkpoints: {value: 17, locator: {kind: table, ref: "Table 1"}}
+    x: {label: Reporting item, unit: "", scale: linear}
+    y: {label: Papers, unit: papers, scale: linear}
+    setup:
+      metric: number of surveyed papers reporting each item
+      param_def: not-applicable
+caveats:
+  - text: The counts describe reporting practice, not whether the reported laws are correct; the paper's own replications show that fitting choices alone can change conclusions such as the optimal token-to-parameter ratio.
+    cites: [self]
+explain:
+  layman: A survey of scaling-law papers which finds that most leave out details needed to check their results, and that small choices in how a curve is fitted can change the conclusions; it proposes a checklist for authors.
+  expert: Of {{reporting-survey.papers_surveyed}} papers surveyed, {{reporting-survey.with_quantified_law}} fit a quantified law but only {{reporting-survey.with_curve_fitting_description}} describe the curve fitting and {{reporting-survey.with_analysis_code}} release analysis code. Replications on reconstructed Chinchilla data and on new models show that the functional form, training setup, data extraction and optimizer each shift fitted constants and derived allocations.

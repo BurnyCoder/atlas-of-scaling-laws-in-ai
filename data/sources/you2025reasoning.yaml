@@ -1,0 +1,44 @@
+# Epoch AI Gradient Updates: how far reasoning (RL) training compute can keep scaling.
+# Verified against https://epoch.ai/gradient-updates/how-far-can-reasoning-models-scale
+# (page dated May 9, 2025; licensed CC BY 4.0 per the page and its JSON-LD).
+id: you2025reasoning
+title: How far can reasoning models scale?
+authors: [Josh You]
+org: Epoch AI
+date: 2025-05-09
+type: blog
+url: https://epoch.ai/gradient-updates/how-far-can-reasoning-models-scale
+accessed: 2026-11-28
+license: CC-BY-4.0
+tier: catalog
+categories: [rl, macro]
+claim_strength: observation
+quotes:
+  - text: "If reasoning training continues to scale at 10x every few months, in line with the jump from o1 to o3, it will reach the frontier of total training compute before long, perhaps within a year."
+    locator: {kind: text, ref: "Introduction"}
+  - text: "OpenAI has said that o3 is a 10x scale-up in training compute from o1, almost certainly referring to reasoning training compute."
+    locator: {kind: text, ref: "Introduction"}
+laws:
+  - id: reasoning-compute-estimates
+    name: Estimates of reasoning (RL) training compute
+    summary: Public figures and estimates the post collects for reasoning-training compute, against the overall frontier of training compute.
+    stats:
+      o3_vs_o1_compute_x: {value: 10, locator: {kind: text, ref: "Scaling from o1 to o3"}}
+      deepseek_r1_rl_flop: {value: 6.0e23, locator: {kind: text, ref: "Insights from DeepSeek-R1"}, note: "Estimate by Ege Erdil cited in the post."}
+      deepseek_r1_rl_share_of_pretraining_percent: {value: 20, locator: {kind: text, ref: "Insights from DeepSeek-R1"}}
+      nemotron_ultra_rl_flop: {value: 1.0e23, locator: {kind: text, ref: "Insights from other reasoning models"}}
+      frontier_training_flop_min: {value: 1.0e26, locator: {kind: text, ref: "Overall"}}
+      overall_compute_growth_per_year_x: {value: 4, locator: {kind: text, ref: "Introduction"}}
+    x: {label: Date, unit: year, scale: linear}
+    y: {label: Reasoning training compute, unit: FLOP, scale: log}
+    setup:
+      metric: training compute of the reasoning (RL) stage
+      metric_unit: FLOP
+      compute_unit: FLOP
+      notes: Mostly estimates and statements by developers, not measured values; the o1 to o3 ratio comes from an unlabelled OpenAI chart.
+caveats:
+  - text: The o1-to-o3 scale-up figure is read from a developer chart whose axis is most likely, but not certainly, reasoning-training compute, and the other estimates rest on assumptions about utilization and token counts.
+    cites: [self]
+explain:
+  layman: Epoch AI estimates that the reinforcement-learning stage used to train reasoning models was still much cheaper than the biggest pretraining runs in early 2025, so it could keep growing very fast for about a year before catching up with them and slowing down.
+  expert: Taking the o1-to-o3 jump as a {{reasoning-compute-estimates.o3_vs_o1_compute_x}}x scale-up in reasoning compute within months, and DeepSeek-R1's RL stage at about {{reasoning-compute-estimates.deepseek_r1_rl_flop}} FLOP ({{reasoning-compute-estimates.deepseek_r1_rl_share_of_pretraining_percent}}% of its base model's pretraining cost), the post argues reasoning compute is below the frontier of more than {{reasoning-compute-estimates.frontier_training_flop_min}} FLOP and will converge with the overall growth of about {{reasoning-compute-estimates.overall_compute_growth_per_year_x}}x per year.

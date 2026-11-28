@@ -1,0 +1,43 @@
+# Zhang et al. (Meta): Wukong, a stacked-factorization-machine recommender that keeps scaling with compute.
+# Verified against arXiv HTML v4 (https://arxiv.org/html/2403.02545v4).
+# The scaling relation is shown only in figures (no printed constants), so this is a catalog entry.
+id: zhang2024wukong
+title: "Wukong: Towards a Scaling Law for Large-Scale Recommendation"
+authors: [Buyun Zhang, Liang Luo, Yuxin Chen, Jade Nie, Xi Liu, Daifeng Guo, Yanli Zhao, Shen Li, Yuchen Hao, Yantao Yao, Guna Lakshminarayanan, Ellie Dingqiao Wen, Jongsoo Park, Maxim Naumov, Wenlin Chen]
+org: Meta
+date: 2024-03-04
+type: paper
+url: https://arxiv.org/abs/2403.02545
+arxiv_id: "2403.02545"
+arxiv_version: 4
+accessed: 2026-11-28
+license: arXiv-nonexclusive
+tier: catalog
+categories: [modalities]
+claim_strength: law
+vendor_reported: true
+quotes:
+  - text: "holding the scaling law across two orders of magnitude in model complexity"
+    locator: {kind: abstract}
+laws:
+  - id: complexity-range
+    name: Range of the scaling evaluation
+    summary: Largest per-example compute reached while the quality-compute scaling relation held on the internal dataset.
+    stats:
+      max_gflop_per_example_beyond: {value: 100, locator: {kind: abstract}, note: "The scaling relation is reported to extend beyond this compute per example."}
+    x: {label: Model complexity, unit: GFLOP per example, scale: log}
+    y: {label: Model quality on the internal dataset, unit: unknown, scale: linear}
+    setup:
+      metric: recommendation quality on an internal large-scale dataset (AUC and LogLoss on the public datasets)
+      eval_set: the developer's internal dataset; six public datasets for quality comparisons
+      param_def: total
+      compute_unit: GFLOP per example
+      notes: The scaling relation is plotted against model complexity in figures without printed constants.
+caveats:
+  - text: The scaling evidence comes from the developer's internal dataset and spans a limited complexity range; no fitted constants are published.
+    cites: [self]
+  - text: A concurrent generative-recommender study from the same company reports a power law in training compute over a wider range.
+    cites: [zhai2024hstu]
+explain:
+  layman: Recommendation models have usually stopped improving when made bigger. Wukong, a design built from stacked layers that model feature interactions, keeps improving as it is given more compute per example.
+  expert: Built from stacked factorization-machine blocks scaled taller and wider, Wukong keeps a scaling relation between quality and per-example compute up to beyond {{complexity-range.max_gflop_per_example_beyond}} GFLOP per example, where prior recommendation architectures saturate.

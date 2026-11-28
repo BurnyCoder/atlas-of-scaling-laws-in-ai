@@ -1,0 +1,158 @@
+# Scaling laws for single-agent RL via "intrinsic performance" (OpenAI).
+# Verified against arXiv HTML v2 (https://arxiv.org/html/2301.13442v2). Constants from Appendix E.
+# N_c and E_c are printed in LaTeX scientific notation (e.g. "2.53\times 10^{-2}"), which the number
+# matcher cannot parse, so those items carry manual notes pointing at the exact table cell.
+id: hilton2023
+title: Scaling laws for single-agent reinforcement learning
+authors: [Jacob Hilton, Jie Tang, John Schulman]
+org: OpenAI
+date: 2023-01-31
+type: paper
+url: https://arxiv.org/abs/2301.13442
+arxiv_id: "2301.13442"
+arxiv_version: 2
+accessed: 2026-11-28
+license: arXiv-nonexclusive
+tier: featured
+categories: [rl]
+claim_strength: law
+quotes:
+  - text: "intrinsic performance scales as a power law in model size and environment interactions"
+    locator: {kind: abstract}
+laws:
+  - id: coinrun-easy
+    name: Intrinsic performance, CoinRun (easy), width scaling
+    summary: Joint power law of intrinsic performance in model parameters and environment interactions for the Procgen game CoinRun in easy mode, scaling network width.
+    form: hilton_intrinsic
+    params:
+      alpha_N: {value: 0.542, locator: {kind: appendix, ref: "App. E.1 table, CoinRun easy"}}
+      alpha_E: {value: 0.462, locator: {kind: appendix, ref: "App. E.1 table, CoinRun easy"}}
+      beta: {value: 0.249, locator: {kind: appendix, ref: "App. E.1 table, CoinRun easy"}, note: "Derived from alpha_N and alpha_E via Lemma 1."}
+      N_c:
+        value: 0.0253
+        locator: {kind: appendix, ref: "App. E.1 table, CoinRun easy", anchor: "#A5"}
+        manual: {date: 2026-11-28, evidence_url: "https://arxiv.org/html/2301.13442v2#A5", note: "Appendix E.1 table, row 'CoinRun, easy', column N_c, printed as 2.53 x 10^-2 in LaTeX notation that the number matcher does not parse."}
+      E_c: {value: 2.49, locator: {kind: appendix, ref: "App. E.1 table, CoinRun easy"}, note: "Derived via Lemma 1; printed as 2.49 x 10^0."}
+    x: &procgen_n {label: Model parameters (scaled part of the network), symbol: N, unit: parameters, scale: log, plot_range: [1.9e4, 4.0e7]}
+    y: &intrinsic {label: Intrinsic performance, unit: parameters x interactions, scale: log}
+    other_inputs: &procgen_e
+      E: {label: Environment interactions, unit: interactions, scale: log, default: 2.0e8}
+    setup: &procgen_setup
+      metric: intrinsic performance (minimum training compute, over model sizes in the family, needed to reach the same mean episode return)
+      metric_unit: parameters x environment interactions
+      eval_set: the training environment (Procgen, easy mode)
+      param_def: non-embedding
+      compute_unit: parameters x interactions (converted to FLOPs with the per-environment FLOPs per param-interaction of App. D)
+      flop_convention: "Add-multiply counts as 2 FLOPs, backward pass as twice the forward pass; rollout and optimization FLOPs included (App. D)"
+      notes: Only the part of the network being scaled is counted as parameters (App. D). The law is fitted after excluding an initial transient period of training (Sec. 4.3).
+    fit_method: &fit "Black-box optimization of the power law for intrinsic performance (App. A); beta and E_c follow from alpha_N, alpha_E and N_c via Lemma 1"
+    notes: The model is stated to be valid only between the minimum and maximum intrinsic performance reached in the experiments (App. E).
+  - id: starpilot-easy
+    name: Intrinsic performance, StarPilot (easy), width scaling
+    summary: The same law for StarPilot in easy mode, the paper's running example in its first two figures.
+    form: hilton_intrinsic
+    params:
+      alpha_N: {value: 0.318, locator: {kind: appendix, ref: "App. E.1 table, StarPilot easy"}}
+      alpha_E: {value: 0.604, locator: {kind: appendix, ref: "App. E.1 table, StarPilot easy"}}
+      beta: {value: 0.208, locator: {kind: appendix, ref: "App. E.1 table, StarPilot easy"}, note: "Derived via Lemma 1."}
+      N_c:
+        value: 2.25e-4
+        locator: {kind: appendix, ref: "App. E.1 table, StarPilot easy", anchor: "#A5"}
+        manual: {date: 2026-11-28, evidence_url: "https://arxiv.org/html/2301.13442v2#A5", note: "Appendix E.1 table, row 'StarPilot, easy', column N_c, printed as 2.25 x 10^-4 in LaTeX notation."}
+      E_c:
+        value: 202
+        locator: {kind: appendix, ref: "App. E.1 table, StarPilot easy", anchor: "#A5"}
+        manual: {date: 2026-11-28, evidence_url: "https://arxiv.org/html/2301.13442v2#A5", note: "Appendix E.1 table, row 'StarPilot, easy', column E_c, printed as 2.02 x 10^2 in LaTeX notation."}
+    x: *procgen_n
+    y: *intrinsic
+    other_inputs: *procgen_e
+    setup: *procgen_setup
+    fit_method: *fit
+  - id: dota2
+    name: Intrinsic performance, Dota 2 (1v1), LSTM-size scaling
+    summary: The same law fitted to intrinsic performance for a one-versus-one version of Dota 2, scaling the LSTM size; a single random seed was used.
+    form: hilton_intrinsic
+    params:
+      alpha_N: {value: 0.186, locator: {kind: appendix, ref: "App. E.3 table, fit to I^-beta"}}
+      alpha_E: {value: 0.593, locator: {kind: appendix, ref: "App. E.3 table, fit to I^-beta"}}
+      beta: {value: 0.141, locator: {kind: appendix, ref: "App. E.3 table, fit to I^-beta"}, note: "Derived via Lemma 1."}
+      N_c:
+        value: 1.98e-8
+        locator: {kind: appendix, ref: "App. E.3 table, fit to I^-beta", anchor: "#A5"}
+        manual: {date: 2026-11-28, evidence_url: "https://arxiv.org/html/2301.13442v2#A5", note: "Appendix E.3 first table, row 'I^-beta', column N_c, printed as 1.98 x 10^-8 in LaTeX notation."}
+      E_c:
+        value: 1.04e6
+        locator: {kind: appendix, ref: "App. E.3 table, fit to I^-beta", anchor: "#A5"}
+        manual: {date: 2026-11-28, evidence_url: "https://arxiv.org/html/2301.13442v2#A5", note: "Appendix E.3 first table, row 'I^-beta', column E_c, printed as 1.04 x 10^6 in LaTeX notation."}
+    x: {label: Model parameters (LSTM), symbol: N, unit: parameters, scale: log, plot_range: [512, 1.3e8]}
+    y: *intrinsic
+    other_inputs:
+      E: {label: Environment interactions, unit: interactions, scale: log, default: 1.36e10}
+    setup:
+      metric: intrinsic performance computed from TrueSkill
+      metric_unit: parameters x environment interactions
+      eval_set: Dota 2 (one-versus-one), performance measured as TrueSkill
+      param_def: non-embedding
+      compute_unit: parameters x interactions (App. D)
+      flop_convention: "Add-multiply counts as 2 FLOPs; embedding layer ignored (App. D)"
+      notes: The paper also fits three TrueSkill-based variants; the plain intrinsic-performance fit is shown here.
+    fit_method: *fit
+  - id: mnist-h1
+    name: Intrinsic performance, MNIST toy environment (horizon one)
+    summary: The same law for the toy MNIST environment with the shortest horizon, fitted to the late period of training.
+    form: hilton_intrinsic
+    params:
+      alpha_N: {value: 0.263, locator: {kind: appendix, ref: "App. E.4 table, horizon 1"}}
+      alpha_E: {value: 1.050, locator: {kind: appendix, ref: "App. E.4 table, horizon 1"}}
+      beta: {value: 0.210, locator: {kind: appendix, ref: "App. E.4 table, horizon 1"}, note: "Derived via Lemma 1."}
+      N_c:
+        value: 9.79e-6
+        locator: {kind: appendix, ref: "App. E.4 table, horizon 1", anchor: "#A5"}
+        manual: {date: 2026-11-28, evidence_url: "https://arxiv.org/html/2301.13442v2#A5", note: "Appendix E.4 table, row 'Horizon 1', column N_c, printed as 9.79 x 10^-6 in LaTeX notation."}
+      E_c:
+        value: 9430
+        locator: {kind: appendix, ref: "App. E.4 table, horizon 1", anchor: "#A5"}
+        manual: {date: 2026-11-28, evidence_url: "https://arxiv.org/html/2301.13442v2#A5", note: "Appendix E.4 table, row 'Horizon 1', column E_c, printed as 9.43 x 10^3 in LaTeX notation."}
+    x: {label: Model parameters (policy network), symbol: N, unit: parameters, scale: log, plot_range: [6.0e4, 1.3e8]}
+    y: *intrinsic
+    other_inputs:
+      E: {label: Environment interactions, unit: interactions, scale: log, default: 3.3e7}
+    setup:
+      metric: intrinsic performance computed from the failure rate
+      metric_unit: parameters x environment interactions
+      eval_set: toy environment built from MNIST digits, horizon controlled by the GAE discount rate
+      param_def: non-embedding
+      compute_unit: parameters x interactions (App. D)
+      flop_convention: "Add-multiply counts as 2 FLOPs; policy network only (App. D)"
+      notes: Constants are for the late period of training (Sec. 4.3, App. E.4), in which learning curves come closest to the compute-efficient frontier.
+    fit_method: *fit
+  - id: optimal-size-exponents
+    name: Exponent of compute-optimal model size, per environment
+    summary: Exponent of the derived compute-optimal model size against training compute, one value per environment; the paper notes that the range encompasses earlier measurements for generative modelling.
+    stats:
+      coinrun_easy: {value: 0.4600, locator: {kind: appendix, ref: "App. E.1"}}
+      coinrun_hard: {value: 0.4315, locator: {kind: appendix, ref: "App. E.1"}}
+      starpilot_easy: {value: 0.6549, locator: {kind: appendix, ref: "App. E.1"}}
+      starpilot_hard: {value: 0.5404, locator: {kind: appendix, ref: "App. E.1"}}
+      fruitbot_easy: {value: 0.3994, locator: {kind: appendix, ref: "App. E.1"}}
+      fruitbot_hard: {value: 0.4201, locator: {kind: appendix, ref: "App. E.1"}}
+      dota2: {value: 0.7617, locator: {kind: appendix, ref: "App. E.3"}}
+      mnist_h1: {value: 0.7999, locator: {kind: appendix, ref: "App. E.4"}}
+      mnist_h256: {value: 0.6553, locator: {kind: appendix, ref: "App. E.4"}}
+    x: {label: Training compute, unit: PF-days, scale: log}
+    y: {label: Compute-optimal parameters (relative), unit: relative, scale: log}
+    setup:
+      metric: exponent a in N_opt proportional to C^a, from substituting the frontier condition (Eq. 2) into Eq. 1
+      param_def: non-embedding
+      compute_unit: PF-days
+      notes: Equals one over one plus alpha_N over alpha_E. Each equation holds only between the smallest and largest tested model sizes whose fit meets the compute-efficient frontier (App. E).
+caveats:
+  - text: Learning-rate schedules were not retuned for each compute budget; budgets were read off snapshots of single runs, so the authors call the exponents uncertain and advise against conclusions that rely on their precise values.
+    cites: [self]
+  - text: Early in training the exponents drift, especially in the toy MNIST environment, and for long horizons larger models never reached the compute-efficient frontier, so the optimal-size exponent there is likely underestimated.
+    cites: [self]
+  - text: Parameters count only the scaled part of each network, which skews the leading constants of the depth-scaling experiments; intrinsic performance is defined relative to the model family that was trained, so its values depend on that family.
+    cites: [self]
+explain:
+  layman: In reinforcement learning the score a game agent earns often jumps around as training progresses, so ordinary scaling curves look messy. This paper measures progress instead by how much compute a well-sized model would have needed to reach the same score, and finds that this measure improves smoothly with bigger networks and more game experience, much like language models.
+  expert: Intrinsic performance satisfies I^-beta = (N_c/N)^alpha_N + (E_c/E)^alpha_E, with beta fixed by one over beta equal to the sum of the reciprocal exponents, as the paper proves. For StarPilot (easy), alpha_N = {{starpilot-easy.alpha_N}} and alpha_E = {{starpilot-easy.alpha_E}}; for Dota 2, alpha_N = {{dota2.alpha_N}} and alpha_E = {{dota2.alpha_E}}. The implied compute-optimal size exponent ranges from {{optimal-size-exponents.fruitbot_easy}} (FruitBot, easy) to {{optimal-size-exponents.mnist_h1}} (MNIST, shortest horizon), bracketing the values reported for generative modelling.

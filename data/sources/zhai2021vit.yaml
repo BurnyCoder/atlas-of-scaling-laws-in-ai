@@ -1,0 +1,44 @@
+# Zhai et al. (Google Brain): scaling Vision Transformers; double-saturating compute-error frontier.
+# Verified against arXiv HTML v2 (https://arxiv.org/html/2106.04560v2).
+# Sec. 2.2 describes the saturating power-law fit to the Pareto frontier; its constants are not printed
+# in the text, so this is a catalog entry with the reported accuracies only.
+id: zhai2021vit
+title: Scaling Vision Transformers
+authors: [Xiaohua Zhai, Alexander Kolesnikov, Neil Houlsby, Lucas Beyer]
+org: Google Brain
+date: 2021-06-08
+type: paper
+url: https://arxiv.org/abs/2106.04560
+arxiv_id: "2106.04560"
+arxiv_version: 2
+accessed: 2026-11-28
+license: arXiv-nonexclusive
+tier: catalog
+categories: [modalities]
+claim_strength: law
+quotes:
+  - text: "the relationship between compute and performance follows a power-law"
+    locator: {kind: section, ref: "Sec. 2.2"}
+laws:
+  - id: vit-g-results
+    name: Results of the largest model (ViT-G/14)
+    summary: ImageNet accuracy of the largest Vision Transformer trained along the compute frontier, after fine-tuning and with few-shot linear evaluation.
+    stats:
+      imagenet_top1_percent: {value: 90.45, locator: {kind: abstract}}
+      imagenet_10shot_top1_percent: {value: 84.86, locator: {kind: abstract}}
+    x: {label: Training compute, unit: TPUv3 core-days, scale: log}
+    y: {label: ImageNet error rate, unit: fraction, scale: log}
+    setup:
+      metric: ImageNet top-1 accuracy (fine-tuned) and linear ten-shot accuracy
+      eval_set: ImageNet
+      param_def: total
+      compute_unit: TPUv3 core-days
+      notes: Pre-training on the JFT-3B dataset; the saturating power-law fit to the frontier is shown in Figure 2 without printed constants.
+caveats:
+  - text: The fitted frontier saturates at both ends, so a pure power law describes only the middle of the compute range, and the constants of the saturating fit are not given in the text.
+    cites: [self]
+  - text: Pre-training uses a proprietary dataset, so the curves cannot be reproduced independently; a later open study fits power laws for contrastive image-text models on public data.
+    cites: [self, cherti2022]
+explain:
+  layman: Vision Transformers, models that read images as patches, improve steadily with more compute, model size and data, but the gains flatten out both for very small and very large budgets.
+  expert: Error on the compute Pareto frontier follows a power law over the middle range and saturates at both ends, with a non-zero floor at high compute and an offset at low compute. The largest model reaches {{vit-g-results.imagenet_top1_percent}}% ImageNet top-1 and {{vit-g-results.imagenet_10shot_top1_percent}}% with ten examples per class.

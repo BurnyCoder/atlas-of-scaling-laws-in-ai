@@ -1,0 +1,82 @@
+# Kumar et al.: precision-aware scaling laws (effective parameter count, post-training quantization).
+# Verified against arXiv HTML v2 (https://arxiv.org/html/2411.04330v2); license CC BY 4.0.
+# The fitted constants (App. K, Table 2) are recorded as stats, not as a drawable form: the paper notes
+# that each saturating exponential e^(x/gamma_x) "is really computed with offset" e^(x/gamma_x + n),
+# and Table 2 lists no separate data exponent, so the exact fitted function is not fully specified.
+id: kumar2024
+title: Scaling Laws for Precision
+authors: [Tanishq Kumar, Zachary Ankner, Benjamin F. Spector, Blake Bordelon, Niklas Muennighoff, Mansheej Paul, Cengiz Pehlevan, Christopher Ré, Aditi Raghunathan]
+org: Harvard / Stanford / MIT / Databricks / CMU
+date: 2024-11-07
+type: paper
+url: https://arxiv.org/abs/2411.04330
+arxiv_id: "2411.04330"
+arxiv_version: 2
+accessed: 2026-11-28
+license: CC-BY-4.0
+tier: featured
+categories: [efficiency]
+claim_strength: law
+quotes:
+  - text: "We propose that training in lower precision reduces the model's effective parameter count"
+    locator: {kind: abstract}
+  - text: "the degradation introduced by post-training quantization increases as models are trained on more data, eventually making additional pretraining data actively harmful"
+    locator: {kind: abstract}
+  - text: "the de-facto practice of training models in 16-bit may be suboptimal"
+    locator: {kind: section, ref: "Sec. 4.3.2"}
+laws:
+  - id: fitted-constants
+    name: Fitted constants of the unified precision law (App. K, Table 2)
+    summary: Constants of the loss with an effective parameter count that saturates in the training precision of weights, activations and key-value cache, plus the post-training quantization degradation term.
+    stats:
+      A:
+        value: 4.299e3
+        locator: {kind: table, ref: "Table 2 (App. K)"}
+        note: "Printed in e-notation."
+        manual: &manual {date: 2026-11-28, evidence_url: "https://arxiv.org/html/2411.04330v2", note: "Table 2 prints this constant in e-notation with a small exponent (4.299e3, 1.806e4); the number matcher parses e-notation only for magnitudes of at least one hundred thousand, so it was checked by hand."}
+      alpha: {value: 0.4965, locator: {kind: table, ref: "Table 2 (App. K)"}}
+      B: {value: 1.806e4, locator: {kind: table, ref: "Table 2 (App. K)"}, note: "Printed in e-notation.", manual: *manual}
+      E: {value: 2.7648, locator: {kind: table, ref: "Table 2 (App. K)"}}
+      gamma_w: {value: 2.6745, locator: {kind: table, ref: "Table 2 (App. K)"}, note: "Saturation scale of the weight precision in the effective parameter count."}
+      n_w: {value: 0.3037, locator: {kind: table, ref: "Table 2 (App. K)"}, note: "Offset inside the weight exponential."}
+      gamma_i: {value: 2.2102, locator: {kind: table, ref: "Table 2 (App. K)"}, note: "Saturation scale of the activation precision."}
+      n_i: {value: 1.4072, locator: {kind: table, ref: "Table 2 (App. K)"}}
+      gamma_kv: {value: 0.9578, locator: {kind: table, ref: "Table 2 (App. K)"}, note: "Saturation scale of the key-value cache precision."}
+      n_kv: {value: 2.4185, locator: {kind: table, ref: "Table 2 (App. K)"}}
+      C_T: {value: 0.0598, locator: {kind: table, ref: "Table 2 (App. K)"}, note: "Prefactor of the post-training quantization degradation."}
+      gamma_D: {value: 0.5068, locator: {kind: table, ref: "Table 2 (App. K)"}, note: "Exponent of data in the degradation term."}
+      gamma_N: {value: 0.3439, locator: {kind: table, ref: "Table 2 (App. K)"}, note: "Exponent of effective parameters in the degradation term."}
+      gamma: {value: 0.5907, locator: {kind: table, ref: "Table 2 (App. K)"}}
+      b: {value: 1.1277, locator: {kind: table, ref: "Table 2 (App. K)"}}
+    x: {label: Training precision of weights, unit: bits, scale: linear}
+    y: {label: Final validation loss, unit: cross-entropy, scale: linear}
+    setup: &setup
+      metric: final loss, and the change in loss from post-training quantization
+      metric_unit: cross-entropy (unit not stated)
+      eval_set: Dolma V1.7 (OLMo-style models; final validation loss)
+      param_def: unknown
+      compute_unit: proportional to N D P (parameters x tokens x bits)
+      loss_kind: total
+      notes: "Main-text form: L = A N_eff^-alpha + B D^-beta + E + delta_PTQ, with N_eff = N (1 - e^(-P_w/gamma_w)) (1 - e^(-P_a/gamma_a)) (1 - e^(-P_kv/gamma_kv)); the fitted version adds offsets n inside each exponential (App. K). Precisions are integer bit widths."
+    fit_method: "Joint fit over pretraining runs post-train quantized to multiple precisions (Sec. 5, App. K)"
+  - id: headline
+    name: Fit quality and compute-optimal precision
+    summary: Goodness of fit of the post-training quantization law, the size of the study, and the predicted compute-optimal training precision.
+    stats:
+      r2_ptq: {value: 0.90, locator: {kind: section, ref: "Sec. 5"}, note: "Fit of Eq. 9 on post-train-quantized runs."}
+      pretraining_runs: {value: 465, locator: {kind: section, ref: "Sec. 5"}}
+      validation_max_params_billion: {value: 1.7, locator: {kind: abstract}}
+      validation_max_tokens_billion: {value: 26, locator: {kind: abstract}}
+      optimal_precision_low_bits: {value: 7, locator: {kind: section, ref: "Sec. 4.3.2"}, note: "Printed as a range of seven to eight bits for integer quantization."}
+      optimal_precision_high_bits: {value: 8, locator: {kind: section, ref: "Sec. 4.3.2"}}
+    x: {label: Training precision, unit: bits, scale: linear}
+    y: {label: Final loss, unit: cross-entropy, scale: linear}
+    setup: *setup
+caveats:
+  - text: One architecture and integer quantization are used throughout; the paper notes that low-precision training often comes with architectural changes that can close much of the gap, and floating-point results are only preliminary.
+    cites: [self]
+  - text: The largest validated models are small compared with frontier models, so the predicted compute-optimal precision and the harm from post-training quantization of heavily overtrained models are extrapolations.
+    cites: [self]
+explain:
+  layman: Training or storing a model with fewer bits per number makes it cheaper but acts as if the model had fewer parameters. The paper also finds that models trained on more data become more fragile when compressed afterwards, so past some point extra training data can make the compressed model worse.
+  expert: Precision enters through an effective parameter count that saturates exponentially in the bit width of each tensor type (fitted scales gamma_w = {{fitted-constants.gamma_w}}, gamma_kv = {{fitted-constants.gamma_kv}}). Post-training quantization adds a degradation that grows as D^gamma_D over N_eff^gamma_N (gamma_D = {{fitted-constants.gamma_D}}, gamma_N = {{fitted-constants.gamma_N}}). Under a compute constraint proportional to parameters times tokens times bits, the predicted optimal training precision is about {{headline.optimal_precision_low_bits}} to {{headline.optimal_precision_high_bits}} bits, independent of compute.

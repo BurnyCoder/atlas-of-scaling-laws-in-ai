@@ -1,0 +1,69 @@
+# OpenAI: scaling and evaluating k-sparse (TopK) autoencoders on GPT-2 small and GPT-4 activations.
+# Verified against arXiv HTML v1 (https://arxiv.org/html/2406.04093v1); license CC BY 4.0.
+id: gao2024sae
+title: Scaling and evaluating sparse autoencoders
+authors: [Leo Gao, Tom Dupré la Tour, Henk Tillman, Gabriel Goh, Rajan Troll, Alec Radford, Ilya Sutskever, Jan Leike, Jeffrey Wu]
+org: OpenAI
+date: 2024-06-06
+type: paper
+url: https://arxiv.org/abs/2406.04093
+arxiv_id: "2406.04093"
+arxiv_version: 1
+accessed: 2026-11-28
+license: CC-BY-4.0
+tier: featured
+categories: [limits]
+claim_strength: law
+quotes:
+  - text: "Using these techniques, we find clean scaling laws with respect to autoencoder size and sparsity."
+    locator: {kind: abstract}
+  - text: "we train a 16 million latent autoencoder on GPT-4 activations for 40 billion tokens."
+    locator: {kind: abstract}
+  - text: "Because reconstruction becomes trivial as k approaches d_{model} , this scaling law only holds for the small k regime."
+    locator: {kind: section, ref: "Sec. 3.1.4"}
+laws:
+  - id: joint-latents-sparsity
+    name: Joint scaling law of SAE reconstruction loss in latents and sparsity (GPT-4)
+    summary: Normalized reconstruction error of TopK autoencoders trained to convergence on GPT-4 activations, as a function of the number of latents and the number of active latents.
+    form: sae_joint_latents_sparsity
+    params:
+      alpha: {value: -0.50, locator: {kind: equation, ref: "Eq. 3, Sec. 3.1.4"}}
+      beta_k: {value: 0.26, locator: {kind: equation, ref: "Eq. 3, Sec. 3.1.4"}}
+      beta_n: {value: -0.017, locator: {kind: equation, ref: "Eq. 3, Sec. 3.1.4"}}
+      gamma: {value: -0.042, locator: {kind: equation, ref: "Eq. 3, Sec. 3.1.4"}}
+      zeta: {value: -1.32, locator: {kind: equation, ref: "Eq. 3, Sec. 3.1.4"}}
+      eta: {value: -0.085, locator: {kind: equation, ref: "Eq. 3, Sec. 3.1.4"}}
+    x: {label: Number of latents n, symbol: n, unit: latents, scale: log, plot_range: [3.0e4, 1.6e7]}
+    y: {label: Normalized MSE at convergence, unit: fraction of mean-prediction error, scale: log}
+    other_inputs:
+      k: {label: Active latents per token k, unit: latents, scale: log, default: 32}
+    setup:
+      metric: reconstruction MSE divided by the MSE of always predicting the mean activation
+      metric_unit: normalized MSE
+      eval_set: residual-stream activations of GPT-4 at a late layer
+      param_def: not-applicable
+      notes: Holds only for small k relative to the model width. The paper writes log without a base; the natural logarithm is assumed here. Autoencoders are trained to convergence, not to a compute-optimal frontier.
+    fit_method: "Joint fit of Eq. 3 to autoencoders trained to convergence at several n and k (Sec. 3.1.4)"
+    notes: The coefficient on the product of the two logarithms is negative, so the curve in the number of latents steepens as k grows, while the irreducible term falls with k.
+  - id: training-scaling
+    name: Tokens to convergence and dead latents
+    summary: Training tokens needed to converge grow sublinearly with the number of latents, and few latents die even in the largest autoencoder.
+    stats:
+      tokens_to_convergence_exponent_gpt2small: {value: 0.6, locator: {kind: section, ref: "Sec. 3.1.2"}}
+      tokens_to_convergence_exponent_gpt4: {value: 0.65, locator: {kind: section, ref: "Sec. 3.1.2"}}
+      dead_latents_percent_16m: {value: 7, locator: {kind: section, ref: "Sec. 2.4"}}
+      largest_latents: {value: 1.6e7, locator: {kind: abstract}}
+      largest_training_tokens: {value: 4.0e10, locator: {kind: abstract}}
+    x: {label: Number of latents, unit: latents, scale: log}
+    y: {label: Tokens to convergence (relative), unit: relative, scale: log}
+    setup:
+      metric: tokens to convergence (exponent of a power law in n) and share of dead latents
+      param_def: not-applicable
+caveats:
+  - text: Reconstruction error is only a proxy for what interpretability needs; the paper adds downstream-loss, probe, explainability and ablation-sparsity metrics because lower error alone does not guarantee better features.
+    cites: [self]
+  - text: The joint law breaks down as k approaches the model width, and the authors did not initially expect a nonzero irreducible loss, which they suggest may reflect unstructured noise in the activations.
+    cites: [self]
+explain:
+  layman: Sparse autoencoders try to break a language model's internal signals into many interpretable features. This paper shows that how well they reconstruct those signals improves predictably as they are given more features, and that they can be trained with very many features on a frontier model.
+  expert: Normalized MSE at convergence follows L(n,k) = exp(alpha + beta_k log k + beta_n log n + gamma log k log n) + exp(zeta + eta log k), with gamma = {{joint-latents-sparsity.gamma}} and eta = {{joint-latents-sparsity.eta}}, so the power law in the number of latents steepens with sparsity while the irreducible term falls. Tokens to convergence grow roughly as n to the {{training-scaling.tokens_to_convergence_exponent_gpt4}} for GPT-4 autoencoders.

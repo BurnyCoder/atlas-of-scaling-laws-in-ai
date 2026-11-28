@@ -1,0 +1,66 @@
+# Hernandez et al.: effective data transferred from pre-training to fine-tuning on Python.
+# Verified against arXiv HTML v1 (https://arxiv.org/html/2102.01293v1); license CC BY 4.0.
+id: hernandez2021
+title: Scaling Laws for Transfer
+authors: [Danny Hernandez, Jared Kaplan, Tom Henighan, Sam McCandlish]
+org: OpenAI
+date: 2021-02-02
+type: paper
+url: https://arxiv.org/abs/2102.01293
+arxiv_id: "2102.01293"
+arxiv_version: 1
+accessed: 2026-11-28
+license: CC-BY-4.0
+tier: featured
+categories: [efficiency]
+claim_strength: law
+quotes:
+  - text: "We find that pre-training effectively multiplies the fine-tuning dataset size."
+    locator: {kind: abstract}
+  - text: "The effective data transferred is well-described by a power-law in the low-data regime"
+    locator: {kind: section, ref: "Sec. 1.1"}
+laws:
+  - id: text-to-python
+    name: "Transfer from text to Python"
+    summary: Effective data transferred from pre-training on natural language to fine-tuning on Python, as a power law in fine-tuning data and non-embedding parameters.
+    form: transfer_effective_data
+    params:
+      k:
+        value: 1.9e4
+        locator: {kind: table, ref: "Table 1"}
+        note: "Printed as 1.9e4."
+        manual: {date: 2026-11-28, evidence_url: "https://arxiv.org/html/2102.01293v1", note: "Table 1 row 'Text => Python' prints k as 1.9e4; the number matcher only recognises e-notation for magnitudes of at least 1e5, so this value is checked by hand."}
+      alpha: {value: 0.18, locator: {kind: table, ref: "Table 1"}}
+      beta: {value: 0.38, locator: {kind: table, ref: "Table 1"}}
+    x: &df {label: Fine-tuning dataset size, symbol: D_F, unit: characters, scale: log, plot_range: [1.0e4, 1.0e8]}
+    y: &dt {label: Effective data transferred, unit: characters, scale: log}
+    other_inputs: &n
+      N: {label: Non-embedding parameters, unit: parameters, scale: log, default: 4.0e7}
+    setup: &setup
+      metric: effective data transferred, the extra Python data a from-scratch model of the same size would need to reach the same loss
+      metric_unit: characters of Python
+      eval_set: held-out Python code from public GitHub repositories
+      param_def: non-embedding
+      notes: Valid only in the low-data regime, defined in the paper as at most a tenth of the data needed to reach almost all of the infinite-data performance. The plotted x range is display-only.
+    fit_method: &fit "Fit in the low-data regime of D_T = k D_F^alpha N^beta (Eq. 1.1); details in App. C"
+  - id: mix-to-python
+    name: "Transfer from a text and non-Python code mixture to Python"
+    summary: The same law for pre-training on an equal mix of natural language and non-Python code, which transfers more in the low-data regime but with a smaller data exponent.
+    form: transfer_effective_data
+    params:
+      k: {value: 2.1e5, locator: {kind: table, ref: "Table 1"}}
+      alpha: {value: 0.096, locator: {kind: table, ref: "Table 1"}}
+      beta: {value: 0.38, locator: {kind: table, ref: "Table 1"}}
+    x: *df
+    y: *dt
+    other_inputs: *n
+    setup: *setup
+    fit_method: *fit
+caveats:
+  - text: The law describes only the low-data regime; with large fine-tuning sets the smallest from-scratch models can outperform fine-tuned ones, which the paper calls ossification.
+    cites: [self]
+  - text: Only one target distribution (Python) and two pre-training mixtures are studied, so the exponents are not shown to generalize to other domains.
+    cites: [self]
+explain:
+  layman: Pre-training a model on ordinary text makes it learn a new task, here writing Python, as if it had been given much more task data than it really was. The less task data there is, the bigger this multiplier, and bigger models get a bigger boost.
+  expert: The effective data transferred follows D_T = k D_F^alpha N^beta. For text to Python, alpha = {{text-to-python.alpha}} and beta = {{text-to-python.beta}}; pre-training on a text and code mixture raises k to {{mix-to-python.k}} and lowers alpha to {{mix-to-python.alpha}}, while beta is unchanged, which the authors read as beta depending on architecture and target distribution and alpha measuring the proximity of the distributions.

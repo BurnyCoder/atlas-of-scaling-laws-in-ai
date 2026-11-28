@@ -1,0 +1,44 @@
+# Survey and practical guidelines on neural scaling laws, including a reproducibility audit.
+# Verified against arXiv HTML v3 (https://arxiv.org/html/2502.12051v3); license CC BY 4.0.
+id: sengupta2025upscale
+title: How to Upscale Neural Networks with Scaling Law? A Survey and Practical Guidelines
+authors: [Ayan Sengupta, Yash Goel, Tanmoy Chakraborty]
+org: Indian Institute of Technology Delhi
+date: 2025-02-17
+type: paper
+url: https://arxiv.org/abs/2502.12051
+arxiv_id: "2502.12051"
+arxiv_version: 3
+accessed: 2026-11-28
+license: CC-BY-4.0
+tier: catalog
+categories: [limits]
+claim_strength: observation
+quotes:
+  - text: "We suggest that while scaling laws provide a useful guide, they do not always generalize across all architectures and training strategies."
+    locator: {kind: abstract}
+  - text: "Sparse models, mixture-of-experts, retrieval-augmented learning, and multimodal models often deviate from traditional scaling patterns."
+    locator: {kind: abstract}
+laws:
+  - id: reproducibility-audit
+    name: Reproducibility of surveyed scaling-law papers (App. C)
+    summary: Share of surveyed scaling-law papers that share code repositories, training code and analysis code.
+    stats:
+      papers_audited: {value: 45, locator: {kind: appendix, ref: "App. C"}}
+      with_repository: {value: 22, locator: {kind: appendix, ref: "App. C"}}
+      with_repository_percent: {value: 48.9, locator: {kind: appendix, ref: "App. C"}}
+      without_training_code: {value: 29, locator: {kind: appendix, ref: "App. C"}}
+      without_training_code_percent: {value: 64.4, locator: {kind: appendix, ref: "App. C"}}
+      without_analysis_code: {value: 27, locator: {kind: appendix, ref: "App. C"}}
+      without_analysis_code_percent: {value: 60, locator: {kind: appendix, ref: "App. C"}}
+    x: {label: Reproducibility item, unit: "", scale: linear}
+    y: {label: Papers, unit: papers, scale: linear}
+    setup:
+      metric: number and share of audited papers providing each artifact
+      param_def: not-applicable
+caveats:
+  - text: The survey reports no new experiments, so its guidelines rest on, and inherit the uncertainties of, the papers it reviews.
+    cites: [self]
+explain:
+  layman: A broad survey of scaling laws across architectures, data and modalities, which argues that the classic laws often fail for newer kinds of models and that many papers do not share the code needed to reproduce them.
+  expert: The survey groups scaling laws by architecture, modality, inference, efficiency, data and RL, and catalogues criticisms. Of {{reproducibility-audit.papers_audited}} audited papers proposing scaling laws, {{reproducibility-audit.with_repository_percent}}% link a repository, {{reproducibility-audit.without_training_code_percent}}% share no training code and {{reproducibility-audit.without_analysis_code_percent}}% withhold analysis code.

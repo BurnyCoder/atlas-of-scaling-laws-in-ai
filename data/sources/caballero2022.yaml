@@ -1,0 +1,46 @@
+# Broken Neural Scaling Laws (BNSL): a smoothly broken power law with n breaks.
+# Verified against arXiv HTML v17 (https://arxiv.org/html/2210.14891v17); license CC BY 4.0.
+# Catalog: the paper tabulates extrapolation errors, not fitted BNSL constants, so the general form
+# (Eq. 1) is described in prose only.
+id: caballero2022
+title: Broken Neural Scaling Laws
+authors: [Ethan Caballero, Kshitij Gupta, Irina Rish, David Krueger]
+org: Mila
+date: 2022-10-26
+type: paper
+url: https://arxiv.org/abs/2210.14891
+arxiv_id: "2210.14891"
+arxiv_version: 17
+accessed: 2026-11-28
+license: CC-BY-4.0
+tier: catalog
+categories: [limits]
+claim_strength: law
+quotes:
+  - text: "We present a smoothly broken power law functional form (referred to by us as a broken neural scaling law (BNSL)) that accurately models and extrapolates the scaling behaviors of deep neural networks"
+    locator: {kind: abstract}
+  - text: "we are only able to accurately extrapolate the scaling behavior if given some points from training runs with a training dataset size of at least 720"
+    locator: {kind: section, ref: "Sec. 6"}
+laws:
+  - id: best-form-share
+    name: Share of tasks where each functional form extrapolates best (Table 2)
+    summary: On a public scaling-law benchmark, the broken power law gives the best extrapolation for most vision and language tasks, against four earlier forms.
+    stats:
+      vision_bnsl_best_percent: {value: 69.44, locator: {kind: table, ref: "Table 2"}}
+      vision_m4_best_percent: {value: 13.89, locator: {kind: table, ref: "Table 2"}}
+      language_bnsl_best_percent: {value: 75, locator: {kind: table, ref: "Table 2"}}
+      addition_min_dataset_size: {value: 720, locator: {kind: section, ref: "Sec. 6"}, note: "Smallest training-set size that must be included to extrapolate the four-digit addition break."}
+    x: {label: Functional form, unit: "", scale: linear}
+    y: {label: Share of tasks best extrapolated, unit: "%", scale: linear}
+    setup:
+      metric: share of tasks for which each functional form has the lowest extrapolation error (RMSLE)
+      metric_unit: percent of tasks
+      eval_set: scaling-law benchmark of Alabdulmohsin et al. (downstream image classification; language and BIG-Bench tasks)
+      param_def: not-applicable
+      notes: Extrapolation is to larger points than those fitted; competing-form numbers were obtained from the benchmark's authors.
+caveats:
+  - text: The authors show that a sharp break, as in four-digit addition, can be extrapolated only once training runs close to the break are included in the fit, which limits how far ahead any fitted form can predict such transitions.
+    cites: [self]
+explain:
+  layman: Real scaling curves are often not straight lines on log-log plots; they bend, plateau or even turn around. This paper proposes a flexible curve made of several straight segments joined smoothly, and shows it extrapolates better than earlier formulas on many tasks, while also showing that sudden jumps remain unpredictable until they start.
+  expert: A BNSL is y = a + b x^-c_zero times a product over breaks of smooth transitions, each with a location, a sharpness and a change of slope (Eq. 1). On the vision benchmark it is the best extrapolator for {{best-form-share.vision_bnsl_best_percent}}% of tasks and on language for {{best-form-share.language_bnsl_best_percent}}%. Sharp breaks with small sharpness parameters mark the limit of predictability.

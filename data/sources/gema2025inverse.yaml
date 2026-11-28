@@ -1,0 +1,41 @@
+# Inverse scaling in test-time compute: tasks where longer reasoning lowers accuracy.
+# Verified against arXiv HTML v2 (https://arxiv.org/html/2507.14417v2); license CC BY 4.0.
+id: gema2025inverse
+title: Inverse Scaling in Test-Time Compute
+authors: [Aryo Pradipta Gema, Alexander Hägele, Runjin Chen, Andy Arditi, Jacob Goldman-Wetzler, Kit Fraser-Taliente, Henry Sleight, Linda Petrini, Julian Michael, Beatrice Alex, Pasquale Minervini, Yanda Chen, Joe Benton, Ethan Perez]
+org: Anthropic Fellows Program and University of Edinburgh
+date: 2025-07-19
+type: paper
+url: https://arxiv.org/abs/2507.14417
+arxiv_id: "2507.14417"
+arxiv_version: 2
+accessed: 2026-11-28
+license: CC-BY-4.0
+tier: catalog
+categories: [limits, test-time]
+claim_strength: observation
+quotes:
+  - text: "We construct evaluation tasks where extending the reasoning length of Large Reasoning Models (LRMs) deteriorates performance, exhibiting an inverse scaling relationship between test-time compute and accuracy."
+    locator: {kind: abstract}
+  - text: "Inverse scaling in test-time compute emerges under conditions not captured in existing datasets."
+    locator: {kind: section, ref: "Sec. 4"}
+laws:
+  - id: trend-criteria
+    name: Criteria for classifying scaling trends (Table 1)
+    summary: Thresholds the paper uses to call a change in accuracy or error with longer reasoning an inverse or positive scaling trend.
+    stats:
+      min_accuracy_change_percent: {value: 2, locator: {kind: caption, ref: "Table 1"}}
+      min_rmse_change: {value: 0.05, locator: {kind: caption, ref: "Table 1"}}
+    x: {label: Reasoning tokens, unit: tokens, scale: log}
+    y: {label: Accuracy, unit: "%", scale: linear}
+    setup:
+      metric: accuracy (or RMSE for regression) against average reasoning length, bucketed by requested reasoning budget or ranked by natural length
+      eval_set: misleading counting tasks, regression with spurious features, Zebra puzzles and model-written AI-risk evaluations
+      param_def: unknown
+      notes: Trends also require non-overlapping confidence intervals; frontier models from several developers are compared, with three repetitions per budget (controlled) or five samples per question (natural).
+caveats:
+  - text: The tasks were constructed to elicit failures of long reasoning; on standard arithmetic benchmarks the same models keep high accuracy with extended reasoning, so the results show that inverse scaling exists, not how common it is.
+    cites: [self]
+explain:
+  layman: Letting a reasoning model think longer usually helps, but this paper builds tasks where thinking longer makes answers worse, for example by getting distracted by irrelevant details or talking itself into spurious patterns.
+  expert: Across counting tasks with distractors, regression with spurious features and constraint-tracking puzzles, longer reasoning lowers accuracy for several frontier reasoning models, with different failure modes by model family. A trend counts as inverse only if accuracy changes by more than {{trend-criteria.min_accuracy_change_percent}}% (or RMSE by more than {{trend-criteria.min_rmse_change}}) with non-overlapping confidence intervals.

@@ -210,6 +210,118 @@ export const FORMS: Record<string, FormDef> = {
       return Math.pow(Math.exp(-b_0 - b_T*Math.log(T)/Math.log(2)) + 1, -nu)/(Math.exp(-c_0 - c_A*Math.log(X)/Math.log(2)) + 1);
     },
   },
+  data_constrained_loss: {
+    id: "data_constrained_loss",
+    name: "Data-constrained Chinchilla loss (Muennighoff et al.)",
+    description: "A Chinchilla-style loss in which repeated tokens and excess parameters are worth less than fresh ones. Each repetition adds value that decays exponentially, so effective data saturates at a multiple of the unique data set by the decay constant. Unique parameters are tied to unique tokens by a fixed ratio.",
+    inputs: ["U_D", "R_D", "R_N"],
+    params: ["A", "B", "E", "alpha", "beta", "R_N_star", "R_D_star", "k"],
+    output: "L",
+    latex: "\\frac{A}{\\left(k U_{D} + R_{N}^{*} k U_{D} \\left(1 - e^{\\frac{\\left(-1\\right) R_{N}}{R_{N}^{*}}}\\right)\\right)^{\\alpha}} + \\frac{B}{\\left(U_{D} + R_{D}^{*} U_{D} \\left(1 - e^{\\frac{\\left(-1\\right) R_{D}}{R_{D}^{*}}}\\right)\\right)^{\\beta}} + E",
+    exponents: {"beta": "U_D"},
+    f: (v: Record<string, number>): number => {
+      const { U_D, R_D, R_N, A, B, E, alpha, beta, R_N_star, R_D_star, k } = v;
+      return A*Math.pow(R_N_star*U_D*k*(1 - Math.exp(-R_N/R_N_star)) + U_D*k, -alpha) + B*Math.pow(R_D_star*U_D*(1 - Math.exp(-R_D/R_D_star)) + U_D, -beta) + E;
+    },
+  },
+  transfer_effective_data: {
+    id: "transfer_effective_data",
+    name: "Effective data transferred by pre-training (Hernandez et al.)",
+    description: "The extra fine-tuning data that pre-training is worth, as a product of power laws in the fine-tuning dataset size and the model size. A smaller data exponent means the pre-training and target distributions are closer.",
+    inputs: ["D_F", "N"],
+    params: ["k", "alpha", "beta"],
+    output: "D_T",
+    latex: "k D_{F}^{\\alpha} N^{\\beta}",
+    exponents: {"alpha": "D_F", "beta": "N"},
+    f: (v: Record<string, number>): number => {
+      const { D_F, N, k, alpha, beta } = v;
+      return Math.pow(D_F, alpha)*Math.pow(N, beta)*k;
+    },
+  },
+  routing_bilinear_saturating: {
+    id: "routing_bilinear_saturating",
+    name: "Routed-model loss, bilinear in log parameters and saturated log experts (Clark et al.)",
+    description: "The base-ten log of the loss is linear in the log of dense parameters, linear in the log of a saturating transform of the expert count, and has an interaction term between them, so adding experts helps less as the base model grows. The transform makes the expert benefit level off at a maximum expert count.",
+    inputs: ["N", "E"],
+    params: ["a", "b", "c", "d", "E_start", "E_max"],
+    output: "L",
+    latex: "10^{\\frac{a \\log{\\left(N \\right)}}{\\log{\\left(10 \\right)}} + \\frac{b \\log{\\left(\\frac{1}{\\frac{1}{E - 1 + \\frac{1}{\\frac{1}{E_{\\mathrm{start}}} - \\frac{1}{E_{\\max}}}} + \\frac{1}{E_{\\max}}} \\right)}}{\\log{\\left(10 \\right)}} + \\frac{c \\log{\\left(N \\right)} \\log{\\left(\\frac{1}{\\frac{1}{E - 1 + \\frac{1}{\\frac{1}{E_{\\mathrm{start}}} - \\frac{1}{E_{\\max}}}} + \\frac{1}{E_{\\max}}} \\right)}}{\\log{\\left(10 \\right)} \\log{\\left(10 \\right)}} + d}",
+    exponents: {},
+    f: (v: Record<string, number>): number => {
+      const { N, E, a, b, c, d, E_start, E_max } = v;
+      return Math.pow(10, a*Math.log(N)/Math.log(10) + b*Math.log(1/(1/(E - 1 + 1/(1/E_start - 1/E_max)) + 1/E_max))/Math.log(10) + c*Math.log(N)*Math.log(1/(1/(E - 1 + 1/(1/E_start - 1/E_max)) + 1/E_max))/Math.pow(Math.log(10), 2) + d);
+    },
+  },
+  moe_granularity_loss: {
+    id: "moe_granularity_loss",
+    name: "Fine-grained mixture-of-experts loss (Krajewski et al.)",
+    description: "A Chinchilla-style loss for mixture-of-experts models at a fixed expansion rate, in which the parameter term shrinks as experts are split into more, smaller experts (higher granularity), down to a floor set by a granularity-independent constant.",
+    inputs: ["N", "D", "G"],
+    params: ["a", "alpha", "b", "beta", "g", "gamma", "c"],
+    output: "L",
+    latex: "c + \\frac{\\frac{g}{G^{\\gamma}} + a}{N^{\\alpha}} + \\frac{b}{D^{\\beta}}",
+    exponents: {"alpha": "N", "beta": "D", "gamma": "G"},
+    f: (v: Record<string, number>): number => {
+      const { N, D, G, a, alpha, b, beta, g, gamma, c } = v;
+      return c + Math.pow(N, -alpha)*(a + Math.pow(G, -gamma)*g) + Math.pow(D, -beta)*b;
+    },
+  },
+  joint_moe_loss: {
+    id: "joint_moe_loss",
+    name: "Joint dense and mixture-of-experts loss (Ludziejewski et al.)",
+    description: "A Chinchilla-style loss whose parameter and data terms each carry a prefactor and an exponent that depend on the log of a saturating transform of the expert count (the same transform as Clark et al.); one expert recovers a dense model. Exponents are negative as printed, so each term is a constant times a resource raised to a negative power.",
+    inputs: ["N", "D", "E"],
+    params: ["a", "alpha", "delta", "gamma", "b", "beta", "omega", "zeta", "E_start", "E_max", "c"],
+    output: "L",
+    latex: "a \\left(\\frac{1}{\\frac{1}{E - 1 + \\frac{1}{\\frac{1}{E_{\\mathrm{start}}} - \\frac{1}{E_{\\max}}}} + \\frac{1}{E_{\\max}}}\\right)^{\\delta} N^{\\alpha + \\gamma \\log{\\left(\\frac{1}{\\frac{1}{E - 1 + \\frac{1}{\\frac{1}{E_{\\mathrm{start}}} - \\frac{1}{E_{\\max}}}} + \\frac{1}{E_{\\max}}} \\right)}} + b \\left(\\frac{1}{\\frac{1}{E - 1 + \\frac{1}{\\frac{1}{E_{\\mathrm{start}}} - \\frac{1}{E_{\\max}}}} + \\frac{1}{E_{\\max}}}\\right)^{\\omega} D^{\\beta + \\zeta \\log{\\left(\\frac{1}{\\frac{1}{E - 1 + \\frac{1}{\\frac{1}{E_{\\mathrm{start}}} - \\frac{1}{E_{\\max}}}} + \\frac{1}{E_{\\max}}} \\right)}} + c",
+    exponents: {},
+    f: (v: Record<string, number>): number => {
+      const { N, D, E, a, alpha, delta, gamma, b, beta, omega, zeta, E_start, E_max, c } = v;
+      return Math.pow(D, beta + zeta*Math.log(1/(1/(E - 1 + 1/(1/E_start - 1/E_max)) + 1/E_max)))*b*Math.pow(1/(1/(E - 1 + 1/(1/E_start - 1/E_max)) + 1/E_max), omega) + Math.pow(N, alpha + gamma*Math.log(1/(1/(E - 1 + 1/(1/E_start - 1/E_max)) + 1/E_max)))*a*Math.pow(1/(1/(E - 1 + 1/(1/E_start - 1/E_max)) + 1/E_max), delta) + c;
+    },
+  },
+  chinchilla_outer_exponent: {
+    id: "chinchilla_outer_exponent",
+    name: "Chinchilla loss with an outer exponent (Busbridge et al., Eq. 1)",
+    description: "An irreducible loss plus the sum of a parameter power law and a data power law, with the sum raised to an extra exponent; the exponent equal to one recovers the Chinchilla form.",
+    inputs: ["N", "D"],
+    params: ["E", "A", "B", "alpha", "beta", "gamma"],
+    output: "L",
+    latex: "E + \\left(\\frac{A}{N^{\\alpha}} + \\frac{B}{D^{\\beta}}\\right)^{\\gamma}",
+    exponents: {"alpha": "N", "beta": "D"},
+    f: (v: Record<string, number>): number => {
+      const { N, D, E, A, B, alpha, beta, gamma } = v;
+      return E + Math.pow(A*Math.pow(N, -alpha) + B*Math.pow(D, -beta), gamma);
+    },
+  },
+  distillation_student_loss: {
+    id: "distillation_student_loss",
+    name: "Distilled student loss (Busbridge et al., Eq. 8)",
+    description: "The student's loss equals the teacher's loss plus a term for how well the student can mimic the teacher: a power law in student size and distillation tokens, scaled down for better teachers, and switched by a broken power law in the ratio of teacher loss to the loss the student would reach without a teacher (the capacity gap). That supervised loss uses the Chinchilla form with an outer exponent.",
+    inputs: ["L_T", "N_S", "D_S"],
+    params: ["E", "A", "B", "alpha", "beta", "gamma", "A_d", "B_d", "alpha_d", "beta_d", "gamma_d", "c_0", "c_1", "d_1", "f_1"],
+    output: "L_S",
+    latex: "L_{T} + L_{T}^{- c_{0}} \\left(1 + \\left(\\frac{L_{T}}{\\left(E + \\left(\\frac{A}{N_{S}^{\\alpha}} + \\frac{B}{D_{S}^{\\beta}}\\right)^{\\gamma}\\right) d_{1}}\\right)^{\\frac{1}{f_{1}}}\\right)^{- c_{1} f_{1}} \\left(\\frac{A'}{N_{S}^{\\alpha'}} + \\frac{B'}{D_{S}^{\\beta'}}\\right)^{\\gamma'}",
+    exponents: {"alpha_d": "N_S", "beta_d": "D_S"},
+    f: (v: Record<string, number>): number => {
+      const { L_T, N_S, D_S, E, A, B, alpha, beta, gamma, A_d, B_d, alpha_d, beta_d, gamma_d, c_0, c_1, d_1, f_1 } = v;
+      return L_T + Math.pow(L_T, -c_0)*Math.pow(A_d*Math.pow(N_S, -alpha_d) + B_d*Math.pow(D_S, -beta_d), gamma_d)*Math.pow(Math.pow(L_T/(d_1*(E + Math.pow(A*Math.pow(N_S, -alpha) + B*Math.pow(D_S, -beta), gamma))), 1/f_1) + 1, -c_1*f_1);
+    },
+  },
+  proportional_decay: {
+    id: "proportional_decay",
+    name: "Decreasing power law, exponent only",
+    description: "Only the decay exponent b is reported, for a law written as a constant times the input to the power minus b; the curve is shown relative to its value at a reference input.",
+    inputs: ["x", "x_ref"],
+    params: ["b"],
+    output: "y",
+    latex: "\\left(\\frac{x}{x_{\\mathrm{ref}}}\\right)^{- b}",
+    exponents: {"b": "x"},
+    f: (v: Record<string, number>): number => {
+      const { x, x_ref, b } = v;
+      return Math.pow(x/x_ref, -b);
+    },
+  },
   kaplan_ns: {
     id: "kaplan_ns",
     name: "Kaplan joint loss in parameters and training steps",
@@ -236,6 +348,62 @@ export const FORMS: Record<string, FormDef> = {
     f: (v: Record<string, number>): number => {
       const { N, D, a1, g1, b1, a2, g2, b2, a3, g3, b3 } = v;
       return Math.exp(Math.pow(N, g1)*a1 + b1) + Math.pow(D, -Math.exp(Math.pow(N, g3)*a3 + b3))*Math.exp(Math.pow(N, g2)*a2 + b2);
+    },
+  },
+  hilton_intrinsic: {
+    id: "hilton_intrinsic",
+    name: "Intrinsic-performance power law (single-agent RL)",
+    description: "Intrinsic performance (the training compute an efficiently sized model needs to reach the same return) as a joint power law in model parameters and environment interactions, written as I to the power minus beta equal to the sum of one power-law term per resource.",
+    inputs: ["N", "E"],
+    params: ["N_c", "E_c", "alpha_N", "alpha_E", "beta"],
+    output: "I",
+    latex: "\\left(\\left(\\frac{N_{c}}{N}\\right)^{\\alpha_{N}} + \\left(\\frac{E_{c}}{E}\\right)^{\\alpha_{E}}\\right)^{- \\frac{1}{\\beta}}",
+    exponents: {"alpha_N": "N", "alpha_E": "E"},
+    f: (v: Record<string, number>): number => {
+      const { N, E, N_c, E_c, alpha_N, alpha_E, beta } = v;
+      return Math.pow(Math.pow(E_c/E, alpha_E) + Math.pow(N_c/N, alpha_N), -1/beta);
+    },
+  },
+  saturating_efficiency: {
+    id: "saturating_efficiency",
+    name: "Saturating learning efficiency in model size",
+    description: "A learning-efficiency coefficient that grows with model size and levels off at a maximum; half of the maximum is reached when the model size equals the saturation scale.",
+    inputs: ["N"],
+    params: ["K_max", "N_0"],
+    output: "k",
+    latex: "\\frac{K_{\\max}}{1 + \\frac{N_{0}}{N}}",
+    exponents: {},
+    f: (v: Record<string, number>): number => {
+      const { N, K_max, N_0 } = v;
+      return K_max/(1 + N_0/N);
+    },
+  },
+  sae_joint_latents_sparsity: {
+    id: "sae_joint_latents_sparsity",
+    name: "Joint scaling of sparse-autoencoder loss in latents and sparsity",
+    description: "Reconstruction loss of a k-sparse autoencoder as a reducible term that is a power law in the number of latents, with an exponent that depends on the sparsity, plus an irreducible term that is a power law in the sparsity.",
+    inputs: ["n", "k"],
+    params: ["alpha", "beta_k", "beta_n", "gamma", "zeta", "eta"],
+    output: "L",
+    latex: "e^{\\alpha + \\beta_{k} \\log{\\left(k \\right)} + \\beta_{n} \\log{\\left(n \\right)} + \\gamma \\log{\\left(k \\right)} \\log{\\left(n \\right)}} + e^{\\zeta + \\eta \\log{\\left(k \\right)}}",
+    exponents: {},
+    f: (v: Record<string, number>): number => {
+      const { n, k, alpha, beta_k, beta_n, gamma, zeta, eta } = v;
+      return Math.exp(eta*Math.log(k) + zeta) + Math.exp(alpha + beta_k*Math.log(k) + beta_n*Math.log(n) + gamma*Math.log(k)*Math.log(n));
+    },
+  },
+  elo_log10_compute: {
+    id: "elo_log10_compute",
+    name: "Elo linear in the base-ten logarithm of compute",
+    description: "Compute-optimal performance measured as an Elo score that rises by a fixed number of points for every tenfold increase in training compute.",
+    inputs: ["C"],
+    params: ["a_Elo", "d_Elo"],
+    output: "Elo",
+    latex: "d_{\\mathrm{Elo}} \\log{\\left(C \\right)} + a_{\\mathrm{Elo}}",
+    exponents: {},
+    f: (v: Record<string, number>): number => {
+      const { C, a_Elo, d_Elo } = v;
+      return a_Elo + d_Elo*Math.log(C)/Math.log(10);
     },
   },
   changepoint_elo: {
