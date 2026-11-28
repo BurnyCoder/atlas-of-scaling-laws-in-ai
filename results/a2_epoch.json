@@ -1,0 +1,84 @@
+{
+ "analysis": "A2",
+ "question": "Can Epoch AI's 4.1x/year growth of notable-model training compute be reproduced from its released CSV?",
+ "data_file": "data/external/epoch/notable_ai_models.csv",
+ "data_sha256": "18edeb157374fdea1bf54d84facdde404286d349a736d400db7f09a93e9fa5de",
+ "method": "OLS of log10(training FLOP) on publication date (decimal years); bootstrap over models, 10,000 resamples, seed 20261128, 90% percentile interval",
+ "published": {
+  "growth_per_year": 4.1,
+  "ci90": [
+   3.7,
+   4.6
+  ]
+ },
+ "published_source": "https://epoch.ai/blog/training-compute-of-frontier-ai-models-grows-by-4-5x-per-year",
+ "fits": {
+  "A2a_notable_2010_to_blog_date": {
+   "config": {
+    "since": "2010-01-01",
+    "until": "2024-05-28",
+    "frontier_only": false
+   },
+   "n": 386,
+   "growth_per_year": 3.794311646354153,
+   "growth_per_year_ci": [
+    3.4704630569194825,
+    4.1585652538937286
+   ],
+   "ci_level": 0.9,
+   "doubling_months": 6.237530852290747,
+   "line": {
+    "y_0": 3.473554189186997e+20,
+    "t_0": 2020.187725939742,
+    "T_d": 0.5197942376908956
+   }
+  },
+  "A2b_notable_2010_to_today": {
+   "config": {
+    "since": "2010-01-01",
+    "until": null,
+    "frontier_only": false
+   },
+   "n": 484,
+   "growth_per_year": 4.284507765763721,
+   "growth_per_year_ci": [
+    4.005821908977297,
+    4.600364652904559
+   ],
+   "ci_level": 0.9,
+   "doubling_months": 5.716655494053251,
+   "line": {
+    "y_0": 2.1972975294232446e+21,
+    "t_0": 2021.2643725033854,
+    "T_d": 0.47638795783777094
+   }
+  },
+  "A2c_frontier_2010_to_today": {
+   "config": {
+    "since": "2010-01-01",
+    "until": null,
+    "frontier_only": true
+   },
+   "n": 72,
+   "growth_per_year": 4.615306844268765,
+   "growth_per_year_ci": [
+    4.394853684564106,
+    4.834727455644573
+   ],
+   "ci_level": 0.9,
+   "doubling_months": 5.438658225952867,
+   "line": {
+    "y_0": 1.6418215524953582e+22,
+    "t_0": 2019.3519827457146,
+    "T_d": 0.4532215188294056
+   }
+  }
+ },
+ "reproduction": {
+  "compared": "A2a vs published 4.1x/year (90% CI 3.7-4.6)",
+  "our_growth": 3.794311646354153,
+  "within_published_ci": true,
+  "verdict": "reproduced",
+  "note": "Epoch's published fit used its dataset as of 2024 and its own notability and confidence filters; the CSV has been revised since."
+ }
+}

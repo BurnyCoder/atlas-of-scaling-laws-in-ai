@@ -36,3 +36,6 @@ Thumbs.db
 
 # Generated website data (rebuilt by `uv run atlas build` locally and in CI)
 web/public/data/atlas.json
+
+# Derived results copied for the site
+web/public/data/results/

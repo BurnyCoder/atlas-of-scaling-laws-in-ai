@@ -9,6 +9,7 @@ Global context: this is the one wrapper that wires the pipeline phases together.
 * grep:    print snippets around regex matches in a source's text (curation aid).
 * meta:    print arXiv metadata for an id (title, authors, v1 date, latest version, license),
            as an aid when curating a new source.
+* report:  regenerate the numeric blocks of README.md and reports/ from data and results.
 * derive:  the pre-registered reproductions (A1 METR, A2 Epoch), see atlas.derive.
 """
 
@@ -114,6 +115,12 @@ def cmd_digitize(args: argparse.Namespace) -> int:
     return 0
 
 
+def cmd_report(args: argparse.Namespace) -> int:
+    from atlas import report
+
+    return report.run()
+
+
 def cmd_derive(args: argparse.Namespace) -> int:
     from atlas import derive
 
@@ -148,6 +155,8 @@ def main(argv: list[str] | None = None) -> int:
     p = sub.add_parser("digitize", help="digitize figure points from calibration files (network)")
     p.add_argument("files", nargs="+", help="digitize/<source>/<figure>.yaml files")
     p.set_defaults(func=cmd_digitize)
+    p = sub.add_parser("report", help="regenerate numeric blocks in README.md and reports/")
+    p.set_defaults(func=cmd_report)
     p = sub.add_parser("derive", help="run a pre-registered reproduction")
     p.add_argument("analysis", choices=["metr", "epoch", "all"])
     p.set_defaults(func=cmd_derive)
