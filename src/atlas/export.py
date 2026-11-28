@@ -136,7 +136,19 @@ def write_export(atlas: Atlas, verdicts: dict[str, dict], data_dir: Path = WEB_D
     schema = draft07_tuples(AtlasOut.model_json_schema(mode="serialization"))
     schema_text = json.dumps(schema, indent=1, sort_keys=True) + "\n"
     schema_path.write_text(schema_text, encoding="utf-8", newline="\n")
-    return [atlas_path, schema_path, *write_generated(atlas.forms, generated_dir)]
+    return [atlas_path, schema_path, *copy_results(data_dir), *write_generated(atlas.forms, generated_dir)]
+
+
+def copy_results(data_dir: Path) -> list[Path]:
+    """Publish the derived analyses (results/a*.json) next to atlas.json for the site's tools."""
+    out_dir = data_dir / "results"
+    out_dir.mkdir(parents=True, exist_ok=True)
+    written = []
+    for path in sorted((ROOT / "results").glob("a[0-9]_*.json")):
+        target = out_dir / path.name
+        target.write_text(path.read_text(encoding="utf-8"), encoding="utf-8", newline="\n")
+        written.append(target)
+    return written
 
 
 def draft07_tuples(node: object) -> object:

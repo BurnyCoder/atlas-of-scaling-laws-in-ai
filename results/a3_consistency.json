@@ -1,0 +1,33 @@
+{
+ "analysis": "A3",
+ "checks": {
+  "hoffmann_printed_a_from_constants": 0.45161290322580644,
+  "hoffmann_printed_tokens_per_param_at_chinchilla_budget": 92.64736675730495,
+  "hoffmann_unrounded_a_from_constants": 0.4564973561929178,
+  "hoffmann_unrounded_tokens_per_param_at_chinchilla_budget": 59.07924553768629,
+  "besiroglu_replication_a_from_constants": 0.5126121076233184,
+  "besiroglu_replication_tokens_per_param_at_chinchilla_budget": 18.391244955314203,
+  "hoffmann_table2_a_approach3": 0.46,
+  "besiroglu_printed_a_unrounded": 0.454,
+  "besiroglu_printed_a_replication": 0.5126,
+  "chinchilla_table3_6nd_over_c": {
+   "400M": 1.0,
+   "1B": 1.0016528925619834,
+   "10B": 1.0004878048780486,
+   "67B": 1.046875,
+   "175B": 1.009090909090909,
+   "280B": 1.0012121212121212,
+   "520B": 1.0005830903790087,
+   "1T": 1.0015748031496063,
+   "10T": 0.9978461538461538
+  },
+  "scalerl_asymptote_spread_across_windows": 0.010000000000000009,
+  "scalerl_stated_error_margin": 0.02,
+  "o1_highest_test_time_point_percent": 74.88,
+  "o1_reported_pass1_percent": 74.0
+ },
+ "reproduction": {
+  "verdict": "computed",
+  "note": "Values recomputed from curated constants; see tests/test_consistency.py for the assertions."
+ }
+}

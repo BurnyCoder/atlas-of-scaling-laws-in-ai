@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-11-28T08:31:15Z",
+ "generated_at": "2026-11-28T09:01:17Z",
  "metadata_problems": [],
  "items": {
   "000d01ba7a6df5fcd4d55027769f077603c16bfe3606e2210ec2aa46051b3193": {
@@ -19,7 +19,7 @@
    "method": "arxiv-html",
    "fetched_url": "https://arxiv.org/html/2404.10102v2",
    "content_sha256": "1ee763faf48118f14f5cd570f6f0c17c06014b672a123e80b0984ec3d69ce347",
-   "verified_at": "2026-11-28T08:21:21Z",
+   "verified_at": "2026-11-28T09:01:14Z",
    "status": "found"
   },
   "014ddca1b7c67b6c76dabebd8e6fbd6f7cd2d7e652be5f44bb31b9a3e0965f27": {
@@ -59,7 +59,7 @@
    "method": "arxiv-html",
    "fetched_url": "https://arxiv.org/html/2404.10102v2",
    "content_sha256": "1ee763faf48118f14f5cd570f6f0c17c06014b672a123e80b0984ec3d69ce347",
-   "verified_at": "2026-11-28T08:21:21Z",
+   "verified_at": "2026-11-28T09:01:14Z",
    "status": "found"
   },
   "05b4328c24702ed07bcc304ebabdb0ba415121666c50dd7f774828487abaf477": {
@@ -133,7 +133,7 @@
    "method": "arxiv-html",
    "fetched_url": "https://arxiv.org/html/2404.10102v2",
    "content_sha256": "1ee763faf48118f14f5cd570f6f0c17c06014b672a123e80b0984ec3d69ce347",
-   "verified_at": "2026-11-28T08:21:21Z",
+   "verified_at": "2026-11-28T09:01:14Z",
    "status": "verbatim",
    "score": 100.0,
    "offset": 22499
@@ -185,7 +185,7 @@
    "method": "arxiv-html",
    "fetched_url": "https://arxiv.org/html/2404.10102v2",
    "content_sha256": "1ee763faf48118f14f5cd570f6f0c17c06014b672a123e80b0984ec3d69ce347",
-   "verified_at": "2026-11-28T08:21:21Z",
+   "verified_at": "2026-11-28T09:01:14Z",
    "status": "verbatim",
    "score": 100.0,
    "offset": 1422
@@ -379,7 +379,7 @@
    "method": "arxiv-html",
    "fetched_url": "https://arxiv.org/html/2404.10102v2",
    "content_sha256": "1ee763faf48118f14f5cd570f6f0c17c06014b672a123e80b0984ec3d69ce347",
-   "verified_at": "2026-11-28T08:21:21Z",
+   "verified_at": "2026-11-28T09:01:14Z",
    "status": "found"
   },
   "5ac4ac06b32a24a592e539e707daadc167ee428b1b4e2fc6148116f4c4092609": {
@@ -439,7 +439,7 @@
    "method": "arxiv-html",
    "fetched_url": "https://arxiv.org/html/2404.10102v2",
    "content_sha256": "1ee763faf48118f14f5cd570f6f0c17c06014b672a123e80b0984ec3d69ce347",
-   "verified_at": "2026-11-28T08:21:21Z",
+   "verified_at": "2026-11-28T09:01:14Z",
    "status": "found"
   },
   "6dabed754a0cfdc4419cf152c38497cfb184201e674230623b7bfae896ebc29f": {
@@ -502,6 +502,16 @@
    "verified_at": "2026-11-28T08:26:14Z",
    "status": "found"
   },
+  "801b1bc7c5a1e7d4095b8ab22cb8fdc5969137ee6274731e06ce1f2ef9522040": {
+   "source_id": "besiroglu2024",
+   "path": "laws.1.stats.a_printed",
+   "kind": "param",
+   "method": "arxiv-html",
+   "fetched_url": "https://arxiv.org/html/2404.10102v2",
+   "content_sha256": "1ee763faf48118f14f5cd570f6f0c17c06014b672a123e80b0984ec3d69ce347",
+   "verified_at": "2026-11-28T09:01:14Z",
+   "status": "found"
+  },
   "829c289293a90924e702c10f0c0daeb992eedbb949536290cd574653dad8fd59": {
    "source_id": "besiroglu2024",
    "path": "laws.1.params.E",
@@ -509,7 +519,7 @@
    "method": "arxiv-html",
    "fetched_url": "https://arxiv.org/html/2404.10102v2",
    "content_sha256": "1ee763faf48118f14f5cd570f6f0c17c06014b672a123e80b0984ec3d69ce347",
-   "verified_at": "2026-11-28T08:21:21Z",
+   "verified_at": "2026-11-28T09:01:14Z",
    "status": "found"
   },
   "830b22cbca7c9b022d51437c505365f9d3eeae3fe8d6caa03a04a2af77a687ce": {
@@ -649,7 +659,7 @@
    "method": "arxiv-html",
    "fetched_url": "https://arxiv.org/html/2404.10102v2",
    "content_sha256": "1ee763faf48118f14f5cd570f6f0c17c06014b672a123e80b0984ec3d69ce347",
-   "verified_at": "2026-11-28T08:21:21Z",
+   "verified_at": "2026-11-28T09:01:14Z",
    "status": "found"
   },
   "a7c5dded2e47c3c24c96b4bed0e9b6d0e302fdc9819cf9a2ecaf7e684e9e9f3d": {
@@ -763,7 +773,7 @@
    "method": "arxiv-html",
    "fetched_url": "https://arxiv.org/html/2404.10102v2",
    "content_sha256": "1ee763faf48118f14f5cd570f6f0c17c06014b672a123e80b0984ec3d69ce347",
-   "verified_at": "2026-11-28T08:21:21Z",
+   "verified_at": "2026-11-28T09:01:14Z",
    "status": "found"
   },
   "bdeb7f1fe3055e908dd9122e3d468c932e75f88844d218f460efecc6e732608b": {
@@ -784,6 +794,16 @@
    "fetched_url": "https://arxiv.org/html/2203.15556v1",
    "content_sha256": "0edc55425f4a2d61d42cb53db3eedcf7cedefaa885215dfa93081f13ac1ceb14",
    "verified_at": "2026-11-28T08:21:19Z",
+   "status": "found"
+  },
+  "c50391c80bd5b55614f60596cd19cb9146ac146303fc4a647510fefbd2358f7a": {
+   "source_id": "besiroglu2024",
+   "path": "laws.0.stats.a_printed",
+   "kind": "param",
+   "method": "arxiv-html",
+   "fetched_url": "https://arxiv.org/html/2404.10102v2",
+   "content_sha256": "1ee763faf48118f14f5cd570f6f0c17c06014b672a123e80b0984ec3d69ce347",
+   "verified_at": "2026-11-28T09:01:14Z",
    "status": "found"
   },
   "c6d4f419c2938233ea040a799aeeb627fcf5350f1f95dde51dd36e837deebd0f": {
@@ -823,7 +843,7 @@
    "method": "arxiv-html",
    "fetched_url": "https://arxiv.org/html/2404.10102v2",
    "content_sha256": "1ee763faf48118f14f5cd570f6f0c17c06014b672a123e80b0984ec3d69ce347",
-   "verified_at": "2026-11-28T08:21:21Z",
+   "verified_at": "2026-11-28T09:01:14Z",
    "status": "found"
   },
   "cf609f256bb4067cd3c3f673e64002d30a3aac5a83f8bd49a823d66f55f21e51": {
@@ -887,7 +907,7 @@
    "method": "arxiv-html",
    "fetched_url": "https://arxiv.org/html/2404.10102v2",
    "content_sha256": "1ee763faf48118f14f5cd570f6f0c17c06014b672a123e80b0984ec3d69ce347",
-   "verified_at": "2026-11-28T08:21:21Z",
+   "verified_at": "2026-11-28T09:01:14Z",
    "status": "found"
   },
   "e586b141ee2f0246a8a017118e844e935944ebe55a15367dfcd315438c26586b": {
@@ -949,7 +969,7 @@
    "method": "arxiv-html",
    "fetched_url": "https://arxiv.org/html/2404.10102v2",
    "content_sha256": "1ee763faf48118f14f5cd570f6f0c17c06014b672a123e80b0984ec3d69ce347",
-   "verified_at": "2026-11-28T08:21:21Z",
+   "verified_at": "2026-11-28T09:01:14Z",
    "status": "verbatim",
    "score": 100.0,
    "offset": 22962
@@ -961,7 +981,7 @@
    "method": "arxiv-html",
    "fetched_url": "https://arxiv.org/html/2404.10102v2",
    "content_sha256": "1ee763faf48118f14f5cd570f6f0c17c06014b672a123e80b0984ec3d69ce347",
-   "verified_at": "2026-11-28T08:21:21Z",
+   "verified_at": "2026-11-28T09:01:14Z",
    "status": "found"
   },
   "fded3695a13402a470cb06c11cd6cdfa37e91ee1c985f472d15877b616f1a672": {

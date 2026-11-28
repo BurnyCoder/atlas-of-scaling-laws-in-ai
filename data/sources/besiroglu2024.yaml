@@ -35,6 +35,8 @@ laws:
       B: {value: 2085.43, se: 1293.23, locator: {kind: table, ref: "Table 1"}}
       alpha: {value: 0.3478, se: 0.02, locator: {kind: table, ref: "Table 1"}}
       beta: {value: 0.3658, se: 0.02, locator: {kind: table, ref: "Table 1"}}
+    stats:
+      a_printed: {value: 0.5126, se: 0.02, locator: {kind: table, ref: "Table 1"}, note: "Allocation exponent beta/(alpha+beta) as printed for the refit."}
     x: {label: Parameters, symbol: N, unit: parameters, scale: log, fit_range: [7.0e7, 1.6e10]}
     y: {label: Training loss, unit: cross-entropy, scale: linear}
     other_inputs:
@@ -58,6 +60,8 @@ laws:
       B: {value: 410.7, locator: {kind: table, ref: "Table 1 (Hoffmann et al.'s estimate)"}}
       alpha: {value: 0.3392, locator: {kind: table, ref: "Table 1 (Hoffmann et al.'s estimate)"}}
       beta: {value: 0.2849, locator: {kind: table, ref: "Table 1 (Hoffmann et al.'s estimate)"}}
+    stats:
+      a_printed: {value: 0.454, locator: {kind: table, ref: "Table 1 (Hoffmann et al.'s estimate)"}, note: "Allocation exponent printed next to the unrounded constants."}
     x: {label: Parameters, symbol: N, unit: parameters, scale: log, fit_range: [7.0e7, 1.6e10]}
     y: {label: Training loss, unit: cross-entropy, scale: linear}
     other_inputs:

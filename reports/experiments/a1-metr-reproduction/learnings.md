@@ -1,0 +1,6 @@
+# A1 learnings
+
+- **The stored estimates are an unweighted fit.** METR's data file holds its doubling-time estimates next to the per-model data. Refitting with the stated filters (state-of-the-art models, central estimate up to 16 h) reproduces both stored point estimates. Knowing the exact computation behind a headline number makes it easy to see how much it moves with the window.
+- **Read the data file's own estimates, not the blog's.** The blog post introducing Time Horizon 1.1 gives slightly different doubling times from those stored in today's data file. The file was updated after the post, so comparisons must use the version of the data they come from. The sha256 is recorded for that reason.
+- **Two kinds of uncertainty.** A bootstrap over models answers "how stable is the trend given these models?". METR's hierarchical bootstrap over tasks and runs answers "how uncertain is each model's horizon?". The two give intervals of similar width here, but they measure different uncertainty.
+- **Pre-registering the windows prevented choosing a favourite.** The 2024-onward window gives a much faster doubling than the 2023-onward window. Reporting all five windows avoids presenting only the most striking one.
