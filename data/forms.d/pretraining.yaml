@@ -18,12 +18,14 @@ kaplan_ns:
 
 farseer:
   name: Farseer loss surface
-  description: Loss as a model-size-dependent floor plus a power law in training tokens whose coefficient and exponent both change with model size, each through a stretched exponential in parameters.
+  description: Loss as a model-size-dependent floor plus a power law in training tokens whose coefficient and exponent both change with model size, each through a stretched exponential in parameters. The constants are numbered in the order the terms are written here, whereas the paper's numbering swaps the floor term and the exponent term.
   inputs: [N, D]
   params: [a1, g1, b1, a2, g2, b2, a3, g3, b3]
   output: L
-  # Li et al. (2025), Eq. (3) with the fitted constants of Eq. (15):
+  # Li et al. (2025), Eq. (3) with the fitted constants of Eq. (15), relabelled in written order:
   # L(N, D) = exp(a1 N^g1 + b1) + exp(a2 N^g2 + b2) * D^(-exp(a3 N^g3 + b3)).
+  # The paper writes Eq. (3) as exp(a_3 N^gamma + b_3) + exp(a_2 N^beta + b_2) * D^(-exp(a_1 N^alpha + b_1)),
+  # so a1, g1, b1 here are its a_3, gamma, b_3; g2 is its beta; a3, g3, b3 are its a_1, alpha, b_1.
   expr: "exp(a1*N**g1 + b1) + exp(a2*N**g2 + b2)*D**(-exp(a3*N**g3 + b3))"
   # g1, g2 and g3 are exponents of N inside nested exponentials, not exponents of the loss in N
   # or D, so none is listed for the exponent atlas.

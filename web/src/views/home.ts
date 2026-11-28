@@ -2,8 +2,8 @@
 // Global context: route #/. Every number shown is computed from atlas.json (never typed by hand).
 
 import { atlasMap } from "../charts/atlasMap";
+import { verdictCounts } from "../charts/lawChart";
 import type { Atlas } from "../data";
-import { verificationSummary } from "../data";
 import { baseLayout, draw } from "../lib/plot";
 import { slotColor, token } from "../theme";
 import { h } from "../ui/dom";
@@ -38,10 +38,7 @@ function primer(): HTMLElement {
 }
 
 export function homeView(atlas: Atlas): HTMLElement {
-  const verified = atlas.sources.reduce((acc, s) => {
-    const v = verificationSummary(s);
-    return { pass: acc.pass + v.pass, total: acc.total + v.total };
-  }, { pass: 0, total: 0 });
+  const verified = verdictCounts(atlas.sources);
   const nFeatured = atlas.sources.filter((s) => s.tier === "featured").length;
   return h(
     "div",
@@ -50,7 +47,7 @@ export function homeView(atlas: Atlas): HTMLElement {
     h(
       "p",
       { class: "lede" },
-      "Scaling laws reported across AI research, model releases and blog posts, redrawn from the numbers the authors published. Every quote and constant is checked to appear in its source text, every point says where it came from, and every curve is solid only where the source states the data it was fitted on, dashed beyond it and dotted where no range is stated.",
+      "Scaling laws reported across AI research, model releases and blog posts, redrawn from the numbers the authors published. Every quote and constant is checked against its source text, by a script where the text can be searched and by hand where the number sits in an equation image or a figure; every point says where it came from, and every curve is solid only where the source states the data it was fitted on, dashed beyond it and dotted where no range is stated.",
     ),
     h(
       "p",
@@ -62,7 +59,7 @@ export function homeView(atlas: Atlas): HTMLElement {
       { class: "grid cols-4" },
       statTile("Sources", String(atlas.meta.n_sources), `${nFeatured} featured with full explorers`),
       statTile("Laws and measurements", String(atlas.meta.n_laws)),
-      statTile("Checked items", `${verified.pass}/${verified.total}`, "quotes, constants and table values found in the source text; meaning checked by sampled review"),
+      statTile("Found in source", `${verified.found}/${verified.total}`, `quotes, constants and table values the script found in the source text; ${verified.weak} more are weak matches (a common number without describing words nearby) and ${verified.manual} were checked by hand. Meaning was checked only by a review of a sample of sources.`),
       statTile("Plotted points", String(atlas.meta.n_points), "from tables, text, datasets and digitized figures"),
     ),
     h("h2", {}, "The atlas map"),

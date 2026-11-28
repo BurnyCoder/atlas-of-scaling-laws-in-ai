@@ -1,8 +1,9 @@
 // Sources table (#/sources): searchable, filterable list of every source with verification status
 // and BibTeX/CSV export of the filtered rows.
 
+import { checksBadge } from "../charts/lawChart";
 import type { Atlas } from "../data";
-import { byline, verificationSummary } from "../data";
+import { byline } from "../data";
 import type { SourceOut } from "../generated/types";
 import { slotColor } from "../theme";
 import { csvField, download, h } from "../ui/dom";
@@ -29,7 +30,6 @@ export function sourcesView(atlas: Atlas): HTMLElement {
         .slice()
         .sort((a, b) => b.date.localeCompare(a.date))
         .map((s) => {
-          const v = verificationSummary(s);
           const c = atlas.category.get(s.categories[0]);
           return h(
             "tr",
@@ -41,7 +41,7 @@ export function sourcesView(atlas: Atlas): HTMLElement {
             h("td", {}, h("span", { class: "swatch", style: `background:${slotColor(c?.slot ?? 1)}` }), c?.title ?? ""),
             h("td", {}, s.claim_strength),
             h("td", {}, String(s.laws.length)),
-            h("td", {}, v.total ? h("span", { class: `badge ${v.pass === v.total ? "ok" : "warn"}` }, `${v.pass}/${v.total}`) : "—"),
+            h("td", {}, checksBadge([s], "") ?? "—"),
             h("td", {}, s.license),
           );
         }),
@@ -62,12 +62,12 @@ export function sourcesView(atlas: Atlas): HTMLElement {
     "div",
     {},
     h("h1", {}, "Sources"),
-    h("p", { class: "lede" }, "Every source in the atlas, with the share of its quotes, constants and table values that were found in the source text."),
+    h("p", { class: "lede" }, "Every source in the atlas, with the share of its quotes, constants and table values that the script found in the source text. Weak matches (a common number without describing words nearby) and items checked by hand (manual) are counted separately."),
     h("div", { class: "filters" }, search, cat, tier, count, h("button", { class: "btn", type: "button", onclick: exportBib }, "BibTeX of these rows"), h("button", { class: "btn", type: "button", onclick: exportCsv }, "CSV of these rows")),
     h(
       "div",
       { class: "table-wrap", style: "max-height:none" },
-      h("table", { class: "data" }, h("thead", {}, h("tr", {}, ["Title", "Authors", "Organisation", "Date", "Chapter", "Claim", "Laws", "Found in source", "License"].map((t) => h("th", { scope: "col" }, t)))), tbody),
+      h("table", { class: "data" }, h("thead", {}, h("tr", {}, ["Title", "Authors", "Organisation", "Date", "Chapter", "Claim", "Laws", "Found in source (weak, manual)", "License"].map((t) => h("th", { scope: "col" }, t)))), tbody),
     ),
   );
 }

@@ -63,7 +63,7 @@ export const FORMS: Record<string, FormDef> = {
   power_law_scale: {
     id: "power_law_scale",
     name: "Scaled power law",
-    description: "The output is a constant times the input raised to an exponent; used for compute-optimal allocation rules.",
+    description: "The output is a constant times the input raised to an exponent; used for compute-optimal allocation rules, optimal hyperparameters and some loss or quality trends.",
     inputs: ["x"],
     params: ["k", "a"],
     output: "y",
@@ -363,7 +363,7 @@ export const FORMS: Record<string, FormDef> = {
   farseer: {
     id: "farseer",
     name: "Farseer loss surface",
-    description: "Loss as a model-size-dependent floor plus a power law in training tokens whose coefficient and exponent both change with model size, each through a stretched exponential in parameters.",
+    description: "Loss as a model-size-dependent floor plus a power law in training tokens whose coefficient and exponent both change with model size, each through a stretched exponential in parameters. The constants are numbered in the order the terms are written here, whereas the paper's numbering swaps the floor term and the exponent term.",
     inputs: ["N", "D"],
     params: ["a1", "g1", "b1", "a2", "g2", "b2", "a3", "g3", "b3"],
     output: "L",

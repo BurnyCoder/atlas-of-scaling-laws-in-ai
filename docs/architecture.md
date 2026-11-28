@@ -1,6 +1,6 @@
 # Architecture
 
-The atlas has two halves: a Python data pipeline (`src/atlas/`, run with `uv run atlas <command>`) and a static website (`web/`, Vite + TypeScript + Plotly). The pipeline is the only writer of the data the website reads, and every number it writes is checked against the sources first.
+The atlas has two halves: a Python data pipeline (`src/atlas/`, run with `uv run atlas <command>`) and a static website (`web/`, Vite + TypeScript + Plotly). The pipeline is the only writer of the data the website reads. Every quote, constant and tabulated value it writes carries a verification verdict against its source; the derived analyses are computed from those values and from committed datasets.
 
 ```mermaid
 flowchart LR
@@ -44,12 +44,12 @@ flowchart LR
 
 | Command | Module | What it does |
 |---|---|---|
-| `atlas build [--strict]` | `load.py`, `forms.py`, `export.py` | Validates every source file and generates the TS formula evaluators and types. Writes `atlas.json`, the derived results and the static pages. With `--strict` (used in CI), it fails if any quote, constant or tabulated value lacks a passing verdict for its current content. |
-| `atlas verify [--source ids] [--no-save]` | `fetch.py`, `verify.py` | Fetches each source: the pinned arXiv version (HTML, then ar5iv, then PDF), or the web page via httpx, then Playwright with Chrome, then Wayback. Checks each quote (verbatim, or near-verbatim with identical digits), each constant and tabulated value (written in the source), and arXiv metadata. Writes `results/verification.json`. |
+| `atlas build [--strict]` | `load.py`, `forms.py`, `export.py` | Validates every source file and generates the TS formula evaluators and types. Writes `atlas.json` and the static pages, and copies the derived results (`results/a*.json`, `results/r1_review.json`) next to it for the site. With `--strict` (used in CI), it fails if any quote, constant or tabulated value lacks a passing verdict for its current content. |
+| `atlas verify [--source ids] [--no-save]` | `fetch.py`, `verify.py` | Fetches each source: the pinned arXiv version (HTML, then ar5iv, then PDF), or the web page via httpx, then Playwright with Chrome, then Wayback. Checks each quote (verbatim, or near-verbatim with identical digits), each constant and tabulated value (written somewhere in the source text: `found`; a common number without describing words nearby: `weak`; not found but checked by a person and recorded in a `manual` note: `manual`), and arXiv metadata. Writes `results/verification.json`. |
 | `atlas grep <id or url> <regex>` | `cli.py` | Prints the normalized source text around matches. This is the curation aid. |
 | `atlas meta <arxiv_id>` | `fetch.py` | Prints the title, authors, v1 date, latest version and license from arXiv. |
 | `atlas digitize <calibration.yaml>` | `digitize.py` | Finds tick marks and markers in a figure image. Converts pixels to data, including unnumbered log axes via the minor-tick pattern. Writes the points back into the calibration file. |
-| `atlas derive metr\|epoch\|consistency\|all` | `derive.py` | Runs the pre-registered reproductions A1 and A2 and the consistency quantities A3, writing `results/a*.json`. |
+| `atlas derive metr\|epoch\|consistency\|review\|control\|audit2\|all` | `derive.py` | Runs the pre-registered reproductions A1 and A2 and the consistency quantities A3 (`results/a*.json`), the error rate of review 1 (`results/r1_review.json`), the negative control of the number matcher (`results/verification_control.json`) and the census of audit 2 (`results/audit2_review.json`). |
 | `atlas report` | `report.py` | Regenerates every `<!-- BEGIN atlas:... -->` block in README.md and `reports/` from the data and results. |
 | `atlas figures` | `figures.py` | Exports the website's own charts, using the light theme, as SVG for the paper and PNG for the README. |
 | `atlas paper` | `paper.py` | Builds `reports/paper.pdf` with pandoc and typst. The bibliography is generated from source metadata. |
@@ -64,8 +64,8 @@ flowchart LR
 
 ## Website
 
-- **Routing.** Hash routes cover home, chapters, sources, tools, methodology, glossary and disagreements; `web/src/main.ts` holds the router.
-- **Law explorer.** `web/src/charts/lawChart.ts` draws the curve from the generated evaluator (solid inside the fitted range, dashed outside), points with provenance markers, sliders with extrapolation warnings, and a data table with CSV download.
+- **Routing.** Hash routes cover home, overview, chapters, sources, tools, methodology, glossary and disagreements; `web/src/main.ts` holds the router.
+- **Law explorer.** `web/src/charts/lawChart.ts` draws the curve from the generated evaluator (solid inside the fitted range, dashed outside, dotted everywhere when no range is stated), points with provenance markers, sliders with extrapolation warnings, and a data table with CSV download.
 - **Tools.** `web/src/tools/` holds the cross-source tools: compute-optimal allocation, time horizons (A1), compute trends (A2), exponent atlas and the RL map.
 - **Colors** come from the dataviz skill's validated 8-slot palette, one slot per chapter, with separate light and dark steps.
 - **Plotly** loads lazily as the cartesian bundle, so the main bundle stays small.

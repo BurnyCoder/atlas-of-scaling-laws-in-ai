@@ -32,13 +32,6 @@ export function sourceSlot(atlas: Atlas, source: SourceOut): number {
   return atlas.category.get(source.categories[0])?.slot ?? 1;
 }
 
-/** Verification summary of a source: how many checked items pass. */
-export function verificationSummary(source: SourceOut): { pass: number; total: number } {
-  const statuses = Object.values(source.verification).map((v) => v.status);
-  const pass = statuses.filter((s) => ["verbatim", "near", "found", "weak", "manual"].includes(s)).length;
-  return { pass, total: statuses.length };
-}
-
 /** Index of a law inside its source (for verification paths like "laws.0.params.alpha"). */
 export function lawIndex(source: SourceOut, law: Law): number {
   return source.laws.findIndex((l) => l.id === law.id);

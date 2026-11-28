@@ -22,6 +22,8 @@ const WINDOW_LABELS: Record<string, string> = {
   A2a_notable_2010_to_blog_date: "Notable models, 2010 to the 2024 blog post's date",
   A2b_notable_2010_to_today: "Notable models, 2010 to the dataset's latest entry",
   A2c_frontier_2010_to_today: "Frontier models only, 2010 to the latest entry",
+  A2d_running_top10_2010_to_blog_date: "Running top ten by training compute (ranked among models from 2010 on), 2010 to the 2024 blog post's date",
+  A2e_running_top10_full_history_2010_to_blog_date: "Running top ten by training compute (ranked among all earlier models), 2010 to the 2024 blog post's date",
 };
 
 function findLaw(atlas: Atlas, sourceId: string, lawId: string): Law | undefined {
