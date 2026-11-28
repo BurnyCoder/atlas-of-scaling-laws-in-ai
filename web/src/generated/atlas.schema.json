@@ -556,6 +556,73 @@
    "title": "MetaOut",
    "type": "object"
   },
+  "OverviewGroup": {
+   "additionalProperties": false,
+   "description": "Overview tiles of one chapter, in display order.",
+   "properties": {
+    "chapter": {
+     "enum": [
+      "pretraining",
+      "efficiency",
+      "test-time",
+      "rl",
+      "agents",
+      "modalities",
+      "macro",
+      "limits"
+     ],
+     "title": "Chapter",
+     "type": "string"
+    },
+    "items": {
+     "items": {
+      "$ref": "#/$defs/OverviewItem"
+     },
+     "title": "Items",
+     "type": "array"
+    }
+   },
+   "required": [
+    "chapter",
+    "items"
+   ],
+   "title": "OverviewGroup",
+   "type": "object"
+  },
+  "OverviewItem": {
+   "additionalProperties": false,
+   "description": "One tile of the overview page: a law, or several laws with the same axes drawn together.",
+   "properties": {
+    "laws": {
+     "description": "Qualified law ids 'source_id/law_id'; several are overlaid.",
+     "items": {
+      "type": "string"
+     },
+     "minItems": 1,
+     "title": "Laws",
+     "type": "array"
+    },
+    "note": {
+     "default": "",
+     "description": "Why this matters (prose; numbers only via templates of the first source).",
+     "title": "Note",
+     "type": "string"
+    },
+    "title": {
+     "default": "",
+     "description": "Tile title; defaults to the (first) law's name.",
+     "title": "Title",
+     "type": "string"
+    }
+   },
+   "required": [
+    "title",
+    "laws",
+    "note"
+   ],
+   "title": "OverviewItem",
+   "type": "object"
+  },
   "Param": {
    "additionalProperties": false,
    "description": "A fitted constant exactly as reported, with its location and reported uncertainty.",
@@ -1167,6 +1234,14 @@
   "meta": {
    "$ref": "#/$defs/MetaOut"
   },
+  "overview": {
+   "description": "Curated overview page (data/overview.yaml).",
+   "items": {
+    "$ref": "#/$defs/OverviewGroup"
+   },
+   "title": "Overview",
+   "type": "array"
+  },
   "sources": {
    "items": {
     "$ref": "#/$defs/SourceOut"
@@ -1179,7 +1254,8 @@
   "meta",
   "categories",
   "forms",
-  "sources"
+  "sources",
+  "overview"
  ],
  "title": "AtlasOut",
  "type": "object"

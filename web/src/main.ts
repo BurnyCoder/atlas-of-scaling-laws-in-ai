@@ -1,6 +1,7 @@
 // Entry point: load the atlas, set up the theme, and route hash URLs to views.
 // Global context: a static single-page app. Routes:
 //   #/                 home (atlas map, chapters, primer)
+//   #/overview         the most important laws on one page (data/overview.yaml)
 //   #/chapters         chapter index          #/chapter/<id>    one chapter
 //   #/source/<id>      one source (optional ?law=<law-id> scrolls to a law)
 //   #/tools            tools index            #/tools/<id>      one tool
@@ -13,6 +14,7 @@ import { initTheme } from "./theme";
 import { h } from "./ui/dom";
 import { chapterView, chaptersView } from "./views/chapter";
 import { homeView } from "./views/home";
+import { overviewView } from "./views/overview";
 import { disagreementsView, glossaryView, methodologyView } from "./views/pages";
 import { sourcesView } from "./views/sources";
 import { sourceView } from "./views/source";
@@ -27,6 +29,8 @@ function route(atlas: Atlas): HTMLElement {
   switch (parts[0]) {
     case undefined:
       return homeView(atlas);
+    case "overview":
+      return overviewView(atlas);
     case "chapters":
       return chaptersView(atlas);
     case "chapter":

@@ -11,34 +11,13 @@ import type { Atlas } from "../data";
 import { lawIndex, sourceSlot } from "../data";
 import { FORMS } from "../generated/forms";
 import type { Axis, Law, Point, SourceOut } from "../generated/types";
-import { fmt, fmtYear } from "../lib/format";
+import { fmt } from "../lib/format";
 import { curveSegments, decadesOutside, defaultInputs, plotRange } from "../lib/lawModel";
 import { baseLayout, draw, PROVENANCE_STYLE } from "../lib/plot";
 import { slotColor, token } from "../theme";
 import { escapeHtml, h } from "../ui/dom";
 import { dataTable, locatorLink, locatorText, statTile, tex, verdictBadge } from "../ui/parts";
-
-const YEAR_UNITS = new Set(["year"]);
-
-/** Format an x value for display (decimal years become dates). */
-function fmtX(axis: Axis, x: number): string {
-  return YEAR_UNITS.has(axis.unit) ? fmtYear(x) : fmt(x);
-}
-
-function axisTitle(axis: Axis): string {
-  return axis.unit && !axis.label.includes(axis.unit) ? `${axis.label} (${axis.unit})` : axis.label;
-}
-
-/** Slider domain for a non-x input: its fitted range widened by a decade, or a range around its default. */
-function sliderDomain(axis: Axis): [number, number] {
-  const d = axis.default ?? 1;
-  if (axis.scale === "log") {
-    if (axis.fit_range) return [axis.fit_range[0] / 10, axis.fit_range[1] * 10];
-    return [d / 1e3, d * 1e3];
-  }
-  if (axis.fit_range) return axis.fit_range;
-  return d === 0 ? [0, 1] : [Math.min(0, 2 * d), Math.max(0, 2 * d)];
-}
+import { axisTitle, fmtX, inputSliders } from "../ui/sliders";
 
 /** Group points into traces by series (or provenance when no series is given). */
 function groupPoints(points: Point[]): Map<string, Point[]> {
@@ -76,7 +55,9 @@ export function lawTraces(law: Law, inputs: Record<string, number>, color: strin
   for (const [name, pts] of groups) {
     const prov = pts[0].provenance;
     const style = PROVENANCE_STYLE[prov];
-    const c = i === 0 ? color : token("--muted");
+    // Two series read as "main vs. other" (e.g. state of the art or not): main color and gray.
+    // Three or more are distinct groups (tasks, models): fixed palette slots in order.
+    const c = groups.size >= 3 ? slotColor((i % 8) + 1) : i === 0 ? color : token("--muted");
     const hasYErr = pts.some((p) => p.y_err);
     const hasXErr = pts.some((p) => p.x_err);
     traces.push({
@@ -105,6 +86,16 @@ export function lawTraces(law: Law, inputs: Record<string, number>, color: strin
   return traces;
 }
 
+/** Break a long axis title into two lines (Plotly accepts <br> in titles) so narrow charts keep it whole. */
+export function wrapTitle(title: string, max = 38): string {
+  const safe = escapeHtml(title);
+  if (title.length <= max) return safe;
+  const mid = Math.floor(title.length / 2);
+  const left = title.lastIndexOf(" ", mid), right = title.indexOf(" ", mid);
+  const cut = left === -1 ? right : right === -1 ? left : mid - left <= right - mid ? left : right;
+  return cut === -1 ? safe : `${escapeHtml(title.slice(0, cut))}<br>${escapeHtml(title.slice(cut + 1))}`;
+}
+
 /** Shaded rectangle marking the fitted x range. */
 function fitShape(law: Law): Partial<Shape>[] {
   if (!law.x.fit_range || !law.form) return [];
@@ -116,8 +107,8 @@ export function lawLayout(law: Law, scales: { x: Axis["scale"]; y: Axis["scale"]
   return baseLayout({
     height,
     shapes: fitShape(law),
-    xaxis: { title: { text: axisTitle(law.x) }, type: scales.x },
-    yaxis: { title: { text: axisTitle(law.y) }, type: scales.y },
+    xaxis: { title: { text: wrapTitle(axisTitle(law.x)) }, type: scales.x },
+    yaxis: { title: { text: wrapTitle(axisTitle(law.y)) }, type: scales.y },
     annotations: law.x.fit_range && law.form
       ? [{ x: Math.sqrt(law.x.fit_range[0] * law.x.fit_range[1]), xref: "x", y: 1, yref: "paper", yanchor: "bottom", text: "fitted range", showarrow: false, font: { size: 11, color: token("--muted") } }]
       : [],
@@ -209,6 +200,18 @@ function setupList(law: Law): HTMLElement {
   return h("dl", { class: "glossary small" }, rows.filter(([, v]) => v).map(([k, v]) => [h("dt", {}, k), h("dd", {}, v)]));
 }
 
+/** Table view of a law (its points, or sampled curve values at the current inputs) with CSV download. */
+export function lawDataTable(source: SourceOut, law: Law, inputs: Record<string, number>): HTMLElement {
+  if (law.points.length) {
+    return dataTable(
+      [law.x.label, law.y.label, "low", "high", "label", "provenance", "where"],
+      law.points.map((p) => [fmtX(law.x, p.x), p.y, p.y_err?.[0] ?? "", p.y_err?.[1] ?? "", p.label, p.provenance, locatorText(p.locator)]),
+      `${source.id}-${law.id}.csv`,
+    );
+  }
+  return dataTable([law.x.label, law.y.label, "region"], curveRows(law, inputs), `${source.id}-${law.id}-curve.csv`);
+}
+
 /** Sampled curve values for the data table of a form-only law. */
 function curveRows(law: Law, inputs: Record<string, number>): (string | number)[][] {
   const range = plotRange(law);
@@ -255,26 +258,9 @@ export function lawCard(atlas: Atlas, source: SourceOut, law: Law): HTMLElement 
     warning.textContent = outside.map(([k, a, d]) => `${a.label} = ${fmt(inputs[k])} is ${d.toFixed(1)} orders of magnitude beyond the fitted range: extrapolation.`).join(" ");
   };
 
-  const sliders = Object.entries(law.other_inputs).map(([key, axis]) => {
-    const [lo, hi] = sliderDomain(axis);
-    const toSlider = (v: number) => (axis.scale === "log" ? Math.log10(v) : v);
-    const fromSlider = (s: number) => (axis.scale === "log" ? 10 ** s : s);
-    const out = h("output", {}, fmt(inputs[key]));
-    const input = h("input", {
-      type: "range",
-      min: toSlider(lo),
-      max: toSlider(hi),
-      step: (toSlider(hi) - toSlider(lo)) / 200,
-      value: toSlider(inputs[key]),
-      "aria-label": axis.label,
-    });
-    input.addEventListener("input", () => {
-      inputs[key] = fromSlider(Number(input.value));
-      out.textContent = fmt(inputs[key]);
-      rememberInput(law, key, inputs[key]);
-      redraw();
-    });
-    return h("label", { class: "slider" }, h("span", {}, axisTitle(axis)), input, out);
+  const sliders = inputSliders(law, inputs, (key, value) => {
+    rememberInput(law, key, value);
+    redraw();
   });
 
   const toggle = (axisKey: "x" | "y") => {
@@ -292,15 +278,7 @@ export function lawCard(atlas: Atlas, source: SourceOut, law: Law): HTMLElement 
     tableBox.hidden = !tableBox.hidden;
     showData.setAttribute("aria-pressed", String(!tableBox.hidden));
     if (!tableBox.hidden) {
-      tableBox.replaceChildren(
-        law.points.length
-          ? dataTable(
-              [law.x.label, law.y.label, "low", "high", "label", "provenance", "where"],
-              law.points.map((p) => [fmtX(law.x, p.x), p.y, p.y_err?.[0] ?? "", p.y_err?.[1] ?? "", p.label, p.provenance, locatorText(p.locator)]),
-              `${source.id}-${law.id}.csv`,
-            )
-          : dataTable([law.x.label, law.y.label, "region"], curveRows(law, inputs), `${source.id}-${law.id}-curve.csv`),
-      );
+      tableBox.replaceChildren(lawDataTable(source, law, inputs));
     }
   });
 

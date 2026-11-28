@@ -106,7 +106,7 @@ blockquote.quote footer { font-size: 0.8rem; color: var(--muted); }
 .chart-tools { display: flex; flex-wrap: wrap; gap: 0.5rem 1rem; align-items: center; margin: 0.4rem 0; font-size: 0.85rem; color: var(--ink-2); }
 .chart-tools button, .btn { font: inherit; font-size: 0.82rem; background: var(--surface); color: var(--ink-1); border: 1px solid var(--border); border-radius: 6px; padding: 0.2rem 0.6rem; cursor: pointer; }
 .chart-tools button[aria-pressed="true"] { background: var(--accent-wash); border-color: var(--axis); }
-.slider { display: grid; grid-template-columns: minmax(8rem, auto) 1fr minmax(6rem, auto); gap: 0.6rem; align-items: center; font-size: 0.85rem; margin: 0.35rem 0; }
+.slider { display: grid; grid-template-columns: minmax(6rem, 38%) minmax(6rem, 1fr) minmax(4.5rem, auto); gap: 0.6rem; align-items: center; font-size: 0.85rem; margin: 0.35rem 0; }
 .slider input[type="range"] { width: 100%; accent-color: var(--ink-2); }
 .slider output { font-variant-numeric: tabular-nums; }
 .how-to { font-size: 0.85rem; color: var(--ink-2); }
@@ -132,3 +132,20 @@ dl.glossary dd { margin: 0.2rem 0 0; color: var(--ink-2); }
 
 /* Form controls never overflow narrow screens */
 select, input[type="search"] { max-width: 100%; }
+
+/* Overview page: tiles, chapter band, chips */
+.tile { position: relative; overflow: hidden; padding-top: 1.2rem; }
+.tile-band { position: absolute; top: 0; left: 0; right: 0; height: 4px; }
+.tile h3 { font-size: 1.08rem; }
+.tile-eq .tex { font-size: 0.92rem; }
+table.data.compact td { padding: 0.15rem 0.4rem; font-size: 0.8rem; }
+.stat-chips { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0.4rem 0; }
+.stat-chips > p { flex-basis: 100%; }
+.chip { display: flex; flex-direction: column; gap: 0.1rem; border: 1px solid var(--border); border-radius: 8px; padding: 0.35rem 0.55rem; background: var(--page); min-width: 7.5rem; }
+.chip-value { font-weight: 600; font-size: 1.02rem; }
+.chip-label { font-size: 0.75rem; color: var(--ink-2); }
+.chip .badge { align-self: flex-start; font-size: 0.68rem; }
+.chip-toggle { font: inherit; font-size: 0.82rem; display: inline-flex; align-items: center; background: var(--surface); color: var(--ink-1); border: 1px solid var(--border); border-radius: 999px; padding: 0.2rem 0.7rem; cursor: pointer; }
+.chip-toggle[aria-pressed="false"] { opacity: 0.45; }
+.jump { margin: 0.5rem 0 1rem; color: var(--ink-2); }
+.overview-grid { align-items: start; }

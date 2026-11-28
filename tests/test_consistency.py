@@ -69,6 +69,18 @@ def test_scalerl_sigmoid_reaches_half_gain_at_midpoint():
     assert atlas.forms["sigmoid_saturating"].evaluate(values) == pytest.approx(law.params["A"].value / 2)
 
 
+def test_chinchilla_form_corner_plausibility_finding(c):
+    """Finding: evaluated in raw counts at the largest fitted N and D, Chinchilla's reducible loss is a
+    fraction of E, while four of Aghajanyan et al.'s uni-modal fits (text, code, image, image-text)
+    give a reducible loss several times E, i.e. constants that cannot reproduce measured losses as
+    printed (the paper does not state units). Flagged in the source's caveats."""
+    corners = c["chinchilla_form_corner_plausibility"]
+    assert corners["hoffmann2022/parametric-loss"]["ratio_to_E"] < 1
+    assert corners["besiroglu2024/replication-fit"]["ratio_to_E"] < 1
+    implausible = {law for law, v in corners.items() if v["ratio_to_E"] > 1}
+    assert implausible == {f"aghajanyan2023/{m}" for m in ("text", "code", "image", "image-text")}
+
+
 def test_o1_last_test_time_point_matches_reported_pass1(c):
     """The highest digitized test-time point of the o1 chart matches the reported pass@1 within reading error."""
     assert c["o1_highest_test_time_point_percent"] == pytest.approx(c["o1_reported_pass1_percent"], abs=1.5)

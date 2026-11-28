@@ -29,6 +29,19 @@ Each check recomputes a quantity from the curated constants and compares it with
 | Chinchilla Table 3, 6ND / C for the 520B row | 1.001 | paper's FLOP count vs 6ND: 0.99-1.10 (Table A4) |
 | Chinchilla Table 3, 6ND / C for the 1T row | 1.002 | paper's FLOP count vs 6ND: 0.99-1.10 (Table A4) |
 | Chinchilla Table 3, 6ND / C for the 10T row | 0.998 | paper's FLOP count vs 6ND: 0.99-1.10 (Table A4) |
+
+| Chinchilla-form fit | largest N fitted | largest D fitted | E | reducible loss there | ratio to E | verdict |
+|---|---|---|---|---|---|---|
+| aghajanyan2023/image-text | 3e+10 | 1e+11 | 2.47 | 58.316 | 23.61 | implausible |
+| aghajanyan2023/image | 3e+10 | 1e+11 | 2.84 | 47.335 | 16.67 | implausible |
+| aghajanyan2023/code | 3e+10 | 1e+11 | 0.16 | 1.435 | 8.97 | implausible |
+| aghajanyan2023/text | 3e+10 | 1e+11 | 2.42 | 13.961 | 5.77 | implausible |
+| aghajanyan2023/speech-text | 3e+10 | 1e+11 | 2.69 | 0.617 | 0.23 | plausible |
+| hoffmann2022/parametric-loss | 1.6e+10 | 5e+11 | 1.69 | 0.356 | 0.21 | plausible |
+| besiroglu2024/hoffmann-unrounded | 1.6e+10 | 5e+11 | 1.6934 | 0.331 | 0.20 | plausible |
+| aghajanyan2023/speech | 3e+10 | 1e+11 | 3.02 | 0.557 | 0.18 | plausible |
+| besiroglu2024/replication-fit | 1.6e+10 | 5e+11 | 1.8172 | 0.246 | 0.14 | plausible |
+| aghajanyan2023/molecules | 3e+10 | 1e+11 | 2.39 | 0.282 | 0.12 | plausible |
 <!-- END atlas:a3-findings -->
 
 ## Findings
@@ -43,6 +56,10 @@ Each check recomputes a quantity from the curated constants and compares it with
    - The replication fit implies a ratio close to the "around 20" rule of thumb.
    - The original fit implies several times more. With the printed constants the ratio is higher still, so rounding alone changes this derived prescription substantially.
 4. **ScaleRL.** The asymptotes refitted over different windows stay within the paper's stated error margin.
-5. **o1.** The highest digitized test-time point agrees with the single-sample score stated in the post's text, within reading error. This independently checks the digitization calibration.
+5. **Plausibility of Chinchilla-form fits.** Each fit with stated fitted ranges is evaluated at the largest model and data sizes it was fitted on.
+   - Chinchilla, its replication, and three of Aghajanyan et al.'s modalities (speech, speech-text, molecules) give a reducible loss that is a fraction of the irreducible term, as a fit to measured losses should.
+   - The other four Aghajanyan et al. fits (text, code, image, image-text) give a reducible loss several times the irreducible term. Their printed constants cannot reproduce measured losses when evaluated in raw parameter and token counts, and the paper does not state other units.
+   - This is flagged in the source's caveats and on its overview tile. It was found after the protocol was written (post-hoc check).
+6. **o1.** The highest digitized test-time point agrees with the single-sample score stated in the post's text, within reading error. This independently checks the digitization calibration.
 
 The checks run on every commit; see the CI workflow.

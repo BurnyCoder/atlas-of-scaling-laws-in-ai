@@ -53,6 +53,11 @@ export function homeView(atlas: Atlas): HTMLElement {
       "Scaling laws reported across AI research, model releases and blog posts, redrawn from the numbers the authors published. Every quote and constant is checked against its source, every point says where it came from, and every curve shows where its data ends and extrapolation begins.",
     ),
     h(
+      "p",
+      {},
+      h("a", { class: "btn", href: "#/overview", style: "font-size:1rem;padding:0.45rem 0.9rem;text-decoration:none" }, "See all the most important scaling laws on one page →"),
+    ),
+    h(
       "div",
       { class: "grid cols-4" },
       statTile("Sources", String(atlas.meta.n_sources), `${nFeatured} featured with full explorers`),

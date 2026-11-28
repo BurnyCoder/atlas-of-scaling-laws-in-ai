@@ -286,6 +286,21 @@ class MetaOut(_Strict):
     n_points: int
 
 
+class OverviewItem(_Strict):
+    """One tile of the overview page: a law, or several laws with the same axes drawn together."""
+
+    title: str = Field("", description="Tile title; defaults to the (first) law's name.")
+    laws: list[str] = Field(min_length=1, description="Qualified law ids 'source_id/law_id'; several are overlaid.")
+    note: str = Field("", description="Why this matters (prose; numbers only via templates of the first source).")
+
+
+class OverviewGroup(_Strict):
+    """Overview tiles of one chapter, in display order."""
+
+    chapter: Category
+    items: list[OverviewItem]
+
+
 class AtlasOut(_Strict):
     """Root of web/public/data/atlas.json."""
 
@@ -293,3 +308,4 @@ class AtlasOut(_Strict):
     categories: list[CategoryOut]
     forms: list[FormOut]
     sources: list[SourceOut]
+    overview: list[OverviewGroup] = Field(default_factory=list, description="Curated overview page (data/overview.yaml).")

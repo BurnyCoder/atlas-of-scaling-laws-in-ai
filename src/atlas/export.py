@@ -123,7 +123,7 @@ def build_export(atlas: Atlas, verdicts: dict[str, dict]) -> AtlasOut:
         for i, (cid, title) in enumerate(CATEGORY_TITLES.items())
     ]
     forms = [FormOut(id=f.id, name=f.name, description=f.description, inputs=f.inputs, params=f.params, output=f.output, latex=f.latex, exponents=f.exponents) for f in atlas.forms.values()]
-    return AtlasOut(meta=meta, categories=categories, forms=forms, sources=sources)
+    return AtlasOut(meta=meta, categories=categories, forms=forms, sources=sources, overview=atlas.overview)
 
 
 def write_export(atlas: Atlas, verdicts: dict[str, dict], data_dir: Path = WEB_DATA, generated_dir: Path = WEB_GENERATED) -> list[Path]:

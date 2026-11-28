@@ -68,8 +68,34 @@ export async function draw(el: HTMLElement, data: Data[], layout: Partial<Layout
   await P.react(el, data, layout, plotConfig);
 }
 
+let observer: IntersectionObserver | null = null;
+const pending = new Map<Element, () => void>();
+
+/**
+ * Run `render` when `el` first scrolls near the viewport (pages with dozens of charts stay fast).
+ * IntersectionObserver: https://developer.mozilla.org/en-US/docs/Web/API/Intersection_Observer_API
+ */
+export function whenVisible(el: HTMLElement, render: () => void): void {
+  observer ??= new IntersectionObserver(
+    (entries) => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue;
+        const fn = pending.get(entry.target);
+        pending.delete(entry.target);
+        observer?.unobserve(entry.target);
+        fn?.();
+      }
+    },
+    { rootMargin: "400px 0px" },
+  );
+  pending.set(el, render);
+  observer.observe(el);
+}
+
 /** Free every chart of the previous view (Plotly keeps listeners and WebGL contexts otherwise). */
 export async function purgeAll(): Promise<void> {
+  for (const el of pending.keys()) observer?.unobserve(el);
+  pending.clear();
   if (!live.size) return;
   const P = await loadPlotly();
   for (const el of live) P.purge(el);
