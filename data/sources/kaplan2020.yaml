@@ -1,0 +1,177 @@
+# Kaplan et al. (OpenAI): power laws of loss in non-embedding parameters, data and compute.
+# Read from arXiv HTML v1 (https://arxiv.org/html/2001.08361v1) with `atlas grep`.
+# The paper reports different constants for different fits; each fit is its own law here:
+#   Eq. 1.1-1.3 (= Table 4) single-variable laws, Table 4's fixed-batch L(C) (not C_min),
+#   Table 2 joint L(N, D), Table 3 joint L(N, S), Table 6 compute-efficient allocation.
+# Scale constants are printed as LaTeX "a\times 10^{b}" or "a\cdot 10^{b}", which the number
+# matcher does not parse, so each carries a `manual` note naming its exact location.
+id: kaplan2020
+title: Scaling Laws for Neural Language Models
+authors: [Jared Kaplan, Sam McCandlish, Tom Henighan, Tom B. Brown, Benjamin Chess, Rewon Child, Scott Gray, Alec Radford, Jeffrey Wu, Dario Amodei]
+org: OpenAI
+date: 2020-01-23
+type: paper
+url: https://arxiv.org/abs/2001.08361
+arxiv_id: "2001.08361"
+arxiv_version: 1
+accessed: 2026-11-28
+license: arXiv-nonexclusive
+tier: featured
+categories: [pretraining]
+claim_strength: law
+quotes:
+  - text: "optimally compute-efficient training involves training very large models on a relatively modest amount of data"
+    locator: {kind: abstract}
+laws:
+  - id: loss-params
+    name: "L(N): loss against non-embedding parameters (Eq. 1.1)"
+    summary: Test loss of models trained to convergence on enough data, as a pure power law in non-embedding parameters.
+    form: power_law
+    params:
+      x_c:
+        value: 8.8e13
+        locator: {kind: equation, ref: "Eq. 1.1 (also Table 4)"}
+        manual: {date: 2026-11-28, evidence_url: "https://arxiv.org/html/2001.08361v1", note: "Eq. 1.1 alttext reads N_{c}\\sim 8.8\\times 10^{13} (non-embedding parameters); Table 4 repeats N_{c}=8.8\\times 10^{13}. LaTeX \\times is not parsed by the matcher."}
+      alpha: {value: 0.076, locator: {kind: equation, ref: "Eq. 1.1 (also Table 4)"}}
+    x: {label: Non-embedding parameters, symbol: x, unit: parameters, scale: log, fit_range: [768, 1.5e9]}
+    y: &loss {label: Test loss, unit: nats per token, scale: linear}
+    setup: &setup
+      metric: cross-entropy test loss on WebText2, averaged over a context of tokens
+      metric_unit: nats per token
+      eval_set: WebText2 test distribution
+      tokenizer: byte-pair encoding (GPT-2 vocabulary)
+      param_def: non-embedding
+      compute_unit: PF-days (one PF-day is 8.64e19 FLOP)
+      flop_convention: "C ≈ 6NBS, non-embedding training compute only"
+      loss_kind: total
+      notes: N excludes all vocabulary and positional embeddings. The fits are pure power laws with no irreducible term, so the loss is total loss modelled as if its floor were zero.
+    fit_method: Power-law fit to models trained near convergence on the full dataset (Sec. 3); the fit range is the range of model sizes stated for the whole study.
+    notes: Eq. 1.1 and Table 4 print the same constants. The joint fits of Table 2 and Table 3 obtain a different scale constant for the same variable.
+  - id: loss-data
+    name: "L(D): loss against dataset size (Eq. 1.2)"
+    summary: Test loss of large models trained with early stopping on a limited dataset, as a pure power law in training tokens.
+    form: power_law
+    params:
+      x_c:
+        value: 5.4e13
+        locator: {kind: equation, ref: "Eq. 1.2 (also Table 4)"}
+        manual: {date: 2026-11-28, evidence_url: "https://arxiv.org/html/2001.08361v1", note: "Eq. 1.2 alttext reads D_{c}\\sim 5.4\\times 10^{13} (tokens); Table 4 repeats D_{c}=5.4\\times 10^{13}. LaTeX \\times is not parsed by the matcher."}
+      alpha: {value: 0.095, locator: {kind: equation, ref: "Eq. 1.2 (also Table 4)"}}
+    x: {label: Training tokens, symbol: x, unit: tokens, scale: log, fit_range: [2.2e7, 2.3e10]}
+    y: *loss
+    setup: *setup
+    fit_method: Power-law fit to large models trained with early stopping on subsets of WebText2; the fit range is the range of dataset sizes stated for the whole study (Sec. 3).
+    notes: The joint fit of Table 2 gives a steeper data exponent and a smaller scale constant than this single-variable law.
+  - id: loss-compute-min
+    name: "L(C_min): loss against minimum compute (Eq. 1.3)"
+    summary: Test loss on the compute-efficient frontier, against the compute that would be needed at a batch size far below the critical batch size.
+    form: power_law
+    params:
+      x_c:
+        value: 3.1e8
+        locator: {kind: equation, ref: "Eq. 1.3 (also Table 4)"}
+        manual: {date: 2026-11-28, evidence_url: "https://arxiv.org/html/2001.08361v1", note: "Eq. 1.3 alttext reads C_{c}^{min}\\sim 3.1\\times 10^{8} (PF-days); Table 4 repeats C_{c}^{min}=3.1\\times 10^{8} PF-days. LaTeX \\times is not parsed by the matcher."}
+      alpha: {value: 0.050, locator: {kind: equation, ref: "Eq. 1.3 (also Table 4)"}}
+    x: &cmin {label: Minimum training compute C_min, symbol: x, unit: PF-days, scale: log, plot_range: [1.0e-9, 1.0e1]}
+    y: *loss
+    setup: *setup
+    fit_method: "Power law fitted to the compute-efficient frontier after adjusting each run to training far below the critical batch size (Sec. 6.1, App. B); one-layer models excluded"
+    notes: The paper states that these relations hold across about eight orders of magnitude in C_min, but gives no numeric endpoints, so the plotted range is display-only.
+  - id: loss-compute
+    name: "L(C): loss against compute at fixed batch size (Table 4)"
+    summary: The purely empirical compute trend before the batch-size adjustment, which has a steeper exponent than the adjusted C_min trend.
+    form: power_law
+    params:
+      x_c:
+        value: 1.6e7
+        locator: {kind: table, ref: "Table 4"}
+        manual: {date: 2026-11-28, evidence_url: "https://arxiv.org/html/2001.08361v1", note: "Table 4 alttext reads C_{c}=1.6\\times 10^{7} PF-days next to alpha_C=0.057. LaTeX \\times is not parsed by the matcher."}
+      alpha: {value: 0.057, locator: {kind: table, ref: "Table 4"}}
+    x: {label: Training compute C, symbol: x, unit: PF-days, scale: log, plot_range: [1.0e-9, 1.0e1]}
+    y: *loss
+    setup: *setup
+    fit_method: Power law fitted to the fully empirical compute frontier (Figure 13 compares it with the adjusted C_min trend)
+    notes: Not the law usually quoted. It uses compute C as actually spent rather than the adjusted minimum compute C_min, hence a different exponent and scale constant.
+  - id: joint-nd
+    name: "L(N, D): joint loss in parameters and data (Eq. 1.5, Table 2)"
+    summary: Early-stopped test loss as a function of both non-embedding parameters and dataset size, which governs overfitting.
+    form: kaplan_nd
+    params:
+      N_c:
+        value: 6.4e13
+        locator: {kind: table, ref: "Table 2"}
+        manual: {date: 2026-11-28, evidence_url: "https://arxiv.org/html/2001.08361v1", note: "Table 2 (Fits to L(N,D)) alttext lists values 0.076 0.103 6.4\\times 10^{13} 1.8\\times 10^{13} for alpha_N, alpha_D, N_c, D_c. LaTeX \\times is not parsed by the matcher."}
+      D_c:
+        value: 1.8e13
+        locator: {kind: table, ref: "Table 2"}
+        manual: {date: 2026-11-28, evidence_url: "https://arxiv.org/html/2001.08361v1", note: "Table 2 (Fits to L(N,D)) alttext lists D_c = 1.8\\times 10^{13}. LaTeX \\times is not parsed by the matcher."}
+      alpha_N: {value: 0.076, locator: {kind: table, ref: "Table 2"}}
+      alpha_D: {value: 0.103, locator: {kind: table, ref: "Table 2"}}
+    x: {label: Non-embedding parameters, symbol: N, unit: parameters, scale: log, fit_range: [768, 1.5e9]}
+    y: *loss
+    other_inputs:
+      D: {label: Training tokens, unit: tokens, scale: log, fit_range: [2.2e7, 2.3e10], default: 1.0e10}
+    setup: *setup
+    fit_method: Four-parameter fit of Eq. 1.5 to early-stopped runs (Sec. 4, Figure 9); the paper notes a poor fit only for the most reduced dataset
+    notes: The data exponent and both scale constants differ from the single-variable laws of Eq. 1.1 and Eq. 1.2, although the model-size exponent matches.
+  - id: joint-ns
+    name: "L(N, S): joint loss in parameters and training steps (Eq. 1.6, Table 3)"
+    summary: Loss during training in the infinite-data limit, as the sum of a parameter term and a term in the minimum number of optimization steps.
+    form: kaplan_ns
+    params:
+      N_c:
+        value: 6.5e13
+        locator: {kind: table, ref: "Table 3"}
+        manual: {date: 2026-11-28, evidence_url: "https://arxiv.org/html/2001.08361v1", note: "Table 3 (Fits to L(N,S)) alttext lists values 0.077 0.76 6.5\\times 10^{13} 2.1\\times 10^{3} for alpha_N, alpha_S, N_c, S_c. LaTeX \\times is not parsed by the matcher."}
+      S_c:
+        value: 2.1e3
+        locator: {kind: table, ref: "Table 3"}
+        manual: {date: 2026-11-28, evidence_url: "https://arxiv.org/html/2001.08361v1", note: "Table 3 alttext lists S_c = 2.1\\times 10^{3} (steps); Eq. 1.6 text repeats S_{c}\\approx 2.1\\times 10^{3}. LaTeX \\times is not parsed by the matcher."}
+      alpha_N: {value: 0.077, locator: {kind: table, ref: "Table 3"}}
+      alpha_S: {value: 0.76, locator: {kind: table, ref: "Table 3"}}
+    x: {label: Non-embedding parameters, symbol: N, unit: parameters, scale: log, fit_range: [768, 1.5e9]}
+    y: *loss
+    other_inputs:
+      S: {label: Minimum optimization steps S_min, unit: steps, scale: log, plot_range: [1.0e3, 1.0e6], default: 1.0e5}
+    setup: *setup
+    fit_method: Fit of Eq. 5.6 to all training steps after learning-rate warmup of Adam-optimized runs (Sec. 5.2)
+    notes: The second input is the minimum number of steps S_min, the step count rescaled to training at a batch size far above the critical batch size (Eq. 5.4), not the raw step count.
+  - id: optimal-params
+    name: "N_opt(C_min): compute-efficient model size (Table 6)"
+    summary: Non-embedding parameters of the compute-efficient model for a given minimum compute budget.
+    form: power_law_scale
+    params:
+      k:
+        value: 1.3e9
+        locator: {kind: table, ref: "Table 6"}
+        manual: {date: 2026-11-28, evidence_url: "https://arxiv.org/html/2001.08361v1", note: "Table 6 alttext reads N_{opt}=N_{e}\\cdot C_{min}^{p_{N}} with p_{N}=0.73 and N_{e}=1.3\\cdot 10^{9} params (C_min in PF-days). LaTeX \\cdot 10^{9} is not parsed by the matcher."}
+      a: {value: 0.73, locator: {kind: table, ref: "Table 6 (also Eq. 6.1)"}}
+    x: *cmin
+    y: {label: Compute-efficient non-embedding parameters, unit: parameters, scale: log}
+    setup: *setup
+    fit_method: Power law through the model sizes that reach each loss with minimum compute (Sec. 6.1, Figure 14)
+    notes: Because the scale constant multiplies compute in PF-days, the curve must be read with compute in PF-days, not FLOPs.
+  - id: optimal-data
+    name: "D_opt(C_min): compute-efficient dataset size (Table 6)"
+    summary: Training tokens processed by the compute-efficient model in a single epoch, for a given minimum compute budget.
+    form: power_law_scale
+    params:
+      k:
+        value: 2.0e10
+        locator: {kind: table, ref: "Table 6"}
+        manual: {date: 2026-11-28, evidence_url: "https://arxiv.org/html/2001.08361v1", note: "Table 6 alttext reads D_{opt}=D_{e}\\cdot C_{min}^{p_{D}} (1 epoch) with p_{D}=0.27 and D_{e}=2\\cdot 10^{10} tokens. LaTeX \\cdot 10^{10} is not parsed by the matcher."}
+      a: {value: 0.27, locator: {kind: table, ref: "Table 6"}}
+    x: *cmin
+    y: {label: Compute-efficient training tokens, unit: tokens, scale: log}
+    setup: *setup
+    fit_method: Derived from the compute-efficient frontier fits (Sec. 6, App. B)
+caveats:
+  - text: Later work traced the steep model-size exponent of the allocation rule to methodology rather than to language modelling itself. Counting non-embedding instead of total parameters at small scale, leaving out the compute of the output layer, and a fixed long warmup with untuned optimizer settings all push the exponent up; with these corrected, the allocation is close to the one Chinchilla reported.
+    cites: [porian2024, pearce2024, hoffmann2022]
+  - text: The constants depend on the tokenizer and dataset, parameters exclude embeddings, and compute is counted in PF-days without embedding compute, so values cannot be compared directly with laws that count total parameters or FLOPs.
+    cites: [self]
+  - text: The laws are pure power laws without an irreducible term. The paper itself points out that the data-limited and compute-limited trends must cross at large scale, so the laws have to break down before that point.
+    cites: [self]
+explain:
+  layman: Language models get predictably better as they get bigger, see more text, or are trained with more computing power, each following a straight line on log-log axes. The paper concluded that a growing budget should go mostly into bigger models trained on comparatively little data, advice that later studies revised.
+  expert: "Single-variable fits give exponents of {{loss-params.alpha}} in non-embedding parameters, {{loss-data.alpha}} in tokens and {{loss-compute-min.alpha}} in minimum compute (PF-days). The compute-efficient frontier scales model size as C_min to the power {{optimal-params.a}} and data as C_min to the power {{optimal-data.a}}. Constants differ between fits: the joint L(N, D) fit gives a data exponent of {{joint-nd.alpha_D}}, and the fixed-batch compute trend an exponent of {{loss-compute.alpha}}."

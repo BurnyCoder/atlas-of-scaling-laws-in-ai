@@ -1,0 +1,59 @@
+# MiniCPM: data-model scaling law measured cheaply with the warmup-stable-decay (WSD) schedule.
+# Read from arXiv HTML v3 (https://arxiv.org/html/2404.06395v3); CC BY 4.0. The per-corpus fitted
+# constants appear only in figure text boxes; the text reports exponents averaged over corpora.
+id: hu2024minicpm
+title: "MiniCPM: Unveiling the Potential of Small Language Models with Scalable Training Strategies"
+authors: [Shengding Hu, Yuge Tu, Xu Han, Chaoqun He, Ganqu Cui, Xiang Long, Zhi Zheng, Yewei Fang, Yuxiang Huang, Weilin Zhao, Xinrong Zhang, Zheng Leng Thai, Kaihuo Zhang, Chongyi Wang, Yuan Yao, Chenyang Zhao, Jie Zhou, Jie Cai, Zhongwu Zhai, Ning Ding, Chao Jia, Guoyang Zeng, Dahai Li, Zhiyuan Liu, Maosong Sun]
+org: Tsinghua University / ModelBest
+date: 2024-04-09
+type: paper
+url: https://arxiv.org/abs/2404.06395
+arxiv_id: "2404.06395"
+arxiv_version: 3
+accessed: 2026-11-28
+license: CC-BY-4.0
+tier: featured
+categories: [pretraining]
+claim_strength: law
+vendor_reported: true
+quotes:
+  - text: "the data size should be 192 times larger than the model size on average, as opposed to 20 times in Hoffmann et al. (2022)"
+    locator: {kind: section, ref: "Sec. 4.5"}
+  - text: "With WSD LRS, we are now able to efficiently study data-model scaling law without extensive retraining experiments on both axes of model and data"
+    locator: {kind: abstract}
+laws:
+  - id: ratio-trend
+    name: Compute-optimal parameter-to-token ratio against compute (Eq. 3)
+    summary: The optimal ratio of parameters to training tokens drifts slowly with compute, as compute to the power eta, so data should grow slightly faster than model size.
+    form: proportional
+    params:
+      a: {value: -0.10, locator: {kind: section, ref: "Sec. 4.5 (eta, average over corpora)"}, note: "eta = (beta - alpha)/(alpha + beta) in N_opt/D_opt = K^2 (C/6)^eta."}
+    stats:
+      alpha: {value: 0.29, locator: {kind: section, ref: "Sec. 4.5 (average over corpora)"}, note: "Parameter exponent of L(N, D) = C_N N^-alpha + C_D D^-beta + L_0."}
+      beta: {value: 0.23, locator: {kind: section, ref: "Sec. 4.5 (average over corpora)"}}
+      K_squared: {value: 0.01, locator: {kind: section, ref: "Sec. 4.5 (average over corpora)"}, note: "Printed to one significant digit."}
+      tokens_per_param_avg: {value: 192, locator: {kind: section, ref: "Sec. 4.5"}}
+      tokens_per_param_chinchilla_cited: {value: 20, locator: {kind: section, ref: "Sec. 4.5"}, note: "The Chinchilla ratio as quoted by the paper for comparison."}
+    x: {label: Training compute, symbol: x, unit: FLOPs, scale: log, plot_range: [1.0e18, 1.0e22]}
+    y: {label: Compute-optimal parameters per token (relative), unit: relative to reference, scale: log}
+    other_inputs:
+      x_ref: {label: Reference compute, unit: FLOPs, scale: log, default: 1.0e20}
+    setup:
+      metric: final loss per byte on five held-out evaluation datasets, fitted with a Chinchilla-form law
+      metric_unit: loss per byte
+      eval_set: five held-out evaluation datasets
+      param_def: unknown
+      compute_unit: FLOPs
+      flop_convention: "C = 6ND"
+      loss_kind: total
+      notes: Models of six sizes, each decayed from stable-stage checkpoints at six data budgets proportional to model size, using the WSD schedule. Losses are averaged per byte so that different tokenizers could be compared. The plotted compute range is display-only.
+    fit_method: "scipy curve_fit of L(N, D) = C_N N^-alpha + C_D D^-beta + L_0 per evaluation corpus; exponents averaged over corpora (Sec. 4.5, Figures 10 and 17)"
+    notes: The ratio law follows from the fitted loss law with compute counted as six FLOPs per parameter per token. Because the parameter exponent exceeds the data exponent, eta is negative and the parameter-to-token ratio falls slowly with compute.
+caveats:
+  - text: The exponents are averages over evaluation corpora, the per-corpus constants are printed only inside figures, and the ratio prefactor is printed to one significant digit, so the absolute ratio cannot be recomputed precisely from the text.
+    cites: [self]
+  - text: The paper attributes the much higher data-to-model ratio than Chinchilla's to Chinchilla's older training configuration, and the models studied are small.
+    cites: [self, hoffmann2022]
+explain:
+  layman: The MiniCPM team found a cheap way to measure how a training budget should be split between model size and data, using a learning-rate schedule that lets one run be cut off at many data sizes. Their small models wanted far more data per parameter than the well-known Chinchilla rule.
+  expert: "Averaged over corpora, the Chinchilla-form fit gives alpha {{ratio-trend.alpha}} and beta {{ratio-trend.beta}}, so N_opt/D_opt ∝ C^eta with eta {{ratio-trend.a}}. The average compute-optimal ratio is {{ratio-trend.tokens_per_param_avg}} tokens per parameter, against the Chinchilla value of {{ratio-trend.tokens_per_param_chinchilla_cited}} quoted by the paper."

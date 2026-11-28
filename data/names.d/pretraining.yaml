@@ -1,0 +1,9 @@
+# Names and metric labels with digits used in prose by the `pretraining` curation batch.
+# They are labels, not quantities; never add a bare number here.
+- "top-1"
+- "top-5"
+- "Deep Speech 2"
+- "WebText2"
+- "OpenWebText2"
+- "Llama 2"
+- "C4"

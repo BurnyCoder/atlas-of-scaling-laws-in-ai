@@ -1,0 +1,209 @@
+# Porian et al.: step-by-step corrections that move the compute-optimal exponent from Kaplan's
+# value to Chinchilla's. Read from arXiv HTML v4 (https://arxiv.org/html/2406.19146v4); CC BY 4.0.
+# Each row of Table 1 is one `proportional` law (N* ∝ C^a) with its 95% interval, R^2 and the
+# range of compute-optimal tokens per parameter over the FLOP grid.
+id: porian2024
+title: Resolving Discrepancies in Compute-Optimal Scaling of Language Models
+authors: [Tomer Porian, Mitchell Wortsman, Jenia Jitsev, Ludwig Schmidt, Yair Carmon]
+org: Tel Aviv University
+date: 2024-06-27
+type: paper
+url: https://arxiv.org/abs/2406.19146
+arxiv_id: "2406.19146"
+arxiv_version: 4
+accessed: 2026-11-28
+license: CC-BY-4.0
+tier: featured
+categories: [pretraining]
+claim_strength: law
+disputes:
+  - id: kaplan2020
+    note: Reproduces the Kaplan compute-optimal exponent and shows that counting the output layer's compute, shortening the warmup and tuning the optimizer at each scale bring it down to the Chinchilla value.
+quotes:
+  - text: "We explain the discrepancy by reproducing the Kaplan et al. scaling law on two datasets (OpenWebText2 and RefinedWeb) and identifying three factors causing the difference: last layer computational cost, warmup duration, and scale-dependent optimizer tuning."
+    locator: {kind: abstract}
+  - text: "we find that careful learning rate decay is not essential for the validity of their scaling law"
+    locator: {kind: abstract}
+laws:
+  - id: kaplan-repro-owt2
+    name: "Step 1: reproducing Kaplan et al. (OpenWebText2)"
+    summary: Compute-optimal model size against compute with Kaplan's setup, counting parameters without the output layer.
+    form: proportional
+    params:
+      a: {value: 0.864, ci: [0.82, 0.90], locator: {kind: table, ref: "Table 1"}}
+    stats:
+      r_squared: {value: 0.998, locator: {kind: table, ref: "Table 1"}}
+      tokens_per_param_min: {value: 5, locator: {kind: table, ref: "Table 1"}, note: "Lower end of the compute-optimal tokens-per-parameter range over the FLOP grid."}
+      tokens_per_param_max: {value: 2617, locator: {kind: table, ref: "Table 1"}}
+    x: &compute {label: Training compute, symbol: x, unit: FLOPs, scale: log, plot_range: [1.0e16, 1.0e20]}
+    y: &nstar {label: Compute-optimal model size (relative), unit: relative to reference, scale: log}
+    other_inputs: &xref
+      x_ref: {label: Reference compute, unit: FLOPs, scale: log, default: 1.0e18}
+    setup: &setup
+      metric: compute-optimal model size N* at each FLOP budget, estimated from IsoFLOP curves of validation loss
+      metric_unit: parameters (relative)
+      eval_set: held-out split of the training dataset
+      param_def: non-embedding
+      compute_unit: FLOPs
+      flop_convention: "FLOPs(N, D) ≈ 6ND"
+      loss_kind: total
+      notes: N counts all linear layers including the output head and excluding embeddings (no weight tying). For the Kaplan reproduction rows only, the head is also excluded, as in Kaplan et al. Evaluations fall on a FLOP grid that doubles from its smallest budget (Sec. 2.2); the plotted range is display-only.
+    fit_method: &fit "Noise-and-interpolate estimate of N* per FLOP budget (Akima interpolation of IsoFLOP curves), then a power-law fit; 95% bootstrap confidence intervals (Sec. 2.3, App. D)"
+  - id: kaplan-repro-rw
+    name: "Step 1: reproducing Kaplan et al. (RefinedWeb)"
+    summary: The same reproduction on RefinedWeb.
+    form: proportional
+    params:
+      a: {value: 0.835, ci: [0.82, 0.85], locator: {kind: table, ref: "Table 1"}}
+    stats:
+      r_squared: {value: 0.999, locator: {kind: table, ref: "Table 1"}}
+      tokens_per_param_min: {value: 8, locator: {kind: table, ref: "Table 1"}}
+      tokens_per_param_max: {value: 1536, locator: {kind: table, ref: "Table 1"}}
+    x: *compute
+    y: *nstar
+    other_inputs: *xref
+    setup: *setup
+    fit_method: *fit
+  - id: head-flops-owt2
+    name: "Step 2: counting last-layer FLOPs (OpenWebText2)"
+    summary: Including the output layer in the parameter and FLOP count lowers the exponent substantially.
+    form: proportional
+    params:
+      a: {value: 0.699, ci: [0.66, 0.72], locator: {kind: table, ref: "Table 1"}}
+    stats:
+      r_squared: {value: 0.998, locator: {kind: table, ref: "Table 1"}}
+      tokens_per_param_min: {value: 8, locator: {kind: table, ref: "Table 1"}}
+      tokens_per_param_max: {value: 262, locator: {kind: table, ref: "Table 1"}}
+    x: *compute
+    y: *nstar
+    other_inputs: *xref
+    setup: *setup
+    fit_method: *fit
+  - id: head-flops-rw
+    name: "Step 2: counting last-layer FLOPs (RefinedWeb)"
+    summary: The same correction on RefinedWeb.
+    form: proportional
+    params:
+      a: {value: 0.706, ci: [0.69, 0.72], locator: {kind: table, ref: "Table 1"}}
+    stats:
+      r_squared: {value: 0.998, locator: {kind: table, ref: "Table 1"}}
+      tokens_per_param_min: {value: 9, locator: {kind: table, ref: "Table 1"}}
+      tokens_per_param_max: {value: 232, locator: {kind: table, ref: "Table 1"}}
+    x: *compute
+    y: *nstar
+    other_inputs: *xref
+    setup: *setup
+    fit_method: *fit
+  - id: warmup-owt2
+    name: "Step 3: correcting warmup duration (OpenWebText2)"
+    summary: Scaling the learning-rate warmup with model size instead of a fixed long warmup lowers the exponent further.
+    form: proportional
+    params:
+      a: {value: 0.603, ci: [0.57, 0.63], locator: {kind: table, ref: "Table 1"}}
+    stats:
+      r_squared: {value: 0.994, locator: {kind: table, ref: "Table 1"}}
+      tokens_per_param_min: {value: 7, locator: {kind: table, ref: "Table 1"}}
+      tokens_per_param_max: {value: 55, locator: {kind: table, ref: "Table 1"}}
+    x: *compute
+    y: *nstar
+    other_inputs: *xref
+    setup: *setup
+    fit_method: *fit
+  - id: warmup-rw
+    name: "Step 3: correcting warmup duration (RefinedWeb)"
+    summary: The same correction on RefinedWeb.
+    form: proportional
+    params:
+      a: {value: 0.602, ci: [0.59, 0.62], locator: {kind: table, ref: "Table 1"}}
+    stats:
+      r_squared: {value: 0.993, locator: {kind: table, ref: "Table 1"}}
+      tokens_per_param_min: {value: 7, locator: {kind: table, ref: "Table 1"}}
+      tokens_per_param_max: {value: 50, locator: {kind: table, ref: "Table 1"}}
+    x: *compute
+    y: *nstar
+    other_inputs: *xref
+    setup: *setup
+    fit_method: *fit
+  - id: cosine-owt2
+    name: "Step 4: learning-rate decay (OpenWebText2)"
+    summary: Matching the cosine decay to each compute budget changes the exponent only a little.
+    form: proportional
+    params:
+      a: {value: 0.574, ci: [0.54, 0.61], locator: {kind: table, ref: "Table 1"}}
+    stats:
+      r_squared: {value: 0.999, locator: {kind: table, ref: "Table 1"}}
+      tokens_per_param_min: {value: 7, locator: {kind: table, ref: "Table 1"}}
+      tokens_per_param_max: {value: 42, locator: {kind: table, ref: "Table 1"}}
+    x: *compute
+    y: *nstar
+    other_inputs: *xref
+    setup: *setup
+    fit_method: *fit
+  - id: cosine-rw
+    name: "Step 4: learning-rate decay (RefinedWeb)"
+    summary: The same step on RefinedWeb.
+    form: proportional
+    params:
+      a: {value: 0.571, ci: [0.56, 0.59], locator: {kind: table, ref: "Table 1"}}
+    stats:
+      r_squared: {value: 0.998, locator: {kind: table, ref: "Table 1"}}
+      tokens_per_param_min: {value: 10, locator: {kind: table, ref: "Table 1"}}
+      tokens_per_param_max: {value: 39, locator: {kind: table, ref: "Table 1"}}
+    x: *compute
+    y: *nstar
+    other_inputs: *xref
+    setup: *setup
+    fit_method: *fit
+  - id: tuned-owt2
+    name: "Step 5: tuned batch size, learning rate and AdamW beta2, no decay (OpenWebText2)"
+    summary: Tuning the optimizer at each scale, with a constant learning rate, brings the exponent close to one half.
+    form: proportional
+    params:
+      a: {value: 0.518, ci: [0.49, 0.54], locator: {kind: table, ref: "Table 1"}}
+    stats:
+      r_squared: {value: 0.998, locator: {kind: table, ref: "Table 1"}}
+      tokens_per_param_min: {value: 11, locator: {kind: table, ref: "Table 1"}}
+      tokens_per_param_max: {value: 22, locator: {kind: table, ref: "Table 1"}}
+    x: *compute
+    y: *nstar
+    other_inputs: *xref
+    setup: *setup
+    fit_method: *fit
+  - id: tuned-rw
+    name: "Step 5: tuned batch size, learning rate and AdamW beta2, no decay (RefinedWeb)"
+    summary: The fully corrected setup on RefinedWeb, matching the Chinchilla exponent.
+    form: proportional
+    params:
+      a: {value: 0.497, ci: [0.49, 0.50], locator: {kind: table, ref: "Table 1"}}
+    stats:
+      r_squared: {value: 0.997, locator: {kind: table, ref: "Table 1"}}
+      tokens_per_param_min: {value: 14, locator: {kind: table, ref: "Table 1"}}
+      tokens_per_param_max: {value: 16, locator: {kind: table, ref: "Table 1"}}
+    x: *compute
+    y: *nstar
+    other_inputs: *xref
+    setup: *setup
+    fit_method: *fit
+  - id: adjusted-kaplan-rw
+    name: Reproducing Kaplan et al.'s adjusted law (RefinedWeb, App. H)
+    summary: With tuned hyperparameters as a proxy for small-batch training but the head-FLOP and warmup corrections reverted, the exponent matches Kaplan's batch-adjusted value.
+    form: proportional
+    params:
+      a: {value: 0.717, ci: [0.71, 0.72], locator: {kind: table, ref: "Table 1"}}
+    stats:
+      r_squared: {value: 0.992, locator: {kind: table, ref: "Table 1"}}
+      tokens_per_param_min: {value: 12, locator: {kind: table, ref: "Table 1"}}
+      tokens_per_param_max: {value: 345, locator: {kind: table, ref: "Table 1"}}
+    x: *compute
+    y: *nstar
+    other_inputs: *xref
+    setup: *setup
+    fit_method: *fit
+caveats:
+  - text: The experiments use models far smaller than Chinchilla and a compute budget close to Kaplan et al.'s, so the agreement with the Chinchilla exponent is shown at small scale; the authors list computational scale as their main limitation.
+    cites: [self]
+  - text: A concurrent analysis reaches a similar conclusion through parameter counting alone but does not identify the warmup effect, and therefore lands near Kaplan's batch-adjusted exponent rather than the raw one.
+    cites: [pearce2024]
+explain:
+  layman: Two famous studies gave conflicting advice on how to split a training budget between model size and data. This paper reproduces the older result and then fixes three details of how it was measured one at a time; after the fixes, the older study's numbers turn into the newer study's numbers.
+  expert: "With Kaplan's conventions the compute-optimal exponent is {{kaplan-repro-rw.a}} on RefinedWeb. Counting the head's FLOPs gives {{head-flops-rw.a}}, a size-scaled warmup {{warmup-rw.a}}, budget-matched cosine decay {{cosine-rw.a}}, and per-scale tuning of batch size, learning rate and the AdamW second-moment decay {{tuned-rw.a}}. The compute-optimal tokens-per-parameter range over the grid narrows from {{kaplan-repro-rw.tokens_per_param_min}} to {{kaplan-repro-rw.tokens_per_param_max:.0f}} down to {{tuned-rw.tokens_per_param_min}} to {{tuned-rw.tokens_per_param_max}}."

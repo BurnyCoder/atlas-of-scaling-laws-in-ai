@@ -1,0 +1,44 @@
+# Ye et al.: data mixing laws (loss as an exponential of a linear function of mixture proportions),
+# nested with step and model-size scaling laws to choose a pretraining mixture.
+# Read from arXiv HTML v2 (https://arxiv.org/html/2403.16952v2); CC BY-NC-SA 4.0.
+id: ye2024mixing
+title: "Data Mixing Laws: Optimizing Data Mixtures by Predicting Language Modeling Performance"
+authors: [Jiasheng Ye, Peiju Liu, Tianxiang Sun, Jun Zhan, Yunhua Zhou, Xipeng Qiu]
+org: Fudan University / Shanghai AI Laboratory
+date: 2024-03-25
+type: paper
+url: https://arxiv.org/abs/2403.16952
+arxiv_id: "2403.16952"
+arxiv_version: 2
+accessed: 2026-11-28
+license: CC-BY-NC-SA-4.0
+tier: catalog
+categories: [pretraining]
+claim_strength: law
+quotes:
+  - text: "we discover the quantitative predictability of model performance regarding the mixture proportions in function forms, which we refer to as the data mixing laws"
+    locator: {kind: abstract}
+  - text: "our method effectively optimizes the training mixture of a 1B model trained for 100B tokens in RedPajama, reaching a performance comparable to the one trained for 48% more steps on the default mixture"
+    locator: {kind: abstract}
+laws:
+  - id: mixture-optimization
+    name: Mixture optimized with nested scaling laws
+    summary: A mixture chosen by predicting losses from small-scale runs matches, in fewer steps, the performance of the default mixture trained for longer.
+    stats:
+      model_params: {value: 1.0e9, locator: {kind: abstract}}
+      training_tokens: {value: 1.0e11, locator: {kind: abstract}}
+      default_mixture_extra_steps_percent: {value: 48, locator: {kind: abstract}, note: "Extra steps the default mixture needs to match the optimized mixture's final performance."}
+      optimized_mixture_steps_percent: {value: 73, locator: {kind: section, ref: "Sec. 4.2"}, note: "Share of steps the optimized mixture needs to match the default mixture's final performance."}
+    x: {label: Training steps, unit: steps, scale: linear}
+    y: {label: Validation loss, unit: unknown, scale: linear}
+    setup:
+      metric: validation loss on a target mixture
+      eval_set: validation data composed of known domains (the loss is a proportion-weighted sum of per-domain losses)
+      param_def: unknown
+      notes: "Data mixing law (Eq. 1): L_i(r) = c_i + k_i exp(sum_j t_ij r_j) for the loss on domain i under mixture proportions r. Predictions for large runs nest scaling laws in training steps and model size with the mixing law, fitted on small runs."
+caveats:
+  - text: The fitted mixing laws are specific to the domains and model family studied, and the headline result is a single optimized mixture at one model size.
+    cites: [self]
+explain:
+  layman: The share of web pages, books, code and so on in the training data changes how good a model becomes. This paper finds a simple formula linking the shares to the loss, fits it on small runs, and uses it to pick shares that train a larger model faster.
+  expert: "Loss on each domain is modelled as an exponential of a linear function of the mixture proportions, nested with step and size scaling laws. The optimized mixture reaches the default mixture's final performance in {{mixture-optimization.optimized_mixture_steps_percent}}% of the steps; the default needs {{mixture-optimization.default_mixture_extra_steps_percent}}% more steps to match the optimized one."

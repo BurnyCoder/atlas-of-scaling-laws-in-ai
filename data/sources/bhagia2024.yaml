@@ -1,0 +1,47 @@
+# Bhagia et al. (AI2): two-step task scaling laws fitted on small "ladder" models to predict the
+# accuracy of overtrained target models. Read from arXiv HTML v2 (https://arxiv.org/html/2412.04403v2); CC BY 4.0.
+id: bhagia2024
+title: Establishing Task Scaling Laws via Compute-Efficient Model Ladders
+authors: [Akshita Bhagia, Jiacheng Liu, Alexander Wettig, David Heineman, Oyvind Tafjord, Ananya Harsh Jha, Luca Soldaini, Noah A. Smith, Dirk Groeneveld, Pang Wei Koh, Jesse Dodge, Hannaneh Hajishirzi]
+org: Allen Institute for AI
+date: 2024-12-05
+type: paper
+url: https://arxiv.org/abs/2412.04403
+arxiv_id: "2412.04403"
+arxiv_version: 2
+accessed: 2026-11-28
+license: CC-BY-4.0
+tier: catalog
+categories: [pretraining]
+claim_strength: law
+quotes:
+  - text: "Training the ladder models only costs 1% of the compute used for the target models."
+    locator: {kind: abstract}
+  - text: "On four multiple-choice tasks formatted as ranked classification, we can predict the accuracy of both target models within 2 points of absolute error."
+    locator: {kind: abstract}
+  - text: "We find that tasks with higher prediction error also have higher variance in the metrics over model checkpoints."
+    locator: {kind: abstract}
+laws:
+  - id: ladder-prediction
+    name: Task accuracy predicted from model ladders
+    summary: Model and data size predict a task-specific loss, which in turn predicts task accuracy of much larger overtrained models.
+    stats:
+      ladder_compute_percent: {value: 1, locator: {kind: abstract}, note: "Compute of all ladder models relative to the target models."}
+      max_abs_error_points: {value: 2, locator: {kind: abstract}, note: "On four ranked-classification tasks, for both targets."}
+      target_small_params: {value: 7.0e9, locator: {kind: abstract}}
+      target_small_tokens: {value: 4.0e12, locator: {kind: abstract}}
+      target_large_params: {value: 1.3e10, locator: {kind: abstract}}
+      target_large_tokens: {value: 5.0e12, locator: {kind: abstract}}
+    x: {label: Task loss, unit: unknown, scale: linear}
+    y: {label: Task accuracy, unit: accuracy, scale: linear}
+    setup:
+      metric: accuracy on multiple-choice tasks in ranked-classification format, predicted through an intermediate task loss
+      eval_set: multiple-choice benchmarks (e.g. MMLU)
+      param_def: unknown
+      notes: Step one fits task loss as a function of model size N and tokens D; step two fits accuracy as a sigmoid-shaped function of that loss. The targets are overtrained, i.e. trained on far more tokens than compute-optimal.
+caveats:
+  - text: Accuracy is predicted well only for some tasks; tasks with noisy checkpoint-to-checkpoint metrics have larger errors, so the method's reliability varies by benchmark.
+    cites: [self]
+explain:
+  layman: The authors trained a ladder of small models costing a tiny fraction of the final runs and used them to predict how well much larger models would score on several benchmarks, getting within a few points.
+  expert: "Ladder models costing {{ladder-prediction.ladder_compute_percent}}% of the target compute predict ranked-classification accuracy within {{ladder-prediction.max_abs_error_points}} points on four tasks, via a two-step chain from (N, D) to task loss to accuracy."

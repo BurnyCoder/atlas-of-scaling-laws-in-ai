@@ -1,0 +1,33 @@
+# Functional forms added by the `pretraining` curation batch (same fields as data/forms.yaml).
+# Every input and param is declared so that sympy parses names such as N, D, S and E as plain symbols.
+
+kaplan_ns:
+  name: Kaplan joint loss in parameters and training steps
+  description: Loss as the sum of a power law in non-embedding parameters and a power law in the number of optimization steps (Kaplan et al. use the minimum number of steps S_min).
+  inputs: [N, S]
+  params: [N_c, S_c, alpha_N, alpha_S]
+  output: L
+  # Kaplan et al. (2020), Eq. (1.6) / (5.6): L(N, S) = (N_c/N)^alpha_N + (S_c/S_min)^alpha_S.
+  expr: "(N_c/N)**alpha_N + (S_c/S)**alpha_S"
+  exponents: {alpha_N: N, alpha_S: S}
+  latex_names: {N_c: "N_{c}", S_c: "S_{c}", alpha_N: "\\alpha_{N}", alpha_S: "\\alpha_{S}"}
+  example:
+    inputs: {N: 1.0e9, S: 1.0e5}
+    params: {N_c: 6.5e13, S_c: 2.1e3, alpha_N: 0.077, alpha_S: 0.76}
+
+farseer:
+  name: Farseer loss surface
+  description: Loss as a model-size-dependent floor plus a power law in training tokens whose coefficient and exponent both change with model size, each through a stretched exponential in parameters.
+  inputs: [N, D]
+  params: [a1, g1, b1, a2, g2, b2, a3, g3, b3]
+  output: L
+  # Li et al. (2025), Eq. (3) with the fitted constants of Eq. (15):
+  # L(N, D) = exp(a1 N^g1 + b1) + exp(a2 N^g2 + b2) * D^(-exp(a3 N^g3 + b3)).
+  expr: "exp(a1*N**g1 + b1) + exp(a2*N**g2 + b2)*D**(-exp(a3*N**g3 + b3))"
+  # g1, g2 and g3 are exponents of N inside nested exponentials, not exponents of the loss in N
+  # or D, so none is listed for the exponent atlas.
+  exponents: {}
+  latex_names: {a1: "a_{1}", g1: "\\gamma_{1}", b1: "b_{1}", a2: "a_{2}", g2: "\\gamma_{2}", b2: "b_{2}", a3: "a_{3}", g3: "\\gamma_{3}", b3: "b_{3}"}
+  example:
+    inputs: {N: 1.0e9, D: 1.0e11}
+    params: {a1: -0.021, g1: 0.169, b1: -0.091, a2: 88.01, g2: -0.1, b2: -6.287, a3: -0.124, g3: 0.123, b3: 0.424}

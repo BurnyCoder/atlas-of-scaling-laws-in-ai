@@ -1,0 +1,51 @@
+# Pearce & Song: Kaplan's compute-optimal exponent explained by non-embedding parameter counting
+# at small scale. Read from arXiv HTML v3 (https://arxiv.org/html/2406.12907v3).
+id: pearce2024
+title: Reconciling Kaplan and Chinchilla Scaling Laws
+authors: [Tim Pearce, Jinyeop Song]
+org: Microsoft Research
+date: 2024-06-12
+type: paper
+url: https://arxiv.org/abs/2406.12907
+arxiv_id: "2406.12907"
+arxiv_version: 3
+accessed: 2026-11-28
+license: arXiv-nonexclusive
+tier: catalog
+categories: [pretraining]
+claim_strength: observation
+disputes:
+  - id: kaplan2020
+    note: Argues that Kaplan's compute-optimal exponent is biased upward by counting non-embedding parameters and compute in a small-model regime, and reaffirms the Chinchilla exponent.
+quotes:
+  - text: "much of this discrepancy can be attributed to Kaplan counting non-embedding rather than total parameters"
+    locator: {kind: abstract}
+laws:
+  - id: exponent-by-parameter-count
+    name: Compute-optimal exponent under total versus non-embedding parameter counts
+    summary: The same small-scale experiments give a Chinchilla-like exponent with total parameters and a Kaplan-like exponent with non-embedding parameters; simulating the Chinchilla loss over Kaplan's model sizes gives Kaplan-like local exponents.
+    stats:
+      a_total_params: {value: 0.49, locator: {kind: table, ref: "Table 1 (Ours, N_T & C_T)"}, note: "Exponent a in N_opt ∝ C^a with total parameters and total compute."}
+      a_non_embedding: {value: 0.74, locator: {kind: table, ref: "Table 1 (Ours, N_\\E & C_\\E)"}, note: "Same runs, non-embedding parameters and compute."}
+      a_local_sim_chinchilla_spec: {value: 0.74, locator: {kind: section, ref: "Sec. 3 (Chinchilla specification)"}, note: "Local exponent from the Chinchilla parametric loss over Kaplan's non-embedding model sizes."}
+      a_local_sim_epoch_spec: {value: 0.78, locator: {kind: section, ref: "Sec. 3 (Epoch AI specification)"}, note: "Same simulation with the Epoch AI replication's constants."}
+      a_scheme3_single_cosine: {value: 0.46, locator: {kind: table, ref: "Table 1 (scheme 3)"}, note: "Best learning rate, one cosine anneal per model (Kaplan-style schedule)."}
+      a_scheme4_multi_cosine: {value: 0.49, locator: {kind: table, ref: "Table 1 (scheme 4)"}, note: "Best learning rate, several budgets per model (Chinchilla-style schedule)."}
+    x: {label: Training compute, unit: FLOPs, scale: log}
+    y: {label: Compute-optimal parameters, unit: parameters, scale: log}
+    setup:
+      metric: exponent a of compute-optimal parameters against compute (Chinchilla Method 1)
+      eval_set: BookCorpus
+      tokenizer: GPT-2 tokenizer
+      param_def: total
+      compute_unit: FLOPs
+      flop_convention: "C = 6ND"
+      notes: Experiments use five small models trained on BookCorpus with a short context; the non-embedding rows count parameters and compute without embeddings, as Kaplan et al. did.
+caveats:
+  - text: The experiments use very small models and compute budgets far below those of Kaplan et al.
+    cites: [self, porian2024]
+  - text: The analysis does not consider the long learning-rate warmup of Kaplan's setup; according to a concurrent study, this is why it lands near Kaplan's batch-adjusted exponent rather than the raw one.
+    cites: [porian2024]
+explain:
+  layman: The older OpenAI scaling study counted only part of each model's parameters and used small models. Redoing the analysis with that choice reproduces the OpenAI advice, while counting all parameters reproduces the later Chinchilla advice.
+  expert: "With total parameters and compute the fitted exponent is {{exponent-by-parameter-count.a_total_params}}; with non-embedding parameters it is {{exponent-by-parameter-count.a_non_embedding}}. Simulating the Chinchilla loss over Kaplan's model sizes gives local exponents of {{exponent-by-parameter-count.a_local_sim_chinchilla_spec}} and {{exponent-by-parameter-count.a_local_sim_epoch_spec}}, close to Kaplan's value, while changing the learning-rate schedule moves the exponent much less."

@@ -1,0 +1,67 @@
+# Farseer (StepFun et al.): a loss surface L(N, D) whose data exponent and coefficient depend on
+# model size, fitted by differential piecewise fitting on about a thousand runs.
+# Read from arXiv HTML v3 (https://arxiv.org/html/2506.10972v3). The fitted law is Eq. 15; the
+# form is added in data/forms.d/pretraining.yaml as `farseer`.
+id: li2025farseer
+title: "Predictable Scale: Part II, Farseer: A Refined Scaling Law in Large Language Models"
+authors: [Houyi Li, Wenzhen Zheng, Qiufeng Wang, Zhenyu Ding, Haoying Wang, Zili Wang, Shijie Xuyang, Ning Ding, Shuigeng Zhou, Xiangyu Zhang, Daxin Jiang]
+org: StepFun
+date: 2025-06-12
+type: paper
+url: https://arxiv.org/abs/2506.10972
+arxiv_id: "2506.10972"
+arxiv_version: 3
+accessed: 2026-11-28
+license: arXiv-nonexclusive
+tier: featured
+categories: [pretraining]
+claim_strength: law
+quotes:
+  - text: "Farseer achieves a significantly better fit to empirical data than prior laws"
+    locator: {kind: abstract}
+laws:
+  - id: farseer-surface
+    name: Farseer loss surface (Eq. 15)
+    summary: Bits per character as a model-dependent term plus a power law in training tokens whose coefficient and exponent both depend on model size.
+    form: farseer
+    params:
+      a1: {value: -0.021, locator: {kind: equation, ref: "Eq. 15"}}
+      g1: {value: 0.169, locator: {kind: equation, ref: "Eq. 15"}}
+      b1: {value: -0.091, locator: {kind: equation, ref: "Eq. 15"}}
+      a2: {value: 88.01, locator: {kind: equation, ref: "Eq. 15"}}
+      g2: {value: -0.1, locator: {kind: equation, ref: "Eq. 15"}}
+      b2: {value: -6.287, locator: {kind: equation, ref: "Eq. 15"}}
+      a3: {value: -0.124, locator: {kind: equation, ref: "Eq. 15"}}
+      g3: {value: 0.123, locator: {kind: equation, ref: "Eq. 15"}}
+      b3: {value: 0.424, locator: {kind: equation, ref: "Eq. 15"}}
+    x: {label: Non-embedding parameters, symbol: N, unit: parameters, scale: log, fit_range: [2.01228288e8, 6.369572352e9]}
+    y: {label: Bits per character on the validation set, unit: bits per character, scale: linear}
+    other_inputs:
+      D: {label: Training tokens, unit: tokens, scale: log, fit_range: [1.0e9, 5.12e11], default: 1.0e11}
+    setup:
+      metric: bits per character (BPC) on a held-out validation set
+      metric_unit: bits per character
+      eval_set: held-out validation set of web pages, books and academic papers, filtered to higher quality than the training data
+      tokenizer: byte-pair encoding (BPE)
+      param_def: non-embedding
+      loss_kind: total
+      notes: Llama-style models on a mix of web text, mathematics and code, with N and D on a geometric grid. The fit ranges are the smallest and largest model sizes and token counts of the baseline-recipe configurations listed in App. F (Table 4).
+    fit_method: "Differential piecewise fitting: the data-dependent terms are fitted as a power law in D with model-dependent coefficient and exponent, then the model-dependent residual as a stretched exponential (Sec. 3, App. C)"
+    stats:
+      extrapolation_error_farseer_percent: {value: 0.50, locator: {kind: section, ref: "Sec. 4.3"}, note: "Average relative error over extrapolation targets."}
+      extrapolation_error_chinchilla_percent: {value: 2.68, locator: {kind: section, ref: "Sec. 4.3"}}
+      largest_model_error_percent: {value: 0.47, locator: {kind: section, ref: "Sec. 4.3"}, note: "Relative error of the prediction for the largest validation model, outside the fitted range."}
+      headline_improvement_percent: {value: 433, locator: {kind: abstract}, note: "Stated in the abstract as reducing extrapolation error by this percentage; Sec. 4.3 describes it as the increase of Chinchilla's error over Farseer's."}
+      models_trained: {value: 1000, locator: {kind: abstract}, note: "Approximately."}
+      h100_gpu_hours: {value: 3.0e6, locator: {kind: abstract}, note: "Roughly."}
+    notes: Farseer and Chinchilla were compared on the same extrapolation targets, which include a model more than an order of magnitude larger than the largest fitted one.
+caveats:
+  - text: The abstract describes the improvement as a reduction of more than the entire error, which only makes sense as a ratio between the two errors; the underlying averages are the relative errors listed for Farseer and Chinchilla.
+    cites: [self]
+  - text: In Eq. 15 the model-dependent term keeps falling towards zero as parameters grow instead of approaching a fixed irreducible loss (atlas reading of the formula), so far extrapolation in model size relies on the stretched-exponential form chosen in the paper.
+    cites: [self]
+  - text: The loss is bits per character on the authors' own validation set with their tokenizer and data mixture, so absolute values are not comparable with losses reported elsewhere.
+    cites: [self]
+explain:
+  layman: Farseer replaces the usual scaling formula with a more flexible one in which the benefit of more training data depends on model size. Fitted on a large set of small and medium models, it predicted a much larger model's quality better than the Chinchilla formula.
+  expert: "Eq. 15 writes BPC as a stretched exponential in N plus a power law in D whose coefficient and exponent are themselves stretched exponentials in N, so the data exponent changes with model size. On extrapolation targets the average relative error is {{farseer-surface.extrapolation_error_farseer_percent}}% for Farseer against {{farseer-surface.extrapolation_error_chinchilla_percent}}% for Chinchilla, and {{farseer-surface.largest_model_error_percent}}% for the largest model."

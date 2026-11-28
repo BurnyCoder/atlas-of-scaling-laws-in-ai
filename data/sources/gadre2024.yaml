@@ -1,0 +1,49 @@
+# Gadre et al.: scaling laws that extrapolate in over-training and in model size, plus a power law
+# from perplexity to downstream error. Read from arXiv HTML v2 (https://arxiv.org/html/2403.08540v2); CC BY 4.0.
+id: gadre2024
+title: Language models scale reliably with over-training and on downstream tasks
+authors: [Samir Yitzhak Gadre, Georgios Smyrnis, Vaishaal Shankar, Suchin Gururangan, Mitchell Wortsman, Rulin Shao, Jean Mercat, Alex Fang, Jeffrey Li, Sedrick Keh, Rui Xin, Marianna Nezhurina, Igor Vasiljevic, Jenia Jitsev, Luca Soldaini, Alexandros G. Dimakis, Gabriel Ilharco, Pang Wei Koh, Shuran Song, Thomas Kollar, Yair Carmon, Achal Dave, Reinhard Heckel, Niklas Muennighoff, Ludwig Schmidt]
+org: Columbia University / Toyota Research Institute
+date: 2024-03-13
+type: paper
+url: https://arxiv.org/abs/2403.08540
+arxiv_id: "2403.08540"
+arxiv_version: 2
+accessed: 2026-11-28
+license: CC-BY-4.0
+tier: catalog
+categories: [pretraining]
+claim_strength: law
+quotes:
+  - text: "we create a testbed of 104 models with 0.011B to 6.9B parameters trained with various numbers of tokens on three data distributions"
+    locator: {kind: abstract}
+  - text: "Scaling can be predictable even when one increases both the model size and the amount of over-training compared to the training runs used to fit a scaling law."
+    locator: {kind: section, ref: "Sec. 4"}
+laws:
+  - id: overtraining-prediction
+    name: Predicting over-trained and downstream performance
+    summary: Loss of an over-trained and of a near compute-optimal run predicted from much cheaper runs, and average downstream error predicted from loss.
+    stats:
+      testbed_models: {value: 104, locator: {kind: abstract}}
+      overtraining_multiple: {value: 32, locator: {kind: abstract}, note: "The over-trained target run is this many times over-trained relative to compute-optimal."}
+      loss_fit_compute_saving_x: {value: 300, locator: {kind: abstract}, note: "Fitting runs take this many times less compute than the targets."}
+      loss_rel_error_percent: {value: 0.7, locator: {kind: section, ref: "Sec. 4"}, note: "Relative error of the loss prediction for both target runs."}
+      downstream_fit_compute_saving_x: {value: 20, locator: {kind: abstract}}
+      downstream_rel_error_compute_optimal_percent: {value: 0.05, locator: {kind: section, ref: "Sec. 4"}, note: "Average top-1 error of the near compute-optimal target."}
+      downstream_rel_error_overtrained_percent: {value: 3.6, locator: {kind: section, ref: "Sec. 4"}, note: "Average top-1 error of the over-trained target."}
+    x: {label: Training compute, unit: FLOPs, scale: log}
+    y: {label: Validation loss, unit: unknown, scale: linear}
+    setup:
+      metric: validation loss (C4 eval) and average top-1 error over downstream tasks
+      eval_set: C4 validation; a suite of downstream tasks
+      param_def: unknown
+      compute_unit: FLOPs
+      flop_convention: "C = 6ND"
+      loss_kind: total
+      notes: "Loss law L(C, M) = E + (a M^eta + b M^-eta) C^-eta with token multiplier M = D/N (Eq. 4); downstream error is modelled as a function of loss (Eq. 5)."
+caveats:
+  - text: Average downstream error is predictable but individual tasks are much noisier, and removing the largest fitting model makes the downstream prediction error jump.
+    cites: [self]
+explain:
+  layman: Models are often trained on far more data than the compute-optimal amount to make them cheaper to run. This paper shows that the loss and the average benchmark error of such over-trained models can still be predicted from much smaller experiments.
+  expert: "Fitting runs with {{overtraining-prediction.loss_fit_compute_saving_x}} times less compute predict the loss of a run over-trained {{overtraining-prediction.overtraining_multiple}} times within {{overtraining-prediction.loss_rel_error_percent}}% relative error. Average top-1 error, predicted from loss with {{overtraining-prediction.downstream_fit_compute_saving_x}} times less compute, has relative errors of {{overtraining-prediction.downstream_rel_error_compute_optimal_percent}}% and {{overtraining-prediction.downstream_rel_error_overtrained_percent}}% for the two targets."

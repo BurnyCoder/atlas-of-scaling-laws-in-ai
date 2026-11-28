@@ -1,0 +1,44 @@
+# Ruan, Maddison & Hashimoto: observational scaling laws built from public models via a
+# low-dimensional capability space. Read from arXiv HTML v3 (https://arxiv.org/html/2405.10938v3); CC BY 4.0.
+id: ruan2024
+title: Observational Scaling Laws and the Predictability of Language Model Performance
+authors: [Yangjun Ruan, Chris J. Maddison, Tatsunori Hashimoto]
+org: Stanford University / University of Toronto
+date: 2024-05-17
+type: paper
+url: https://arxiv.org/abs/2405.10938
+arxiv_id: "2405.10938"
+arxiv_version: 3
+accessed: 2026-11-28
+license: CC-BY-4.0
+tier: catalog
+categories: [pretraining]
+claim_strength: law
+quotes:
+  - text: "model families only vary in their efficiency in converting training compute to capabilities"
+    locator: {kind: abstract}
+  - text: "we show that several emergent phenomena follow a smooth, sigmoidal behavior and are predictable from small models"
+    locator: {kind: abstract}
+  - text: "the first PC alone explains nearly 80% of the variation in LM capabilities"
+    locator: {kind: section, ref: "Sec. 3.2"}
+laws:
+  - id: capability-space
+    name: Low-dimensional capability space of public models
+    summary: Benchmark scores of public models are captured by a few principal capability measures, which serve as a surrogate scale for scaling laws.
+    stats:
+      public_models: {value: 100, locator: {kind: abstract}, note: "Approximately this many publicly available models."}
+      top3_pc_variance_percent: {value: 97, locator: {kind: section, ref: "Sec. 3.2"}, note: "Approximately."}
+      pc1_variance_percent: {value: 80, locator: {kind: section, ref: "Sec. 3.2"}, note: "Nearly."}
+    x: {label: Principal capability measure, unit: PC score, scale: linear}
+    y: {label: Downstream performance, unit: normalized score, scale: linear}
+    setup:
+      metric: principal components of standard benchmark scores; downstream metrics fitted as sigmoids of a linear function of the PCs
+      eval_set: standard LM benchmarks of public pretrained and instruction-tuned models
+      param_def: not-applicable
+      notes: Training compute enters only through each family's efficiency in converting compute to capabilities; no model is trained.
+caveats:
+  - text: The approach predicts from models that already exist, so it describes how capabilities co-vary across public models rather than what a new training run at a given compute would achieve.
+    cites: [self]
+explain:
+  layman: Instead of training many models, the authors read the benchmark scores of public models and found that a few underlying abilities explain most of the differences. Using these, abilities that look sudden turn out to grow smoothly and can be predicted from weaker models.
+  expert: "Benchmark scores of about {{capability-space.public_models}} models form a low-rank matrix: the top principal components explain about {{capability-space.top3_pc_variance_percent}}% of the variance and the first alone about {{capability-space.pc1_variance_percent}}%. Downstream metrics are modelled as sigmoids of linear functions of these components, with families differing only in compute efficiency."

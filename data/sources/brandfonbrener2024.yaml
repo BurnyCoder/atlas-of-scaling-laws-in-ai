@@ -1,0 +1,39 @@
+# Brandfonbrener et al.: shifted power laws relating losses across training and test datasets.
+# Read from arXiv HTML v1 (https://arxiv.org/html/2411.12925v1).
+id: brandfonbrener2024
+title: "Loss-to-Loss Prediction: Scaling Laws for All Datasets"
+authors: [David Brandfonbrener, Nikhil Anand, Nikhil Vyas, Eran Malach, Sham Kakade]
+org: Kempner Institute, Harvard University
+date: 2024-11-19
+type: paper
+url: https://arxiv.org/abs/2411.12925
+arxiv_id: "2411.12925"
+arxiv_version: 1
+accessed: 2026-11-28
+license: arXiv-nonexclusive
+tier: catalog
+categories: [pretraining]
+claim_strength: law
+quotes:
+  - text: "predictions extrapolate well even at 20x the largest FLOP budget used to fit the curves"
+    locator: {kind: abstract}
+laws:
+  - id: loss-to-loss
+    name: Shifted power laws between losses
+    summary: Train-to-train, train-to-test and test-to-test losses are related by shifted power laws, which transfer a scaling law from one dataset to another.
+    stats:
+      extrapolation_factor: {value: 20, locator: {kind: abstract}, note: "Largest FLOP budget predicted, relative to the largest budget used for fitting."}
+    x: {label: Loss on the first dataset, unit: unknown, scale: log}
+    y: {label: Loss on the second dataset, unit: unknown, scale: log}
+    setup:
+      metric: train loss on a pretraining dataset and test loss on downstream distributions
+      eval_set: several pretraining datasets (from code-only to code-free) and downstream test sets
+      param_def: unknown
+      compute_unit: FLOPs
+      notes: Models trained on different datasets are paired by training compute for train-to-train prediction; train-to-test pairs the train and test loss of one model.
+caveats:
+  - text: The relations are fitted per pair of datasets, and the paper finds them more accurate than independent scaling laws only in some settings.
+    cites: [self]
+explain:
+  layman: Knowing how a model's loss falls on one dataset lets you predict how it falls on another, through a simple curve, so scaling results can be carried over between datasets.
+  expert: "Losses on two distributions follow a shifted power law when models are paired by compute (train-to-train) or evaluated on two sets (train-to-test, test-to-test), with predictions holding at {{loss-to-loss.extrapolation_factor}} times the largest fitted FLOP budget."
