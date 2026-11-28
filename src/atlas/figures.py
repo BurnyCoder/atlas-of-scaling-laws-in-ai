@@ -36,6 +36,7 @@ class Figure:
 
 FIGURES = [
     Figure("atlas-map", "#/", 0, 1200, 520, "The atlas map: every source by publication date and chapter; marker shape encodes claim strength."),
+    Figure("porian-steps", "#/overview", 3, 1000, 560, "From Kaplan to Chinchilla: the compute-optimal model-size exponent after each correction (Porian et al. 2024)."),
     Figure("compute-optimal", "#/tools/compute-optimal", 0, 1100, 560, "Compute-optimal tokens per parameter implied by each published Chinchilla-form loss fit, with Chinchilla's tabulated allocations."),
     Figure("time-horizons", "#/tools/time-horizons", 0, 1100, 560, "METR's 50% time horizons with the atlas's refit of the doubling time (reproduction A1)."),
     Figure("compute-trends", "#/tools/compute-trends", 0, 1100, 560, "Training compute of notable models (Epoch AI) with the atlas's refit of the growth rate (reproduction A2)."),
