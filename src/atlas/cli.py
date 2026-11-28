@@ -54,7 +54,12 @@ def cmd_verify(args: argparse.Namespace) -> int:
     from atlas.fetch import Fetcher
     from atlas.verify import load_verdicts, save_verdicts, verify_source
 
-    atlas = load_all()
+    if args.source:
+        from atlas.load import load_selected
+
+        atlas = load_selected(args.source)  # other files may be mid-edit; check only these
+    else:
+        atlas = load_all()
     selected = [s for s in atlas.sources if not args.source or s.id in args.source]
     verdicts = load_verdicts(VERDICTS)
     selected_ids = {s.id for s in selected}
