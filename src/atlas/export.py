@@ -12,6 +12,7 @@ so the site renders only data that passed `atlas.load.load_all`.
 from __future__ import annotations
 
 import datetime as dt
+import html
 import json
 import re
 import subprocess
@@ -136,7 +137,66 @@ def write_export(atlas: Atlas, verdicts: dict[str, dict], data_dir: Path = WEB_D
     schema = draft07_tuples(AtlasOut.model_json_schema(mode="serialization"))
     schema_text = json.dumps(schema, indent=1, sort_keys=True) + "\n"
     schema_path.write_text(schema_text, encoding="utf-8", newline="\n")
-    return [atlas_path, schema_path, *copy_results(data_dir), *write_generated(atlas.forms, generated_dir)]
+    written = [atlas_path, schema_path, *copy_results(data_dir), *write_generated(atlas.forms, generated_dir)]
+    return written + write_static_pages(export)
+
+
+def static_page(source: SourceOut) -> str:
+    """A crawlable HTML page for one source: citation metadata, quote, explanations, constants.
+
+    Uses Highwire `citation_*` meta tags (read by Google Scholar, https://scholar.google.com/intl/en/scholar/inclusion.html#indexing)
+    and schema.org JSON-LD. Links back to the interactive explorer in the single-page app.
+    """
+    e = html.escape
+    meta = [f'<meta name="citation_title" content="{e(source.title)}">']
+    meta += [f'<meta name="citation_author" content="{e(a)}">' for a in source.authors]
+    meta += [f'<meta name="citation_publication_date" content="{source.date.isoformat()}">']
+    if source.arxiv_id:
+        meta.append(f'<meta name="citation_arxiv_id" content="{e(source.arxiv_id)}">')
+    jsonld = json.dumps({
+        "@context": "https://schema.org",
+        "@type": "CreativeWork",
+        "name": source.title,
+        "author": [{"@type": "Person", "name": a} for a in source.authors],
+        "datePublished": source.date.isoformat(),
+        "url": source.url,
+        "publisher": source.org,
+    }).replace("</", "<\\/")
+    rows = []
+    for law in source.laws:
+        for name, p in {**law.params, **law.stats}.items():
+            rows.append(f"<tr><td>{e(law.name)}</td><td>{e(name)}</td><td>{p.value:g}</td><td>{e(p.locator.ref or p.locator.kind)}</td></tr>")
+    quotes = "".join(f"<blockquote>“{e(q.text)}” ({e(q.locator.ref or q.locator.kind)})</blockquote>" for q in source.quotes)
+    table = f"<table><tr><th>Law</th><th>Constant</th><th>Value</th><th>Where</th></tr>{''.join(rows)}</table>" if rows else ""
+    return f"""<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{e(source.title)} | Atlas of Scaling Laws in AI</title>
+<meta name="description" content="{e(source.explain.layman)}">
+{chr(10).join(meta)}
+<script type="application/ld+json">{jsonld}</script>
+<style>body{{font-family:system-ui,sans-serif;max-width:52rem;margin:2rem auto;padding:0 1rem;line-height:1.55}}td,th{{padding:.2rem .5rem;border-bottom:1px solid #ddd;text-align:left}}blockquote{{border-left:3px solid #ccc;margin:1rem 0;padding:.3rem .8rem}}</style>
+</head><body>
+<p><a href="../../#/source/{e(source.id)}">Open the interactive explorer</a> · <a href="../../">Atlas of Scaling Laws in AI</a></p>
+<h1>{e(source.title)}</h1>
+<p>{e(", ".join(source.authors[:8]))}{" et al." if len(source.authors) > 8 else ""} · {e(source.org)} · {source.date.isoformat()} · <a href="{e(source.url)}">source</a></p>
+{quotes}
+<h2>In plain language</h2><p>{e(source.explain.layman)}</p>
+<h2>For experts</h2><p>{e(source.explain.expert)}</p>
+{table}
+<h2>Cite</h2><pre>{e(source.bibtex)}</pre>
+</body></html>
+"""
+
+
+def write_static_pages(export: AtlasOut, out_dir: Path = ROOT / "web" / "public" / "s") -> list[Path]:
+    """Write web/public/s/<id>/index.html for every source (copied into the build by Vite)."""
+    written = []
+    for source in export.sources:
+        path = out_dir / source.id / "index.html"
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(static_page(source), encoding="utf-8", newline="\n")
+        written.append(path)
+    return written
 
 
 def copy_results(data_dir: Path) -> list[Path]:
