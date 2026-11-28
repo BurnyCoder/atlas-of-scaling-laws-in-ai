@@ -1,0 +1,80 @@
+// Thin wrapper around Plotly: lazy loading, shared styling and lifecycle.
+// Global context: Plotly's cartesian bundle (plotly.js-cartesian-dist-min, which includes scatter,
+// heatmap and contour) is ~1.5 MB, so it is imported dynamically the first time a chart renders and
+// lives in its own chunk. Every chart gets the same recessive chrome from the dataviz skill: hairline
+// solid gridlines one step off the surface, muted axis text, no chart junk.
+// Plotly reference: https://plotly.com/javascript/reference/
+
+import type { Config, Data, Layout } from "plotly.js";
+import { token } from "../theme";
+
+type PlotlyModule = typeof import("plotly.js");
+let plotly: Promise<PlotlyModule> | null = null;
+const live = new Set<HTMLElement>(); // charts in the current view, purged on navigation
+
+/** Load Plotly once (code-split chunk). */
+export function loadPlotly(): Promise<PlotlyModule> {
+  plotly ??= import("plotly.js-cartesian-dist-min").then((m) => (m.default ?? m) as unknown as PlotlyModule);
+  return plotly;
+}
+
+/** Shared layout: fonts, colors and axes from the current theme tokens. */
+export function baseLayout(extra: Partial<Layout> = {}): Partial<Layout> {
+  const axis = {
+    gridcolor: token("--grid"),
+    linecolor: token("--axis"),
+    tickcolor: token("--axis"),
+    zeroline: false,
+    showline: true,
+    ticks: "outside" as const,
+    exponentformat: "power" as const,
+    automargin: true,
+    title: { font: { color: token("--ink-2"), size: 13 } },
+    tickfont: { color: token("--muted"), size: 12 },
+  };
+  return {
+    font: { family: 'system-ui, -apple-system, "Segoe UI", sans-serif', color: token("--ink-2"), size: 13 },
+    paper_bgcolor: token("--surface"),
+    plot_bgcolor: token("--surface"),
+    margin: { l: 64, r: 24, t: 24, b: 56 },
+    hovermode: "closest",
+    hoverlabel: { bgcolor: token("--surface"), bordercolor: token("--axis"), font: { color: token("--ink-1"), size: 13 } },
+    legend: { orientation: "h", x: 0, y: -0.22, font: { color: token("--ink-2"), size: 12 } },
+    ...extra,
+    xaxis: { ...axis, ...(extra.xaxis ?? {}) },
+    yaxis: { ...axis, ...(extra.yaxis ?? {}) },
+  };
+}
+
+export const plotConfig: Partial<Config> = {
+  responsive: true,
+  displaylogo: false,
+  scrollZoom: false, // page scrolling must not zoom charts (mobile and trackpads)
+  modeBarButtonsToRemove: ["lasso2d", "select2d", "autoScale2d"],
+  toImageButtonOptions: { format: "svg", filename: "atlas-chart" },
+};
+
+/** Draw or update a chart in `el`. */
+export async function draw(el: HTMLElement, data: Data[], layout: Partial<Layout>): Promise<void> {
+  const P = await loadPlotly();
+  live.add(el);
+  await P.react(el, data, layout, plotConfig);
+}
+
+/** Free every chart of the previous view (Plotly keeps listeners and WebGL contexts otherwise). */
+export async function purgeAll(): Promise<void> {
+  if (!live.size) return;
+  const P = await loadPlotly();
+  for (const el of live) P.purge(el);
+  live.clear();
+}
+
+/** Marker style per provenance level (shape and fill, never color alone; dataviz rule). */
+export const PROVENANCE_STYLE: Record<string, { symbol: string; label: string; description: string }> = {
+  equation: { symbol: "line", label: "Equation", description: "Curve evaluated from the published equation and constants." },
+  table: { symbol: "circle", label: "Table", description: "Number copied from a table in the source." },
+  text: { symbol: "diamond", label: "Text", description: "Number stated in the source's text." },
+  dataset: { symbol: "circle", label: "Dataset", description: "Record from an official released dataset." },
+  digitized: { symbol: "circle-open", label: "Digitized", description: "Read from a figure with a reproducible calibration (approximate; error bars show reading uncertainty)." },
+  schematic: { symbol: "square-open", label: "Schematic", description: "Axes unlabelled in the source; only the shape is meaningful." },
+};
