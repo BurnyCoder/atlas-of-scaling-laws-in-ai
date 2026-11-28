@@ -1,0 +1,55 @@
+# Functional forms added by the test-time compute curation batch (same fields as data/forms.yaml).
+
+changepoint_elo:
+  name: Change-point compute frontier (Elo)
+  description: Elo against perfect play as a flat plateau set by problem size, then a straight incline in log compute whose start shifts with problem size, capped at zero (perfect play). Used for AlphaZero on Hex board sizes.
+  inputs: [C, S]
+  params: [m_plateau_S, c_plateau, m_incline_C, m_incline_S, c_incline]
+  output: elo
+  expr: "Min(Max(m_incline_S*S + m_incline_C*log(C)/log(10) + c_incline, m_plateau_S*S + c_plateau), 0)"
+  latex_names:
+    m_plateau_S: "m^{\\mathrm{plateau}}_{S}"
+    c_plateau: "c^{\\mathrm{plateau}}"
+    m_incline_C: "m^{\\mathrm{incline}}_{C}"
+    m_incline_S: "m^{\\mathrm{incline}}_{S}"
+    c_incline: "c^{\\mathrm{incline}}"
+  example:
+    inputs: {C: 1.0e15, S: 9.0}
+    params: {m_plateau_S: -270.0, c_plateau: 570.0, m_incline_C: 510.0, m_incline_S: -430.0, c_incline: -4400.0}
+
+log_linear_tradeoff:
+  name: Log-linear compute trade-off
+  description: The compute needed in one place (for example at test time) for a fixed performance level, as a straight line in log-log space against the compute spent in another place (for example in training), shifted by the target performance.
+  inputs: [C_train, elo]
+  params: [a, b, c]
+  output: C_test
+  expr: "10**(a*log(C_train)/log(10) + b*elo + c)"
+  exponents: {a: C_train}
+  latex_names: {C_train: "C_{\\mathrm{train}}"}
+  example:
+    inputs: {C_train: 1.0e15, elo: -1000.0}
+    params: {a: -1.2, b: 0.004, c: 29.0}
+
+neg_log_power_law:
+  name: Power law in the negative log success rate
+  description: The negative log of the success rate with k attempts falls as a power of k, so success approaches one as attempts grow; the same curve as the exponentiated power law, written with positive constants.
+  inputs: [k]
+  params: [a, b]
+  output: p
+  expr: "exp(-a*k**(-b))"
+  exponents: {b: k}
+  example:
+    inputs: {k: 100.0}
+    params: {a: 4.113, b: 0.370}
+
+log10_linear:
+  name: Straight line in base-ten log-log space
+  description: The base-ten log of the output is a linear function of the base-ten log of the input (slope a, intercept b), i.e. a power law written as a regression in log space.
+  inputs: [x]
+  params: [a, b]
+  output: y
+  expr: "10**(a*log(x)/log(10) + b)"
+  exponents: {a: x}
+  example:
+    inputs: {x: 1.0e9}
+    params: {a: 1.19, b: 2.03}

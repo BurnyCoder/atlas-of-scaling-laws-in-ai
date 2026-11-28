@@ -1,0 +1,45 @@
+# Li, Qian and Mou (2026): predicting best-of-N scaling from the reward tail, and tail-guided search (SLG).
+# Verified against arXiv HTML v1 (https://arxiv.org/html/2602.01485v1); license CC BY 4.0.
+id: li2026tail
+title: Predicting and improving test-time scaling laws via reward tail-guided search
+authors: [Muheng Li, Jian Qian, Wenlong Mou]
+org: University of Toronto / University of Hong Kong
+date: 2026-02-01
+type: paper
+url: https://arxiv.org/abs/2602.01485
+arxiv_id: "2602.01485"
+arxiv_version: 1
+accessed: 2026-11-28
+license: CC-BY-4.0
+tier: catalog
+categories: [test-time]
+claim_strength: law
+quotes:
+  - text: "By estimating the tail distribution of rewards, our method predicts the scaling law of LLMs without the need for exhaustive evaluations."
+    locator: {kind: abstract}
+  - text: "achieves expected rewards that would otherwise require a polynomially larger compute budget required when using BoN"
+    locator: {kind: abstract}
+laws:
+  - id: slg-vs-bon
+    name: Scaling-Law Guided search versus best-of-N (AIME 2024)
+    summary: Allocating samples to intermediate states with the best predicted reward tail matches the peak reward of best-of-N with half the samples on the larger model.
+    stats:
+      bon_peak_n: {value: 1000, locator: {kind: section, ref: "Sec. 5.2"}}
+      bon_peak_score: {value: 337.9, locator: {kind: section, ref: "Sec. 5.2"}}
+      slg_n: {value: 500, locator: {kind: section, ref: "Sec. 5.2"}}
+      slg_score: {value: 338.1, locator: {kind: section, ref: "Sec. 5.2"}}
+    x: {label: Samples (N), unit: samples, scale: log}
+    y: {label: Reward score, unit: reward-model units, scale: linear}
+    setup:
+      metric: reward-model score of the selected answer (as reported in Sec. 5.2)
+      metric_unit: reward-model units
+      eval_set: AIME 2024 with a Qwen 7B model
+      param_def: total
+      compute_unit: number of samples
+      notes: The reward tail is assumed approximately Gaussian, which the appendix checks empirically.
+caveats:
+  - text: The prediction relies on a parametric (approximately Gaussian) tail of the reward distribution; scores are reward-model values rather than accuracy, so gains in reward need not mean more correct answers.
+    cites: [self]
+explain:
+  layman: When a model writes many answers and a scoring model picks the best, how good the winner is depends on the rare best answers. Estimating how often such rare high-scoring answers occur lets one predict the payoff of more samples, and spend samples more cleverly.
+  expert: Modelling the upper tail of the reward distribution predicts the expected maximum reward of best-of-N without exhaustive sampling. The resulting Scaling-Law Guided search has vanishing regret against an oracle and, on AIME 2024, reached a score of {{slg-vs-bon.slg_score}} with {{slg-vs-bon.slg_n}} samples versus {{slg-vs-bon.bon_peak_score}} for best-of-N with {{slg-vs-bon.bon_peak_n:,.0f}}.

@@ -1,0 +1,86 @@
+# s1 (Muennighoff et al., 2025): budget forcing as a simple sequential test-time scaling method.
+# Verified against arXiv HTML v3 (https://arxiv.org/html/2501.19393v3); arXiv non-exclusive license
+# (one quote of at most fifteen words).
+id: muennighoff2025s1
+title: "s1: Simple test-time scaling"
+authors: [Niklas Muennighoff, Zitong Yang, Weijia Shi, Xiang Lisa Li, Li Fei-Fei, Hannaneh Hajishirzi, Luke Zettlemoyer, Percy Liang, Emmanuel Candès, Tatsunori Hashimoto]
+org: Stanford / University of Washington / Allen Institute for AI / Contextual AI
+date: 2025-01-31
+type: paper
+url: https://arxiv.org/abs/2501.19393
+arxiv_id: "2501.19393"
+arxiv_version: 3
+accessed: 2026-11-28
+license: arXiv-nonexclusive
+tier: featured
+categories: [test-time]
+claim_strength: observation
+quotes:
+  - text: "scaling s1-32B with budget forcing allows extrapolating beyond its performance without test-time intervention"
+    locator: {kind: abstract}
+laws:
+  - id: budget-forcing
+    name: AIME 2024 accuracy with and without budget forcing (Table 1)
+    summary: The same fine-tuned model scores higher on AIME 2024 when its thinking is extended by budget forcing than when it stops on its own.
+    stats:
+      aime24_without_bf_percent: {value: 50.0, locator: {kind: table, ref: "Table 1 (s1 w/o BF)"}}
+      aime24_with_bf_percent: {value: 56.7, locator: {kind: table, ref: "Table 1 (s1-32B)"}}
+      math500_with_bf_percent: {value: 93.0, locator: {kind: table, ref: "Table 1 (s1-32B)"}}
+      gpqa_with_bf_percent: {value: 59.6, locator: {kind: table, ref: "Table 1 (s1-32B)"}}
+      o1_preview_aime24_percent: {value: 44.6, locator: {kind: table, ref: "Table 1 (o1-preview)"}}
+      finetuning_examples: {value: 1000, locator: {kind: section, ref: "Sec. 1"}}
+    x: {label: Thinking tokens at test time, unit: tokens, scale: log}
+    y: {label: Accuracy, unit: "%", scale: linear}
+    setup:
+      metric: accuracy (pass@1) on AIME 2024, MATH500 and GPQA Diamond
+      metric_unit: percent
+      eval_set: AIME 2024 (thirty problems), MATH500, GPQA Diamond
+      param_def: total
+      compute_unit: thinking tokens
+      notes: The model is Qwen2.5-32B-Instruct fine-tuned on one thousand curated reasoning traces (s1K); budget forcing suppresses the end-of-thinking delimiter and appends "Wait", or truncates thinking at a maximum.
+  - id: methods
+    name: Ablation of test-time scaling methods on AIME 2024 (Table 3)
+    summary: Budget forcing gives full control over thinking length, a positive scaling slope and the best score; token-conditional control and rejection sampling scale negatively.
+    stats:
+      bf_control_percent: {value: 100, locator: {kind: table, ref: "Table 3 (BF)"}}
+      bf_scaling: {value: 15, locator: {kind: table, ref: "Table 3 (BF)"}}
+      bf_performance_percent: {value: 56.7, locator: {kind: table, ref: "Table 3 (BF)"}}
+      tcc_control_percent: {value: 40, locator: {kind: table, ref: "Table 3 (TCC)"}}
+      tcc_scaling: {value: -24, locator: {kind: table, ref: "Table 3 (TCC)"}}
+      ccc_scaling: {value: 25, locator: {kind: table, ref: "Table 3 (CCC)"}}
+      ccc_performance_percent: {value: 36.7, locator: {kind: table, ref: "Table 3 (CCC)"}}
+      rs_scaling: {value: -35, locator: {kind: table, ref: "Table 3 (RS)"}}
+      rs_performance_percent: {value: 40.0, locator: {kind: table, ref: "Table 3 (RS)"}}
+    x: {label: Thinking tokens at test time, unit: tokens, scale: log}
+    y: {label: AIME 2024 accuracy, unit: "%", scale: linear}
+    setup:
+      metric: "Control (share of runs within the token budget), Scaling (average slope of accuracy between evaluated budgets, Eq. 2) and Performance (best accuracy, Eq. 3)"
+      metric_unit: percent for Control and Performance; Scaling as defined in Eq. 2
+      eval_set: AIME 2024
+      compute_unit: thinking tokens
+      notes: "BF = budget forcing, TCC = token-conditional control, CCC = class-conditional control, RS = rejection sampling."
+  - id: extrapolation
+    name: Budget-forcing extrapolation strings (Table 4)
+    summary: Forcing the model past its end-of-thinking delimiter twice and appending "Wait" raises AIME 2024 accuracy above the run without extrapolation, while other strings do not.
+    stats:
+      no_extrapolation_aime24_percent: {value: 50.0, locator: {kind: table, ref: "Table 4"}}
+      wait_twice_aime24_percent: {value: 53.3, locator: {kind: table, ref: "Table 4"}}
+      wait_twice_gpqa_percent: {value: 59.6, locator: {kind: table, ref: "Table 4"}}
+      no_extrapolation_gpqa_percent: {value: 57.6, locator: {kind: table, ref: "Table 4"}}
+    x: {label: Forced continuations, unit: count, scale: linear}
+    y: {label: Accuracy, unit: "%", scale: linear}
+    setup:
+      metric: accuracy on AIME 2024, MATH500 and GPQA Diamond
+      metric_unit: percent
+      eval_set: AIME 2024, MATH500, GPQA Diamond
+      compute_unit: number of times the end-of-thinking delimiter is suppressed
+caveats:
+  - text: The paper reports that forcing longer thinking eventually flattens out, and suppressing the end-of-thinking delimiter too often leads to repetitive loops rather than continued reasoning.
+    cites: [self]
+  - text: AIME 2024 has very few problems, so a single problem moves accuracy by several percentage points; differences such as those in Table 4 are within that granularity.
+    cites: [self]
+  - text: The reasoning traces are distilled from a stronger proprietary model, so the result shows how cheaply test-time scaling behaviour can be imitated rather than how it arises.
+    cites: [self]
+explain:
+  layman: Researchers fine-tuned an open model on a small set of worked solutions and then forced it to keep thinking by appending the word Wait whenever it tried to stop. Longer forced thinking improved its math-competition score, up to a point.
+  expert: Budget forcing either caps thinking tokens or suppresses the end-of-thinking delimiter. On AIME 2024 it lifts the fine-tuned model from {{budget-forcing.aime24_without_bf_percent}}% to {{budget-forcing.aime24_with_bf_percent}}%, with perfect control ({{methods.bf_control_percent}}%) and a positive scaling slope ({{methods.bf_scaling}}), whereas rejection sampling scales negatively ({{methods.rs_scaling}}). Training used only {{budget-forcing.finetuning_examples:,.0f}} examples.

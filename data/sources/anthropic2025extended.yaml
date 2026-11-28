@@ -1,0 +1,68 @@
+# Anthropic: Claude's extended thinking (serial and parallel test-time compute for Claude 3.7 Sonnet).
+# Verified against https://www.anthropic.com/news/visible-extended-thinking (page as served on 2026-11-28).
+# The AIME chart (labelled axes) is not digitized: its points are joined by a line, which the blob-based
+# digitizer cannot separate, and its log x axis has a single labelled tick.
+id: anthropic2025extended
+title: Claude's extended thinking
+authors: [Anthropic]
+org: Anthropic
+date: 2025-02-24
+type: blog
+url: https://www.anthropic.com/news/visible-extended-thinking
+accessed: 2026-11-28
+license: all-rights-reserved
+tier: catalog
+categories: [test-time]
+claim_strength: trend
+vendor_reported: true
+quotes:
+  - text: "its accuracy on, for example, math questions improves logarithmically with the number of “thinking tokens”"
+    locator: {kind: section, ref: "Serial and parallel test-time compute scaling"}
+laws:
+  - id: serial-aime
+    name: AIME 2024 accuracy against thinking tokens (serial test-time compute)
+    summary: Accuracy on AIME 2024 rises roughly linearly in the log of the thinking tokens actually used, and the model uses far fewer tokens than its budget at large budgets.
+    stats:
+      tokens_used_smallest_budget:
+        value: 2183
+        locator: {kind: figure, ref: "AIME 2024 performance chart, label of the smallest budget"}
+        manual: {date: 2026-11-28, evidence_url: "https://assets.claude.com/9a7d09fe1a66590e34f776226cdc2288b6018719.png", note: "Point label printed in the chart image: the smallest (2k) budget used this many tokens per problem on average."}
+      tokens_used_largest_budget:
+        value: 22490
+        locator: {kind: figure, ref: "AIME 2024 performance chart, label of the largest budget"}
+        manual: {date: 2026-11-28, evidence_url: "https://assets.claude.com/9a7d09fe1a66590e34f776226cdc2288b6018719.png", note: "Point label printed in the chart image: the largest (64k) budget used this many tokens per problem on average."}
+    x: {label: Average thinking tokens used per problem, unit: tokens, scale: log}
+    y: {label: AIME 2024 accuracy, unit: fraction, scale: linear}
+    setup:
+      metric: accuracy on AIME 2024 problems
+      metric_unit: fraction of problems
+      eval_set: AIME 2024
+      param_def: unknown
+      compute_unit: thinking tokens per problem, including the tokens that summarize the final answer
+      notes: The chart plots six thinking budgets against the average tokens actually used; accuracy values are not printed.
+  - id: parallel-gpqa
+    name: GPQA with parallel samples and a learned scoring model
+    summary: Selecting among many independent thinking samples with a learned scoring model raises GPQA accuracy beyond the plateau of majority voting.
+    stats:
+      gpqa_percent: {value: 84.8, locator: {kind: section, ref: "Serial and parallel test-time compute scaling"}}
+      gpqa_physics_percent: {value: 96.5, locator: {kind: section, ref: "Serial and parallel test-time compute scaling"}}
+      samples_equivalent: {value: 256, locator: {kind: section, ref: "Serial and parallel test-time compute scaling"}}
+      thinking_budget_tokens: {value: 64000, locator: {kind: section, ref: "Serial and parallel test-time compute scaling"}, note: "Written as a maximum 64k-token thinking budget."}
+    x: {label: Parallel samples (N), unit: samples, scale: log}
+    y: {label: GPQA mean pass rate, unit: "%", scale: linear}
+    setup:
+      metric: GPQA accuracy with learned-scorer selection among N samples
+      metric_unit: percent
+      eval_set: GPQA (full set and subject subsets; the post does not state which split)
+      param_def: unknown
+      compute_unit: number of independent samples (equivalent compute)
+caveats:
+  - text: The thinking-token axis is logarithmic, so a steady rise on the chart means each further gain costs multiplicatively more tokens.
+    cites: [self, ord2025logx]
+  - text: The results are reported by the developer about its own model, on a small exam (AIME) and with an internal learned scoring model that is not released.
+    cites: [self]
+  - text: At large budgets the model stops well short of its token budget, so budget and actual compute diverge; the chart plots actual tokens used.
+    cites: [self]
+explain:
+  layman: Anthropic reported that letting Claude think longer before answering raises its math-exam score steadily, with each doubling of thinking giving a similar boost. Running many independent attempts and picking the best with a separate scoring model also improved a hard science quiz.
+  expert: Serial scaling gives AIME 2024 accuracy roughly linear in log thinking tokens, with average usage of {{serial-aime.tokens_used_largest_budget:,.0f}} tokens at the largest budget. Parallel scaling with the equivalent compute of {{parallel-gpqa.samples_equivalent}} samples and a learned scorer reached {{parallel-gpqa.gpqa_percent}}% on GPQA ({{parallel-gpqa.gpqa_physics_percent}}% on physics), above majority voting.

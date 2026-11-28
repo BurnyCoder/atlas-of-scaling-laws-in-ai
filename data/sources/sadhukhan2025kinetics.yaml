@@ -1,0 +1,49 @@
+# Kinetics (Sadhukhan et al., 2025): test-time scaling laws with memory-access cost (eFLOPs).
+# Verified against arXiv HTML v3 (https://arxiv.org/html/2506.05333v3); license CC BY 4.0.
+id: sadhukhan2025kinetics
+title: "Kinetics: Rethinking Test-Time Scaling Laws"
+authors: [Ranajoy Sadhukhan, Zhuoming Chen, Haizhong Zheng, Yang Zhou, Emma Strubell, Beidi Chen]
+org: Carnegie Mellon University
+date: 2025-06-05
+type: paper
+url: https://arxiv.org/abs/2506.05333
+arxiv_id: "2506.05333"
+arxiv_version: 3
+accessed: 2026-11-28
+license: CC-BY-4.0
+tier: catalog
+categories: [test-time, efficiency]
+claim_strength: observation
+quotes:
+  - text: "Kinetics suggests that test-time compute is more effective when used on models above a parameter threshold than with smaller ones."
+    locator: {kind: abstract}
+  - text: "in test-time scaling, attention, rather than parameter count, emerges as the dominant cost factor"
+    locator: {kind: abstract}
+laws:
+  - id: kinetics
+    name: Test-time allocation under compute plus memory-access cost
+    summary: Counting memory access as well as arithmetic, compute is best spent first on model size up to a threshold and only then on more samples or longer reasoning; sparse attention widens the gap further.
+    stats:
+      size_threshold_params: {value: 14.0e9, locator: {kind: section, ref: "Sec. 1"}, note: "Empirical threshold, stated as around this many parameters."}
+      largest_model_params: {value: 32.0e9, locator: {kind: abstract}}
+      resource_reduction_x: {value: 3, locator: {kind: section, ref: "Sec. 1"}, note: "Up to this factor fewer resources for the same accuracy on NVIDIA B200 hardware."}
+      sparse_gain_low_cost_points: {value: 60, locator: {kind: abstract}, note: "Stated as over this many points of AIME accuracy in low-cost regimes."}
+      sparse_gain_high_cost_points: {value: 5, locator: {kind: abstract}, note: "Stated as over this many points in high-cost regimes."}
+    x: {label: Inference cost, unit: eFLOPs, scale: log}
+    y: {label: AIME accuracy, unit: "%", scale: linear}
+    setup:
+      metric: problem-solving accuracy on AIME at matched inference cost
+      metric_unit: percent
+      eval_set: AIME (with best-of-N and long chain-of-thought strategies)
+      param_def: total
+      compute_unit: "eFLOPs = compute FLOPs + memory-access cost times the hardware's arithmetic intensity (Eq. 3)"
+      flop_convention: "Compute cost counts parameter FLOPs and attention FLOPs over input and output lengths; memory cost counts KV-cache reads (Eqs. 1-2)"
+      notes: Model family spans sub-billion to tens of billions of parameters.
+caveats:
+  - text: The threshold and savings depend on the hardware's ratio of compute to memory bandwidth through the arithmetic-intensity factor, so they move with hardware generations.
+    cites: [self]
+  - text: Compute-only analyses of test-time scaling, which favour small models with many samples, are argued to be biased by ignoring attention and memory costs.
+    cites: [self, wu2024inference]
+explain:
+  layman: Earlier studies said a small model that tries many times can be as good as a big model, if you only count arithmetic. Counting the time spent moving data in memory, which dominates long answers, this paper finds it is usually better to use a bigger model first and add extra attempts after.
+  expert: With eFLOPs, which add KV-cache memory traffic scaled by hardware arithmetic intensity, attention rather than parameters dominates test-time cost, so the Pareto frontier favours models above about {{kinetics.size_threshold_params}} parameters before adding best-of-N or longer reasoning. Sparse attention lowers per-token cost and gains over {{kinetics.sparse_gain_low_cost_points}} points of AIME accuracy at low cost.

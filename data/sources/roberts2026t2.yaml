@@ -1,0 +1,48 @@
+# Roberts et al. (2026): Train-to-Test (T^2) scaling laws; accounting for repeated-sampling cost favours overtraining.
+# Verified against arXiv HTML v1 (https://arxiv.org/html/2604.01411v1); license CC BY 4.0.
+id: roberts2026t2
+title: Test-Time Scaling Makes Overtraining Compute-Optimal
+authors: [Nicholas Roberts, Sungjun Cho, Zhiqi Gao, Tzu-Heng Huang, Albert Wu, Gabriel Orlanski, Avi Trost, Kelly Buchanan, Aws Albarghouthi, Frederic Sala]
+org: University of Wisconsin-Madison / Stanford
+date: 2026-04-01
+type: paper
+url: https://arxiv.org/abs/2604.01411
+arxiv_id: "2604.01411"
+arxiv_version: 1
+accessed: 2026-11-28
+license: CC-BY-4.0
+tier: catalog
+categories: [test-time, pretraining]
+claim_strength: law
+quotes:
+  - text: "when accounting for inference cost, optimal pretraining decisions shift radically into the overtraining regime, well-outside of the range of standard pretraining scaling suites"
+    locator: {kind: abstract}
+laws:
+  - id: overtrained-vs-chinchilla
+    name: Best overtrained checkpoint versus Chinchilla-optimal checkpoint at matched train and inference budgets (Table 1)
+    summary: Under fixed pretraining and inference FLOP budgets with repeated sampling, small overtrained models reach higher pass@k than the Chinchilla-optimal model on every task tested.
+    stats:
+      lambada_overtrained_percent: {value: 49.90, locator: {kind: table, ref: "Table 1 (LAMBADA OpenAI)"}}
+      lambada_chinchilla_percent: {value: 27.30, locator: {kind: table, ref: "Table 1 (LAMBADA OpenAI)"}}
+      simple_reasoning_overtrained_percent: {value: 57.90, locator: {kind: table, ref: "Table 1 (Simple Reasoning)"}}
+      simple_reasoning_chinchilla_percent: {value: 18.40, locator: {kind: table, ref: "Table 1 (Simple Reasoning)"}}
+      extrapolation_error_approach1_percent: {value: 2.8, locator: {kind: section, ref: "Sec. 4.2"}, note: "Relative error when extrapolating to new overtrained checkpoints."}
+      extrapolation_error_approach2_percent: {value: 8.4, locator: {kind: section, ref: "Sec. 4.2"}}
+    x: {label: Model size, unit: parameters, scale: log}
+    y: {label: pass@k, unit: "%", scale: linear}
+    setup:
+      metric: pass@k on downstream tasks with k set by the inference budget
+      metric_unit: percent
+      eval_set: four real tasks (LAMBADA, OpenBookQA, SciQ, ARC-Easy) and four synthetic tasks
+      param_def: unknown
+      compute_unit: FLOPs
+      flop_convention: "Training 6ND and inference 2Nk (Eqs. 1-2); Table 1 fixes the training budget at 2.56e19 FLOPs and the inference budget at 2e9 FLOPs"
+      notes: Optimal model sizes in Table 1 range from tens of millions to under a billion parameters.
+caveats:
+  - text: The experiments use small models and FLOP budgets far below frontier scale, so the size of the shift towards overtraining at frontier budgets is an extrapolation.
+    cites: [self]
+  - text: Both T-squared approaches somewhat overestimate the performance of the new overtrained checkpoints they extrapolate to.
+    cites: [self]
+explain:
+  layman: The classic recipe for training a model on a fixed budget ignores what happens when the model is later asked to try each question many times. Counting that answer-time cost, it pays to train smaller models on much more data than the classic recipe says.
+  expert: T-squared laws jointly choose parameters N, tokens D and samples k under separate training and inference FLOP budgets, modelling either task loss or pass@k. At matched budgets the best overtrained checkpoint beats the Chinchilla-optimal one on every task, for example {{overtrained-vs-chinchilla.lambada_overtrained_percent}}% versus {{overtrained-vs-chinchilla.lambada_chinchilla_percent}}% on LAMBADA, and the loss-based approach extrapolates with {{overtrained-vs-chinchilla.extrapolation_error_approach1_percent}}% relative error.

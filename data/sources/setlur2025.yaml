@@ -1,0 +1,30 @@
+# Setlur et al. (2025): verifier-based methods scale test-time compute asymptotically better than verifier-free ones.
+# Verified against arXiv HTML v2 (https://arxiv.org/html/2502.12118v2); license CC BY 4.0.
+id: setlur2025
+title: Scaling Test-Time Compute Without Verification or RL is Suboptimal
+authors: [Amrith Setlur, Nived Rajaraman, Sergey Levine, Aviral Kumar]
+org: Carnegie Mellon University / UC Berkeley
+date: 2025-02-17
+type: paper
+url: https://arxiv.org/abs/2502.12118
+arxiv_id: "2502.12118"
+arxiv_version: 2
+accessed: 2026-11-28
+license: CC-BY-4.0
+tier: catalog
+categories: [test-time, rl]
+claim_strength: observation
+quotes:
+  - text: "VB methods scale better asymptotically , with the performance gap between VB and VF methods widening as test-time budget grows"
+    locator: {kind: section, ref: "Sec. 1"}
+  - text: "We corroborate our theory empirically on both didactic and math reasoning problems with 3/8/32B-sized pre-trained LLMs, where we find verification is crucial for scaling test-time compute."
+    locator: {kind: section, ref: "Sec. 1"}
+laws: []
+caveats:
+  - text: The separation is a worst-case theoretical result that needs the base model to be heterogeneous and its rewards anti-concentrated; for models without that property the gap need not appear.
+    cites: [self]
+  - text: The empirical comparison of distillation and RL with verification uses a few model sizes and math benchmarks, including a comparison with a model distilled from curated reasoning traces.
+    cites: [self, muennighoff2025s1]
+explain:
+  layman: There are two ways to teach a model to use extra thinking time well, copying good worked solutions or letting it practise against a checker that says right or wrong. This paper proves, and partly confirms in experiments, that the checker approach keeps getting better as more thinking time is allowed, while copying falls behind.
+  expert: For bi-level rewards and a base policy whose correct traces are diverse and whose reward distribution is anti-concentrated, any verifier-free method (distilling expert traces) has suboptimality on the order of H over the square root of n, while a simple verifier-based RL method achieves order H over n, giving a gap that grows as the square root of the test-time budget H. Experiments with distillation versus RL on math reasoning show the predicted widening gap.

@@ -1,0 +1,4 @@
+# Names with digits used in prose by the test-time compute batch (benchmarks and models, never bare numbers).
+- "GSM8K"
+- "ARC-AGI-1"
+- "10@k"

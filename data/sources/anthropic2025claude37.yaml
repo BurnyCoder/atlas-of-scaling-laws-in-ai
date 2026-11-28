@@ -1,0 +1,44 @@
+# Anthropic: Claude 3.7 Sonnet launch post; SWE-bench Verified with and without a parallel test-time scaffold.
+# Verified against https://www.anthropic.com/news/claude-3-7-sonnet (page as served on 2026-11-28).
+id: anthropic2025claude37
+title: Claude 3.7 Sonnet and Claude Code
+authors: [Anthropic]
+org: Anthropic
+date: 2025-02-24
+type: blog
+url: https://www.anthropic.com/news/claude-3-7-sonnet
+accessed: 2026-11-28
+license: all-rights-reserved
+tier: catalog
+categories: [test-time, agents]
+claim_strength: observation
+vendor_reported: true
+quotes:
+  - text: "For our \"high compute\" number we adopt additional complexity and parallel test-time compute"
+    locator: {kind: appendix, ref: "SWE-bench Verified: information about the scaffolding"}
+laws:
+  - id: swebench-high-compute
+    name: SWE-bench Verified with and without parallel attempts and a scoring model
+    summary: Sampling several parallel attempts, discarding patches that break visible tests and ranking the rest with a scoring model raises the resolved share on the same task subset.
+    stats:
+      high_compute_percent: {value: 70.3, locator: {kind: appendix, ref: "SWE-bench Verified: information about the scaffolding"}}
+      standard_percent: {value: 63.7, locator: {kind: appendix, ref: "SWE-bench Verified: information about the scaffolding"}}
+      tasks_in_subset: {value: 489, locator: {kind: appendix, ref: "SWE-bench Verified: information about the scaffolding"}}
+      max_thinking_tokens: {value: 128000, locator: {kind: text, ref: "Frontier reasoning made practical"}, note: "API users can set a thinking budget up to the output limit, written as 128K tokens."}
+    x: {label: Test-time compute setting, unit: "", scale: linear}
+    y: {label: SWE-bench Verified resolved, unit: "%", scale: linear}
+    setup:
+      metric: share of SWE-bench Verified tasks resolved
+      metric_unit: percent
+      eval_set: SWE-bench Verified, restricted to the tasks that run on Anthropic's infrastructure
+      param_def: unknown
+      compute_unit: number of parallel attempts not stated
+      notes: Both scores are on the same subset; the number of parallel attempts and the scoring model are not disclosed.
+caveats:
+  - text: The number of parallel attempts is not stated, so the gain cannot be expressed per unit of compute.
+    cites: [self]
+  - text: The scores are on a subset of SWE-bench Verified that excludes tasks the developer's infrastructure could not run, and are reported by the developer.
+    cites: [self]
+explain:
+  layman: Anthropic reported that its model fixed more real software bugs when it was allowed to try several times in parallel and a separate model picked the most promising fix.
+  expert: With parallel attempts, rejection of patches that fail visible regression tests and a learned scoring model, the resolved share rose from {{swebench-high-compute.standard_percent}}% to {{swebench-high-compute.high_compute_percent}}% on {{swebench-high-compute.tasks_in_subset}} tasks. The compute multiple is undisclosed.

@@ -1,0 +1,46 @@
+# Agarwal et al. (2025): large comparison of test-time scaling strategies across open models and budgets.
+# Verified against arXiv HTML v1 (https://arxiv.org/html/2512.02008v1); license CC BY 4.0.
+id: agarwal2025tts
+title: The Art of Scaling Test-Time Compute for Large Language Models
+authors: [Aradhye Agarwal, Ayan Sengupta, Tanmoy Chakraborty]
+org: Microsoft Research / IIT Delhi
+date: 2025-12-01
+type: paper
+url: https://arxiv.org/abs/2512.02008
+arxiv_id: "2512.02008"
+arxiv_version: 1
+accessed: 2026-11-28
+license: CC-BY-4.0
+tier: catalog
+categories: [test-time]
+claim_strength: observation
+quotes:
+  - text: "for a given model type, the optimal TTS performance scales monotonically with compute budget"
+    locator: {kind: abstract}
+  - text: "beam search exhibits a consistent inverse-scaling pattern: performance degrades monotonically as the beam size N increases"
+    locator: {kind: section, ref: "Sec. 3.1"}
+laws:
+  - id: strategies
+    name: Test-time strategies across open models
+    summary: No single strategy wins everywhere; the best strategy's accuracy rises with budget for each model type, while beam search scales inversely for short-horizon and non-reasoning models.
+    stats:
+      smallest_model_params: {value: 7.0e9, locator: {kind: abstract}}
+      largest_model_params: {value: 235.0e9, locator: {kind: abstract}}
+      beam_size_drop_threshold: {value: 2, locator: {kind: section, ref: "Sec. 3.1"}, note: "For short-horizon reasoning models, accuracy drops sharply once the beam size exceeds this value."}
+    x: {label: Test-time budget, unit: tokens, scale: log}
+    y: {label: Accuracy, unit: "%", scale: linear}
+    setup:
+      metric: accuracy on reasoning benchmarks, with total and sequential token counts as compute
+      metric_unit: percent
+      eval_set: four reasoning datasets including GPQA
+      param_def: total
+      compute_unit: total generated tokens and sequential tokens
+      notes: Eight open models spanning the stated parameter range, grouped into short-horizon reasoning, long-horizon reasoning and non-reasoning models.
+caveats:
+  - text: Results are for open models and a fixed set of strategies; the recipe for choosing a strategy is derived from the same benchmarks it is evaluated on.
+    cites: [self]
+  - text: The inverse scaling of beam search echoes reports that more deliberation can hurt, so more test-time compute is not always better for every strategy.
+    cites: [self]
+explain:
+  layman: Researchers compared common ways of letting language models spend extra effort at answer time across many open models. No method won everywhere, beam search often got worse with more effort, but picking the best method for each budget always improved with more compute.
+  expert: Across open models from {{strategies.smallest_model_params}} to {{strategies.largest_model_params}} parameters, the envelope over strategies is monotone in budget for each model type, but individual strategies need not be; beam search degrades once the beam exceeds {{strategies.beam_size_drop_threshold}} for short-horizon models. The authors give a recipe conditioned on difficulty, model type and budget.

@@ -1,0 +1,43 @@
+# Anthropic: Claude Opus 4.5 launch post; the effort parameter trades output tokens against SWE-bench score.
+# Verified against https://www.anthropic.com/news/claude-opus-4-5 (page as served on 2026-11-28).
+id: anthropic2025opus45
+title: Introducing Claude Opus 4.5
+authors: [Anthropic]
+org: Anthropic
+date: 2025-11-24
+type: blog
+url: https://www.anthropic.com/news/claude-opus-4-5
+accessed: 2026-11-28
+license: all-rights-reserved
+tier: catalog
+categories: [test-time]
+claim_strength: observation
+vendor_reported: true
+quotes:
+  - text: "matches Sonnet 4.5's best score on SWE-bench Verified, but uses 76% fewer output tokens"
+    locator: {kind: section, ref: "New on the Claude Developer Platform"}
+laws:
+  - id: effort
+    name: SWE-bench Verified score and output tokens at different effort levels
+    summary: At a medium effort setting the new model matches its predecessor's best SWE-bench Verified score with far fewer output tokens; at the highest setting it scores higher while still using fewer tokens.
+    stats:
+      medium_effort_fewer_output_tokens_percent: {value: 76, locator: {kind: section, ref: "New on the Claude Developer Platform"}}
+      highest_effort_gain_points: {value: 4.3, locator: {kind: section, ref: "New on the Claude Developer Platform"}, note: "Percentage points above the predecessor's best SWE-bench Verified score."}
+      highest_effort_fewer_tokens_percent: {value: 48, locator: {kind: section, ref: "New on the Claude Developer Platform"}}
+    x: {label: Output tokens, unit: tokens, scale: log}
+    y: {label: SWE-bench Verified resolved, unit: "%", scale: linear}
+    setup:
+      metric: share of SWE-bench Verified tasks resolved, and output tokens used, relative to the predecessor model
+      metric_unit: percent and percentage points
+      eval_set: SWE-bench Verified
+      param_def: unknown
+      compute_unit: output tokens
+      notes: The comparison baseline is the predecessor model's best score; absolute token counts are not given in the text.
+caveats:
+  - text: Only relative token savings are stated, so the curve of score against tokens cannot be reconstructed from the text, and the results are reported by the developer.
+    cites: [self]
+  - text: Fewer tokens for the same score mixes two effects, a more capable model and a cheaper test-time setting, which the post does not separate.
+    cites: [self]
+explain:
+  layman: Anthropic added a setting that lets users choose how much the model thinks. On a coding benchmark, a middle setting matched the previous model's best score while writing far fewer words, and the top setting did better than before at lower cost.
+  expert: At medium effort the model matches its predecessor's best SWE-bench Verified score with {{effort.medium_effort_fewer_output_tokens_percent}}% fewer output tokens; at the highest effort it scores {{effort.highest_effort_gain_points}} points higher with {{effort.highest_effort_fewer_tokens_percent}}% fewer tokens, i.e. test-time compute is exposed as a user-set knob.

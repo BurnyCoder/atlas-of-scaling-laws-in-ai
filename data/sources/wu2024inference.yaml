@@ -1,0 +1,65 @@
+# Wu et al. (2024): compute-optimal inference, model size versus number of samples and search.
+# Verified against arXiv HTML v3 (https://arxiv.org/html/2408.00724v3); license CC BY 4.0.
+id: wu2024inference
+title: "Inference Scaling Laws: An Empirical Analysis of Compute-Optimal Inference for Problem-Solving with Language Models"
+authors: [Yangzhen Wu, Zhiqing Sun, Shanda Li, Sean Welleck, Yiming Yang]
+org: Tsinghua University / Carnegie Mellon University
+date: 2024-08-01
+type: paper
+url: https://arxiv.org/abs/2408.00724
+arxiv_id: "2408.00724"
+arxiv_version: 3
+accessed: 2026-11-28
+license: CC-BY-4.0
+tier: featured
+categories: [test-time]
+claim_strength: law
+quotes:
+  - text: "We show that smaller models can outperform larger ones under the same compute budget by increasing the number of samples."
+    locator: {kind: section, ref: "Sec. 1 (contributions)"}
+  - text: "lets us estimate the optimal inference model size for a specific compute budget"
+    locator: {kind: section, ref: "Sec. 4.2"}
+  - text: "Rebase with a smaller language model typically achieves a Pareto-optimal trade-off"
+    locator: {kind: section, ref: "Sec. 1"}
+laws:
+  - id: optimal-size
+    name: Inference budget against compute-optimal model size
+    summary: A regression in log space relating the inference FLOPs per question to the model size that is compute-optimal at that budget, for weighted majority voting on GSM8K.
+    form: log10_linear
+    params:
+      a: {value: 1.19, locator: {kind: section, ref: "Sec. 4.2"}}
+      b: {value: 2.03, locator: {kind: section, ref: "Sec. 4.2"}}
+    x: {label: Compute-optimal model size N, symbol: x, unit: parameters, scale: log, plot_range: [4.1e8, 1.2e10]}
+    y: {label: Inference compute per question C, unit: FLOPs, scale: log}
+    setup:
+      metric: inference FLOPs per question at which a model size is compute-optimal (lowest error)
+      metric_unit: FLOPs
+      eval_set: GSM8K test set, fine-tuned Pythia models with weighted majority voting (Fig. 1)
+      param_def: total
+      compute_unit: FLOPs per question
+      flop_convention: Inference FLOPs from the formula of Kaplan et al. (2020), as used in Sec. 4.2
+      notes: The plot range spans the fine-tuned Pythia sizes listed in Table 2 (smallest to largest) and is display-only; the regression is described with the Pythia results of Fig. 1, and the number of points behind it is not stated.
+    fit_method: "Regression of log10 C on log10 N over the compute-optimal model sizes (Sec. 4.2)"
+    notes: The paper writes the relation as C in terms of N; inverting it gives the optimal model size for a budget.
+  - id: small-vs-large
+    name: Smaller model with more samples versus larger model (Llemma)
+    summary: The smaller Llemma model reaches accuracy comparable to the larger one with less total inference compute, across inference strategies and both benchmarks.
+    stats:
+      flops_saving_x: {value: 2, locator: {kind: section, ref: "Sec. 4.2"}, note: "Stated as around two times less total FLOPs for comparable accuracy."}
+      crossover_samples: {value: 128, locator: {kind: section, ref: "Sec. 1"}, note: "The smaller model outperforms the larger one until this many of its solutions are sampled (Fig. 4)."}
+    x: {label: Inference compute per question, unit: FLOPs, scale: log}
+    y: {label: Error rate, unit: "%", scale: linear}
+    setup:
+      metric: problem-solving error rate
+      metric_unit: percent
+      eval_set: MATH500 and GSM8K test sets; Llemma models fine-tuned on MetaMath, Llemma reward model trained on Math-Shepherd
+      param_def: total
+      compute_unit: FLOPs per question
+caveats:
+  - text: The compute-optimal model-size regression is fitted on one small model family on one benchmark, with sample counts on a power-of-two grid; the uncertainty of the slope is not reported.
+    cites: [self]
+  - text: Voting methods saturate at a limit set by the model's output distribution, so the optimal size shifts upward once small models stop improving with more samples.
+    cites: [self]
+explain:
+  layman: For a fixed budget of computation at answer time, it is often better to ask a smaller model many times and combine its answers than to ask a bigger model once. Only at large budgets, when the small model stops improving, does the bigger model win.
+  expert: "The compute-optimal model size grows with the inference budget as a straight line in base-ten log-log space with slope {{optimal-size.a}} and intercept {{optimal-size.b}} (log C against log N), so N_opt grows slightly slower than linearly in C. The smaller Llemma model matches the larger one with about {{small-vs-large.flops_saving_x}}-fold less compute, and the reward-balanced tree search (Rebase) gives Pareto-optimal accuracy per FLOP."

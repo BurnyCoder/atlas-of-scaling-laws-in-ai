@@ -1,0 +1,51 @@
+# Snell et al. (2024): compute-optimal allocation of test-time compute versus scaling parameters.
+# Verified against arXiv HTML v1 (https://arxiv.org/html/2408.03314v1); license CC BY 4.0.
+# Results are in figures without printed constants, so this is a catalog entry with text stats.
+id: snell2024
+title: Scaling LLM Test-Time Compute Optimally can be More Effective than Scaling Model Parameters
+authors: [Charlie Snell, Jaehoon Lee, Kelvin Xu, Aviral Kumar]
+org: UC Berkeley / Google DeepMind
+date: 2024-08-06
+type: paper
+url: https://arxiv.org/abs/2408.03314
+arxiv_id: "2408.03314"
+arxiv_version: 1
+accessed: 2026-11-28
+license: CC-BY-4.0
+tier: catalog
+categories: [test-time]
+claim_strength: observation
+quotes:
+  - text: "We conduct a FLOPs-matched comparison between a smaller model with additional test-time compute and pretraining a 14x larger model"
+    locator: {kind: section, ref: "Sec. 1"}
+  - text: "That said, with the most challenging questions, we observe very little benefits from scaling up test-time compute."
+    locator: {kind: section, ref: "Sec. 1"}
+laws:
+  - id: compute-optimal
+    name: Compute-optimal test-time scaling versus best-of-N and a larger model (MATH)
+    summary: Allocating test-time compute per prompt according to estimated difficulty matches best-of-N with several times fewer generations, and on easier problems beats a much larger model at matched FLOPs.
+    stats:
+      efficiency_gain_vs_best_of_n_x: {value: 4, locator: {kind: abstract}, note: "Stated as more than four times compared to a best-of-N baseline."}
+      compute_optimal_generations: {value: 16, locator: {kind: section, ref: "Sec. 5.3, Fig. 4 caption"}, note: "Example from the low-budget regime: compute-optimal search with this many generations nearly matches PRM best-of-N run with best_of_n_generations."}
+      best_of_n_generations: {value: 64, locator: {kind: section, ref: "Sec. 5.3, Fig. 4 caption"}}
+      larger_model_factor_x: {value: 14, locator: {kind: abstract}, note: "Parameter multiple of the larger pretrained model used in the FLOPs-matched comparison."}
+    x: {label: Test-time generation budget, unit: generations, scale: log}
+    y: {label: MATH accuracy, unit: "%", scale: linear}
+    setup:
+      metric: accuracy on MATH test problems binned by difficulty
+      metric_unit: percent
+      eval_set: MATH (difficulty bins from the base model's pass@1)
+      param_def: unknown
+      compute_unit: generations at test time; FLOPs for the matched comparison
+      flop_convention: "Pretraining FLOPs X = 6 N D_pretrain and inference FLOPs Y = 2 N D_inference (Sec. 7)"
+      notes: "PaLM 2-S* revision and process-reward-model search policies; the FLOPs-matched comparison depends on the ratio R of inference to pretraining tokens."
+caveats:
+  - text: On the hardest questions extra test-time compute helps very little and more pretraining is the better use of compute, so test-time and pretraining compute are not interchangeable.
+    cites: [self]
+  - text: The gains depend on estimating question difficulty; with predicted rather than oracle difficulty some of the benefit at higher budgets disappears.
+    cites: [self]
+  - text: The results use one model family and one benchmark, and the FLOPs-matched conclusion depends on the assumed ratio of inference tokens to pretraining tokens.
+    cites: [self]
+explain:
+  layman: Letting a model spend extra effort at answer time works best when the effort is matched to how hard the question is. Done this way, a smaller model with extra thinking can beat a much bigger model on easy and medium questions, but not on the hardest ones.
+  expert: A difficulty-adaptive policy choosing between sequential revisions and verifier-guided search improves test-time efficiency by more than {{compute-optimal.efficiency_gain_vs_best_of_n_x}}-fold over best-of-N (for example {{compute-optimal.compute_optimal_generations}} versus {{compute-optimal.best_of_n_generations}} generations). In a FLOPs-matched comparison against a model with {{compute-optimal.larger_model_factor_x}}-fold more parameters, test-time compute wins on easy and intermediate questions and when inference load is low relative to pretraining.
