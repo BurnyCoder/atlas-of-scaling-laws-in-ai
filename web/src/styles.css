@@ -129,3 +129,6 @@ dl.glossary dt { font-weight: 600; margin-top: 0.8rem; }
 dl.glossary dd { margin: 0.2rem 0 0; color: var(--ink-2); }
 .provenance-legend { display: grid; grid-template-columns: auto 1fr; gap: 0.3rem 0.8rem; align-items: center; font-size: 0.88rem; }
 .callout { border: 1px solid var(--border); border-left: 3px solid var(--cat-1); background: var(--surface); padding: 0.7rem 1rem; border-radius: 0 8px 8px 0; }
+
+/* Form controls never overflow narrow screens */
+select, input[type="search"] { max-width: 100%; }
