@@ -1,57 +1,36 @@
 """End-to-end smoke test of the built website (Playwright with the installed Chrome).
 
-Global context: serves web/dist under the GitHub Pages base path, opens every route like a reader
-would, and fails on any console error, uncaught page error, or a page that should show charts but
-renders none. Requires `npm --prefix web run build` first; skipped if the build is missing.
+Global context: serves web/dist under the GitHub Pages base path (atlas.site_server), opens every
+route like a reader would, and fails on any console error, uncaught page error, or a page that should
+show charts but renders none. Requires `npm --prefix web run build` first; skipped if it is missing.
 Playwright docs: https://playwright.dev/python/docs/api/class-page
 """
 
 from __future__ import annotations
 
-import functools
-import http.server
 import json
-import threading
-from pathlib import Path
 
 import pytest
 
-ROOT = Path(__file__).resolve().parents[1]
-DIST = ROOT / "web" / "dist"
-BASE = "/atlas-of-scaling-laws-in-ai/"
+from atlas.site_server import DIST, serve_dist
 
 pytestmark = pytest.mark.site
-
-
-class _BaseHandler(http.server.SimpleHTTPRequestHandler):
-    """Serve DIST at BASE (strip the Pages sub-path) and stay quiet."""
-
-    def translate_path(self, path: str) -> str:
-        if path.startswith(BASE):
-            path = "/" + path[len(BASE):]
-        return super().translate_path(path)
-
-    def log_message(self, *args) -> None:  # noqa: D401 (silence request logging)
-        pass
 
 
 @pytest.fixture(scope="module")
 def server():
     if not (DIST / "index.html").exists():
         pytest.skip("web/dist not built")
-    handler = functools.partial(_BaseHandler, directory=str(DIST))
-    httpd = http.server.ThreadingHTTPServer(("127.0.0.1", 0), handler)
-    thread = threading.Thread(target=httpd.serve_forever, daemon=True)
-    thread.start()
-    yield f"http://127.0.0.1:{httpd.server_address[1]}{BASE}"
-    httpd.shutdown()
+    with serve_dist() as url:
+        yield url
 
 
 def _routes() -> list[tuple[str, bool]]:
     """(hash route, whether it must contain at least one chart) for every page of the site."""
-    atlas = json.loads((DIST / "data" / "atlas.json").read_text(encoding="utf-8")) if (DIST / "data" / "atlas.json").exists() else {"sources": [], "categories": []}
-    routes = [("#/", True), ("#/chapters", False), ("#/tools", False), ("#/tools/compute-optimal", True), ("#/sources", False),
+    atlas = json.loads((DIST / "data" / "atlas.json").read_text(encoding="utf-8"))
+    routes = [("#/", True), ("#/chapters", False), ("#/tools", False), ("#/sources", False),
               ("#/methodology", False), ("#/glossary", False), ("#/disagreements", False)]
+    routes += [("#/tools/compute-optimal", True), ("#/tools/time-horizons", True), ("#/tools/exponents", True), ("#/tools/rl-map", True), ("#/tools/compute-trends", False)]
     routes += [(f"#/chapter/{c['id']}", False) for c in atlas["categories"]]
     for s in atlas["sources"]:
         has_chart = any(law["form"] or law["points"] or law["dataset"] for law in s["laws"])
@@ -81,3 +60,11 @@ def test_every_route_renders_without_errors(server):
                 failures.append(f"{route}: expected a chart, found none")
         browser.close()
     assert failures == [], "\n".join(failures)
+
+
+def test_static_source_pages_exist():
+    """Every source has a crawlable static page with citation metadata (atlas.export.write_static_pages)."""
+    atlas = json.loads((DIST / "data" / "atlas.json").read_text(encoding="utf-8"))
+    for s in atlas["sources"]:
+        html = (DIST / "s" / s["id"] / "index.html").read_text(encoding="utf-8")
+        assert '<meta name="citation_title"' in html and s["quotes"][0]["text"][:20].replace("&", "&amp;") in html

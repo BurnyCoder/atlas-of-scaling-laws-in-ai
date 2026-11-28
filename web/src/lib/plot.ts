@@ -14,7 +14,12 @@ const live = new Set<HTMLElement>(); // charts in the current view, purged on na
 
 /** Load Plotly once (code-split chunk). */
 export function loadPlotly(): Promise<PlotlyModule> {
-  plotly ??= import("plotly.js-cartesian-dist-min").then((m) => (m.default ?? m) as unknown as PlotlyModule);
+  plotly ??= import("plotly.js-cartesian-dist-min").then((m) => {
+    const P = (m.default ?? m) as unknown as PlotlyModule;
+    // Export hook used by `uv run atlas figures` to render the site's charts for the paper and README.
+    (window as unknown as { __atlasPlotly: PlotlyModule }).__atlasPlotly = P;
+    return P;
+  });
   return plotly;
 }
 
