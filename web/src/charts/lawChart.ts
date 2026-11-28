@@ -217,11 +217,28 @@ function curveRows(law: Law, inputs: Record<string, number>): (string | number)[
   return segs.flatMap((s) => s.x.map((x, i) => [fmtX(law.x, x), fmt(s.y[i], 5), s.inFit ? "fitted range" : "extrapolation"]));
 }
 
+/** Query parameters of the hash route ("#/source/x?law=y&y.D=1e12"). */
+function hashParams(): URLSearchParams {
+  return new URLSearchParams(location.hash.split("?")[1] ?? "");
+}
+
+/** Store a slider value in the URL (shareable "what if" views) without triggering navigation. */
+function rememberInput(law: Law, key: string, value: number): void {
+  const params = hashParams();
+  params.set(`${law.id}.${key}`, value.toPrecision(4));
+  const path = location.hash.split("?")[0] || "#/";
+  history.replaceState(null, "", `${location.pathname}${location.search}${path}?${params.toString()}`);
+}
+
 /** A complete, interactive card for one law. */
 export function lawCard(atlas: Atlas, source: SourceOut, law: Law): HTMLElement {
   const li = lawIndex(source, law);
   const color = slotColor(sourceSlot(atlas, source));
   const inputs = defaultInputs(law);
+  for (const key of Object.keys(inputs)) {
+    const fromUrl = Number(hashParams().get(`${law.id}.${key}`));
+    if (hashParams().has(`${law.id}.${key}`) && Number.isFinite(fromUrl)) inputs[key] = fromUrl;
+  }
   const scales = { x: law.x.scale, y: law.y.scale };
   const hasChart = (law.form && law.x.symbol) || law.points.length > 0;
   const chartEl = h("div", { class: "chart", role: "img", "aria-label": `${law.name}. ${summaryText(law)}` });
@@ -254,6 +271,7 @@ export function lawCard(atlas: Atlas, source: SourceOut, law: Law): HTMLElement 
     input.addEventListener("input", () => {
       inputs[key] = fromSlider(Number(input.value));
       out.textContent = fmt(inputs[key]);
+      rememberInput(law, key, inputs[key]);
       redraw();
     });
     return h("label", { class: "slider" }, h("span", {}, axisTitle(axis)), input, out);

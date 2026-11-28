@@ -2,11 +2,15 @@
 // Global context: methodology explains how every number on the site is grounded (provenance levels,
 // verification, digitization, extrapolation); its statistics are computed from atlas.json.
 
+import type { Data } from "plotly.js";
 import type { Atlas } from "../data";
 import { byline } from "../data";
+import type { SourceOut } from "../generated/types";
 import { fmt } from "../lib/format";
-import { PROVENANCE_STYLE } from "../lib/plot";
-import { h } from "../ui/dom";
+import { baseLayout, draw, PROVENANCE_STYLE } from "../lib/plot";
+import { loadResult, type A1Result } from "../lib/results";
+import { slotColor, token } from "../theme";
+import { escapeHtml, h } from "../ui/dom";
 import { dataTable } from "../ui/parts";
 
 const REPO = "https://github.com/BurnyCoder/atlas-of-scaling-laws-in-ai";
@@ -110,6 +114,68 @@ export function glossaryView(): HTMLElement {
   return h("article", {}, h("h1", {}, "Glossary"), h("dl", { class: "glossary" }, GLOSSARY.map(([t, d]) => [h("dt", {}, t), h("dd", {}, d)])));
 }
 
+const DAYS_PER = { days: 1, months: 30.44, years: 365.25 } as const;
+
+/** Every reported doubling time of an agent time horizon, converted to days, with its source date. */
+function horizonDoublings(atlas: Atlas): { source: SourceOut; key: string; days: number; ci: [number, number] | null; where: string }[] {
+  const out = [];
+  for (const source of atlas.sources) {
+    for (const law of source.laws) {
+      const aboutHorizons = /horizon/i.test(`${law.name} ${law.y.label} ${law.summary}`);
+      for (const [key, stat] of Object.entries(law.stats)) {
+        const unit = (Object.keys(DAYS_PER) as (keyof typeof DAYS_PER)[]).find((u) => key.includes(u));
+        if (!aboutHorizons || !key.includes("doubling") || !unit) continue;
+        const f = DAYS_PER[unit];
+        out.push({ source, key, days: stat.value * f, ci: stat.ci ? [stat.ci[0] * f, stat.ci[1] * f] as [number, number] : null, where: stat.locator.ref || stat.locator.kind });
+      }
+    }
+  }
+  return out.sort((a, b) => a.source.date.localeCompare(b.source.date));
+}
+
+function doublingChart(atlas: Atlas): HTMLElement | null {
+  const rows = horizonDoublings(atlas);
+  if (rows.length < 2) return null;
+  const el = h("div", { class: "chart" });
+  const traces: Data[] = [
+    {
+      type: "scatter",
+      mode: "markers",
+      name: "Reported by the source",
+      x: rows.map((r) => r.source.date),
+      y: rows.map((r) => r.days),
+      error_y: { type: "data", symmetric: false, array: rows.map((r) => (r.ci ? r.ci[1] - r.days : 0)), arrayminus: rows.map((r) => (r.ci ? r.days - r.ci[0] : 0)), color: token("--ink-2"), thickness: 1, width: 3 },
+      marker: { size: 11, color: slotColor(atlas.category.get("macro")?.slot ?? 7), line: { color: token("--surface"), width: 1.5 } },
+      customdata: rows.map((r) => [escapeHtml(r.source.title), escapeHtml(r.key.replace(/_/g, " ")), escapeHtml(r.where)]),
+      hovertemplate: "<b>%{y:.0f} days</b><br>%{customdata[0]}<br>%{customdata[1]} · %{customdata[2]}<extra></extra>",
+    },
+  ];
+  void loadResult<A1Result>("a1_metr.json").then((res) => {
+    if (res) {
+      const fits = Object.entries(res.fits);
+      traces.push({
+        type: "scatter",
+        mode: "markers",
+        name: "Atlas refit of METR's data (A1), by window",
+        x: fits.map(() => atlas.meta.build_date),
+        y: fits.map(([, f]) => f.doubling_days),
+        error_y: { type: "data", symmetric: false, array: fits.map(([, f]) => f.doubling_days_ci[1] - f.doubling_days), arrayminus: fits.map(([, f]) => f.doubling_days - f.doubling_days_ci[0]), color: token("--muted"), thickness: 1, width: 3 },
+        marker: { size: 10, symbol: "circle-open", color: token("--ink-2"), line: { width: 2 } },
+        customdata: fits.map(([k]) => [escapeHtml(k)]),
+        hovertemplate: "<b>%{y:.0f} days</b><br>%{customdata[0]}<extra>atlas refit</extra>",
+      });
+    }
+    void draw(el, traces, baseLayout({ height: 420, xaxis: { type: "date", title: { text: "Date of the estimate" } }, yaxis: { type: "log", title: { text: "Doubling time of the 50% horizon (days)" } } }));
+  });
+  return h(
+    "section",
+    { class: "card" },
+    h("h2", { style: "margin-top:0" }, "How fast do agent time horizons double?"),
+    h("p", {}, "Each marker is a doubling time reported for the length of tasks AI agents complete with even odds, plotted at the date of the estimate. Estimates differ in task suite, window and filters; months are converted to days at 30.44 days per month. Hollow markers are the atlas's own refits of METR's released data for different windows (A1)."),
+    el,
+  );
+}
+
 export function disagreementsView(atlas: Atlas): HTMLElement {
   const pairs = atlas.sources.flatMap((s) => s.disputes.map((d) => ({ from: s, to: atlas.byId.get(d.id), note: d.note })));
   return h(
@@ -117,6 +183,8 @@ export function disagreementsView(atlas: Atlas): HTMLElement {
     {},
     h("h1", {}, "Where sources disagree"),
     h("p", { class: "lede" }, "Scaling-law results are revised, replicated and disputed. Each entry links a source to the result it disputes."),
+    doublingChart(atlas),
+    h("h2", {}, "Disputes between sources"),
     pairs.length
       ? pairs.map((p) =>
           h(
