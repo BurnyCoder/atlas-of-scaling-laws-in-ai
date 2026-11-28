@@ -1,5 +1,22 @@
 # Progress
 
+## 2026-11-28, evening: independent audit (audit 2) complete
+
+**Done**
+- **Protocol first.** The audit protocol ([reviews/audit-2/protocol.md](reviews/audit-2/protocol.md)) was committed before any finding.
+- **Every source re-checked.** Ten parallel AI agents re-read all 135 sources and the reviews, bibliography, site text, forms and docs against the source texts, without reading earlier reviews. Their evidence quotes were matched automatically against the cached texts, and a seeded 20% sample of their fixes was re-read by the lead auditor.
+- **Analyses corrected:**
+  - A1: the window test was replaced (the paired bootstrap was degenerate), and SOTA is now recomputed inside each window as in METR's code.
+  - A2: the frontier selection now follows Epoch's notebook.
+  - A3: every check now compares rounding intervals.
+  - A new negative control measures what a "found" verdict is worth.
+- **Records updated.** All prose and reports were corrected, and the preregistration addendum gained D9–D14.
+- **Results:** the census table and the control table are in the [README methodology](../README.md#methodology); the full report is [reviews/audit-2/audit-2.md](reviews/audit-2/audit-2.md).
+
+**Not done**
+- New extractions the audit identified but did not add: Zhang et al.'s Table 4 and the GPT-5 post's charts (README to-do).
+- A human expert review of the featured entries.
+
 ## 2026-11-28, afternoon: content complete, overview page live
 
 **Done**
@@ -17,17 +34,20 @@
 |---|---|
 | Sources | 135 |
 | Featured sources (full explorers) | 59 |
-| Laws and measurements | 299 |
-| Fitted constants and reported statistics | 1177 |
+| Laws and measurements | 300 |
+| Fitted constants and reported statistics | 1184 |
 | Verbatim quotes | 226 |
 | Functional forms (sympy) | 32 |
-| Checked items passing verification | 1630 / 1630 |
+| Checked items with a passing verdict | 1646 / 1646 |
+| of which found in the source text by the matcher (quotes verbatim or near; values written in the text) | 1516 |
+| of which found by the matcher but weak (a common number with no describing words nearby) | 106 |
+| of which checked by hand only (value in an equation image or figure) | 24 |
 <!-- END atlas:atlas-counts -->
 
 - **Analyses:**
-  - A1 is a computational reproduction of METR's doubling time. Window dependence is not established: the paired-bootstrap interval for the difference includes zero.
-  - A2 reproduces Epoch's compute growth within the published interval, and (post hoc) its frontier estimate with Epoch's running-top-ten definition.
-  - A3 reproduces Besiroglu et al.'s Chinchilla points and passes the pre-registered DeepSeek and Jones checks. It reports a Table 3 row outside the paper's C/6ND range (a FLOP-counting convention), Llama 3's constants vs its own extrapolation, and that Aghajanyan et al.'s constants describe perplexity rather than loss (their Eq. 3).
+  - A1 is a computational reproduction of METR's doubling time. *(Superseded by audit 2: the window comparison below was degenerate; see the evening entry.)* Window dependence is not established: the paired-bootstrap interval for the difference includes zero.
+  - A2 reproduces Epoch's compute growth within the published interval, and (post hoc) its frontier estimate with Epoch's running-top-ten definition. *(Audit 2: with Epoch's notebook procedure the frontier check lands just below the interval.)*
+  - A3 reproduces Besiroglu et al.'s Chinchilla points and passes the pre-registered DeepSeek and Jones checks. It reports a Table 3 row outside the paper's C/6ND range (a FLOP-counting convention), Llama 3's constants vs its own extrapolation, and that Aghajanyan et al.'s constants describe perplexity rather than loss (their Eq. 3). *(Audit 2: within rounding the Table 3 row is not a mismatch; Llama 3's is beyond rounding; Aghajanyan's constants are inconsistent under either reading.)*
   - See [experiments/](experiments/).
 - **Website:**
   - atlas map

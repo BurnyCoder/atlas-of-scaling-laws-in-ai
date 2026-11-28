@@ -12,7 +12,7 @@ The folder is empty and is not yet a git repository. Installed: git, gh (logged 
 2. **Figure-only sources get digitized points, clearly flagged.** Unlabelled axes are shown as "shape only", and the original is always linked.
 3. **Also ship** a survey-style `paper.pdf` and a Hugging Face dataset, in a collection.
 
-**Gap this fills.** Three survey agents checked about 140 candidate sources. The existing sites each cover one trend: Epoch Trends, METR time horizons, OWID. [Awesome-ScalingLaws](https://github.com/RZFan525/Awesome-ScalingLaws) stopped in March 2023, and [Epoch's 2023 review](https://epoch.ai/blog/scaling-laws-literature-review) is a static spreadsheet. None of these combines many laws, covers test-time, RL and agent scaling, and attaches a quote and provenance to each chart.
+**Gap this fills.** Three survey agents checked about 140 candidate sources. The existing sites each cover one trend: Epoch Trends, METR time horizons, OWID. [Awesome-ScalingLaws](https://github.com/RZFan525/Awesome-ScalingLaws) has had no commits since April 2023, and [Epoch's 2023 review](https://epoch.ai/blog/scaling-laws-literature-review) is a static database of scaling laws. None of these combines many laws, covers test-time, RL and agent scaling, and attaches a quote and provenance to each chart.
 
 **Main risk: hallucinated quotes and numbers.** Every quote, constant and point is therefore stored as data with provenance and checked by machine. A design-review agent red-teamed this plan, and its fixes are folded in.
 
