@@ -99,7 +99,12 @@ def block_a3_findings() -> str:
         ["o1 highest digitized test-time point (%)", f"{c['o1_highest_test_time_point_percent']:.2f}", f"text: {c['o1_reported_pass1_percent']}"],
     ]
     rows += [[f"Chinchilla Table 3, 6ND / C for the {label} row", f"{ratio:.3f}", "paper's FLOP count vs 6ND: 0.99-1.10 (Table A4)"] for label, ratio in c["chinchilla_table3_6nd_over_c"].items()]
-    return _table(["Check", "Computed", "Stated in the source"], rows)
+    corner_rows = [
+        [law, f"{v['N_max']:.3g}", f"{v['D_max']:.3g}", f"{v['E']:g}", f"{v['reducible_at_corner']:.3f}", f"{v['ratio_to_E']:.2f}", "implausible" if v["ratio_to_E"] > 1 else "plausible"]
+        for law, v in sorted(c.get("chinchilla_form_corner_plausibility", {}).items(), key=lambda kv: -kv[1]["ratio_to_E"])
+    ]
+    corners = _table(["Chinchilla-form fit", "largest N fitted", "largest D fitted", "E", "reducible loss there", "ratio to E", "verdict"], corner_rows) if corner_rows else ""
+    return _table(["Check", "Computed", "Stated in the source"], rows) + ("\n" + corners if corners else "")
 
 
 def _counts() -> dict:

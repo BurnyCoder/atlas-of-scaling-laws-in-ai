@@ -292,6 +292,19 @@ def run_consistency() -> dict[str, Any]:
     pts = EXTRACTORS[o1.dataset.extractor](ROOT / o1.dataset.file, dict(o1.dataset.options))
     checks["o1_highest_test_time_point_percent"] = max(p.y for p in pts)
     checks["o1_reported_pass1_percent"] = val("openai2024o1", "aime-sampling", "pass1_percent")
+    # Plausibility of every Chinchilla-form fit: at the largest model and data sizes it was fitted on,
+    # the reducible part A/N^alpha + B/D^beta should not dwarf the irreducible loss E (for Chinchilla it
+    # is a fraction of E). A ratio above one flags constants that cannot reproduce measured losses when
+    # evaluated in raw parameter and token counts (e.g. unstated units).
+    corners = {}
+    for (src, law_id), law in laws.items():
+        if law.form != "chinchilla" or not law.x.fit_range or "D" not in law.other_inputs or not law.other_inputs["D"].fit_range:
+            continue
+        p = {k: law.params[k].value for k in ("E", "A", "B", "alpha", "beta")}
+        n_max, d_max = law.x.fit_range[1], law.other_inputs["D"].fit_range[1]
+        reducible = p["A"] / n_max ** p["alpha"] + p["B"] / d_max ** p["beta"]
+        corners[f"{src}/{law_id}"] = {"N_max": n_max, "D_max": d_max, "E": p["E"], "reducible_at_corner": reducible, "ratio_to_E": reducible / p["E"] if p["E"] else math.inf}
+    checks["chinchilla_form_corner_plausibility"] = corners
     out["reproduction"] = {"verdict": "computed", "note": "Values recomputed from curated constants; see tests/test_consistency.py for the assertions."}
     return out
 

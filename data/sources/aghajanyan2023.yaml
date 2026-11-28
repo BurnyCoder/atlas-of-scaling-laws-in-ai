@@ -140,6 +140,8 @@ caveats:
     cites: [self]
   - text: The text constants differ from Chinchilla's; the paper attributes this to a different dataset.
     cites: [self, hoffmann2022]
+  - text: Evaluated literally with parameter and token counts, the printed constants give losses several times the irreducible term even at the largest model and data sizes studied, which is implausible for a fit to measured losses. The paper does not state the units of N and D, so the absolute height of these curves may not be meaningful; the exponents and the comparison between modalities are the robust content (atlas consistency check, not a statement of the paper).
+    cites: [self]
 explain:
   layman: The same kind of scaling law that describes text models also fits models of code, images, speech and molecules, but each kind of data improves at its own rate. Code and molecules gain the most from scale, images the least.
   expert: Exponents range from alpha = {{image-text.alpha}} for interleaved image-text to {{code.alpha}} for code and {{molecules.alpha}} for molecules, with text at {{text.alpha}} and {{text.beta}}. The paper then adds an interaction term for pairs of modalities to model synergy and competition, which is not drawn here.

@@ -24,7 +24,79 @@
   "scalerl_asymptote_spread_across_windows": 0.010000000000000009,
   "scalerl_stated_error_margin": 0.02,
   "o1_highest_test_time_point_percent": 74.88,
-  "o1_reported_pass1_percent": 74.0
+  "o1_reported_pass1_percent": 74.0,
+  "chinchilla_form_corner_plausibility": {
+   "hoffmann2022/parametric-loss": {
+    "N_max": 16000000000.0,
+    "D_max": 500000000000.0,
+    "E": 1.69,
+    "reducible_at_corner": 0.35557367242118376,
+    "ratio_to_E": 0.21039862273442828
+   },
+   "aghajanyan2023/text": {
+    "N_max": 30000000000.0,
+    "D_max": 100000000000.0,
+    "E": 2.42,
+    "reducible_at_corner": 13.961091909866848,
+    "ratio_to_E": 5.769046243746632
+   },
+   "aghajanyan2023/code": {
+    "N_max": 30000000000.0,
+    "D_max": 100000000000.0,
+    "E": 0.16,
+    "reducible_at_corner": 1.4354821446374666,
+    "ratio_to_E": 8.971763403984166
+   },
+   "aghajanyan2023/image": {
+    "N_max": 30000000000.0,
+    "D_max": 100000000000.0,
+    "E": 2.84,
+    "reducible_at_corner": 47.3346603768089,
+    "ratio_to_E": 16.667133935496093
+   },
+   "aghajanyan2023/image-text": {
+    "N_max": 30000000000.0,
+    "D_max": 100000000000.0,
+    "E": 2.47,
+    "reducible_at_corner": 58.31609779996758,
+    "ratio_to_E": 23.609756194318855
+   },
+   "aghajanyan2023/speech": {
+    "N_max": 30000000000.0,
+    "D_max": 100000000000.0,
+    "E": 3.02,
+    "reducible_at_corner": 0.5571300397068525,
+    "ratio_to_E": 0.18448014559829554
+   },
+   "aghajanyan2023/speech-text": {
+    "N_max": 30000000000.0,
+    "D_max": 100000000000.0,
+    "E": 2.69,
+    "reducible_at_corner": 0.6165713540354719,
+    "ratio_to_E": 0.2292086817975732
+   },
+   "aghajanyan2023/molecules": {
+    "N_max": 30000000000.0,
+    "D_max": 100000000000.0,
+    "E": 2.39,
+    "reducible_at_corner": 0.2824101185418367,
+    "ratio_to_E": 0.11816322951541283
+   },
+   "besiroglu2024/replication-fit": {
+    "N_max": 16000000000.0,
+    "D_max": 500000000000.0,
+    "E": 1.8172,
+    "reducible_at_corner": 0.24573948588949035,
+    "ratio_to_E": 0.13522974129952145
+   },
+   "besiroglu2024/hoffmann-unrounded": {
+    "N_max": 16000000000.0,
+    "D_max": 500000000000.0,
+    "E": 1.6934,
+    "reducible_at_corner": 0.3312732680054824,
+    "ratio_to_E": 0.19562611787261272
+   }
+  }
  },
  "reproduction": {
   "verdict": "computed",
