@@ -49,7 +49,7 @@ laws:
     form: proportional
     params:
       a: {value: 0.50, ci: [0.488, 0.502], locator: {kind: table, ref: "Table 2"}}
-    x: {label: Training compute, symbol: x, unit: FLOPs, scale: log}
+    x: {label: Training compute, symbol: x, unit: FLOPs, scale: log, plot_range: [1.0e18, 1.0e26]}
     y: {label: Compute-optimal parameters (relative), unit: relative to reference, scale: log}
     other_inputs:
       x_ref: {label: Reference compute, unit: FLOPs, scale: log, default: 5.76e23}
@@ -73,7 +73,7 @@ laws:
     form: proportional
     params:
       a: {value: 0.46, ci: [0.454, 0.455], locator: {kind: table, ref: "Table 2"}, note: "The printed interval does not contain the printed point estimate; Besiroglu et al. argue the interval is implausibly narrow."}
-    x: {label: Training compute, symbol: x, unit: FLOPs, scale: log}
+    x: {label: Training compute, symbol: x, unit: FLOPs, scale: log, plot_range: [1.0e18, 1.0e26]}
     y: {label: Compute-optimal parameters (relative), unit: relative to reference, scale: log}
     other_inputs:
       x_ref: {label: Reference compute, unit: FLOPs, scale: log, default: 5.76e23}

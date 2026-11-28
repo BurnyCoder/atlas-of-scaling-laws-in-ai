@@ -41,4 +41,7 @@ dev = [
 # pytest config reference: https://docs.pytest.org/en/stable/reference/customize.html
 testpaths = ["tests"]
 addopts = "-q"
-markers = ["network: tests that fetch from the internet (deselect with -m \"not network\")"]
+markers = [
+  "network: tests that fetch from the internet (deselect with -m \"not network\")",
+  "site: end-to-end tests of the built website (needs web/dist and Chrome)",
+]

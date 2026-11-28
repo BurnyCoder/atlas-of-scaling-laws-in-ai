@@ -31,7 +31,7 @@ laws:
       C_mid: {value: 2542, locator: {kind: table, ref: "Table 1"}}
       B: {value: 1.92, locator: {kind: table, ref: "Table 1"}}
       A: {value: 0.610, locator: {kind: table, ref: "Table 1"}}
-    x: &compute {label: RL training compute, symbol: C, unit: GPU-hours, scale: log}
+    x: &compute {label: RL training compute, symbol: C, unit: GPU-hours, scale: log, plot_range: [200, 200000]}
     y: &passrate {label: Mean pass rate on held-out prompts, unit: fraction, scale: linear}
     other_inputs: &r0
       R_0: {label: "Starting reward R0 (not reported; illustrative)", unit: fraction, scale: linear, default: 0.0}

@@ -64,6 +64,8 @@ def cross_errors(sources: list[Source], forms: dict[str, Form]) -> list[str]:
             given_inputs = {law.x.symbol, *law.other_inputs}
             if given_inputs != set(form.inputs):
                 errors.append(f"{where}: inputs {sorted(map(str, given_inputs))} must equal form inputs {form.inputs}")
+            if law.x.fit_range is None and law.x.plot_range is None and not law.points and law.dataset is None:
+                errors.append(f"{where}: a form without fit_range or points needs x.plot_range to be drawn")
             errors += [
                 f"{where}: other input '{k}' needs a default slider value"
                 for k, axis in law.other_inputs.items()
