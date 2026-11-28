@@ -55,6 +55,8 @@ laws:
       metric_unit: steps
       eval_set: synthetic key-value retrieve-then-compose task (programmatically generated, contamination-free)
 caveats:
+  - text: Measured task horizons of frontier agents have grown exponentially over time.
+    cites: [kwa2025metr]
   - text: The headline relation is an idealised model with constant, independent step accuracy; the paper itself finds that step accuracy falls as a model's own earlier errors accumulate in context.
     cites: [self]
   - text: The horizon here counts steps of a synthetic task, whereas METR's time horizon measures the human completion time of tasks at which a fitted success curve crosses one half, so the two horizons are on different scales and are not directly comparable.

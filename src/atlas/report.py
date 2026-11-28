@@ -98,6 +98,8 @@ def block_a3_findings() -> str:
         ["ScaleRL asymptote spread across fit windows", f"{c['scalerl_asymptote_spread_across_windows']:.3f}", f"stated margin ±{c['scalerl_stated_error_margin']}"],
         ["o1 highest digitized test-time point (%)", f"{c['o1_highest_test_time_point_percent']:.2f}", f"text: {c['o1_reported_pass1_percent']}"],
     ]
+    if "llama3_tokens_from_printed_constants" in c:
+        rows.append(["Llama 3 tokens at the flagship budget from the printed (alpha, A)", f"{c['llama3_tokens_from_printed_constants']:.3g}", f"stated extrapolation: {c['llama3_tokens_stated']:.4g}"])
     rows += [[f"Chinchilla Table 3, 6ND / C for the {label} row", f"{ratio:.3f}", "paper's FLOP count vs 6ND: 0.99-1.10 (Table A4)"] for label, ratio in c["chinchilla_table3_6nd_over_c"].items()]
     corner_rows = [
         [law, f"{v['N_max']:.3g}", f"{v['D_max']:.3g}", f"{v['E']:g}", f"{v['reducible_at_corner']:.3f}", f"{v['ratio_to_E']:.2f}", "implausible" if v["ratio_to_E"] > 1 else "plausible"]
@@ -126,7 +128,7 @@ def _counts() -> dict:
 def block_atlas_counts() -> str:
     c = _counts()
     checked = sum(c["statuses"].values())
-    passing = sum(n for k, n in c["statuses"].items() if k in ("verbatim", "near", "found", "manual"))
+    passing = sum(n for k, n in c["statuses"].items() if k in ("verbatim", "near", "found", "weak", "manual"))
     rows = [
         ["Sources", c["sources"]],
         ["Featured sources (full explorers)", c["featured"]],

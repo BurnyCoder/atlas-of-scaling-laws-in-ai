@@ -34,6 +34,8 @@ laws:
       param_def: unknown
       notes: Trends also require non-overlapping confidence intervals; frontier models from several developers are compared, with three repetitions per budget (controlled) or five samples per question (natural).
 caveats:
+  - text: Other studies find that the best test-time strategies improve monotonically with budget, so inverse scaling is task- and method-specific.
+    cites: [agarwal2025tts]
   - text: The tasks were constructed to elicit failures of long reasoning; on standard arithmetic benchmarks the same models keep high accuracy with extended reasoning, so the results show that inverse scaling exists, not how common it is.
     cites: [self]
 explain:

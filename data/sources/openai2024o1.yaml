@@ -62,6 +62,8 @@ laws:
       metric_unit: percent
       eval_set: AIME 2024
 caveats:
+  - text: Epoch AI estimates the RL compute of reasoning models and argues it has been scaling far faster than overall training compute.
+    cites: [you2025reasoning]
   - text: Neither compute axis has numbers, so the chart supports only the direction and rough shape of the trends; absolute compute, and how train-time compute compares with test-time compute, cannot be read from it.
     cites: [self, ord2025logx]
   - text: The decade spacing on this page is inferred from the minor ticks and assumes a standard base-ten log axis; a critique that reads each panel as spanning about two orders of magnitude assumes a wider span than the tick pattern implies, although the ratio of the two slopes is similar under both readings.

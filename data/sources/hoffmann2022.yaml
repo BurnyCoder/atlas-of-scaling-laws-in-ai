@@ -112,6 +112,14 @@ laws:
       - {x: 1.27e26, y: 2.12e13, label: 1T, provenance: table, locator: {kind: table, ref: "Table 3"}}
       - {x: 1.30e28, y: 2.162e14, label: 10T, provenance: table, locator: {kind: table, ref: "Table 3"}}
 caveats:
+  - text: An independent reproduction recovers an allocation exponent close to this paper's after correcting several differences between Kaplan et al.'s training setup and this one.
+    cites: [porian2024]
+  - text: Fits that include heavily over-trained runs differ from fits on typical tokens-per-parameter ratios, so the form may misstate the benefit of training far longer.
+    cites: [sardana2023]
+  - text: A refined loss surface argues this functional form fits well only over part of the model-size range.
+    cites: [li2025farseer]
+  - text: A survey of fitting practice refits the reconstructed data and shows how optimizer, loss and initialisation choices change the fitted constants.
+    cites: [li2025misfitting]
   - text: A replication that reconstructed the data from the paper's figure finds the Approach 3 constants fit that data poorly, imply far more tokens per parameter than Approaches 1 and 2, and come with implausibly narrow confidence intervals.
     cites: [besiroglu2024]
   - text: The paper does not state the unit of the loss, and the loss is measured on the training distribution, so absolute values are not comparable with losses on other datasets or tokenizers.
